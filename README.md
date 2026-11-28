@@ -11,7 +11,8 @@ list of papers and flagged issues.
 | id | paper | track | status |
 |----|-------|-------|--------|
 | P001 | Bukhari et al. 2026, Sci Rep — HRV, eye temperature and blink rate in working donkeys | selected | draft (authors have the full text) |
-| P002 | Shi et al. 2026, Sci Rep — baseline cognitive impairment and cerebrovascular events in stroke-free adults | systematic (batch B01) | reading |
+| P002 | Shi et al. 2026, Sci Rep — baseline cognitive impairment and cerebrovascular events in stroke-free adults | systematic (batch B01) | draft |
+| P003 | Secondi et al. 2026, Anim Behav — humic acid and the response of newts to predator olfactory cues | systematic (batch B02) | authors contacted 2026-11-28; stage 2 (reproduction) done |
 
 ## One-time setup (Alberto)
 
