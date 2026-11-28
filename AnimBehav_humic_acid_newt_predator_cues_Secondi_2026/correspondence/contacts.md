@@ -8,10 +8,10 @@ folder, gitignored, and drafts refer to them by key (`To: {secondi}`).
 | Role | Name | Email | Affiliation |
 |------|------|-------|-------------|
 | Corresponding, first author (formal analysis, draft) | Jean Secondi | key `secondi` in `addresses.local` | Université d'Angers; Université Claude Bernard Lyon 1, LEHNA UMR 5023, CNRS, ENTPE, Villeurbanne |
-| Co-author (methodology, investigation, data curation) | Clarisse C. Blanchet | not given | Lammi Biological Station and Dept. of Forest Sciences, University of Helsinki |
-| Co-author (investigation, data curation) | O. Xu | not given | Lammi Biological Station, University of Helsinki |
-| Co-author (software, resources) | John Loehr | not given | Lammi Biological Station, University of Helsinki |
-| Co-author (funding, resources) | Céline Arzel | not given | Dept. of Biology, University of Turku; OMPO, Paris |
+| Co-author (methodology, investigation, data curation) | Clarisse C. Blanchet | not in the article; key `blanchet` (Helsinki research portal, 2026-11-28) | Lammi Biological Station and Dept. of Forest Sciences, University of Helsinki |
+| Co-author (investigation, data curation) | O. Xu | not given, not found | Lammi Biological Station, University of Helsinki |
+| Co-author (software, resources) | John Loehr | not in the article; key `loehr` (Helsinki research portal, 2026-11-28) | Lammi Biological Station, University of Helsinki |
+| Co-author (funding, resources) | Céline Arzel | not in the article; key `arzel`, entered by Alberto | Dept. of Biology, University of Turku; OMPO, Paris |
 
 Notes
 - Data availability statement: "The data set and R script are provided as Supplementary
@@ -30,3 +30,4 @@ Notes
 
 | Date | Direction | To/From | Channel | Summary | File |
 |------|-----------|---------|---------|---------|------|
+| 2026-11-28 | sent | Secondi (corresponding); Cc Blanchet, Loehr, Arzel | email | Notice of a methodological commentary; seven points not reconciled between article, dataset and supplement; seven requests (second data file and time-moving contrasts, EthoVision settings, perch and cue batches, light in the arenas, reasons for discarded sequences, start hour, body size); three-week window (2026-12-19) | 2026-11-28_notice_and_questions_SENT.md |

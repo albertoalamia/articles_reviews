@@ -1,14 +1,15 @@
-# Notice of commentary and questions — DRAFT (not sent)
+# Notice of commentary and questions — SENT 2026-11-28
 
 To: {secondi}
+Cc: {blanchet}, {loehr}, {arzel}
 Subject: Secondi et al. 2026, Animal Behaviour, humic acid and newt response to predator cues: questions on the data and notice of a methodological commentary
 
 ---
 
 Dear Dr Secondi,
 
-I am a psychiatrist and biostatistician based in Italy. I work with animals in a clinical setting
-(donkey-assisted interventions), and I run a small programme that re-examines the methods of
+I am a psychiatrist and biostatistician based in Italy, currently training as an ethologist. I
+work with animals in a clinical setting (donkey-assisted interventions), and I run a small programme that re-examines the methods of
 published studies in psychiatry and in animal behaviour, paper by paper, with every check made
 reproducible. Your recent article in Animal Behaviour on humic acid and the response of smooth
 newts to perch cues (doi 10.1016/j.anbehav.2026.123735) was drawn at random for this programme, not
@@ -21,11 +22,13 @@ than it should be.
 I am writing for three reasons.
 
 The first is to tell you openly that I intend to publish a methodological commentary on the
-article. I plan to refit the models you describe on your data and to fit alongside them models
-that treat the 22 recordings of each animal as an ordered time course (a daily activity curve, a
-response to the cue that starts at exposure and may fade, serial correlation within animal), in
-both a frequentist and a Bayesian framework, and to express the effect of the cue, its size and
-its duration, as estimates with intervals for each water colour. You would receive the full text
+article. I plan to refit the models you describe on your data and to fit alongside them
+longitudinal models that treat the 22 recordings of each animal as an ordered time course:
+spline models in which the effect of the cue is allowed to vary over time, along the lines of
+Fitzmaurice, Laird and Ware, Applied Longitudinal Analysis (2nd ed., 2011). The models are not
+yet specified in detail. They will be fitted in both a frequentist and a Bayesian framework,
+and the effect of the cue will be reported as estimates with intervals for each water colour.
+You would receive the full text
 before anything is made public, and your response would be published together with it.
 
 The second is that I could not reconcile a few elements of the article with the dataset and the
@@ -81,25 +84,39 @@ Thank you for your time.
 With kind regards,
 
 Alberto Alamia, MD
-Psychiatrist, biostatistician
+Psychiatrist, biostatistician; ethologist in training
 telepsichiatria.org
+alberto.alamia@telepsichiatria.org
 
 ---
 
 ## Notes for sending
 - Addresses are not written in this file (public repository): `{secondi}` is resolved by
   the send script from `correspondence/addresses.local`, which is gitignored.
-- Only Secondi's address is printed in the article. The co-authors' addresses (Helsinki, Turku)
-  can be added in Cc if Alberto wants them informed directly (they are on the institutional
-  pages): add a line per person to `addresses.local` and a `Cc: {key}, {key}` line here.
-- The signature has no email line: add it by hand if wanted (the Shi letter had one).
+- Only Secondi's address is printed in the article. Revised 2026-11-28 (Alberto): the
+  co-authors are informed in Cc. Blanchet and Loehr: addresses from their University of
+  Helsinki research-portal pages (read 2026-11-28; the pages print them obfuscated, without
+  the "@"). Arzel: her University of Turku page could not be read by the assistant; Alberto
+  enters the address in `addresses.local` (the send script stops while the key is missing).
+  O. Xu: no first name and no address found on the Helsinki pages; not in Cc.
+- Revised 2026-11-28 (Alberto): email line added to the signature, as in the Shi letter.
 - Alberto read the paper and ran `R/02_consistency_checks.R` (blocks A–I) on 2026-11-27; the
   seven numbered points were checked against `output/tables/consistency_*.csv` of that run on
   2026-11-28 (points 2 and 3 are block I).
-- Revised 2026-11-28: the paragraph on the planned models follows the STATUS of 2026-11-27
+- Revised 2026-11-28 (Alberto, afternoon): the paragraph on the planned models is rewritten as
+  a linear spline model with a cue effect that varies over time, after Fitzmaurice, Laird and
+  Ware §6.3 (truncated line functions, knots fixed in advance, slopes by group) and §8.8
+  (randomly varying piecewise linear spline, slopes by group); serial correlation, §7.4. It
+  replaces "a daily activity curve, a response to the cue that starts at exposure and may fade".
+  Then made generic (Alberto, same day): the model is not yet formulated in detail, so the
+  letter names only a spline model with a time-varying cue effect and the reference; no knots,
+  random effects, covariance pattern or section numbers.
+- Revised 2026-11-28 (morning): the paragraph on the planned models followed the STATUS of 2026-11-27
   (night): a daily curve, a cue response that fades, serial correlation; no model is named.
 - Revised 2026-11-27: the request for the R script was dropped (it is in the supplement);
   points 1 to 3 now refer to the script and to Tables S2–S3.
 - Three-week window from the sending date; publication proceeds after it as the letter states.
-- When sent: `tools/send_email.py` renames this file `_DRAFT` → `_SENT` and appends the `Sent:`
-  line; then a row in `contacts.md` → Log with the deadline, `authors_contacted` in the registry.
+- Sent 2026-11-28; window closes 2026-12-19. Log row in `contacts.md`, `authors_contacted` in
+  the registry.
+
+Sent: 2026-11-28T16:12+01:00  gmail-id 1a222b695362c7ec

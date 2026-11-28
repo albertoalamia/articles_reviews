@@ -75,6 +75,42 @@ No estimate of any effect in the article; slot-wise contrasts with SE in supplem
 
 <!-- Update at the end of every session. Newest entry first. -->
 
+### 2026-11-28 (afternoon) — Notice and questions sent; three-week window to 2026-12-19
+- Done: Alberto sent the letter with `tools/send_email.py` on 2026-11-28 at 16:12 (CET), to
+  Secondi with Blanchet, Loehr and Arzel in Cc; filed as
+  `correspondence/2026-11-28_notice_and_questions_SENT.md` (renamed from the 2026-11-25 draft to
+  the sending date, `Sent:` line appended by the script). Log row in `contacts.md`; registry
+  `inventory` → `authors-contacted`, `authors_contacted` = 2026-11-28. Before sending, Claude
+  checked the seven numbered points of the letter against `output/tables/consistency_summary.csv`
+  (all agree). `python3 tools/quote_audit.py` on this folder: 288 verbatim words (limit 400).
+- Decided (and why), all by Alberto on 2026-11-28: (1) co-authors informed in Cc. Only
+  Secondi's address is in the article; Blanchet's and Loehr's were reconstructed by Claude from
+  their University of Helsinki research-portal pages (printed there without the "@") and
+  checked by Alberto; Arzel's was entered by Alberto. O. Xu is not in Cc (no first name or
+  address found). (2) Email line added to the signature, as in the Shi letter; "currently
+  training as an ethologist" added to the opening sentence and "ethologist in training" to the
+  signature. (3) The letter describes the planned model as a spline model in which the effect of
+  the cue varies over time, "along the lines of" Fitzmaurice, Laird and Ware (2nd ed., 2011),
+  and says the models are not yet specified in detail. It replaces "a daily activity curve, a
+  response to the cue that starts at exposure and may fade", and the promise of "size and
+  duration" of the effect became "estimates with intervals for each water colour". Kept generic
+  on purpose: no knots, random effects, covariance pattern or section numbers are promised.
+  Claude read §6.3 (scanned chapter 6, pp. 149–152) and the two spline case studies of §8.8 in
+  Alberto's copy for this; the content agrees with point (g) of the STATUS of 2026-11-27 (night).
+- Open questions: point (b) of the STATUS of 2026-11-27 (night) (a cue effect that "starts at
+  exposure and fades", size and duration as the two quantities) is now superseded in the letter
+  by the spline, time-varying formulation; `notes/04_analysis_plan.md` (stage 3) must say which
+  estimands summarise the time-varying effect. Still open from before: history before `daba5a5`
+  (`protocol/proposals.md` row 3); Table S1 and Figure S2 not read by Claude.
+- Next step: stage 2 does not wait for a reply. Run the authors' models from their script on the
+  supplied data, with the 72 zeros restored and with all 110 missing set to 0, and see which
+  copy gives Table 1, Tables S2 and S3 and the time-moving slots of the Results; residual
+  autocorrelation and the overfitting checks of point (a), 2026-11-27 (night). Done when the
+  reproduction log and tables are committed. If a reply arrives first, file it with
+  `tools/fetch_email.py` in a conversation opened with `P003 correspondence: reply from <name>`.
+  If none arrives by 2026-12-19, publication may proceed without a second notice.
+- Open the next conversation with: `P003 stage 2: reproduce the authors' analysis`
+
 ### 2026-11-28 — Copyright compliance (`protocol/copyright.md` v1.0, class B)
 - Done: `notes/01_reading_notes.md` and `data/raw/tableS2_S3_contrasts.csv` (the complete copy
   of Tables S2–S3) are local and gitignored; `R/00_parse_supplement.R` (committed) writes the
