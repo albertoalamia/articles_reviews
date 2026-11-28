@@ -1,0 +1,26 @@
+response,copy,family,within,n_refit,refit_below_0.05,n_reported,reported_significant,same_slots
+Total distance,as supplied (38 untracked dropped),fish against no fish,clear,3,"1900, 2100, 2300",3,"1900, 2100, 2300",TRUE
+Total distance,as supplied (38 untracked dropped),fish against no fish,medium,2,"1700, 2200",2,"1700, 2200",TRUE
+Total distance,as supplied (38 untracked dropped),fish against no fish,dark,6,"1500, 1600, 1700, 1800, 1900, 2000",6,"1500, 1600, 1700, 1800, 1900, 2000",TRUE
+Total distance,as supplied (38 untracked dropped),colour pairs,fish,8,"clear - dark @1500, medium - dark @1500, clear - dark @1700, medium - dark @1700, clear - dark @1800, medium - dark @1800, medium - dark @1900, clear - dark @0500",5,"dark vs clear and medium @1500, dark vs clear and medium @1700, dark vs clear and medium @1800, dark vs medium @1900, dark vs clear @0500",NA
+Total distance,as supplied (38 untracked dropped),colour pairs,no fish,4,"medium - dark @2200, clear - dark @0300, medium - dark @0300, medium - dark @0800",4,"dark vs medium @2200, dark vs medium @0300, dark vs clear @0300, dark vs medium @0800",NA
+Total distance,38 untracked set to 0,fish against no fish,clear,5,"1900, 2000, 2100, 2200, 2300",3,"1900, 2100, 2300",FALSE
+Total distance,38 untracked set to 0,fish against no fish,medium,3,"1700, 2300, 0000",2,"1700, 2200",FALSE
+Total distance,38 untracked set to 0,fish against no fish,dark,5,"1500, 1600, 1700, 1800, 1900",6,"1500, 1600, 1700, 1800, 1900, 2000",FALSE
+Total distance,38 untracked set to 0,colour pairs,fish,6,"clear - dark @1500, clear - dark @1700, medium - dark @1700, clear - dark @1800, medium - dark @1800, medium - dark @0500",5,"dark vs clear and medium @1500, dark vs clear and medium @1700, dark vs clear and medium @1800, dark vs medium @1900, dark vs clear @0500",NA
+Total distance,38 untracked set to 0,colour pairs,no fish,2,"medium - dark @2200, clear - dark @0300",4,"dark vs medium @2200, dark vs medium @0300, dark vs clear @0300, dark vs medium @0800",NA
+Time spent moving,as supplied (110 missing dropped),fish against no fish,clear,1,1200,1,2000,FALSE
+Time spent moving,as supplied (110 missing dropped),fish against no fish,medium,2,"2300, 0900",1,2300,FALSE
+Time spent moving,as supplied (110 missing dropped),fish against no fish,dark,6,"1800, 1900, 2000, 2100, 2200, 0200",5,"1600, 1700, 1800, 1900, 2100",FALSE
+Time spent moving,as supplied (110 missing dropped),colour pairs,fish,8,"clear - dark @1800, medium - dark @1900, medium - dark @2300, clear - dark @0500, medium - dark @0500, clear - medium @0600, clear - dark @0600, clear - medium @1200",7,"dark vs clear @1800, dark vs medium @1900, dark vs medium @2300, dark vs clear @0500, dark vs medium @0500, dark vs clear @0600, dark vs medium @0600",NA
+Time spent moving,as supplied (110 missing dropped),colour pairs,no fish,0,,0,,NA
+Time spent moving,72 zeros restored (38 untracked dropped),fish against no fish,clear,1,2000,1,2000,TRUE
+Time spent moving,72 zeros restored (38 untracked dropped),fish against no fish,medium,1,2300,1,2300,TRUE
+Time spent moving,72 zeros restored (38 untracked dropped),fish against no fish,dark,5,"1600, 1700, 1800, 1900, 2100",5,"1600, 1700, 1800, 1900, 2100",TRUE
+Time spent moving,72 zeros restored (38 untracked dropped),colour pairs,fish,7,"clear - dark @1800, medium - dark @1900, medium - dark @2300, clear - dark @0500, medium - dark @0500, clear - medium @0600, clear - dark @0600",7,"dark vs clear @1800, dark vs medium @1900, dark vs medium @2300, dark vs clear @0500, dark vs medium @0500, dark vs clear @0600, dark vs medium @0600",NA
+Time spent moving,72 zeros restored (38 untracked dropped),colour pairs,no fish,1,medium - dark @0300,0,,NA
+Time spent moving,all 110 missing set to 0,fish against no fish,clear,6,"2000, 2100, 0100, 0900, 1100, 1200",1,2000,FALSE
+Time spent moving,all 110 missing set to 0,fish against no fish,medium,1,2300,1,2300,TRUE
+Time spent moving,all 110 missing set to 0,fish against no fish,dark,6,"1600, 1700, 1800, 1900, 2100, 0200",5,"1600, 1700, 1800, 1900, 2100",FALSE
+Time spent moving,all 110 missing set to 0,colour pairs,fish,7,"clear - dark @1800, medium - dark @1900, medium - dark @2300, clear - dark @0500, medium - dark @0500, clear - dark @0600, clear - medium @1200",7,"dark vs clear @1800, dark vs medium @1900, dark vs medium @2300, dark vs clear @0500, dark vs medium @0500, dark vs clear @0600, dark vs medium @0600",NA
+Time spent moving,all 110 missing set to 0,colour pairs,no fish,0,,0,,NA

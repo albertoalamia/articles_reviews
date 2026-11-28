@@ -67,6 +67,9 @@ No estimate of any effect in the article; slot-wise contrasts with SE in supplem
 - `run_<model>.sh` — compiles with CmdStan and samples; draws go to `$FITS_DIR/<this dir>/`.
 - `R/0x_*.R` — numbered scripts: prepare, consistency checks, post-process, figures.
   `R/00_parse_supplement.R` writes the local `data/raw/tableS2_S3_contrasts.csv` that block I reads.
+  Stage 2: `R/01_prepare_data.R` (`data/derived/sequences.csv`), `R/04_reproduce_authors.R`
+  (blocks J–M, `output/tables/reproduction_*.csv`), `R/05_authors_model_checks.R` (blocks N–Q,
+  `output/tables/checks_*.csv`, three figures); results read in `notes/05_reproduction_log.md`.
 - `output/figures`, `output/tables` — small artefacts only.
 - `correspondence/` — what was sent to the authors and what came back, dated.
 - `review.qmd` — the public review. `draft: true` until authors have been contacted.
@@ -74,6 +77,102 @@ No estimate of any effect in the article; slot-wise contrasts with SE in supplem
 ## STATUS
 
 <!-- Update at the end of every session. Newest entry first. -->
+
+### 2026-11-28 (evening) — Stage 2: reproduction and checks run by Alberto; concerns not yet updated
+- Done: `R/01_prepare_data.R` (tidy `data/derived/sequences.csv`, three copies of time moving,
+  with `data/derived/DERIVATION_LOG.md`), `R/04_reproduce_authors.R` (the authors' glmmTMB models,
+  formulas copied from their script, on each copy; blocks J–M), `R/05_authors_model_checks.R`
+  (blocks N–Q), `notes/05_reproduction_log.md`. Alberto ran the three scripts on 2026-11-28
+  (21:17–21:22); the twelve tables in `output/tables/` and `sequences.csv` are identical, byte
+  for byte, to Claude's earlier scratch run from which the log was drafted, so the log stands on
+  his run. Figures in `output/figures/`. Results: (1) distance
+  reproduces from the public dataset (three-way statistic 75.113 as in the Results text, Table S2
+  to rounding, all reported slots, R² 0.201 and 0.402); Table 1's 75.209 is not obtained.
+  (2) Time moving does not reproduce from the deposited file (three-way P = 0.073, other slots);
+  with the 72 zeros restored and the 38 untracked left missing it does (62.593 against 62.697,
+  P = 0.021, the same seven fish against no fish slots); with all 110 set to 0 it does not
+  (P = 0.007). (3) Table S3 resembles no time-moving refit (correlation at most 0.64).
+  (4) Feeder: conclusions of Table 1 reproduced, statistics off by up to 2.7. (5) Checks:
+  lag-1 residual autocorrelation within newt 0.39 (distance) and 0.26 (time moving); AR(1)
+  likelihood ratio 215.9 on 2 df, three-way P then 0.019; the authors' model is the worst of
+  three (three-way, two-way only, additive) by AIC, BIC and prediction of left-out newts, for
+  both responses; 72 of 1,128 log distances are exactly 0, not flagged by the DHARMa test
+  (P = 0.26).
+- Decided (and why): the authors' script is not executed (it does not run as supplied); its
+  model and contrast calls are copied. The public Zenodo copy is the input (identical to the
+  supplement's in the analysed columns, and committable). Likelihoods are taken from the
+  optimiser because `logLik()` is NA when a variance sits at zero (arena). R² by hand for the
+  normal model; not recomputed for the ordered beta model (`MuMIn` not in the nix shell: parked,
+  `protocol/proposals.md`). The refitted distance contrasts are not written out whole (they equal
+  Table S2; `protocol/copyright.md` §3); the time-moving contrasts, which the supplement does not
+  print, are. Left-out prediction: every newt in turn for distance, 10 folds of newts for time
+  moving (run time). The reduced models of block P are the authors' nested models, not ours.
+  The scripts honour `P003_DERIVED`, `P003_TABLES`, `P003_FIGURES` so that scratch runs write
+  outside the tree.
+- Open questions: for Alberto, the proposed changes to `notes/03_concerns.md` listed at the end
+  of `notes/05_reproduction_log.md` (none made; `registry/issues.csv` untouched), among them a
+  possible new concern (the three-way model is not supported against its own reduced versions)
+  and point (f), log scale or two-part model, now decidable. The 0.1 gap between both Table 1
+  statistics and the refits is unexplained. Whether to tell the authors now that the deposited
+  file does not give the time-moving results (it sharpens point 3 of the letter) or to leave it
+  for the review. `review.qmd` has no stage 2 section yet. Still open from before: history before
+  `daba5a5`; Table S1 and Figure S2 not read by Claude; estimands of the time-varying effect
+  (stage 3 plan).
+- Seen by Alberto with `acf()` on the distance residuals (2026-11-28): positive up to lag 3,
+  negative from lag 5 on, as in `checks_O_residual_autocorrelation.csv`; for time moving only
+  lag 1 is clearly positive (different residual scale, ceiling near 1: not comparable as is).
+  The negative lags are largely forced: residuals centred within newt have autocorrelations that
+  sum to about −0.5, so +0.58 over lags 1–3 leaves about −0.06 per remaining lag. Claude's first
+  reading (newts differ in the shape of their profile) is weak and untested.
+- Block Q, added at Alberto's request after he read the residual figure (bimodal response,
+  square residual plot, acceptable Q-Q plot): with the cut at log10 = 2 (the authors' reference
+  line) 72 sequences are at 0, 485 low, 571 active; residual SD falls from 0.81 to 0.44 as the
+  fitted value rises (model: one SD, 0.75); 113 of 132 cells mix the two kinds of sequence;
+  state persistence 69 % against 27 %; in dark water, slots 1–6, the cue goes with 25 % against
+  74 % active and 312 against 1,992 when active. **These numbers are from Claude's scratch run
+  of block Q; Alberto's rerun of script 05 writes `checks_Q_*.csv` and
+  `authors_distance_by_cell.png`** (done: Alberto's rerun, identical). Added after that rerun,
+  and confirmed by a further rerun of Alberto (22:36, all tables identical to scratch): a
+  two-normal mixture on the 1,056 non-zero
+  log distances (74 % at 1.86, SD 0.63; 26 % at 3.25, SD 0.21; crossing at 2.90, not at 2; AIC
+  2,357.0 against 2,584.9) and the raw-scale quartiles (40, 123, 989), in
+  `checks_Q_mixture_nonzero.csv` and `checks_Q_distance_raw_scale.csv`. Point (f)
+  now has a third candidate: two states (active or not, distance when active), not only a
+  zero-only two-part model.
+- Direction for stages 3–4 (Alberto, 2026-11-28; to be written in `notes/04_analysis_plan.md`
+  before any fit, in the stage 3 conversation): three steps, from the pure refit of the authors'
+  model (stage 2, done), to a simpler intermediate model that both glmmTMB and Stan fit, to a
+  "best" model in each world (hurdle-gamma or hurdle-log-normal in glmmTMB, a hidden Markov
+  model in Stan), then the comparison. Claude's points, for the plan, none decided: (i) the
+  root rule that stages 3 and 4 share one model holds as is for the intermediate step; at the
+  last step a hurdle model in glmmTMB against a hidden Markov model in Stan would mix the change
+  of engine with the change of model, so the hurdle model is fitted in Stan too and the hidden
+  Markov model is compared with it inside Stan (leave-one-newt-out); (ii) estimands that every
+  step can produce, on the scale of distance, so that all steps enter one table; (iii) the model
+  that carries the review's conclusion is named before fitting, and the plan says that the
+  choice of family was made after looking at these data (block Q); (iv) the transformation:
+  mean distance with a log link and the zeros as their own part, in place of log10(x + 1).
+- Decided by Alberto (2026-11-28) on those points: the time structure of Fitzmaurice, Laird
+  and Ware (spline in time, knots fixed in advance, cue effect varying over time and by colour)
+  is in every step: on the mean of the response in the intermediate and hurdle models, on the
+  transition probabilities in the hidden Markov model, where the time-varying cue effect is a
+  derived quantity. The hurdle model is fitted in both engines; the hidden Markov model, in Stan
+  only, is the **primary model conditionally**, the conditions being fixed in the plan before any
+  fit: (1) it samples without divergences and with acceptable convergence diagnostics; (2) it
+  predicts left-out newts better than the hurdle model fitted in Stan; (3) its posterior
+  predictive checks reproduce the bimodality of the distances and the lag-1 autocorrelation. If
+  any fails, the hurdle model with the spline, in both engines, carries the conclusion. Both are
+  reported either way. The plan must turn the three conditions into thresholds, and check
+  whether Stan's `hmm_marginal` accepts transition matrices that change over time (Claude
+  recalls it does not: forward algorithm by hand).
+- Next step: Alberto decides on the proposed changes to the concerns (end of
+  `notes/05_reproduction_log.md`), on telling the authors about the deposited file, and on
+  point (f). Claude then updates `notes/03_concerns.md`, `registry/issues.csv`,
+  `notes/02_methods_inventory.md` and adds the stage 2 section to `review.qmd`, reading the
+  numbers from `output/tables/reproduction_*.csv` and `checks_*.csv`. Done when concerns and
+  registry agree and the review renders. Reply window closes 2026-12-19.
+- Open the next conversation with: `P003 stage 2: update the concerns and the review after the reproduction`
+  (then `P003 stage 3: analysis plan`)
 
 ### 2026-11-28 (afternoon) — Notice and questions sent; three-week window to 2026-12-19
 - Done: Alberto sent the letter with `tools/send_email.py` on 2026-11-28 at 16:12 (CET), to

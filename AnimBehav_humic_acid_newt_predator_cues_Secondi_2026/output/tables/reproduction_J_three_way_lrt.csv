@@ -1,0 +1,6 @@
+response,copy,rows,converged,lrt_refit,df_refit,p_refit,lrt_table1,p_table1,lrt_text,diff_table1,p_same_3dp
+Total distance,as supplied (38 untracked dropped),1128,TRUE,75.11343286779402,42,0.0012718297957015703,75.209,0.001,75.113,-0.09556713220598567,TRUE
+Total distance,38 untracked set to 0,1166,TRUE,79.92764065201345,42,3.753101606030909e-4,75.209,0.001,75.113,4.718640652013448,TRUE
+Time spent moving,as supplied (110 missing dropped),1056,TRUE,55.94200813571365,42,0.07346700924000805,62.697,0.021,NA,-6.754991864286353,FALSE
+Time spent moving,72 zeros restored (38 untracked dropped),1128,TRUE,62.59338648372045,42,0.021241637225688996,62.697,0.021,NA,-0.10361351627955173,TRUE
+Time spent moving,all 110 missing set to 0,1166,TRUE,67.85211783472914,42,0.006976620318729161,62.697,0.021,NA,5.15511783472914,FALSE

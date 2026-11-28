@@ -1,0 +1,17 @@
+model,residual,lag_hours,pairs,autocorrelation,median_within_newt,newts_positive,newts_used
+distance,"conditional, log10 scale",1,1060,0.38980341177934175,0.38039503190423857,46,53
+distance,"conditional, log10 scale",2,1003,0.13687116748266706,0.15081880027814953,36,53
+distance,"conditional, log10 scale",3,945,0.0522198201627887,-0.025634512696911575,24,52
+distance,"conditional, log10 scale",4,893,-0.012794581812763033,-0.042355081713684795,21,52
+distance,"conditional, log10 scale",5,843,-0.10453529891920216,-0.07336572581387191,20,51
+distance,"conditional, log10 scale",6,792,-0.1656142815255993,-0.12350948193657893,17,51
+distance,"conditional, log10 scale",7,742,-0.14821146526557188,-0.17609199154965588,14,50
+distance,"conditional, log10 scale",8,691,-0.12178290474177907,-0.05879720871273292,21,50
+"time moving, zeros restored","conditional, proportion scale",1,1060,0.2562536133557386,0.20384403838905352,37,53
+"time moving, zeros restored","conditional, proportion scale",2,1003,0.07931639885165971,-0.00548546600700258,26,53
+"time moving, zeros restored","conditional, proportion scale",3,945,0.06103172621968827,-0.07066423600453817,22,52
+"time moving, zeros restored","conditional, proportion scale",4,893,0.02364534366695873,-0.0669811111169008,17,52
+"time moving, zeros restored","conditional, proportion scale",5,843,-0.034542754697276946,-0.07055831820526536,21,51
+"time moving, zeros restored","conditional, proportion scale",6,792,0.0028573558807800836,-0.07937287390666806,16,51
+"time moving, zeros restored","conditional, proportion scale",7,742,0.03562329963057691,-0.05602961597213153,23,50
+"time moving, zeros restored","conditional, proportion scale",8,691,0.013362353476797258,-0.04624584589959961,18,50

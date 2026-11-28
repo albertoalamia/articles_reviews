@@ -1,0 +1,3 @@
+model,uniformity_KS_D,uniformity_p,dispersion_ratio,dispersion_p,outliers_p,rows,at_lower_bound,residual_skewness,share_residuals_below_minus_2sd,share_residuals_above_plus_2sd
+"distance, normal on log10(x + 1)",0.030184397163120574,0.2555363450295891,1.011516711243286,0.778,0.733090914587563,1128,72,-0.25313571118914463,0.030141843971631204,0.015070921985815602
+"time moving, ordered beta, zeros restored",0.045900709219858116,0.017249645228918063,1.0635096403283923,0.424,1,1128,72,NA,NA,NA

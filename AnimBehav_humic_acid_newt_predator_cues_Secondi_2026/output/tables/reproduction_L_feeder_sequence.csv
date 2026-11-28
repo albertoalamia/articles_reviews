@@ -1,0 +1,15 @@
+rows_used,rows,term,model,lrt_refit,df_refit,p_refit,lrt_table1,df_table1,p_table1,diff,same_side_of_0.05
+as supplied (36 missing dropped),1130,Colour:Fish:Trial,ColorT*FishT*Trial,43.81654125268324,42,0.39435856128882374,45.379,42,0.333,-1.5624587473167608,TRUE
+as supplied (36 missing dropped),1130,Colour:Fish,ColorT*FishT+ColorT*Trial+FishT*Trial,1.6908591851524761,2,0.4293728631902663,1.953,2,0.377,-0.26214081484752394,TRUE
+as supplied (36 missing dropped),1130,Fish:Trial,ColorT*Trial+FishT*Trial,23.540041702643066,21,0.31587389833910845,23.767,21,0.304,-0.2269582973569335,TRUE
+as supplied (36 missing dropped),1130,Colour:Trial,FishT+ColorT*Trial,54.84901512538363,42,0.08831433468218795,57.582,42,0.055,-2.7329848746163705,TRUE
+as supplied (36 missing dropped),1130,Colour,FishT+ColorT+Trial,2.3133414756694037,2,0.3145315978318942,2.582,2,0.275,-0.2686585243305961,TRUE
+as supplied (36 missing dropped),1130,Fish,FishT+Trial,0.678167010190009,1,0.41021862298527056,0.585,1,0.444,0.09316701019000906,TRUE
+as supplied (36 missing dropped),1130,Trial,Trial,28.72276172182137,21,0.12081813640213804,27.505,21,0.155,1.2177617218213719,TRUE
+rows with a distance only (38 dropped),1128,Colour:Fish:Trial,ColorT*FishT*Trial,45.1877120934887,42,0.340260493134539,45.379,42,0.333,-0.1912879065112989,TRUE
+rows with a distance only (38 dropped),1128,Colour:Fish,ColorT*FishT+ColorT*Trial+FishT*Trial,1.7781170593307252,2,0.4110425550141668,1.953,2,0.377,-0.1748829406692749,TRUE
+rows with a distance only (38 dropped),1128,Fish:Trial,ColorT*Trial+FishT*Trial,23.43670149796162,21,0.32114357224414497,23.767,21,0.304,-0.33029850203837796,TRUE
+rows with a distance only (38 dropped),1128,Colour:Trial,FishT+ColorT*Trial,56.15591293817761,42,0.07081880287471147,57.582,42,0.055,-1.4260870618223933,TRUE
+rows with a distance only (38 dropped),1128,Colour,FishT+ColorT+Trial,2.485335241149187,2,0.28861327938826303,2.582,2,0.275,-0.09666475885081294,TRUE
+rows with a distance only (38 dropped),1128,Fish,FishT+Trial,0.6538002858405889,1,0.41875724609541987,0.585,1,0.444,0.06880028584058895,TRUE
+rows with a distance only (38 dropped),1128,Trial,Trial,27.834549559033803,21,0.14490641185951458,27.505,21,0.155,0.32954955903380423,TRUE
