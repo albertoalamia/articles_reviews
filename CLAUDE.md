@@ -128,6 +128,23 @@ only short passages are ever quoted.
   volume: only small summaries, figures and tables live here. Check the disk is mounted first.
 - Compiled model binaries are gitignored; `.stan`, JSON data and run scripts are committed.
 
+## R style
+
+New R code (article scripts, `_template/R/`, chunks in `.qmd`) follows Alberto's own convention,
+so that he can review it line by line. Code written before 2026-11-29 is left as it is.
+
+- One `library()` per line at the top. One statement per line, never two joined by `;`.
+- `%>%` in article scripts, one verb per line, pipe at the end of the line, two-space continuation.
+  `|>` only in `lib/`, which loads without the tidyverse.
+- Calls with more than two or three arguments: one argument per line. Lines under about 100 characters.
+- Every intermediate result is a named object with a descriptive name (`sequences`, `fit_distance`,
+  `read_raw`, `add_check`); no one- or two-letter objects, no cryptic helpers. The verdict
+  (`ifelse`) and the detail (`sprintf`) of a check are computed into variables before the
+  summary-row call, not nested inside it.
+- A short `# ` sentence above each block; `# Title ----` markers for the blocks of a script; the
+  file header (purpose, inputs, outputs, run command) as in the existing scripts.
+- `stopifnot()` with one condition per line. Base R where it is simpler.
+
 ## Site and publishing
 
 - Quarto website, `execute: freeze: auto`. Analyses run locally; `_freeze/` is committed; the
