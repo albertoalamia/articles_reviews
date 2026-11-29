@@ -168,6 +168,9 @@ after its outputs are shown identical, byte for byte, to the old ones, and the o
   `draft-mode: gone` keeps it out of listings, search and sitemap; its URL serves a blank page
   (verified 2026-10-25), so no draft text is ever public.
 - Until the DNS record exists the site is served at https://albertoalamia.github.io/articles_reviews/.
+- The CI renders PDFs with TinyTeX, which has no babel language but English: the workflow step
+  "Italian for LaTeX" installs `babel-italian` and `hyphen-italian` (2026-11-29). A PDF in
+  another language needs its packages added there; a clean local render does not show the gap.
 - Site chrome in English; individual reviews may be in Italian (`lang: it` in front matter).
 
 ## Language and tone of written output

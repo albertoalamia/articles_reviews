@@ -141,6 +141,10 @@ No estimate of any effect in the article; slot-wise contrasts with SE in supplem
   §7; nothing else changed. The notation rule and the scratch render command, with the repair
   of pandoc's MathML scripts on named operators, are now in the root `CLAUDE.md`
   (Mathematical notation; `0ccd369`, `d62a4d2`).
+- Also in this conversation, outside the unit and at Alberto's request: the publish workflow,
+  failing since 2026-11-25, repaired (`b0839e1`, `5f0a273`, `9bb1e94`: Italian babel packages
+  for TinyTeX); the site is current again at `9bb1e94`. Rows in `protocol/proposals.md`, one
+  open (a failed publish run goes unnoticed). Nothing of P003 was fitted or rendered.
 - Open the next conversation with: `P003 stage 3: fit`
 
 ### 2026-11-29 (later) — Stage 2 closed: concerns, registry, inventory and review updated after the reproduction
