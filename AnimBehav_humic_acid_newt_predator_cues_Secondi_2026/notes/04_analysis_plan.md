@@ -347,6 +347,9 @@ the integral by Gauss–Hermite quadrature (21 nodes) in both stages,
 
 where
 
+- $\operatorname{logit}(p) = \ln\frac{p}{1-p}$: the log odds of a probability $p$;
+  $\operatorname{logit}^{-1}(x) = \frac{1}{1 + e^{-x}}$: its inverse, which turns a value $x$ on
+  the log-odds scale (any real number) back into a probability between 0 and 1.
 - $\zeta_0$: the logit of the probability of a zero for a newt in clear water, without cue, at
   15:30, with $q_i = 0$; $\zeta_c$: the shift for medium and for dark water (0 for clear);
   $\zeta_f$: the shift with the cue; $\zeta_t$: the change over ten hours of the run.
@@ -384,7 +387,12 @@ by the same quadrature. The time-varying cue effect $R_c(t)$ is therefore a deri
 where
 
 - $S_{it}$: the state of newt $i$ in the sequence at hour $t$, not observed: 1 low (still or
-  nearly so), 2 active.
+  nearly so), 2 active. $s$: the state at the hour before, 1 or 2.
+- $\operatorname{logit}^{-1}(x) = \frac{1}{1 + e^{-x}}$: the inverse logit, as in C. What is
+  inside the brackets is on the log-odds scale; the function turns it into the probability of
+  the active state. $x = 0$ gives 0.5, $x = 2$ gives 0.88, $x = -2$ gives 0.12.
+- $1[s = 2]$: the indicator, 1 when the newt was active the hour before and 0 when it was low,
+  so that $\kappa$ is added only after an active hour.
 - $\eta_{it}$: the mean structure of section 3, here the logit of the probability that a newt
   with $u_i = 0$ is active at $t$ when it was low the hour before.
 - $u_i$: the propensity of newt $i$ to be active, over its whole run; $\tau$: its SD between
@@ -628,6 +636,7 @@ of engine, both being read in Stan.
 | date | what changed | why |
 |---|---|---|
 | 2026-11-29 (v1.1, before any fit) | Every displayed equation is followed by "where" and a list describing each symbol: the estimands of section 1 (now displayed; the contrasts of E2 and E3a named $Q_c$ and $G_c$), the mean structure of section 3, the paper's model in 3b.1, B, C and D in 3b.2. No model, estimand, prior, threshold or rule changed | Alberto, reading the render of v1.0: an equation is followed at once by the description of each of its elements |
+| 2026-11-29 (v1.2, before any fit) | The lists under C and D in 3b.2 now define $\operatorname{logit}$, $\operatorname{logit}^{-1}$, the indicator $1[s = 2]$ and $s$. Nothing else changed | Alberto, reading D: the inverse logit was used without a description |
 
 ## 8. Execution schedule
 
