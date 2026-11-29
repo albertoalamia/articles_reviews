@@ -29,7 +29,12 @@ jobs:
       # Quarto installs missing LaTeX packages on demand, but not a babel language: an Italian
       # PDF (lang: it) stops with "Package babel Error: Unknown option 'italian'".
       - name: Italian for LaTeX
-        run: tlmgr install babel-italian hyphen-italian
+        run: |
+          # TinyTeX as installed by Quarto is not on the PATH: look for its tlmgr under $HOME
+          TLMGR=$(command -v tlmgr || find "$HOME" -maxdepth 5 \( -type f -o -type l \) -name tlmgr -path '*/bin/*' | head -n 1)
+          echo "tlmgr: $TLMGR"
+          test -n "$TLMGR"
+          "$TLMGR" install babel-italian hyphen-italian
       - name: Render site
         run: quarto render
       - uses: actions/upload-pages-artifact@v3
