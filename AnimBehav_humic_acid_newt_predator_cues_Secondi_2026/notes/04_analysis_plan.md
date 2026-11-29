@@ -1,6 +1,7 @@
 # Analysis plan — stages 3 (frequentist) and 4 (Bayesian), Secondi et al. 2026 (P003)
 
-**Version 1.0 — 2026-11-29, draft for Alberto's review.** Any change after review is logged in
+**Version 1.1 — 2026-11-29** (1.0 committed the same day as `04fd1ff`; 1.1 adds, under each equation,
+"where" and the description of every symbol; section 7). Any change after review is logged in
 section 7 and bumps the version; the version in force is quoted in `review.qmd`. Execution
 follows the step schedule in section 8: Claude prepares one step, Alberto reviews and runs it,
 the output is checked against the step's criteria, the step is committed before the next is
@@ -29,41 +30,95 @@ whether its time course differs between colours, which is the claim of the title
 
 ## 1. Estimands
 
-Notation. Slot $k = 1..22$; $t = k - 1$ is hours from the start of the first sequence (15:30).
-The cue was poured 30 min before, so $t$ is at once time of day, time since handling and time
-since the cue: no estimand separates them (concern "Time of day cannot be separated from time
-since exposure"), and every sentence below says "hours of the run", not "time of day".
-$m_{cf}(t)$ is the expected distance (cm per 30-min sequence, zeros included) of a new newt in
-colour $c$ and cue $f$ at $t$, averaged over the distribution of newts. Every step of section 3
-can produce it. Windows, fixed from the light regime (night from 23:30 to 04:30): **evening**
-slots 1–8 (15:30–23:30, light), **night** slots 9–13, **morning** slots 14–22 (04:30–13:00,
-light). $\bar m_{cf}(W)$ is the mean of $m_{cf}(t)$ over the slots of $W$.
+The quantity every estimand is built from, and that every step of section 3 can produce:
 
-- **E1 — size of the cue effect, by colour and window**: $R_c(W) = \bar m_{c,\text{fish}}(W) /
-  \bar m_{c,\text{no fish}}(W)$, for the three colours, the three windows and the whole run
-  (12 numbers), with the absolute means beside them. Headline: the evening window.
+$$m_{cf}(t) = \mathrm E\big[d \mid c, f, t\big], \qquad
+\bar m_{cf}(W) = \frac{1}{|W|} \sum_{t \in W} m_{cf}(t),$$
+
+where
+
+- $d$: the distance travelled in one 30-min sequence, in cm, zeros included.
+- $c$: water colour (clear, medium, dark); $f$: cue (fish: perch water; no fish: aged water).
+- $t = k - 1$, with $k = 1..22$ the slot: hours from the start of the first sequence (15:30).
+  The cue was poured 30 min before, so $t$ is at once time of day, time since handling and time
+  since the cue: no estimand separates them (concern "Time of day cannot be separated from time
+  since exposure"), and every sentence below says "hours of the run", not "time of day".
+- $m_{cf}(t)$: the expected distance of a new newt of colour $c$ and cue $f$ in the sequence
+  at hour $t$, averaged over the distribution of newts (not the value for a newt with its
+  random effect at zero).
+- $W$: a window of slots, fixed from the light regime (night from 23:30 to 04:30):
+  **evening**, slots 1–8 (15:30–23:30, light); **night**, slots 9–13; **morning**, slots 14–22
+  (04:30–13:00, light); or the whole run. $|W|$: the number of slots in $W$.
+- $\bar m_{cf}(W)$: the mean of $m_{cf}(t)$ over the slots of $W$.
+
+- **E1 — size of the cue effect, by colour and window.**
+
+  $$R_c(W) = \frac{\bar m_{c,\text{fish}}(W)}{\bar m_{c,\text{no fish}}(W)},$$
+
+  where
+
+  - $R_c(W)$: the ratio of mean distance with cue to mean distance without, in colour $c$,
+    over the window $W$;
+  - $\bar m_{c,\text{fish}}(W)$, $\bar m_{c,\text{no fish}}(W)$: the window means defined above,
+    for the two cue groups of colour $c$.
+
+  Computed for the three colours, the three windows and the whole run (12 numbers), with the
+  absolute means beside them. Headline: the evening window.
   — *Reads as:* 0.5 means that with perch cue a newt in that water covers half the distance it
   covers without, over those hours; 1 means no difference. A ratio of means of distance, so it
   is carried mostly by the active bouts, not by a typical sequence.
-- **E2 — does the cue effect differ between colours**: $R_{\text{dark}}(W)/R_{\text{clear}}(W)$
-  and $R_{\text{medium}}(W)/R_{\text{clear}}(W)$, evening window as headline, the others
-  reported. — *Reads as:* 1 means the same proportional reduction in both waters; 0.25 means the
-  reduction is four times as strong in dark water. This is the cue by colour interaction as one
-  number with an interval, in place of a 42-df test.
+- **E2 — does the cue effect differ between colours.**
+
+  $$Q_c(W) = \frac{R_c(W)}{R_{\text{clear}}(W)}, \qquad c \in \{\text{medium}, \text{dark}\},$$
+
+  where
+
+  - $Q_c(W)$: the cue effect in colour $c$ relative to the cue effect in clear water, over
+    the window $W$;
+  - $R_c(W)$, $R_{\text{clear}}(W)$: the ratios of E1 for colour $c$ and for clear water.
+
+  Evening window as headline, the others reported. — *Reads as:* 1 means the same proportional
+  reduction in both waters; 0.25 means the reduction is four times as strong in colour $c$ as
+  in clear water. This is the cue by colour interaction as one number with an interval, in
+  place of a 42-df test.
 - **E3 — does the time course of the cue effect differ between colours** (the claim "earlier in
-  the dark water group"):
-  - E3a: $F_c = \log R_c(\text{night and morning}) - \log R_c(\text{evening})$ per colour, and
-    the contrasts $F_{\text{dark}} - F_{\text{clear}}$, $F_{\text{medium}} - F_{\text{clear}}$.
+  the dark water group").
+  - E3a:
+
+    $$F_c = \log R_c(W_{\text{late}}) - \log R_c(W_{\text{evening}}), \qquad
+    G_c = F_c - F_{\text{clear}}, \quad c \in \{\text{medium}, \text{dark}\},$$
+
+    where
+
+    - $W_{\text{evening}}$: slots 1–8; $W_{\text{late}}$: night and morning together, slots
+      9–22;
+    - $R_c(\cdot)$: the ratio of E1 over that window; $\log$: natural logarithm;
+    - $F_c$: the change of the cue effect in colour $c$ from the first eight hours to the rest
+      of the run, on the log scale;
+    - $G_c$: how that change in colour $c$ differs from the change in clear water.
+
     — *Reads as:* $F_c > 0$: the reduction is stronger in the first eight hours than afterwards
-    (it fades); $F_c < 0$: it is stronger later. The paper's reading (early in dark water, later
-    in clear water) needs $F_{\text{dark}} > 0 > F_{\text{clear}}$; "a large early effect in
-    dark water and little anywhere in clear water" gives $F_{\text{dark}} > 0$ and
-    $F_{\text{clear}}$ near 0 with $R_{\text{clear}}$ near 1 throughout.
-  - E3b: the curve $R_c(t)$ with a pointwise band (figure), and $t^*_c$, the hour at which
-    $R_c(t)$ is lowest, with its interval; stage 4 adds $\Pr(t^*_{\text{dark}} <
-    t^*_{\text{clear}})$. — *Reads as:* when the reduction is deepest. With a linear spline
-    $t^*_c$ falls at the start, at a knot or at the end; where $R_c(t)$ is near 1 throughout it
-    is not defined in any useful sense, and the interval will say so.
+    (it fades); $F_c < 0$: it is stronger later; $G_c = 0$: the same time course as in clear
+    water. The paper's reading (early in dark water, later in clear water) needs
+    $F_{\text{dark}} > 0 > F_{\text{clear}}$; "a large early effect in dark water and little
+    anywhere in clear water" gives $F_{\text{dark}} > 0$ and $F_{\text{clear}}$ near 0 with
+    $R_{\text{clear}}$ near 1 throughout.
+  - E3b:
+
+    $$R_c(t) = \frac{m_{c,\text{fish}}(t)}{m_{c,\text{no fish}}(t)}, \qquad
+    t^*_c = \arg\min_{t \in \{0, \dots, 21\}} R_c(t),$$
+
+    where
+
+    - $R_c(t)$: the ratio of E1 for the single hour $t$, drawn as a curve with a pointwise
+      band (figure);
+    - $t^*_c$: the hour of the run at which that ratio is lowest in colour $c$, that is, at
+      which the reduction is deepest; reported with its interval, and at stage 4 with
+      $\Pr(t^*_{\text{dark}} < t^*_{\text{clear}})$.
+
+    — *Reads as:* when the reduction is deepest. With a linear spline $t^*_c$ falls at the
+    start, at a knot or at the end; where $R_c(t)$ is near 1 throughout it is not defined in
+    any useful sense, and the interval will say so.
 - **E4 — what the reduction is made of** (two-part and hidden Markov models only): the cue
   effect on the probability of a still sequence (two-part: distance 0; hidden Markov: low
   state), as a difference in probability by colour and window, and on the distance when not
@@ -129,6 +184,38 @@ cue indicator $f_i$:
 
 $$\eta_{it} = b(t)^\top \big[\alpha_c + f_i\,(\gamma + \delta_c)\big], \qquad \delta_{\text{clear}} = 0 .$$
 
+where
+
+- $i$: the newt; $c = c(i)$: its water colour (clear, medium, dark); $t = 0..21$: hours from
+  the start of the first sequence (15:30).
+- $\eta_{it}$: the linear predictor of newt $i$ at hour $t$, before any random term. Its scale
+  depends on the step: the mean of $\log_{10}(d+1)$ in B; the mean of $\ln d$ of a sequence
+  with $d > 0$ in C; the logit of the probability of being active at $t$ after a low hour in D.
+- $b(t) = (1,\ t,\ (t-8)_+,\ (t-13)_+)$: the four spline terms, with $(x)_+ = x$ if $x > 0$
+  and 0 otherwise. $b(t)^\top a$ for a vector $a = (a_0, a_1, a_2, a_3)$ is the broken line
+  $a_0 + a_1 t + a_2 (t-8)_+ + a_3 (t-13)_+$: value $a_0$ at 15:30, slope $a_1$ per hour in
+  the evening, $a_1 + a_2$ in the night, $a_1 + a_2 + a_3$ in the morning.
+- $\alpha_c = (\alpha_{c0}, \alpha_{c1}, \alpha_{c2}, \alpha_{c3})$, one vector per colour:
+  the time curve of newts **without cue** in colour $c$. $\alpha_{c0}$ its level at 15:30,
+  $\alpha_{c1}$ its slope per hour until lights off, $\alpha_{c2}$ the change of slope at
+  lights off, $\alpha_{c3}$ the change of slope at lights on.
+- $f_i$: 1 if newt $i$ received perch water, 0 if aged water.
+- $\gamma = (\gamma_0, \gamma_1, \gamma_2, \gamma_3)$: the **cue effect in clear water**, as a
+  broken line over the run: $b(t)^\top \gamma$ is the difference in $\eta$ between a newt with
+  cue and one without, in clear water, at hour $t$. $\gamma_0$ is that difference at 15:30;
+  $\gamma_1$ how fast it changes per hour in the evening; $\gamma_2$, $\gamma_3$ the changes of
+  that rate at lights off and at lights on. Under M1 and M2 its time course is that of all
+  three colours.
+- $\delta_c = (\delta_{c0}, \delta_{c1}, \delta_{c2}, \delta_{c3})$ for medium and for dark
+  water, zero for clear: **how the cue effect in colour $c$ differs from the cue effect in
+  clear water**. $\delta_{c0}$: the difference at 15:30 (under M2 the only free element, so a
+  constant difference over the whole run); $\delta_{c1}$, $\delta_{c2}$, $\delta_{c3}$: the
+  differences in the three slope terms, that is in the time course. These eight numbers are
+  the cue by colour interaction.
+- Hence the cue effect in colour $c$ at hour $t$, on the scale of $\eta$, is
+  $b(t)^\top(\gamma + \delta_c)$; on the scale of distance it is $R_c(t)$ of section 1, which
+  also depends on the other parameters of the step (section 3b.2).
+
 | structure | cue effect | fixed parameters |
 |---|---|---|
 | M0 | none ($\gamma = \delta = 0$): a time curve per colour | 12 |
@@ -187,8 +274,22 @@ logarithm is 10. In notation, for newt $i$ at slot $k$:
 
 $$y_{ik} = \log_{10}(d_{ik} + 1) = \mu_{c(i),f(i),k} + a_{\text{arena}(i)} + s_{\text{site}(i)} + b_i + \varepsilon_{ik},$$
 
-$a, s, b, \varepsilon$ independent normal with SDs estimated at stage 2 as 0.000, 0.212, 0.380,
-0.750. Reported: nothing of this. Table 1 gives the likelihood ratio test of the 42 three-way
+where
+
+- $i$: the newt; $k = 1..22$: the slot, a label with no order in this model; $c(i)$, $f(i)$:
+  the colour and the cue of newt $i$.
+- $d_{ik}$: the distance (cm) of newt $i$ in slot $k$; $y_{ik}$: the response as analysed.
+- $\mu_{cfk}$: the mean of $y$ for colour $c$, cue $f$ and slot $k$, for a newt with all random
+  terms at zero; 3 × 2 × 22 = 132 of them, written by the authors as main effects, two-way
+  terms and 42 three-way terms.
+- $a_{\text{arena}(i)}$: the deviation shared by the newts tested in the same arena position;
+  $s_{\text{site}(i)}$: by the newts caught in the same pond; $b_i$: the deviation of newt $i$
+  over its whole run. Each normal with mean 0 and its own SD.
+- $\varepsilon_{ik}$: what is left for the sequence, normal with mean 0 and one SD, independent
+  between the slots of the same newt.
+
+The four SDs were estimated at stage 2 as 0.000 (arena), 0.212 (site), 0.380 (newt), 0.750
+(residual). Reported: nothing of this. Table 1 gives the likelihood ratio test of the 42 three-way
 parameters; Table S2 gives $\hat\mu_{c,\text{fish},k} - \hat\mu_{c,\text{no fish},k}$ and the
 colour differences, slot by slot.
 
@@ -213,7 +314,21 @@ no order, so no parameter or function of parameters in the model means "earlier"
 **B.** $y_{it} = \log_{10}(d_{it} + 1) = \eta_{it} + u_i + w_{it} + \varepsilon_{it}$, with
 $u_i \sim \mathrm N(0, \tau^2)$; $w_{i\cdot}$ a stationary AR(1) process with SD $\omega$ and
 correlation $\rho$ per hour, so $\operatorname{cor}(w_{it}, w_{it'}) = \rho^{|t - t'|}$ across
-untracked hours too; $\varepsilon_{it} \sim \mathrm N(0, \sigma^2)$. Marginally the observed
+untracked hours too; $\varepsilon_{it} \sim \mathrm N(0, \sigma^2)$,
+
+where
+
+- $y_{it}$: the authors' response, $d_{it}$ being the distance (cm) of newt $i$ in the
+  sequence at hour $t$; $\eta_{it}$: the mean structure of section 3.
+- $u_i$: how far newt $i$ is, over its whole run, above or below the curve of its cell;
+  $\tau$: the SD of that between newts.
+- $w_{it}$: a deviation of newt $i$ that carries over from one hour to the next; $\omega$: its
+  SD; $\rho$: the correlation between its values one hour apart ($\rho^2$ two hours apart).
+- $\varepsilon_{it}$: what is left, independent from hour to hour; $\sigma$: its SD.
+- $J$: a matrix of ones; $R(\rho)$: the matrix with $\rho^{|t-t'|}$ in row $t$, column $t'$;
+  $I$: the identity. $v^2$: the total variance of a sequence around $\eta$.
+
+Marginally the observed
 hours of a newt are multivariate normal with mean $\eta_i$ and covariance
 $\tau^2 J + \omega^2 R(\rho) + \sigma^2 I$. With $v^2 = \tau^2 + \omega^2 + \sigma^2$,
 
@@ -228,7 +343,21 @@ $\ln d_{it} = \eta_{it} + u_i + w_{it} + \varepsilon_{it}$ as in B. Then
 $$m_{cf}(t) = \big(1 - \pi_{cf}(t)\big)\, \exp\!\big(\eta_{cf}(t) + \tfrac12 v^2\big), \qquad
 \pi_{cf}(t) = \int \operatorname{logit}^{-1}(\zeta^\top x_{cf}(t) + q)\, \mathrm N(q \mid 0, \tau_z^2)\, dq ,$$
 
-the integral by Gauss–Hermite quadrature (21 nodes) in both stages.
+the integral by Gauss–Hermite quadrature (21 nodes) in both stages,
+
+where
+
+- $\zeta_0$: the logit of the probability of a zero for a newt in clear water, without cue, at
+  15:30, with $q_i = 0$; $\zeta_c$: the shift for medium and for dark water (0 for clear);
+  $\zeta_f$: the shift with the cue; $\zeta_t$: the change over ten hours of the run.
+  $\zeta^\top x_{cf}(t)$ is their sum for cell $(c, f)$ at hour $t$.
+- $q_i$: the propensity of newt $i$ to stay still for a whole sequence; $\tau_z$: its SD
+  between newts. Independent of $u_i$.
+- $\eta_{it}$, $u_i$, $w_{it}$, $\varepsilon_{it}$, $\tau$, $\omega$, $\rho$, $\sigma$, $v^2$: as
+  in B, now for $\ln d$ of the sequences with $d > 0$.
+- $\pi_{cf}(t)$: the probability of a zero for a new newt of cell $(c, f)$ at hour $t$,
+  averaged over newts; $\exp(\eta_{cf}(t) + v^2/2)$: the mean distance of a sequence that is
+  not a zero.
 
 **D.** States $S_{it} \in \{1 \text{ (low)}, 2 \text{ (active)}\}$.
 
@@ -250,7 +379,28 @@ p_t = (1 - p_{t-1}) \operatorname{logit}^{-1}(\eta_t + u) + p_{t-1} \operatornam
 
 $$m_{cf}(t) = \int \Big[(1 - p_t(u))(1 - \pi_0)\, e^{\mu_1 + \sigma_1^2/2} + p_t(u)\, e^{\mu_1 + g_{cf} + \sigma_2^2/2}\Big] \mathrm N(u \mid 0, \tau^2)\, du ,$$
 
-by the same quadrature. The time-varying cue effect $R_c(t)$ is therefore a derived quantity.
+by the same quadrature. The time-varying cue effect $R_c(t)$ is therefore a derived quantity. In the three equations,
+
+where
+
+- $S_{it}$: the state of newt $i$ in the sequence at hour $t$, not observed: 1 low (still or
+  nearly so), 2 active.
+- $\eta_{it}$: the mean structure of section 3, here the logit of the probability that a newt
+  with $u_i = 0$ is active at $t$ when it was low the hour before.
+- $u_i$: the propensity of newt $i$ to be active, over its whole run; $\tau$: its SD between
+  newts.
+- $\kappa$: persistence. How much higher the logit of being active at $t$ is when the newt was
+  active the hour before than when it was low; 0 means the previous hour tells nothing.
+- $\kappa_0$: the same kind of shift for the first sequence, which has no previous hour.
+- $\pi_0$: the probability that a low sequence has a distance of exactly 0.
+- $\mu_1$, $\sigma_1$: mean and SD of $\ln d$ in a low sequence that is not 0.
+- $g_{cf}$: how far the mean of $\ln d$ of an active sequence is above that of a low one, in
+  cell $(c, f)$; $e^{g_{cf}}$ is the ratio of the two medians. $\sigma_2$: the SD of $\ln d$ in
+  an active sequence.
+- $p_t(u)$: the probability that a newt with effect $u$ is active at hour $t$, whatever it did
+  before; the recursion carries it forward one hour at a time.
+- $m_{cf}(t)$: mean distance of a low sequence times the probability of being low, plus mean
+  distance of an active sequence times the probability of being active, averaged over newts.
 E4 in D: $1 - \int p_t(u)\,\mathrm N(u)\,du$ by cell, and $e^{g_{c,\text{fish}} -
 g_{c,\text{no fish}}}$. E5 in D: $\kappa$, and the expected length of an active bout at the
 mean of $\eta$.
@@ -477,6 +627,7 @@ of engine, both being read in Stan.
 ## 7. Deviations from this plan
 | date | what changed | why |
 |---|---|---|
+| 2026-11-29 (v1.1, before any fit) | Every displayed equation is followed by "where" and a list describing each symbol: the estimands of section 1 (now displayed; the contrasts of E2 and E3a named $Q_c$ and $G_c$), the mean structure of section 3, the paper's model in 3b.1, B, C and D in 3b.2. No model, estimand, prior, threshold or rule changed | Alberto, reading the render of v1.0: an equation is followed at once by the description of each of its elements |
 
 ## 8. Execution schedule
 

@@ -127,6 +127,15 @@ No estimate of any effect in the article; slot-wise contrasts with SE in supplem
   6 newts with every cell in each, and A's evening ratios agree in direction with the raw
   ratios of means. Reply window closes 2026-12-19; a reply opens
   `P003 correspondence: reply from <name>` first.
+- Later the same day: v1.0 committed by Alberto (`04fd1ff`, with the structures R0–R3 and the
+  registry change). Then **v1.1**: reading the scratch render, Alberto asked that every
+  equation be followed at once by the description of each of its elements, introduced by
+  "where", as in statistical textbooks: lists under the estimands of §1 (now displayed
+  equations; the contrasts of E2 and E3a named Q_c and G_c), the equation of §3, the paper's
+  model in §3b.1, and B, C and D in §3b.2, with a row in §7. No model, estimand,
+  prior, threshold or rule changed. The readable render is in the session scratchpad
+  (`quarto pandoc notes/04_analysis_plan.md -s --mathml --toc -o <file>.html` reproduces it).
+  To commit: this file and the plan.
 - Open the next conversation with: `P003 stage 3: fit`
 
 ### 2026-11-29 (later) — Stage 2 closed: concerns, registry, inventory and review updated after the reproduction
