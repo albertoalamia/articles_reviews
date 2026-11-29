@@ -34,6 +34,8 @@ jobs:
           TLMGR=$(command -v tlmgr || find "$HOME" -maxdepth 5 \( -type f -o -type l \) -name tlmgr -path '*/bin/*' | head -n 1)
           echo "tlmgr: $TLMGR"
           test -n "$TLMGR"
+          # the TinyTeX bundle is older than the package repository: tlmgr first updates itself
+          "$TLMGR" update --self
           "$TLMGR" install babel-italian hyphen-italian
       - name: Render site
         run: quarto render
