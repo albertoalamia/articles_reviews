@@ -1,80 +1,489 @@
-# Analysis plan — stages 3 (frequentist) and 4 (Bayesian)
+# Analysis plan — stages 3 (frequentist) and 4 (Bayesian), Secondi et al. 2026 (P003)
+
+**Version 1.0 — 2026-11-29, draft for Alberto's review.** Any change after review is logged in
+section 7 and bumps the version; the version in force is quoted in `review.qmd`. Execution
+follows the step schedule in section 8: Claude prepares one step, Alberto reviews and runs it,
+the output is checked against the step's criteria, the step is committed before the next is
+prepared. Protocol v0.4.
 
 Written before any model of stages 3–4 is fitted. One specification, two inference engines:
-every row below must map one-to-one onto the Stan program. Changes after fitting are logged at
-the end, with the reason.
+every row of section 3 maps one-to-one onto a Stan program in `stan/`, except the hidden Markov
+model, which is fitted in Stan only (Alberto, 2026-11-28).
+
+**What was seen before this plan was written.** The plan is not blind to the data. Stage 1
+tabulated raw medians by cell and block of hours; stage 2 refitted the authors' models and
+described the response (block Q of `notes/05_reproduction_log.md`: 72 zeros, two kinds of
+sequence within most cells, residual SD falling with the fitted value, lag-1 residual
+autocorrelation 0.39, a large difference in dark water in slots 1–6). The choice of a two-part
+family and of a two-state model was made after those descriptions, and the review says so. What
+is fixed here without a further look: the time structure and its knots (from the light regime of
+the Methods), the windows of the estimands, the nested mean structures, the scoring rules, the
+conditions under which the hidden Markov model carries the conclusion, and their thresholds.
+
+Why re-analyse, given stage 2: the distance analysis reproduces, so the question is not whether
+Table 1 follows from the data but what the data support. The paper's model has 132 cell means
+and one 42-df test, no estimate of any effect in the article, and a claim about timing read off
+the position of asterisks. Stages 3–4 estimate, with intervals, (i) how large the cue effect is
+in each water colour, on the scale of distance; (ii) whether it differs between colours; (iii)
+whether its time course differs between colours, which is the claim of the title.
 
 ## 1. Estimands
-What quantities answer the paper's question, on which scale, with which contrasts. For each, one
-sentence saying how a reader should interpret the number (scale; conditional on what; typical
-unit or average over units; what 0 or 1 means), which becomes the right half of the estimates
-table in `review.qmd` (protocol H3).
-- E1: … — reads as: …
-- E2: … — reads as: …
+
+Notation. Slot $k = 1..22$; $t = k - 1$ is hours from the start of the first sequence (15:30).
+The cue was poured 30 min before, so $t$ is at once time of day, time since handling and time
+since the cue: no estimand separates them (concern "Time of day cannot be separated from time
+since exposure"), and every sentence below says "hours of the run", not "time of day".
+$m_{cf}(t)$ is the expected distance (cm per 30-min sequence, zeros included) of a new newt in
+colour $c$ and cue $f$ at $t$, averaged over the distribution of newts. Every step of section 3
+can produce it. Windows, fixed from the light regime (night from 23:30 to 04:30): **evening**
+slots 1–8 (15:30–23:30, light), **night** slots 9–13, **morning** slots 14–22 (04:30–13:00,
+light). $\bar m_{cf}(W)$ is the mean of $m_{cf}(t)$ over the slots of $W$.
+
+- **E1 — size of the cue effect, by colour and window**: $R_c(W) = \bar m_{c,\text{fish}}(W) /
+  \bar m_{c,\text{no fish}}(W)$, for the three colours, the three windows and the whole run
+  (12 numbers), with the absolute means beside them. Headline: the evening window.
+  — *Reads as:* 0.5 means that with perch cue a newt in that water covers half the distance it
+  covers without, over those hours; 1 means no difference. A ratio of means of distance, so it
+  is carried mostly by the active bouts, not by a typical sequence.
+- **E2 — does the cue effect differ between colours**: $R_{\text{dark}}(W)/R_{\text{clear}}(W)$
+  and $R_{\text{medium}}(W)/R_{\text{clear}}(W)$, evening window as headline, the others
+  reported. — *Reads as:* 1 means the same proportional reduction in both waters; 0.25 means the
+  reduction is four times as strong in dark water. This is the cue by colour interaction as one
+  number with an interval, in place of a 42-df test.
+- **E3 — does the time course of the cue effect differ between colours** (the claim "earlier in
+  the dark water group"):
+  - E3a: $F_c = \log R_c(\text{night and morning}) - \log R_c(\text{evening})$ per colour, and
+    the contrasts $F_{\text{dark}} - F_{\text{clear}}$, $F_{\text{medium}} - F_{\text{clear}}$.
+    — *Reads as:* $F_c > 0$: the reduction is stronger in the first eight hours than afterwards
+    (it fades); $F_c < 0$: it is stronger later. The paper's reading (early in dark water, later
+    in clear water) needs $F_{\text{dark}} > 0 > F_{\text{clear}}$; "a large early effect in
+    dark water and little anywhere in clear water" gives $F_{\text{dark}} > 0$ and
+    $F_{\text{clear}}$ near 0 with $R_{\text{clear}}$ near 1 throughout.
+  - E3b: the curve $R_c(t)$ with a pointwise band (figure), and $t^*_c$, the hour at which
+    $R_c(t)$ is lowest, with its interval; stage 4 adds $\Pr(t^*_{\text{dark}} <
+    t^*_{\text{clear}})$. — *Reads as:* when the reduction is deepest. With a linear spline
+    $t^*_c$ falls at the start, at a knot or at the end; where $R_c(t)$ is near 1 throughout it
+    is not defined in any useful sense, and the interval will say so.
+- **E4 — what the reduction is made of** (two-part and hidden Markov models only): the cue
+  effect on the probability of a still sequence (two-part: distance 0; hidden Markov: low
+  state), as a difference in probability by colour and window, and on the distance when not
+  still, as a ratio. — *Reads as:* whether newts with the cue move less often, less far when
+  they move, or both. The two models cut "still" differently (exact zero against a latent low
+  state), so the two decompositions are not the same quantity and are not put on one row.
+- **E5 — dependence within a newt**: AR(1) correlation per hour and the newt SD (steps B, C);
+  persistence of the state and the expected length of an active bout (step D). — *Reads as:*
+  how much of a newt's next hour is already told by its current one; what the authors' random
+  intercept leaves out.
+- **E6 — what the interaction is worth in prediction** (point (c) of 2026-11-27): the
+  difference in the score for left-out newts between the nested mean structures M1, M2, M3 of
+  section 3, with AIC and BIC (stage 3) and WAIC and PSIS-LOO (stage 4) beside it. — *Reads
+  as:* whether letting the cue effect differ by colour in size (M2), and then in time course
+  (M3), predicts newts the model has not seen better than one cue effect for all colours (M1).
+
+E1–E3 are estimated from M3 in every step, whatever E6 says: no estimate is taken from a model
+selected on the same data. No P value is attached to E1–E3; intervals are reported, 95 %.
+
+Not estimands: time spent moving and distance to the feeder. Time moving is undefined in the
+paper, sits near its ceiling, and the copy the authors analysed is known only by inference
+(concerns "What 'time spent moving' measures", "Sequences with zero distance…"); the feeder
+response carries no claim. Both stay at stage 2. If the authors supply the second file and the
+EthoVision thresholds, time moving enters through section 7. One description owed since stage 1
+is done in S1, with no model: the joint distribution of time moving and distance.
 
 ## 2. Data
-- Source (authors' data / digitised / simulated) and the log that documents it:
-- Unit of analysis, number of units, rows per unit:
-- Outcomes and their natural scale and support (count, positive continuous, bounded, …):
-- Covariates and how they are coded (reference levels, centring):
-- Exclusions and missing data, and how they are handled:
+
+- **Source**: the authors' public dataset (Zenodo 10.5281/zenodo.18200379, CC BY 4.0),
+  `data/derived/sequences.csv` from `R/01_prepare_data.R`, documented in
+  `data/derived/DERIVATION_LOG.md`. Nothing reconstructed, digitised or simulated.
+- **Unit**: the newt (53), each in one cell (8 or 9 per cell), 22 sequences per newt, 1,166
+  rows. Analysed: the 1,128 sequences with a distance; 72 of them are exactly 0; the smallest
+  non-zero value is 1.5.
+- **Outcome**: `distance`, cm per 30-min sequence (cm from the dataset's dictionary; the paper
+  says mm), non-negative with a point mass at 0.
+- **Covariates**: `colour` (reference clear), `fish` (reference no fish), $t$ in hours. Spline
+  basis $b(t) = (1,\ t,\ (t-8)_+,\ (t-13)_+)$: a linear spline with knots at lights off (23:30,
+  $t = 8$) and lights on (04:30, $t = 13$), fixed from the Methods, not searched (Fitzmaurice,
+  Laird and Ware, §6.3 and the case studies of §8.8).
+- **Missing**: 38 untracked sequences (32 with cue; three newts hold 23). They are left missing:
+  the mixed models use the observed entries of each newt's series, the hidden Markov model runs
+  the state through an untracked hour with no emission. This assumes that, given the newt's
+  other hours and its cell, being untracked says nothing more about the distance. Sensitivity:
+  the 38 set to 0 (a bound, as at stage 2).
+- **Folds**: the 53 newts are split once into 10 folds, stratified by cell (seed 20261129),
+  written by `R/01_prepare_data.R` to `data/derived/folds.csv`. Both stages use these folds.
+- **Not used in the main models**: site (5 levels, 2 to 18 newts), arena (variance estimated at
+  0 at stage 2), test day (8 sessions, also the cue batch), days since capture. Allocation is
+  balanced within site and within day (stage 1), so none confounds the treatments; they enter a
+  sensitivity analysis (section 4).
 
 ## 3. Model, shared by both stages
 
-| element | specification | lme4 / glmmTMB | Stan |
-|---|---|---|---|
-| outcome family and link | | | |
-| fixed effects | | | |
-| random effects | | | |
-| contrasts / derived quantities | | | |
-| dispersion / variance structure | | | |
+Four steps. A is the authors' model (stage 2, done; only its estimands on the cm scale are
+added). B changes the mean structure and the dependence and keeps the authors' response. C
+changes the treatment of the zeros. D changes the description of the response to two states.
+Each step changes one thing, so a difference between two columns of the final table has one
+cause.
 
-## 3b. The models in notation (protocol H4; draft of the review section "The models, written out")
+**Mean structure, the same linear predictor in B, C and D.** For newt $i$ in colour $c$ with
+cue indicator $f_i$:
+
+$$\eta_{it} = b(t)^\top \big[\alpha_c + f_i\,(\gamma + \delta_c)\big], \qquad \delta_{\text{clear}} = 0 .$$
+
+| structure | cue effect | fixed parameters |
+|---|---|---|
+| M0 | none ($\gamma = \delta = 0$): a time curve per colour | 12 |
+| M1 | varies over the run, the same in the three colours ($\delta = 0$) | 16 |
+| M2 | M1 plus a constant shift per colour (only the first element of $\delta_c$ free): colours differ in the size of the cue effect, not in its time course | 18 |
+| M3 | free per colour: size and time course differ | 24 |
+
+| element | A (authors) | B (intermediate) | C (two-part) | D (two states) |
+|---|---|---|---|---|
+| response | $\log_{10}(d+1)$, 1,128 rows | $\log_{10}(d+1)$, 1,128 rows | $z = 1[d = 0]$, 1,128 rows; $\ln d$ for the 1,056 with $d > 0$ | $d$, 1,128 rows, through a latent state per sequence |
+| family | normal | normal | Bernoulli (logit); normal on $\ln d$ | state 1: 0 with probability $\pi_0$, otherwise log-normal; state 2: log-normal |
+| fixed part | 132 cell means | $\eta_{it}$ | zero part: colour + cue + $t$ (5 parameters); positive part: $\eta_{it}$ | $\eta_{it}$ on the logit of the probability of the active state; colour × cue on the mean of the active state |
+| random part | intercepts: arena, site, newt | newt intercept; AR(1) within newt; residual | zero part: newt intercept; positive part: as B | newt intercept in $\eta$; first-order Markov chain for the state |
+| stage 3 | glmmTMB (stage 2 refit) | `glmmTMB(y ~ 0 + X + (1 \| newt) + ar1(0 + slot_f \| newt))`, gaussian, ML | two glmmTMB fits: `binomial` with `(1 \| newt)`; gaussian on $\ln d$ as B | — |
+| stage 4 | — | `stan/normal_spline_ar1.stan` | `stan/twopart_lognormal_spline_ar1.stan` | `stan/hmm2_spline_transitions.stan` |
+| estimands | E1–E3 | E1–E3, E5 | E1–E6 | E1–E6 |
+
+Choices inside the table, each for Alberto to overrule before S1:
+
+1. **B keeps the authors' response**, so that A against B shows what the 132 cell means and the
+   missing serial correlation do, with the family untouched.
+2. **C is a two-part log-normal model, fitted in glmmTMB as two models**, not through a hurdle
+   family. The two parts share no parameter, so the likelihood factorises and two fits are the
+   hurdle model exactly. glmmTMB's own `lognormal` family holds the SD constant on the data
+   scale (its variance function is $\phi^2$; checked in glmmTMB 1.1.10), which is not the
+   log-normal of the Stan program; a normal model on $\ln d$ is, and it is the linear mixed
+   model of Fitzmaurice, Laird and Ware with the covariance of §7.4 and §8. Log-normal and not
+   gamma because the positive part then has a multivariate normal marginal for each newt:
+   stage 4 integrates the newt effect and the AR(1) path analytically, and the density of a
+   left-out newt is exact. Gamma is a sensitivity analysis (section 4).
+3. **Random part**: newt intercept, AR(1), residual, as the planned structure. Random spline
+   slopes per newt (point (g) of 2026-11-27) are tried at stage 3 and compared with it
+   (Alberto, 2026-11-29, who does not expect them to do well); the comparison and the rule that
+   decides which structure goes on are in section 4. Claude's reservation, recorded: with 22
+   hours per newt and an AR(1) term the slopes are weakly separated from the serial
+   correlation, and variances at the boundary are likely.
+4. **Zero part of C is small on purpose**: 72 zeros in 26 newts do not carry a spline by cell.
+   Additive colour, cue and linear time; the newt intercepts of the two parts are independent.
+5. **D puts the covariates on the transitions** (Alberto, 2026-11-28) through one linear
+   predictor and one persistence parameter, not one predictor per transition:
+   $\operatorname{logit}\Pr(S_{it} = 2 \mid S_{i,t-1} = s) = \eta_{it} + u_i + \kappa\,1[s = 2]$.
+   The mean of the active state depends on the cell and not on time; the low state is common to
+   all cells.
+
+For A, B and C the estimands are closed forms of the parameters, section 3b.2; for D they come
+from the forward recursion of the state probabilities.
+
+## 3b. The models in notation (draft of the public section "The models, written out")
 
 ### 3b.1 What the paper fits
-The paper's model(s) in notation, from the Methods wording (quote it). For each parameter: what
-it is (scale, conditional on what, for which unit), what the paper reads it as (quote), what it
-hides. Then the p-value table:
+
+From the Methods: mixed models with a triple interaction of water colour, cue and time
+sequence, the last "coded as a factor"; arena and newt nested in site as random factors; normal
+errors for distance after a log(x + 1) transformation. From the script, the base of the
+logarithm is 10. In notation, for newt $i$ at slot $k$:
+
+$$y_{ik} = \log_{10}(d_{ik} + 1) = \mu_{c(i),f(i),k} + a_{\text{arena}(i)} + s_{\text{site}(i)} + b_i + \varepsilon_{ik},$$
+
+$a, s, b, \varepsilon$ independent normal with SDs estimated at stage 2 as 0.000, 0.212, 0.380,
+0.750. Reported: nothing of this. Table 1 gives the likelihood ratio test of the 42 three-way
+parameters; Table S2 gives $\hat\mu_{c,\text{fish},k} - \hat\mu_{c,\text{no fish},k}$ and the
+colour differences, slot by slot.
+
+What $\mu_{cfk}$ is: the mean of $\log_{10}(d + 1)$ in one cell at one hour, for a newt with all
+random effects at zero; 132 of them, estimated from 8 or 9 newts each. A difference of two is the
+log of a ratio of shifted geometric means, $(\tilde d_1 + 1)/(\tilde d_0 + 1)$; it is not a
+ratio of mean distances, and the "+ 1" matters where distances are small. What the paper reads
+them as: "reduced" or not, by slot, from $P < 0.05$. What they hide: $\varepsilon_{ik}$ is taken
+as independent between consecutive hours of one newt (stage 2: lag-1 correlation 0.39); one SD
+for all sequences (stage 2: 0.81 to 0.44 across fitted values); the 72 exact zeros; and time has
+no order, so no parameter or function of parameters in the model means "earlier".
 
 | where | $H_0$ in symbols | was $H_0$ the question? | what the number hides |
 |---|---|---|---|
+| Table 1, three-way term, 42 df | $\mu_{cfk} = \mu + \text{(all main effects and two-way terms)}$: the 132 means are additive up to two-way interactions | no: the question is how the cue effect differs between colours and when; "not additive in some way" is not an answer to it | which of the 42 directions departs, by how much; the independence the test assumes (P = 0.0013; 0.019 with an AR(1) term, stage 2) |
+| Results, fish against no fish, 66 per response | $\mu_{c,\text{fish},k} = \mu_{c,\text{no fish},k}$, one slot and colour at a time | no: a slot is not a hypothesis; the claim is about the pattern over slots | the estimate behind each asterisk (in Table S2 only); no adjustment over the 66; "significant here, not there" is not a test of a difference in timing |
+| Results, colour pairs, 132 per response | $\mu_{cfk} = \mu_{c'fk}$ | no | as above; adjusted over three pairs within a slot only |
+| Methods, DHARMa tests | residuals uniform; dispersion 1 | a model check, fine in itself | pooled over all sequences, it does not see the zeros or the SD that changes with the fitted value (stage 2: P = 0.26) |
 
 ### 3b.2 What this review fits
-The stage 3–4 model(s) in the same notation, derived quantities written out, and the model's own
-limitations listed under it.
+
+**B.** $y_{it} = \log_{10}(d_{it} + 1) = \eta_{it} + u_i + w_{it} + \varepsilon_{it}$, with
+$u_i \sim \mathrm N(0, \tau^2)$; $w_{i\cdot}$ a stationary AR(1) process with SD $\omega$ and
+correlation $\rho$ per hour, so $\operatorname{cor}(w_{it}, w_{it'}) = \rho^{|t - t'|}$ across
+untracked hours too; $\varepsilon_{it} \sim \mathrm N(0, \sigma^2)$. Marginally the observed
+hours of a newt are multivariate normal with mean $\eta_i$ and covariance
+$\tau^2 J + \omega^2 R(\rho) + \sigma^2 I$. With $v^2 = \tau^2 + \omega^2 + \sigma^2$,
+
+$$m_{cf}(t) = 10^{\eta_{cf}(t)}\, \exp\!\big(\tfrac12 (\ln 10)^2 v^2\big) - 1 .$$
+
+The same formula with $\mu_{cfk}$ and the four variances of 3b.1 gives the estimands of A.
+
+**C.** Zero part: $\operatorname{logit}\Pr(d_{it} = 0) = \zeta_0 + \zeta_{c} + \zeta_f f_i +
+\zeta_t\, t/10 + q_i$, $q_i \sim \mathrm N(0, \tau_z^2)$. Positive part, for $d_{it} > 0$:
+$\ln d_{it} = \eta_{it} + u_i + w_{it} + \varepsilon_{it}$ as in B. Then
+
+$$m_{cf}(t) = \big(1 - \pi_{cf}(t)\big)\, \exp\!\big(\eta_{cf}(t) + \tfrac12 v^2\big), \qquad
+\pi_{cf}(t) = \int \operatorname{logit}^{-1}(\zeta^\top x_{cf}(t) + q)\, \mathrm N(q \mid 0, \tau_z^2)\, dq ,$$
+
+the integral by Gauss–Hermite quadrature (21 nodes) in both stages.
+
+**D.** States $S_{it} \in \{1 \text{ (low)}, 2 \text{ (active)}\}$.
+
+$$\Pr(S_{i1} = 2) = \operatorname{logit}^{-1}(\eta_{i1} + u_i + \kappa_0), \qquad
+\Pr(S_{it} = 2 \mid S_{i,t-1} = s) = \operatorname{logit}^{-1}(\eta_{it} + u_i + \kappa\, 1[s = 2]),$$
+
+$u_i \sim \mathrm N(0, \tau^2)$. Emissions: in state 1, $d = 0$ with probability $\pi_0$,
+otherwise $\ln d \sim \mathrm N(\mu_1, \sigma_1^2)$; in state 2, $\ln d \sim \mathrm N(\mu_1 +
+g_{cf}, \sigma_2^2)$ with $g_{cf} > 0$ for the six cells, which orders the states and fixes the
+labels; a zero has probability 0 in state 2; an untracked sequence has emission 1 in both
+states. Under M0 $g$ depends on colour only, under M1 on colour and cue additively (on the log
+of $g$), under M2 and M3 on the six cells. The likelihood of a newt is the forward algorithm
+with a transition matrix per hour, written by hand in the Stan program: `hmm_marginal` of Stan
+2.36 takes one transition matrix for the whole series (checked in the pinned CmdStan). With
+$p_t(u)$ the probability of the active state at $t$ for a newt with effect $u$,
+
+$$p_1 = \operatorname{logit}^{-1}(\eta_1 + u + \kappa_0), \quad
+p_t = (1 - p_{t-1}) \operatorname{logit}^{-1}(\eta_t + u) + p_{t-1} \operatorname{logit}^{-1}(\eta_t + u + \kappa),$$
+
+$$m_{cf}(t) = \int \Big[(1 - p_t(u))(1 - \pi_0)\, e^{\mu_1 + \sigma_1^2/2} + p_t(u)\, e^{\mu_1 + g_{cf} + \sigma_2^2/2}\Big] \mathrm N(u \mid 0, \tau^2)\, du ,$$
+
+by the same quadrature. The time-varying cue effect $R_c(t)$ is therefore a derived quantity.
+E4 in D: $1 - \int p_t(u)\,\mathrm N(u)\,du$ by cell, and $e^{g_{c,\text{fish}} -
+g_{c,\text{no fish}}}$. E5 in D: $\kappa$, and the expected length of an active bout at the
+mean of $\eta$.
+
+Limitations, stated in advance. All steps: $t$ is clock time and time since the cue at once;
+knots at the light changes may not be where the response changes, and one line over the first
+eight hours is a coarse description of a fading effect (sensitivity: more knots, section 4);
+8 or 9 newts per cell; untracked hours assumed uninformative. B: the "+ 1" and the single SD of
+the authors' model remain. C: the 485 low non-zero sequences stay in the positive part, whose
+log is bimodal within cells (block Q), so $v^2$ is inflated and the absolute means
+$m_{cf}(t)$, which carry $e^{v^2/2}$, are fragile; the ratios E1–E3 are less so, the factor
+being common to both arms. D: two states are a description, not a finding; the active state's
+mean does not vary over the run; dependence beyond the previous hour goes through $u_i$ only;
+the priors on the two emission locations were written after block Q.
 
 ### 3b.3 Parameters side by side (feeds the H3 table)
 
 | symbol | the paper | this review | read as |
 |---|---|---|---|
+| $\mu_{cfk}$, 132 | not reported | replaced by $\eta_{cf}(t)$: 24 parameters under M3 | the time curve of each cell, on the scale of the step |
+| three-way term | LR 75.113 (text), 75.209 (Table 1), 42 df | $\delta_c$: 8 parameters; summarised by E2 and E3a | how the cue effect differs between colours, in size and in time course |
+| $\mu_{c,\text{fish},k} - \mu_{c,\text{no fish},k}$ | Table S2, 66 slot-wise values, log10 scale, read by asterisk | $R_c(W)$, $R_c(t)$ (E1, E3b) | ratio of mean distance with and without cue, per window and as a curve |
+| timing | none; position of asterisks | $F_c$ and its contrasts (E3a); $t^*_c$ (E3b) | whether the reduction fades or builds over the run, and whether colours differ in that |
+| SDs of arena, site, newt, residual | not reported (stage 2: 0.000, 0.212, 0.380, 0.750) | $\tau$, $\omega$, $\rho$, $\sigma$ (B, C); $\tau$, $\kappa$ (D) | between-newt spread; how far one hour tells the next |
+| zeros | inside $\log_{10}(0 + 1) = 0$ | $\pi_{cf}(t)$ (C); $\pi_0$ and the low state (D) | how often a newt does not move at all |
+| — | not in the model | $g_{cf}$, $\mu_1$, $\sigma_1$, $\sigma_2$ (D) | distance in a low and in an active half hour |
 
-### 3b.4 Causal structure of the question
-dagitty code; every edge labelled P (stated by the paper), D (standard for the design), A
-(assumed here); adjustment sets and paths from dagitty, quoted in the review as text; what the
-structure says about the paper's coefficients; what a graph cannot show (time origin, competing
-events, selection into the sample). Not drawn.
+### 3b.4 Causal structure of the question (computed in `review.qmd`, not drawn)
+
+Every edge carries its source: **P** stated by the paper, **D** standard for the design, **A**
+assumed here. The diagram is a statement about the structure of the problem, not about what the
+authors believe.
+
+```r
+dag {
+  Colour   [exposure]   # humic acid concentration, randomised
+  Cue      [exposure]   # perch water or aged water, randomised
+  Activity [outcome]    # distance in a sequence
+  Light                 # light reaching the newt in the water; not measured
+  Chem                  # chemical action of humic substances; not measured
+  Detect   [latent]     # cue perceived by the newt
+  Time                  # hours of the run: clock, time since handling, time since the cue
+  Diel                  # phase of the daily rhythm and of the light regime
+  Handling              # recovery from handling
+  CueConc               # cue left in the water
+  Batch                 # test day and its cue water
+  Newt                  # site, body size, experience with fish
+  Tracked  [adjusted]   # sequence tracked; the analysis keeps Tracked = 1
+  Colour -> Light     Colour -> Chem
+  Light -> Activity   Chem -> Detect      Chem -> Activity
+  Cue -> Detect       Detect -> Activity
+  Time -> Diel        Time -> Handling    Time -> CueConc
+  Diel -> Activity    Handling -> Activity  CueConc -> Detect
+  Batch -> Detect     Batch -> Activity   Newt -> Activity
+  Activity -> Tracked Colour -> Tracked
+}
+```
+
+| edge | source | note |
+|---|---|---|
+| Colour → Light, Light → Activity | P | the paper's reading: darker water, lower visibility |
+| Colour → Chem, Chem → Detect | P / A | the Discussion cites impaired olfaction with dissolved organic carbon; that it acts here is assumed |
+| Chem → Activity | A | a direct effect of humic substances on the animal |
+| Cue → Detect → Activity | the hypothesis | the response to perceived risk |
+| Time → Diel, Handling, CueConc | D | three functions of one variable: every run starts at 15:30 |
+| CueConc → Detect | P | cue half-lives quoted in the Methods |
+| Batch → Detect, Batch → Activity | A | one cue tank; each day's arenas share a batch |
+| Activity → Tracked, Colour → Tracked | A | a still or hidden newt is harder to track; tracking in dark water was not validated |
+
+What the structure says, to be confirmed by dagitty in the review chunk: Colour and Cue are
+randomised, so their total effects on Activity need no adjustment; Light and Chem are both
+unmeasured mediators of Colour, so "visual" against "chemical" is not identified by any
+analysis of these data; conditioning on Tracked, a descendant of Activity and a child of
+Colour, can bias both contrasts (with Tracked adjusted dagitty returns no valid adjustment
+set for either exposure, checked 2026-11-29; 32 of the 38 untracked sequences are with cue, so
+the edge Cue → Tracked may be needed too, and the review computes both versions). What a graph cannot
+show: Diel, Handling and CueConc are deterministic functions of Time, so the time course of the
+cue effect cannot be assigned to any one of them; that the interaction of Colour and Cue is the
+estimand, which a graph has no notation for.
 
 ### 3b.5 DAGs of the stage 4 programs
-One graph per Stan program (`lib/model_dag.R`, convention of Levy and Mislevy): prior constants,
-parameters, derived quantities, covariates, data; each node a line of the program; drawn in
-`review.qmd`.
+
+One graph per program with `lib/model_dag.R` (skill `dagify`, convention of Levy and Mislevy),
+drawn in `review.qmd` from the programs once they exist (S3): `normal_spline_ar1.stan`,
+`twopart_lognormal_spline_ar1.stan`, `hmm2_spline_transitions.stan`. The design matrix is data
+(`X`, built in R for M0–M3), so one program serves the four mean structures.
 
 ## 4. Stage 3 specifics (frequentist)
-- Software and version; estimation method (ML/REML, df method):
-- Intervals (profile, Wald, bootstrap):
-- Diagnostics (residuals, dispersion, influence):
+
+- R 4.4.3, glmmTMB 1.1.10, maximum likelihood (not REML: mean structures are compared;
+  Fitzmaurice, Laird and Ware, §7.5). Steps B and C under M0–M3; A from the stage 2 refit.
+- Intervals: Wald for coefficients. Estimands: 10,000 draws from the multivariate normal of all
+  parameters, variance parameters included (`vcov(fit, full = TRUE)`, seed 20261129), each draw
+  pushed through the formulas of 3b.2; percentile intervals. The two parts of C are drawn
+  independently.
+- Comparison of mean structures (E6): log-likelihood, number of parameters, AIC, BIC with
+  $n = 53$ newts and with $n$ = rows both stated, and the 10-fold score below.
+- **Scores for left-out newts**, the 10 folds of section 2, both stages:
+  - *log score*, within a response scale only: the joint density of the left-out newt's series,
+    random effects integrated out. A against B (both $\log_{10}(d+1)$); C against D (both
+    distance with a point mass at 0).
+  - *CRPS*, across all four steps: the continuous ranked probability score of each left-out
+    sequence against the model's predictive distribution for a new newt, on the
+    $\log_{10}(d+1)$ scale (and on the cm scale beside it), from 2,000 simulated series per
+    fold. It is a proper score for a distribution with a point mass, which the log score is
+    not across A–B and C–D (point (e) of 2026-11-27: likelihoods on different scales are not
+    compared as they are).
+  - RMSE of the predicted mean on the $\log_{10}(d+1)$ scale, for continuity with stage 2.
+- **Random structures compared**, under M3, for B and for the positive part of C, before the
+  mean structures are compared (Fitzmaurice, Laird and Ware, ch. 8 and §7.5; maximum
+  likelihood, the mean structure being the same in the four):
+
+  | structure | random part | covariance parameters |
+  |---|---|---|
+  | R0 | newt intercept, residual (the authors' kind of random part, on the spline mean) | 2 |
+  | R1 (planned) | newt intercept, AR(1), residual | 4 |
+  | R2 | newt intercept and random slopes on $t$, $(t-8)_+$, $(t-13)_+$, unstructured 4 × 4; residual | 11 |
+  | R3 | R2 plus AR(1) | 13 |
+
+  Reported for each: convergence, variances at the boundary, log-likelihood, AIC, the 10-fold
+  log score and CRPS; BIC is printed and not used (§7.5). If R2 or R3 does not converge or has
+  a Hessian that is not positive definite, it is refitted once with a diagonal covariance of
+  the random effects (5 and 7 parameters) and reported as such. **Rule:** R1 goes on to
+  everything else in both stages unless R2 or R3 converges with a positive-definite Hessian
+  and has a 10-fold log score above R1's by at least twice the standard error of the
+  difference (paired over newts), in B and in C alike; in that case the better of the two
+  replaces R1 in the frequentist fits and in the two Stan programs (the newt's series stays
+  multivariate normal, with $Z D Z^\top$ added to the covariance, and $v^2$ in the formulas of
+  3b.2 becomes a function of $t$), and section 7 records it. The hidden Markov model is not
+  affected. R0 is the reference of the comparison and cannot replace R1: it shows what the
+  serial correlation and the slopes each add to a plain random intercept (stage 2, on the
+  authors' mean structure: likelihood ratio 215.9 on 2 df for the AR(1) term); if R1 does not
+  beat R0 here, that is reported as it is and Alberto decides. E1 and E2 for the evening
+  window and E3a are reported under the four structures whatever the rule gives.
+- Diagnostics: residuals decorrelated by the fitted covariance (Cholesky), against fitted
+  values in the five bands of block Q and against $t$; their autocorrelation within newt;
+  Q-Q plot. Adequacy of the spline: M3 against the same model with 132 cell means, by AIC and
+  the 10-fold scores.
+- Sensitivity, on C under M3 unless said: (a) the 38 untracked sequences as zeros; (b) knots at
+  $t$ = 4, 8, 13, 17 (the two eight-hour segments halved), and a natural cubic spline with the
+  planned knots; (c) random intercepts for site and test day, days since capture as a
+  covariate; (d) positive part as a gamma model with log link, same structure; (e) zero part
+  with the cue by colour term. Each reports E1 and E2 for the evening window and E3a, nothing
+  else.
+- Parallel runs for the folds: worker processes, `P003_CORES`, as in `R/05`.
 
 ## 5. Stage 4 specifics (Bayesian)
-- Priors, with justification and scale (weakly informative by default; prior predictive check):
-- Sampler settings (chains, warmup, sampling, seed) — defaults in `run_model.sh`:
-- Diagnostics (R-hat, ESS, divergences, E-BFMI), posterior predictive checks:
-- Sensitivity analyses (alternative priors, alternative families):
+
+- Priors, on the natural-log scale of C; B uses the same divided by $\ln 10$. Written before
+  any fit; the locations of the intercepts use what block Q showed and say so.
+
+  | parameter | prior | scale it implies |
+  |---|---|---|
+  | $\alpha_c$, intercept (B, C) | N(ln 100, 2) | 100 cm, a factor 7 either way at 1 SD |
+  | $\alpha_c$, slopes per hour; $\gamma$, $\delta_c$ slopes | N(0, 0.25) | a factor 1.3 per hour at 1 SD; 7 over eight hours |
+  | $\gamma$, $\delta_c$, intercept | N(0, 1.5) | a cue ratio between 1/20 and 20 at 2 SD |
+  | $\tau$, $\omega$, $\sigma$, $\tau_z$, $\sigma_1$, $\sigma_2$ | half-N(0, 1.5) | |
+  | $\rho$ | Uniform(−1, 1) | |
+  | $\zeta_0$ | N(−3, 1.5) | 5 % zeros at the centre |
+  | $\zeta_c$, $\zeta_f$, $\zeta_t$ | N(0, 1) | |
+  | D: $\alpha_c$ intercept | N(0, 1.5) | probability of becoming active from 5 % to 95 % at 2 SD |
+  | D: slopes, cue terms | as above, on the logit scale | |
+  | D: $\kappa$, $\kappa_0$ | N(0, 2) | persistence not assumed |
+  | D: $\tau$ | half-N(0, 1.5) | |
+  | D: $\pi_0$ | Beta(1, 4) | |
+  | D: $\mu_1$ | N(ln 50, 1) | low sequences of tens of cm (block Q) |
+  | D: $g_{cf}$ | LogNormal(ln 3, 0.5) | active 20 times low at the median; 3 to 3,500 times at 2 SD |
+
+  Prior predictive check before any posterior (S3): $m_{cf}(t)$ mostly between 1 and 10,000 cm
+  (the largest observed distance is 4,889), $R_c(W)$ between 0.01 and 100, share of zeros and
+  of sequences above 100 cm not concentrated at 0 or 1. A prior that fails is changed before
+  the posterior runs and logged in section 7.
+- Sampler: 4 chains, 1,000 warmup, 1,000 sampling, `adapt_delta` 0.95, seed 20261129 plus a run
+  index, via `run_model.sh` (switches for the data file, the fold and `--prior-only`).
+  B and C: newt effect and AR(1) path of the normal part integrated analytically
+  (multivariate normal per newt); $q_i$ and, in D, $u_i$ sampled, non-centred.
+- Runs: full data, B under M3, C and D under M0–M3 (9); the same on each of the 10 folds (90).
+- Left-out newts: in generated quantities, the joint density of each left-out newt's series
+  with its effect integrated out (analytically for the normal part, 21-node quadrature for
+  $q_i$ and $u_i$), and a simulated series for the CRPS. WAIC and PSIS-LOO from the full fits,
+  one term per newt on the same integrated likelihood, with the Pareto $k$ values, beside the
+  10-fold score (point (e)).
+- **The three conditions under which D is the primary model** (Alberto, 2026-11-28), as
+  thresholds, all on M3:
+  1. *Sampling.* In the full fit and in each of the 10 fold fits: no divergent transition; if
+     any appears, one rerun at `adapt_delta` 0.99 is allowed and logged, and a divergence at
+     0.99 fails the condition. R-hat below 1.01 and bulk and tail ESS above 400 for every
+     parameter and every estimand; E-BFMI above 0.3; fewer than 1 % of iterations at the
+     maximum tree depth.
+  2. *Prediction.* The 10-fold log score of D minus that of C, summed over the 53 newts, is
+     positive and at least twice its standard error (paired over newts).
+  3. *Posterior predictive.* On 1,000 replicated datasets from the full fit (same newts, same
+     untracked hours): the observed value lies inside the central 95 % of the replicates for
+     both T1, the bimodality coefficient $(g_1^2 + 1)/(g_2 + 3(n-1)^2/((n-2)(n-3)))$ of the
+     non-zero $\log_{10}$ distances ($g_1$ skewness, $g_2$ excess kurtosis), and T2, the lag-1
+     autocorrelation of $\log_{10}(d+1)$ within newt (centred on the newt's mean, pooled over
+     consecutive tracked pairs). The observed T1 and T2 are computed in S1, before any fit.
+
+  If the three hold, the review's conclusions rest on D, with C in both engines beside it. If
+  any fails, they rest on C with the spline, in both engines, and the review reports which
+  condition failed and D's results as they are. The same three are computed for C and
+  reported; they decide nothing for C. Also reported, deciding nothing: share of zeros, share
+  of sequences above 100 cm by cell and window, SD within cell against the share above 100 cm.
+- Sensitivity: cue-term priors with twice the SD (C and D, M3); D with a common active-state
+  mean ($g$ not by cell).
 
 ## 6. Comparison table planned for `review.qmd`
-Rows = estimands; columns = authors' reported value, stage 2 reproduction, stage 3 estimate
-(interval), stage 4 posterior median (interval). State what difference between stages 3 and 4
-would be attributable to priors rather than to model choice.
+
+Rows: E1 (evening, by colour), E2 (evening), E3a (three $F_c$ and two contrasts). Columns: the
+paper (no value: none is reported; its reading, quoted), A on the cm scale (stage 2 model),
+stage 3 B, stage 4 B, stage 3 C, stage 4 C, stage 4 D, and the H3 reading sentence; the model
+that carries the conclusion is marked. A second table: the scores (AIC, BIC, WAIC, PSIS-LOO,
+10-fold log score, CRPS) by step and mean structure. A third: the three conditions with their
+observed values.
+
+Expected, so that a surprise is recognised: stage 3 and stage 4 agree closely for B and for C
+(1,128 rows against weak priors; the cue-term prior N(0, 1.5) can pull a dark-water evening
+ratio near 0.1 towards 1 by a few percent, and the wide-prior run measures it). A difference
+between stage 3 C and stage 4 C beyond that is a coding difference and is resolved before
+anything is read. A against B: wider intervals in B (serial correlation). C against D: similar
+ratios, different absolute means. A difference between C and D is a difference of model, not
+of engine, both being read in Stan.
 
 ## 7. Deviations from this plan
 | date | what changed | why |
 |---|---|---|
+
+## 8. Execution schedule
+
+| step | conversation | Claude prepares | Alberto runs | check before committing |
+|---|---|---|---|---|
+| S1 | `P003 stage 3: fit` | `R/01_prepare_data.R`: $t$, the basis, the design matrices of M0–M3, `folds.csv`, observed T1 and T2, the joint table of time moving and distance; `R/06_fit_frequentist.R`, first block: estimands of A on the cm scale | `Rscript <art>/R/01_prepare_data.R`; `Rscript <art>/R/06_fit_frequentist.R` | `sequences.csv` unchanged; folds of 5 or 6 newts with every cell in each; A's $R_c$ on the evening window against the raw ratio of means by cell |
+| S2 | same, after S1 is committed | `R/06_fit_frequentist.R`: the random structures R0–R3 under M3 and the rule of section 4, then B and C under M0–M3, estimands, diagnostics, the 10-fold scores, sensitivity (a)–(e); tables `output/tables/stage3_*.csv`, figures | the same script (`P003_CORES`) | all fits converge with a positive-definite Hessian; M3 against cell means; C's fitted share of zeros and cell means against the observed |
+| S3 | `P003 stage 4: programs and prior predictive` | the three Stan programs, JSON data per run, `run_model.sh` switches, prior-predictive block of `R/03_postprocess.R`, DAGs (`dagify`) | prior-only runs; `Rscript <art>/R/03_postprocess.R --prior` | programs compile; generated quantities recomputed in R from the draws within 1e-4; the forward algorithm against a brute-force sum over state paths on a short series; prior predictive as in section 5 |
+| S4 | `P003 stage 4: runs and post-processing` | `run_all.sh` (9 full and 90 fold runs, resumable), main block of `R/03_postprocess.R`: diagnostics, the three conditions, estimands, scores, the tables of section 6 | `./<art>/run_all.sh`; `Rscript <art>/R/03_postprocess.R` | section 5 thresholds; stage 3 against stage 4 as section 6 expects |
+| S5 | `P003 stage 5: write-up` | the re-analysis sections, "The models, written out", H3 table | render | — |

@@ -83,6 +83,52 @@ No estimate of any effect in the article; slot-wise contrasts with SE in supplem
 
 <!-- Update at the end of every session. Newest entry first. -->
 
+### 2026-11-29 (evening) — Stage 3 plan v1.0 drafted, for Alberto's reading
+- Done: `notes/04_analysis_plan.md` v1.0 (sections 1–8; nothing fitted, no script written, no
+  new look at the data). Four steps: A the authors' model (stage 2, estimands on the cm scale
+  to be added), B normal on log10(d + 1) with the spline and AR(1), C two-part log-normal with
+  the same structure, D two-state hidden Markov model in Stan with the spline on the
+  transitions. One linear predictor in B, C, D: linear spline in hours of the run, knots at
+  lights off and lights on (t = 8, 13), nested structures M0–M3 (12, 16, 18, 24 parameters).
+  Estimands E1–E6 on the scale of distance, windows evening (slots 1–8), night (9–13), morning
+  (14–22). The three conditions for D as thresholds (§5). Priors, scoring rules, sensitivity
+  analyses, the paper's model and its P values in notation, dagitty code, schedule S1–S5.
+  Claude's checks, read-only: `hmm_marginal` in the pinned CmdStan 2.36 takes one transition
+  matrix for the whole series (source header), so D uses a forward algorithm written by hand;
+  glmmTMB 1.1.10's `lognormal` family has variance phi² on the data scale; the dagitty code
+  parses (13 nodes, 18 edges, acyclic); `tools/quote_audit.py`: 288 verbatim words (limit 400).
+- Decided (and why), all by Claude in the draft and each for Alberto to overrule before S1
+  (plan §3, "Choices inside the table", and §4–5): (1) B keeps the authors' response, so each
+  step changes one thing; (2) C is fitted in glmmTMB as two models (Bernoulli; normal on ln d),
+  which is the hurdle likelihood exactly, because glmmTMB's `lognormal` is not Stan's;
+  log-normal and not gamma so that a left-out newt's density is exact (gamma is a sensitivity
+  analysis); (3) newt intercept, AR(1) and residual as the planned random part, site, day and
+  arena in a sensitivity analysis only; **changed by Alberto on 2026-11-29**: random spline
+  slopes per newt are tried at stage 3 (structures R0–R3 of plan §4; R0, a plain random
+  intercept with no AR(1), is the reference) and replace the planned
+  structure in both stages only if they converge and predict left-out newts better by at
+  least 2 SE, in B and in C; (4) a small zero part (72 zeros); (5) D: one predictor
+  and one persistence parameter on the transitions, the active state's mean by cell; (6) time
+  moving and distance to the feeder are not re-analysed; (7) 10 folds of newts stratified by
+  cell in both stages, log score within a response scale, CRPS across the four steps; (8)
+  thresholds: no divergence (one rerun at 0.99 allowed), R-hat below 1.01, ESS above 400;
+  10-fold log score of D above C by at least 2 SE; observed bimodality coefficient and lag-1
+  autocorrelation inside the central 95 % of the replicates. E1–E3 always from M3.
+- Open questions: Alberto's reading of the plan, the eight points above first. Registry status
+  `authors-contacted` → `reanalysis` (Alberto, 2026-11-29, as P002 after its stage 2).
+  Carried over: the 0.1 gap in Table 1; which copy gives Table S3; R² of the ordered beta
+  model; the update to the authors on the deposited file (after their reply); history before
+  `daba5a5`; Table S1 and Figure S2 not read by Claude.
+- Next step: Alberto reads `notes/04_analysis_plan.md`; changes go in the text and the version
+  line (still 1.0 until committed), then the commit. After that S1 of plan §8:
+  `R/01_prepare_data.R` (time, basis, design matrices, `folds.csv`, observed T1 and T2, joint
+  table of time moving and distance) and the first block of `R/06_fit_frequentist.R`
+  (estimands of A on the cm scale). Done when `sequences.csv` is unchanged, the folds hold 5 or
+  6 newts with every cell in each, and A's evening ratios agree in direction with the raw
+  ratios of means. Reply window closes 2026-12-19; a reply opens
+  `P003 correspondence: reply from <name>` first.
+- Open the next conversation with: `P003 stage 3: fit`
+
 ### 2026-11-29 (later) — Stage 2 closed: concerns, registry, inventory and review updated after the reproduction
 - Done: `notes/03_concerns.md` revised entry by entry with the stage 2 numbers (header note of
   2026-11-29); `registry/issues.csv` (seven P003 rows: notes extended, one severity and tag
