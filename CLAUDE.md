@@ -191,4 +191,8 @@ in statistical textbooks:
 - After a plan or a notation section is drafted or changed, Claude renders it to a standalone
   HTML page in the scratchpad and gives the full path, without being asked:
   `quarto pandoc <file>.md -s --mathml --toc -o <scratchpad>/<name>.html` (plain `pandoc` is not
-  on the PATH of the nix shell).
+  on the PATH of the nix shell). Pandoc writes a named operator with a script
+  (`\operatorname{logit}^{-1}`, `\log_{10}`, `\min_t`) as a three-child element that browsers do
+  not draw as a script; repair the page before giving the path:
+  `sed -i -E 's#(<m(sup|sub|under|over)><mi>[A-Za-z ]+</mi>)<mo>&\#8289;</mo>#\1#g' <name>.html`.
+  The LaTeX source is correct and is left as it is (the site renders it with MathJax).
