@@ -122,8 +122,9 @@ only short passages are ever quoted.
 
 - Models are standalone `.stan` files compiled and sampled with **CmdStan from the shell**
   (`run_model.sh`). Never fit through rstan, brms or cmdstanr. R is for data preparation (JSON via
-  jsonlite) and post-processing (`posterior::read_cmdstan_csv`, bayesplot, loo).
-- Draw CSVs go to `$FITS_DIR/<article>/` on the archive disk
+  jsonlite) and post-processing (`cmdstanr::read_cmdstan_csv` to read the draws, nothing else
+  from cmdstanr; then posterior, bayesplot, loo).
+- Draw CSVs go to `$FITS_DIR/<article>/<model>/` on the archive disk
   (`/media/alberto/Archive/bayesian/articles_reviews`). The project tree is on a small encrypted
   volume: only small summaries, figures and tables live here. Check the disk is mounted first.
 - Compiled model binaries are gitignored; `.stan`, JSON data and run scripts are committed.

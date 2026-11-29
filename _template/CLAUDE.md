@@ -33,7 +33,7 @@ Article-specific context for Claude Code. Repo-wide rules are in the root `CLAUD
   `EXTRACTION_LOG.md` saying where each came from) or data received from the authors.
 - `data/derived/` — tidy data and `*.json` for CmdStan, produced by `R/01_prepare_data.R`.
 - `stan/` — `.stan` models, one per file, named by structure (`nb_crossover_order.stan`).
-- `run_<model>.sh` — compiles with CmdStan and samples; draws go to `$FITS_DIR/<this dir>/`.
+- `run_model.sh` — compiles with CmdStan and samples; draws go to `$FITS_DIR/<this dir>/<model>/`.
 - `R/0x_*.R` — numbered scripts: prepare, consistency checks, post-process, figures.
 - `output/figures`, `output/tables` — small artefacts only.
 - `correspondence/` — what was sent to the authors and what came back, dated.

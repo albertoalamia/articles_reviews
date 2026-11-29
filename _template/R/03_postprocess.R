@@ -3,8 +3,8 @@
 # Stage 4: read the CmdStan draws of one model from $FITS_DIR, check convergence and save small
 # summaries. The draws stay on the archive disk: the CSV files are never copied into the
 # project tree. Nothing is fitted from R; cmdstanr is loaded for read_cmdstan_csv only.
-# Inputs : $FITS_DIR/<ARTICLE_DIR>/<model>_<chain>.csv
-#          (written by run_model.sh)
+# Inputs : $FITS_DIR/<ARTICLE_DIR>/<model>/
+#          <model>_<chain>.csv (written by run_model.sh)
 # Outputs: output/tables/<model>_summary.csv (every variable: summary and convergence measures)
 #          output/tables/<model>_draws_subset.rds (draws of the parameters of interest only)
 # Run    : Rscript <ARTICLE_DIR>/R/03_postprocess.R
@@ -23,17 +23,18 @@ article_dir <- here::here(article_name)
 # Scratch runs redirect the output folder with the environment variable.
 tables_dir <- Sys.getenv("P0xx_TABLES", file.path(article_dir, "output/tables"))
 
-# The draws are on the archive disk, which must be mounted.
-fits_dir <- file.path(Sys.getenv("FITS_DIR"), article_name)
+# The model and the parameters whose draws are kept.
+model_name <- "<model>"
+parameters_of_interest <- c("<parameter>")
+
+# The draws are on the archive disk, which must be mounted: one folder per model.
+fits_dir <- file.path(Sys.getenv("FITS_DIR"), article_name, model_name)
 stopifnot(
   nzchar(Sys.getenv("FITS_DIR")),
   dir.exists(fits_dir)
 )
 
 # Read the draws ----
-
-model_name <- "<model>"
-parameters_of_interest <- c("<parameter>")
 
 # One CSV file per chain, named <model>_<chain>.csv.
 draw_files <- list.files(

@@ -64,7 +64,7 @@ No estimate of any effect in the article; slot-wise contrasts with SE in supplem
   `EXTRACTION_LOG.md` saying where each came from) or data received from the authors.
 - `data/derived/` — tidy data and `*.json` for CmdStan, produced by `R/01_prepare_data.R`.
 - `stan/` — `.stan` models, one per file, named by structure (`nb_crossover_order.stan`).
-- `run_<model>.sh` — compiles with CmdStan and samples; draws go to `$FITS_DIR/<this dir>/`.
+- `run_model.sh` — compiles with CmdStan and samples; draws go to `$FITS_DIR/<this dir>/<model>/`.
 - `R/0x_*.R` — numbered scripts: prepare, consistency checks, post-process, figures.
   `R/00_parse_supplement.R` writes the local `data/raw/tableS2_S3_contrasts.csv` that block I reads.
   Stage 2: `R/01_prepare_data.R` (`data/derived/sequences.csv`), `R/04_reproduce_authors.R`
