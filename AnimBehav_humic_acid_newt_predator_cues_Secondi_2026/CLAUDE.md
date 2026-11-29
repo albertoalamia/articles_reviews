@@ -70,6 +70,9 @@ No estimate of any effect in the article; slot-wise contrasts with SE in supplem
   Stage 2: `R/01_prepare_data.R` (`data/derived/sequences.csv`), `R/04_reproduce_authors.R`
   (blocks J–M, `output/tables/reproduction_*.csv`), `R/05_authors_model_checks.R` (blocks N–Q,
   `output/tables/checks_*.csv`, three figures); results read in `notes/05_reproduction_log.md`.
+  Since 2026-11-29 these five scripts are in the R style of the root `CLAUDE.md`; the versions
+  before that are in `R/legacy/` (same outputs; kept for reference, not run). `05` runs its
+  cross-validation on parallel worker processes (`P003_CORES`, default all cores but one).
 - `output/figures`, `output/tables` — small artefacts only.
 - `correspondence/` — what was sent to the authors and what came back, dated.
 - `review.qmd` — the public review. `draft: true` until authors have been contacted.
@@ -77,6 +80,27 @@ No estimate of any effect in the article; slot-wise contrasts with SE in supplem
 ## STATUS
 
 <!-- Update at the end of every session. Newest entry first. -->
+
+### 2026-11-29 — The five R scripts rewritten in the R style; old versions in `R/legacy/`
+- Done: `R/00_parse_supplement.R`, `01_prepare_data.R`, `02_consistency_checks.R`,
+  `04_reproduce_authors.R`, `05_authors_model_checks.R` are now the versions written in the R
+  style of the root `CLAUDE.md` (one statement per line, `%>%`, named objects, named functions
+  with `lapply`); the versions of 2026-11-25 to 2026-11-28 moved to `R/legacy/` with a header
+  note. Outputs: every table (26 + 7 + 12), the three figures, `sequences.csv` and the local
+  Tables S2–S3 file come out identical, byte for byte, to the committed ones (Claude's runs into
+  the scratchpad, before and after the move; Alberto's run of `05` and `04` on 2026-11-29 left
+  `output/` unchanged in git). `05` runs the 189 cross-validation fits on worker processes: 2 min
+  20 s with 8 workers on Alberto's run, against about 6 min serially. Root `CLAUDE.md`, R style:
+  rewrites and `R/legacy/`, `lapply` with named functions, parallel runs, redirected outputs.
+- Decided (and why): Alberto, 2026-11-29: the rewritten scripts replace the originals, which are
+  kept in `R/legacy/`; `lapply` is fine where readable and useful; the cross-validation runs in
+  parallel. Workers are separate processes (`makeCluster`, `parLapply`) because the first
+  attempt with forked processes (`mclapply`) hung. `03_postprocess.R` is still the template stub
+  and was not touched. No number, table, figure, concern or log changed.
+- Open questions: none from this unit. Everything in the entry of 2026-11-28 (evening) stands.
+- Next step: as in the entry below.
+- Open the next conversation with: `P003 stage 2: update the concerns and the review after the reproduction`
+  (then `P003 stage 3: analysis plan`)
 
 ### 2026-11-28 (evening) — Stage 2: reproduction and checks run by Alberto; concerns not yet updated
 - Done: `R/01_prepare_data.R` (tidy `data/derived/sequences.csv`, three copies of time moving,

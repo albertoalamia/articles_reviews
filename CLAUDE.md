@@ -131,7 +131,10 @@ only short passages are ever quoted.
 ## R style
 
 New R code (article scripts, `_template/R/`, chunks in `.qmd`) follows Alberto's own convention,
-so that he can review it line by line. Code written before 2026-11-29 is left as it is.
+so that he can review it line by line. Code written before 2026-11-29 is left as it is, except
+where a script is rewritten on purpose: the rewrite takes the old file's name and place only
+after its outputs are shown identical, byte for byte, to the old ones, and the old file moves to
+`R/legacy/` with a header note (P003, 2026-11-29). Legacy files are kept for reference, not run.
 
 - One `library()` per line at the top. One statement per line, never two joined by `;`.
 - `%>%` in article scripts, one verb per line, pipe at the end of the line, two-space continuation.
@@ -144,6 +147,16 @@ so that he can review it line by line. Code written before 2026-11-29 is left as
 - A short `# ` sentence above each block; `# Title ----` markers for the blocks of a script; the
   file header (purpose, inputs, outputs, run command) as in the existing scripts.
 - `stopifnot()` with one condition per line. Base R where it is simpler.
+- Repeated steps: a named function, written over several lines with a comment above it, applied
+  with `lapply`; never an anonymous function of several statements on one line. A `for` loop
+  where the step acts by side effect (figures, rows added to a summary of checks).
+- Parallel runs, for long series of independent fits only: worker processes
+  (`parallel::makeCluster`, `clusterEvalQ`, `clusterExport`, `parLapply`), never `mclapply`
+  (forked glmmTMB fits hang in the nix shell). A step run on a worker returns its warnings with
+  its result. The number of workers comes from an environment variable with a default
+  (`P003_CORES`), and 1 means a serial run. Results must not depend on the number of workers.
+- Output folders can be redirected with environment variables (`P003_TABLES`, `P003_FIGURES`,
+  `P003_DERIVED`), so that a scratch run writes outside the tree.
 
 ## Site and publishing
 
