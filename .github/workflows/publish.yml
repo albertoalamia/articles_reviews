@@ -26,6 +26,10 @@ jobs:
         with:
           version: 1.7.30   # same version as in shell.nix (nixpkgs 25.05)
           tinytex: true     # LaTeX for the PDF format; missing packages are installed on demand
+      # Quarto installs missing LaTeX packages on demand, but not a babel language: an Italian
+      # PDF (lang: it) stops with "Package babel Error: Unknown option 'italian'".
+      - name: Italian for LaTeX
+        run: tlmgr install babel-italian hyphen-italian
       - name: Render site
         run: quarto render
       - uses: actions/upload-pages-artifact@v3
