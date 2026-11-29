@@ -19,13 +19,15 @@
 #          output/figures/authors_distance_residuals.png, authors_residual_acf.png,
 #          authors_distance_by_cell.png
 # Run    : Rscript AnimBehav_humic_acid_newt_predator_cues_Secondi_2026/R/restyled/05_authors_model_checks.R
-#          (about six minutes: 159 + 30 refits for the cross-validation)
+#          (159 + 30 refits for the cross-validation, on parallel worker processes: about
+#          six minutes with one, less with several; P003_CORES sets their number)
 
 library(dplyr)
 library(tidyr)
 library(readr)
 library(glmmTMB)
 library(DHARMa)
+library(parallel)
 
 # Paths and helpers ----
 
@@ -35,6 +37,10 @@ article_dir <- here::here("AnimBehav_humic_acid_newt_predator_cues_Secondi_2026"
 derived_dir <- Sys.getenv("P003_DERIVED", file.path(article_dir, "data/derived"))
 tables_dir <- Sys.getenv("P003_TABLES", file.path(article_dir, "output/tables"))
 figures_dir <- Sys.getenv("P003_FIGURES", file.path(article_dir, "output/figures"))
+
+# Number of processes for the cross-validation (block P); P003_CORES=1 runs it serially.
+default_cores <- max(1, detectCores() - 1)
+n_cores <- as.integer(Sys.getenv("P003_CORES", default_cores))
 
 # Write a table to the output folder.
 write_table <- function(table_to_write, file_name) {
@@ -48,17 +54,8 @@ add_check <- function(block, check, result, detail) {
   check_rows[[length(check_rows) + 1]] <<- check_row
 }
 
-# Evaluate a model fit, keep its warnings with the label of the model, and go on.
+# Warnings raised by the model fits, each with the label of its model.
 fit_warnings <- character()
-record_warnings <- function(expression_to_run, label) {
-  withCallingHandlers(
-    expression_to_run,
-    warning = function(warning_raised) {
-      fit_warnings <<- c(fit_warnings, paste0(label, ": ", conditionMessage(warning_raised)))
-      invokeRestart("muffleWarning")
-    }
-  )
-}
 
 # Skewness and kurtosis of a vector.
 skewness <- function(values) {
@@ -105,12 +102,27 @@ fixed_parts <- c(
 ar1_term <- "+ ar1(Trial + 0 | NewtID)"
 
 # Fit y ~ fixed part + the authors' random intercepts (+ an extra term when one is given).
-fit_model <- function(fixed_part, data, family, extra_term = "", label = fixed_part) {
+# Returns the fit and the warnings it raised, labelled; the warnings are not printed.
+fit_with_warnings <- function(fixed_part, data, family, extra_term = "", label = fixed_part) {
   model_formula <- as.formula(paste("y ~", fixed_part, "+", random_part, extra_term))
-  record_warnings(
+  warnings_raised <- character()
+  model_fit <- withCallingHandlers(
     glmmTMB(model_formula, family = family, data = data),
-    label
+    warning = function(warning_raised) {
+      warning_text <- paste0(label, ": ", conditionMessage(warning_raised))
+      warnings_raised <<- c(warnings_raised, warning_text)
+      invokeRestart("muffleWarning")
+    }
   )
+  list(fit = model_fit, warnings = warnings_raised)
+}
+
+# The same, for the fits made one after the other: the warnings go to fit_warnings and the
+# fit is returned.
+fit_model <- function(fixed_part, data, family, extra_term = "", label = fixed_part) {
+  fit_result <- fit_with_warnings(fixed_part, data, family, extra_term, label)
+  fit_warnings <<- c(fit_warnings, fit_result$warnings)
+  fit_result$fit
 }
 
 # Log-likelihood at the optimum and number of parameters, from the optimiser.
@@ -460,73 +472,122 @@ add_check(
 
 # P. Overfitting: information criteria and prediction of newts left out ----
 
-# AIC and BIC of the three models on all the rows.
+# AIC and BIC of one of the three models on all the rows.
+criteria_one_model <- function(model_name, data, family, response_label) {
+  model_fit <- fit_model(
+    fixed_parts[[model_name]],
+    data,
+    family,
+    label = paste(response_label, model_name)
+  )
+  model_loglik <- log_likelihood(model_fit)
+  model_parameters <- n_parameters(model_fit)
+  tibble(
+    response = response_label,
+    model = model_name,
+    rows = nrow(data),
+    parameters = model_parameters,
+    loglik = model_loglik,
+    AIC = 2 * model_parameters - 2 * model_loglik,
+    BIC = log(nrow(data)) * model_parameters - 2 * model_loglik
+  )
+}
 information_criteria <- function(data, family, response_label) {
-  criteria_rows <- list()
-  for (model_name in names(fixed_parts)) {
-    model_fit <- fit_model(
-      fixed_parts[[model_name]],
-      data,
-      family,
-      label = paste(response_label, model_name)
-    )
-    model_loglik <- log_likelihood(model_fit)
-    model_parameters <- n_parameters(model_fit)
-    criteria_rows[[length(criteria_rows) + 1]] <- tibble(
-      response = response_label,
-      model = model_name,
-      rows = nrow(data),
-      parameters = model_parameters,
-      loglik = model_loglik,
-      AIC = 2 * model_parameters - 2 * model_loglik,
-      BIC = log(nrow(data)) * model_parameters - 2 * model_loglik
-    )
-  }
+  criteria_rows <- lapply(
+    names(fixed_parts),
+    criteria_one_model,
+    data = data,
+    family = family,
+    response_label = response_label
+  )
   bind_rows(criteria_rows)
 }
 
-# Prediction of the newts of each fold from the models fitted without them. A left-out newt
-# is predicted from the fixed part and the fitted site and arena intercepts (its own intercept
+# Predict the newts of one fold from one model fitted without them. A left-out newt is
+# predicted from the fixed part and the fitted site and arena intercepts (its own intercept
 # is 0). For the normal model the log density adds the newt variance to the residual variance.
-predict_left_out <- function(data, family, folds, response_label) {
-  prediction_rows <- list()
-  for (model_name in names(fixed_parts)) {
-    for (fold in sort(unique(folds))) {
-      newts_left_out <- names(folds)[folds == fold]
-      is_left_out <- data$newt %in% newts_left_out
-      training_data <- data[!is_left_out, ]
-      test_data <- data[is_left_out, ]
-      fold_fit <- fit_model(
-        fixed_parts[[model_name]],
-        training_data,
-        family,
-        label = paste(response_label, model_name, "fold", fold)
-      )
-      predicted_mean <- predict(
-        fold_fit,
-        newdata = test_data,
-        type = "response",
-        allow.new.levels = TRUE
-      )
-      if (family$family == "gaussian") {
-        newt_variance <- VarCorr(fold_fit)$cond[["NewtID:SiteID"]][1]
-        predictive_sd <- sqrt(sigma(fold_fit)^2 + newt_variance)
-        log_density <- dnorm(test_data$y, predicted_mean, predictive_sd, log = TRUE)
-      } else {
-        log_density <- NA_real_
-      }
-      prediction_rows[[length(prediction_rows) + 1]] <- tibble(
-        response = response_label,
-        model = model_name,
-        newt = test_data$newt,
-        y = test_data$y,
-        mu = predicted_mean,
-        lpd = log_density,
-        ok = fold_fit$fit$convergence == 0
-      )
-    }
+# Returns the predictions and the warnings of the fit: the folds run in parallel processes,
+# which cannot write to fit_warnings.
+predict_one_fold <- function(fold, model_name, data, family, folds, response_label) {
+  newts_left_out <- names(folds)[folds == fold]
+  is_left_out <- data$newt %in% newts_left_out
+  training_data <- data[!is_left_out, ]
+  test_data <- data[is_left_out, ]
+  fold_result <- fit_with_warnings(
+    fixed_parts[[model_name]],
+    training_data,
+    family,
+    label = paste(response_label, model_name, "fold", fold)
+  )
+  fold_fit <- fold_result$fit
+  predicted_mean <- predict(
+    fold_fit,
+    newdata = test_data,
+    type = "response",
+    allow.new.levels = TRUE
+  )
+  if (family$family == "gaussian") {
+    newt_variance <- VarCorr(fold_fit)$cond[["NewtID:SiteID"]][1]
+    predictive_sd <- sqrt(sigma(fold_fit)^2 + newt_variance)
+    log_density <- dnorm(test_data$y, predicted_mean, predictive_sd, log = TRUE)
+  } else {
+    log_density <- NA_real_
   }
-  bind_rows(prediction_rows) %>%
+  fold_predictions <- tibble(
+    response = response_label,
+    model = model_name,
+    newt = test_data$newt,
+    y = test_data$y,
+    mu = predicted_mean,
+    lpd = log_density,
+    ok = fold_fit$fit$convergence == 0
+  )
+  list(predictions = fold_predictions, warnings = fold_result$warnings)
+}
+
+# All the folds of one model, on the worker processes when there are any; results and
+# warnings come back in fold order.
+predict_one_model <- function(model_name, data, family, folds, response_label) {
+  fold_numbers <- sort(unique(folds))
+  if (is.null(workers)) {
+    fold_results <- lapply(
+      fold_numbers,
+      predict_one_fold,
+      model_name = model_name,
+      data = data,
+      family = family,
+      folds = folds,
+      response_label = response_label
+    )
+  } else {
+    fold_results <- parLapply(
+      workers,
+      fold_numbers,
+      predict_one_fold,
+      model_name = model_name,
+      data = data,
+      family = family,
+      folds = folds,
+      response_label = response_label
+    )
+  }
+  fold_warnings <- lapply(fold_results, function(fold_result) fold_result$warnings)
+  fit_warnings <<- c(fit_warnings, unlist(fold_warnings))
+  fold_predictions <- lapply(fold_results, function(fold_result) fold_result$predictions)
+  bind_rows(fold_predictions)
+}
+
+# The three models, one after the other; then the summary of the predictions by model.
+predict_left_out <- function(data, family, folds, response_label) {
+  model_predictions <- lapply(
+    names(fixed_parts),
+    predict_one_model,
+    data = data,
+    family = family,
+    folds = folds,
+    response_label = response_label
+  )
+  bind_rows(model_predictions) %>%
     group_by(response, model) %>%
     summarise(
       left_out_rows = n(),
@@ -537,6 +598,17 @@ predict_left_out <- function(data, family, folds, response_label) {
       all_converged = all(ok),
       .groups = "drop"
     )
+}
+
+# Start the worker processes: separate R sessions, each with glmmTMB loaded and with the
+# objects that predict_one_fold needs. (Forked processes, as mclapply makes them, hang here.)
+if (n_cores > 1) {
+  workers <- makeCluster(n_cores)
+  clusterEvalQ(workers, library(glmmTMB))
+  clusterEvalQ(workers, library(tibble))
+  clusterExport(workers, c("fit_with_warnings", "fixed_parts", "random_part"))
+} else {
+  workers <- NULL
 }
 
 # Distance: every newt is its own fold. Time moving: 10 random folds of newts.
@@ -576,6 +648,11 @@ overfitting <- bind_rows(overfitting_distance, overfitting_moving) %>%
   ) %>%
   ungroup()
 write_table(overfitting, "checks_P_overfitting.csv")
+
+# Close the worker processes.
+if (!is.null(workers)) {
+  stopCluster(workers)
+}
 
 for (response_label in unique(overfitting$response)) {
   one_response <- filter(overfitting, response == response_label)
@@ -621,13 +698,12 @@ states <- distance_data %>%
     active = y >= activity_cut
   )
 
-# Count the sequences at 0, below the cut and at or above it, for three cuts.
+# Count the sequences at 0, below a cut and at or above it.
 log_distance <- distance_data$y
-state_rows <- list()
-for (cut_value in c(2, 2.3, 2.5)) {
+count_states <- function(cut_value) {
   low_values <- log_distance[log_distance > 0 & log_distance < cut_value]
   active_values <- log_distance[log_distance >= cut_value]
-  state_rows[[length(state_rows) + 1]] <- tibble(
+  tibble(
     cut_log10 = cut_value,
     rows = length(log_distance),
     zero = sum(log_distance == 0),
@@ -640,6 +716,7 @@ for (cut_value in c(2, 2.3, 2.5)) {
     sd_all = sd(log_distance)
   )
 }
+state_rows <- lapply(c(2, 2.3, 2.5), count_states)
 state_counts <- bind_rows(state_rows)
 write_table(state_counts, "checks_Q_states.csv")
 
@@ -854,14 +931,7 @@ starting_points <- list(
   c(0, 1.5, log(0.4), 2.9, log(0.5)),
   c(1, 1.9, log(0.6), 3.3, log(0.2))
 )
-mixture_fits <- list()
-for (starting_point in starting_points) {
-  mixture_fits[[length(mixture_fits) + 1]] <- optim(
-    starting_point,
-    mixture_negloglik,
-    method = "BFGS"
-  )
-}
+mixture_fits <- lapply(starting_points, optim, fn = mixture_negloglik, method = "BFGS")
 negloglik_by_start <- sapply(mixture_fits, function(mixture_fit) mixture_fit$value)
 mixture_estimate <- mixture_fits[[which.min(negloglik_by_start)]]$par
 

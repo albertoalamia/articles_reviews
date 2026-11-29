@@ -204,12 +204,11 @@ data_copies <- list(
   )
 )
 
-# Fit the authors' model and the model without the three-way term on each copy.
-three_way_rows <- list()
-contrast_rows <- list()
-variance_rows <- list()
-full_fits <- list()
-for (data_copy in data_copies) {
+# Fit the authors' model and the model without the three-way term on one copy of the data.
+# Returns the likelihood ratio test of the three-way term next to the one of Table 1, the
+# slot-wise contrasts of the full model, the standard deviations of its random intercepts
+# (and of the residuals, normal model), and the full fit.
+fit_one_copy <- function(data_copy) {
   copy_label <- paste(data_copy$response, data_copy$copy, sep = " | ")
   fit_full <- fit_authors_model(
     "y",
@@ -226,7 +225,7 @@ for (data_copy in data_copies) {
     paste(copy_label, "(no three-way)")
   )
 
-  # The likelihood ratio test of the three-way term, next to the one of Table 1.
+  # The test of the three-way term.
   table1_row <- table1_tests %>%
     filter(
       response == data_copy$response,
@@ -244,20 +243,20 @@ for (data_copy in data_copies) {
     lrt_table1 = table1_row$lrt,
     p_table1 = table1_row$p_reported
   )
-  three_way_rows[[copy_label]] <- bind_cols(copy_description, copy_test, copy_reported)
+  three_way_row <- bind_cols(copy_description, copy_test, copy_reported)
 
-  # The slot-wise contrasts of the full model.
-  contrast_rows[[copy_label]] <- slot_contrasts(fit_full) %>%
+  # The slot-wise contrasts.
+  copy_contrasts <- slot_contrasts(fit_full) %>%
     mutate(response = data_copy$response, copy = data_copy$copy, .before = 1)
 
-  # The standard deviations of the random intercepts (and of the residuals, normal model).
+  # The variance components.
   variance_parts <- VarCorr(fit_full)$cond
   if (data_copy$family$family == "gaussian") {
     residual_sd <- sigma(fit_full)
   } else {
     residual_sd <- NA_real_
   }
-  variance_rows[[copy_label]] <- tibble(
+  variance_row <- tibble(
     response = data_copy$response,
     copy = data_copy$copy,
     sd_arena = attr(variance_parts$Arena, "stddev"),
@@ -265,8 +264,19 @@ for (data_copy in data_copies) {
     sd_newt = attr(variance_parts[["NewtID:SiteID"]], "stddev"),
     sd_residual = residual_sd
   )
-  full_fits[[copy_label]] <- fit_full
+
+  list(
+    three_way = three_way_row,
+    contrasts = copy_contrasts,
+    variance = variance_row,
+    fit = fit_full
+  )
 }
+copy_results <- lapply(data_copies, fit_one_copy)
+three_way_rows <- lapply(copy_results, function(copy_result) copy_result$three_way)
+contrast_rows <- lapply(copy_results, function(copy_result) copy_result$contrasts)
+variance_rows <- lapply(copy_results, function(copy_result) copy_result$variance)
+full_fits <- lapply(copy_results, function(copy_result) copy_result$fit)
 
 statistic_text <- table1_tests$lrt[table1_tests$source == "Results text"]
 three_way_tests <- bind_rows(three_way_rows) %>%
@@ -279,13 +289,13 @@ refit_contrasts <- bind_rows(contrast_rows)
 write_table(three_way_tests, "reproduction_J_three_way_lrt.csv")
 
 # Row of the three-way table for one response and one copy of the data.
-three_way_row <- function(response_name, copy_pattern) {
+three_way_test_of <- function(response_name, copy_pattern) {
   filter(three_way_tests, response == response_name, grepl(copy_pattern, copy))
 }
-distance_test <- three_way_row("Total distance", "as supplied")
-moving_test_supplied <- three_way_row("Time spent moving", "as supplied")
-moving_test_zeros <- three_way_row("Time spent moving", "zeros restored")
-moving_test_all_0 <- three_way_row("Time spent moving", "all 110")
+distance_test <- three_way_test_of("Total distance", "as supplied")
+moving_test_supplied <- three_way_test_of("Time spent moving", "as supplied")
+moving_test_zeros <- three_way_test_of("Time spent moving", "zeros restored")
+moving_test_all_0 <- three_way_test_of("Time spent moving", "all 110")
 
 distance_verdict <- ifelse(
   abs(distance_test$lrt_refit - distance_test$lrt_text) < 0.0015,
@@ -652,32 +662,37 @@ feeder_sets <- list(
   "rows with a distance only (38 dropped)" = feeder_with_distance
 )
 
-feeder_rows <- list()
-for (rows_used in names(feeder_sets)) {
+# Test one term of the sequence on one set of rows: fit the model with and without it.
+test_feeder_step <- function(step, rows_used) {
   feeder_data <- feeder_sets[[rows_used]]
-  for (step in seq_len(nrow(feeder_steps))) {
-    fit_full <- fit_authors_model(
-      "feeder",
-      feeder_steps$full[step],
-      feeder_data,
-      label = paste("feeder", rows_used, feeder_steps$full[step])
-    )
-    fit_reduced <- fit_authors_model(
-      "feeder",
-      feeder_steps$reduced[step],
-      feeder_data,
-      label = paste("feeder", rows_used, feeder_steps$reduced[step])
-    )
-    step_description <- tibble(
-      rows_used = rows_used,
-      rows = nrow(feeder_data),
-      term = feeder_steps$term[step],
-      model = feeder_steps$full[step]
-    )
-    step_test <- likelihood_ratio_test(fit_full, fit_reduced)
-    feeder_rows[[length(feeder_rows) + 1]] <- bind_cols(step_description, step_test)
-  }
+  fit_full <- fit_authors_model(
+    "feeder",
+    feeder_steps$full[step],
+    feeder_data,
+    label = paste("feeder", rows_used, feeder_steps$full[step])
+  )
+  fit_reduced <- fit_authors_model(
+    "feeder",
+    feeder_steps$reduced[step],
+    feeder_data,
+    label = paste("feeder", rows_used, feeder_steps$reduced[step])
+  )
+  step_description <- tibble(
+    rows_used = rows_used,
+    rows = nrow(feeder_data),
+    term = feeder_steps$term[step],
+    model = feeder_steps$full[step]
+  )
+  step_test <- likelihood_ratio_test(fit_full, fit_reduced)
+  bind_cols(step_description, step_test)
 }
+
+# Test the seven terms, in the order of removal, on one set of rows.
+test_feeder_set <- function(rows_used) {
+  step_rows <- lapply(seq_len(nrow(feeder_steps)), test_feeder_step, rows_used = rows_used)
+  bind_rows(step_rows)
+}
+feeder_rows <- lapply(names(feeder_sets), test_feeder_set)
 
 feeder_table1 <- table1_tests %>%
   filter(response == "Distance to the feeder") %>%
