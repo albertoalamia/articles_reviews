@@ -31,6 +31,9 @@ table in `review.qmd` (protocol H3).
 
 ## 3b. The models in notation (protocol H4; draft of the review section "The models, written out")
 
+Every displayed equation, here and in sections 1 and 3, is followed by "where" and a list
+describing each of its symbols (root `CLAUDE.md`, Mathematical notation).
+
 ### 3b.1 What the paper fits
 The paper's model(s) in notation, from the Methods wording (quote it). For each parameter: what
 it is (scale, conditional on what, for which unit), what the paper reads it as (quote), what it

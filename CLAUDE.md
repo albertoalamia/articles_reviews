@@ -174,3 +174,21 @@ after its outputs are shown identical, byte for byte, to the old ones, and the o
 
 Plain, specific, numbers in tables, one claim per sentence. Lead with the verdict. Quote the
 paper exactly when a sentence is criticised.
+
+## Mathematical notation
+
+In plans, reviews and primers with formulas (decided 2026-11-29, from the P003 stage 3 plan), as
+in statistical textbooks:
+
+- Every displayed equation is followed at once by the word "where" and a list with one entry per
+  symbol of the equation: indices, data, covariates, each parameter (a vector element by
+  element), each derived quantity, with its scale and unit. No symbol is left to the running text
+  or to a later section; a symbol already described under an earlier equation is pointed back to
+  ("as in B"), not left out.
+- A quantity that is estimated or compared has a symbol and a displayed definition (an estimand
+  written only in words or inline gets one).
+- The reading of a number ("Reads as:") comes after the list, not in place of it.
+- After a plan or a notation section is drafted or changed, Claude renders it to a standalone
+  HTML page in the scratchpad and gives the full path, without being asked:
+  `quarto pandoc <file>.md -s --mathml --toc -o <scratchpad>/<name>.html` (plain `pandoc` is not
+  on the PATH of the nix shell).
