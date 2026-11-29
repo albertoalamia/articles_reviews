@@ -135,7 +135,12 @@ No estimate of any effect in the article; slot-wise contrasts with SE in supplem
   model in §3b.1, and B, C and D in §3b.2, with a row in §7. No model, estimand,
   prior, threshold or rule changed. The readable render is in the session scratchpad
   (`quarto pandoc notes/04_analysis_plan.md -s --mathml --toc -o <file>.html` reproduces it).
-  To commit: this file and the plan.
+  To commit: this file and the plan. Committed as `d295e14`.
+- Then **v1.2** (`5ce8cfc`): the lists under C and D in §3b.2 define logit, inverse logit, the
+  indicator 1[s = 2] and s (Alberto, reading D: the inverse logit had no description); row in
+  §7; nothing else changed. The notation rule and the scratch render command, with the repair
+  of pandoc's MathML scripts on named operators, are now in the root `CLAUDE.md`
+  (Mathematical notation; `0ccd369`, `d62a4d2`).
 - Open the next conversation with: `P003 stage 3: fit`
 
 ### 2026-11-29 (later) — Stage 2 closed: concerns, registry, inventory and review updated after the reproduction
