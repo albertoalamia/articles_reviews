@@ -75,11 +75,56 @@ No estimate of any effect in the article; slot-wise contrasts with SE in supplem
   cross-validation on parallel worker processes (`P003_CORES`, default all cores but one).
 - `output/figures`, `output/tables` — small artefacts only.
 - `correspondence/` — what was sent to the authors and what came back, dated.
-- `review.qmd` — the public review. `draft: true` until authors have been contacted.
+- `review.qmd` — the public review. `draft: true` until authors have been contacted. Since
+  2026-11-29 it holds the stage 2 section ("Reproducing the authors' analysis"); the other
+  sections are still the template's.
 
 ## STATUS
 
 <!-- Update at the end of every session. Newest entry first. -->
+
+### 2026-11-29 (later) — Stage 2 closed: concerns, registry, inventory and review updated after the reproduction
+- Done: `notes/03_concerns.md` revised entry by entry with the stage 2 numbers (header note of
+  2026-11-29); `registry/issues.csv` (seven P003 rows: notes extended, one severity and tag
+  changed); `notes/02_methods_inventory.md` (C4, C6, D1–D4, D7, E1, E4, F4, H1); `review.qmd`:
+  new section "Reproducing the authors' analysis" before "Re-analysis" (four tables, one
+  figure, four evidence boxes; every number read from `output/tables/reproduction_*.csv` and
+  `checks_*.csv` by chunks in the R style). Counts: 23 entries, 23 rows, same codes, severities
+  and tags in both files (checked by script); now 13 major and 10 minor, 20 confirmed, 2
+  inferred, 1 needs-data. Claude's runs, read-only or scratch: `quality_table("P003")` builds
+  (six domains, all "major concerns"); the chunks and the 33 inline expressions of the new
+  section were evaluated by a scratch script and agree with `notes/05_reproduction_log.md`;
+  `tools/quote_audit.py`: 288 verbatim words (limit 400). **The review has not been rendered**:
+  Alberto's `quarto render` is the last step of this unit.
+- Decided (and why), by Alberto on 2026-11-29: (1) "Families chosen after trying others"
+  (MOD-FAMILY) goes from minor, inferred to **major, confirmed**: the residual SD of the refit
+  runs from 0.81 to 0.44 across fitted values and 113 of 132 cells mix low and active sequences,
+  the misfit his note of 2026-11-27 named as the condition. (2) The finding that the three-way
+  model is the worst of three by AIC, BIC and left-out prediction is **not a new entry**: it
+  goes inside "The fitted model cannot be read" (MOD-SELECT), whose paragraph "The test itself"
+  becomes confirmed. (3) The authors are **not** told now that the deposited file does not give
+  the time-moving results: wait for their reply, then send an update. By Claude, for Alberto to
+  overrule: REP-CODE stays major, since the condition written at stage 1 for lowering it
+  (everything reproduces from the supplied file) is not met; the missing-data entry stays
+  major, confirmed, with the content of the second file `inferred`; the new review section is
+  placed before "Re-analysis" and the other template sections are left as they are (stage 5);
+  point (f) is taken as settled by the direction of 2026-11-28 (zeros as their own part, log
+  link; two-state model at stage 4) and goes to the stage 3 plan.
+- Open questions: the 0.1 gap between both Table 1 statistics and the refits; which copy of the
+  data gives Table S3 exactly (the distance refit with the 38 untracked set to 0 was not
+  compared with S3); "What 'time spent moving' measures" promised a look at the joint
+  distribution at stage 2, not done (for the stage 3 plan or to be dropped from the entry); R²
+  of the ordered beta model not recomputed (`MuMIn`, `protocol/proposals.md`). Pending for a
+  correspondence conversation, once the authors reply: the update on the deposited file. Still
+  open from before: history before `daba5a5`; Table S1 and Figure S2 not read by Claude.
+- Next step: stage 3 plan. Write `notes/04_analysis_plan.md` before any fit, from the direction
+  and the decisions in the entry of 2026-11-28 (evening): the three steps (authors' refit,
+  intermediate model, hurdle model in both engines and hidden Markov model in Stan), the spline
+  in time with knots fixed in advance, estimands on the scale of distance that every step can
+  produce, the three conditions for the hidden Markov model as thresholds, whether
+  `hmm_marginal` takes time-varying transition matrices. Done when plan v1.0 is committed.
+  Reply window closes 2026-12-19; a reply opens `P003 correspondence: reply from <name>` first.
+- Open the next conversation with: `P003 stage 3: plan`
 
 ### 2026-11-29 — The five R scripts rewritten in the R style; old versions in `R/legacy/`
 - Done: `R/00_parse_supplement.R`, `01_prepare_data.R`, `02_consistency_checks.R`,

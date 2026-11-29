@@ -60,6 +60,294 @@ The reported mean change does not equal the difference of the condition means.
 
 ## Do the conclusions follow?
 
+## Reproducing the authors' analysis
+
+Stage 2 of the protocol. The authors' models were refitted on the dataset they deposited
+(Zenodo, CC BY 4.0), with the formulas and the contrast calls of their supplementary script:
+`glmmTMB`, fixed part colour × cue × time slot with the slot as a 22-level factor, random
+intercepts for arena and for newt within site; normal errors on log10(distance + 1), ordered
+beta for the proportion of time moving. The script itself was not executed: it reads a file
+that is not supplied and calls objects that are never created. The code is in
+`R/04_reproduce_authors.R` and `R/05_authors_model_checks.R`; every number of this section is
+read from the tables those two scripts write.
+
+```{r}
+#| label: stage2-setup
+#| message: false
+library(dplyr)
+library(knitr)
+
+# Folder of the tables written by the stage 2 scripts
+article_dir <- here::here("AnimBehav_humic_acid_newt_predator_cues_Secondi_2026")
+tables_dir <- file.path(article_dir, "output", "tables")
+
+# Reads one stage 2 table
+read_table <- function(file_name) {
+  read.csv(
+    file.path(tables_dir, file_name),
+    check.names = FALSE,
+    stringsAsFactors = FALSE
+  )
+}
+
+# The tables this section reads
+three_way <- read_table("reproduction_J_three_way_lrt.csv")
+slots <- read_table("reproduction_K_significant_slots.csv")
+against_supplement <- read_table("reproduction_K_contrasts_against_S2_S3.csv")
+feeder <- read_table("reproduction_L_feeder_sequence.csv")
+variance_r2 <- read_table("reproduction_M_variance_r2.csv")
+residual_shape <- read_table("checks_N_residual_shape.csv")
+autocorrelation <- read_table("checks_O_residual_autocorrelation.csv")
+ar1 <- read_table("checks_O_ar1_distance.csv")
+overfitting <- read_table("checks_P_overfitting.csv")
+residual_sd <- read_table("checks_Q_residual_sd_by_fitted.csv")
+states <- read_table("checks_Q_states.csv")
+cell_sd <- read_table("checks_Q_cell_sd_by_share_active.csv")
+
+# Names of the copies of the data, as the scripts write them
+copy_distance <- "as supplied (38 untracked dropped)"
+copy_supplied <- "as supplied (110 missing dropped)"
+copy_zeros <- "72 zeros restored (38 untracked dropped)"
+copy_all_zero <- "all 110 missing set to 0"
+
+# Formats a P value: three decimals, four below 0.01
+format_p <- function(p_value) {
+  ifelse(p_value < 0.01, sprintf("%.4f", p_value), sprintf("%.3f", p_value))
+}
+```
+
+### What reproduces and what does not
+
+```{r}
+#| label: tbl-three-way
+#| tbl-cap: "The likelihood ratio test of the three-way interaction (42 df), refitted on each copy of the data, against Table 1 of the paper. For distance the Results text prints 75.113."
+three_way_rows <- three_way %>%
+  filter(copy %in% c(copy_distance, copy_supplied, copy_zeros, copy_all_zero)) %>%
+  mutate(
+    refit = sprintf("%.3f", lrt_refit),
+    refit_p = format_p(p_refit),
+    table1 = sprintf("%.3f", lrt_table1),
+    table1_p = sprintf("%.3f", p_table1)
+  ) %>%
+  select(response, copy, rows, refit, refit_p, table1, table1_p)
+
+kable(
+  three_way_rows,
+  format = "pipe",
+  align = "llrrrrr",
+  col.names = c("Response", "Copy of the data", "Rows", "Refit", "P", "Table 1", "P")
+)
+```
+
+```{r}
+#| label: stage2-numbers-reproduction
+# Three-way term, one row per response and copy
+distance_refit <- three_way %>%
+  filter(response == "Total distance", copy == copy_distance)
+moving_supplied <- three_way %>%
+  filter(response == "Time spent moving", copy == copy_supplied)
+moving_zeros <- three_way %>%
+  filter(response == "Time spent moving", copy == copy_zeros)
+moving_all_zero <- three_way %>%
+  filter(response == "Time spent moving", copy == copy_all_zero)
+
+# Table S2 against the distance refit, 66 + 132 contrasts
+s2_rows <- against_supplement %>%
+  filter(printed_table == "S2")
+s2_max_estimate <- max(s2_rows$max_abs_diff_estimate)
+s2_same_side <- sum(s2_rows$same_side_of_0.05)
+
+# Table S3 against the refits, fish against no fish
+s3_fish <- against_supplement %>%
+  filter(printed_table == "S3", family == "fish against no fish (66)")
+s3_moving <- s3_fish %>%
+  filter(response_refit == "Time spent moving")
+s3_distance <- s3_fish %>%
+  filter(response_refit == "Total distance")
+
+# R2 and variance components of the distance refit
+distance_variance <- variance_r2 %>%
+  filter(response == "Total distance", copy == copy_distance)
+
+# Distance to the feeder: largest gap with Table 1 in each set of rows
+feeder_gap <- feeder %>%
+  group_by(rows) %>%
+  summarise(largest = max(abs(diff)), same_side = all(same_side_of_0.05))
+feeder_gap_1130 <- feeder_gap %>%
+  filter(rows == 1130)
+feeder_gap_1128 <- feeder_gap %>%
+  filter(rows == 1128)
+```
+
+::: {.evidence-confirmed}
+The analysis of distance travelled reproduces from the deposited dataset. The refit gives
+`{r} sprintf("%.3f", distance_refit$lrt_refit)` on 42 df, the statistic of the Results text; the
+198 contrasts of supplementary Table S2 are recovered to rounding (largest difference in an
+estimate `{r} sprintf("%.3f", s2_max_estimate)`, `{r} s2_same_side` of 198 on the same side of
+0.05); the R² are `{r} sprintf("%.3f", distance_variance$r2_marginal)` and
+`{r} sprintf("%.3f", distance_variance$r2_conditional)` against the printed 0.200 and 0.403.
+Table 1 prints 75.209 for the same test, which neither copy of the data tried here gives.
+:::
+
+::: {.evidence-confirmed}
+The analysis of time spent moving does not reproduce from the deposited dataset. With the file
+as deposited (`{r} moving_supplied$rows` sequences) the three-way interaction has
+P = `{r} format_p(moving_supplied$p_refit)`, against 0.021 in Table 1, and the hours at which
+fish and no fish differ at P < 0.05 are not the hours of the Results (@tbl-slots).
+:::
+
+::: {.evidence-inferred}
+The published results for time spent moving are those of a fit in which the 72 sequences with
+zero distance, deposited as missing, count as 0 s of movement, and the 38 untracked sequences
+stay missing: the statistic is then `{r} sprintf("%.3f", moving_zeros$lrt_refit)`
+(P = `{r} format_p(moving_zeros$p_refit)`; Table 1: 62.697, P = 0.021) and the seven hours are
+those of the Results. With all 110 missing values set to 0 the result is again different
+(P = `{r} format_p(moving_all_zero$p_refit)`). The assumption: that this is the content of the
+second data file the script reads, which is not in the supplement or on Zenodo.
+:::
+
+```{r}
+#| label: tbl-slots
+#| tbl-cap: "Time spent moving, fish against no fish within each water colour: the time slots below P = 0.05 in the refit on each copy of the data, and those the Results report."
+slot_rows <- slots %>%
+  filter(response == "Time spent moving", family == "fish against no fish") %>%
+  mutate(same = ifelse(same_slots, "yes", "no")) %>%
+  select(copy, within, `refit_below_0.05`, reported_significant, same)
+
+kable(
+  slot_rows,
+  format = "pipe",
+  align = "lllll",
+  col.names = c("Copy of the data", "Colour", "Refit", "Results", "Same")
+)
+```
+
+Two smaller points. Both statistics of Table 1 that can be matched are about 0.1 above the
+refit (75.209 against `{r} sprintf("%.3f", distance_refit$lrt_refit)`; 62.697 against
+`{r} sprintf("%.3f", moving_zeros$lrt_refit)`), with the same P to three decimals; the cause is
+not known. For the distance to the feeder the seven statistics of Table 1 are not obtained
+exactly (largest difference `{r} sprintf("%.2f", feeder_gap_1130$largest)` on the
+1,130 sequences that have the response, `{r} sprintf("%.2f", feeder_gap_1128$largest)` on the
+1,128 that also have a distance travelled), and all seven P values fall on the same side of
+0.05 as printed.
+
+::: {.evidence-confirmed}
+Supplementary Table S3, captioned as the contrasts for time spent moving, is not a table of
+time-moving contrasts. Its 66 fish against no fish estimates correlate
+`{r} sprintf("%.2f", min(s3_moving$correlation_estimates))` to
+`{r} sprintf("%.2f", max(s3_moving$correlation_estimates))` with those of the three
+time-moving refits and `{r} sprintf("%.3f", s3_distance$correlation_estimates)` with those of
+the distance refit. The contrasts behind the Results on time spent moving are therefore not in
+the supplement.
+:::
+
+### Checks on the authors' models
+
+```{r}
+#| label: stage2-numbers-checks
+# Lag-1 autocorrelation of the residuals within newt, by model
+lag1_distance <- autocorrelation %>%
+  filter(model == "distance", lag_hours == 1)
+lag1_moving <- autocorrelation %>%
+  filter(model == "time moving, zeros restored", lag_hours == 1)
+
+# The distance model with and without the AR(1) term
+ar1_without <- ar1 %>%
+  filter(model == "authors' model")
+ar1_with <- ar1 %>%
+  filter(model == "authors' model + AR(1) within newt")
+ar1_lrt <- 2 * (ar1_with$loglik - ar1_without$loglik)
+
+# Shape of the residuals and of the response
+shape_distance <- residual_shape %>%
+  filter(model == "distance, normal on log10(x + 1)")
+states_cut2 <- states %>%
+  filter(cut_log10 == 2)
+mixed_cells <- cell_sd %>%
+  filter(share_active_band %in% c("0.2 to 0.4", "0.4 to 0.6", "0.6 to 0.8"))
+```
+
+**Serial correlation.** The model treats the 22 recordings of a newt as independent given the
+newt's intercept. In the refitted distance model the residuals of the same newt one hour apart
+correlate `{r} sprintf("%.2f", lag1_distance$autocorrelation)` (positive in
+`{r} lag1_distance$newts_positive` of `{r} lag1_distance$newts_used` newts); for time moving
+`{r} sprintf("%.2f", lag1_moving$autocorrelation)`. A first-order autoregressive term within
+newt, added to the authors' distance model, improves it by a likelihood ratio of
+`{r} sprintf("%.1f", ar1_lrt)` on 2 df. With that term in the model the test of the three-way
+interaction gives `{r} sprintf("%.2f", ar1_with$three_way_lrt)` on 42 df,
+P = `{r} format_p(ar1_with$three_way_p)`, against
+P = `{r} format_p(ar1_without$three_way_p)` without it. The autoregressive term is a check on
+the authors' model, not the model this review proposes.
+
+**Is the 42-df interaction supported?** @tbl-overfitting compares the authors' model with its
+own two reduced versions.
+
+```{r}
+#| label: tbl-overfitting
+#| tbl-cap: "The authors' model and its two reduced versions, for each response. RMSE on newts left out of the fit: each of the 53 newts in turn for distance, 10 folds of newts for time moving. Lower is better in every column."
+overfitting_rows <- overfitting %>%
+  mutate(
+    AIC = formatC(AIC, format = "f", digits = 1, big.mark = ","),
+    BIC = formatC(BIC, format = "f", digits = 1, big.mark = ","),
+    rmse = sprintf("%.3f", rmse_left_out)
+  ) %>%
+  select(response, model, parameters, AIC, BIC, rmse)
+
+kable(
+  overfitting_rows,
+  format = "pipe",
+  align = "llrrrr",
+  col.names = c("Response", "Model", "Parameters", "AIC", "BIC", "RMSE, left-out newts")
+)
+```
+
+For both responses the three-way model is the last of the three on every index, and the
+additive model, which has no cue by colour term, is the first. The interaction passes its
+likelihood ratio test and does not pay for its 42 parameters by AIC, by BIC or in predicting
+newts the model has not seen. This does not show that the effect of the cue is the same in the
+three colours: the candidates are the authors' nested models, in which that effect enters
+through 0, 2 or 44 parameters, and the differences in prediction error are small. It shows that
+a model with one free mean for each of the 132 combinations of colour, cue and hour is not the
+model these data support; a model that spends few parameters on the question is the subject of
+the re-analysis.
+
+**The shape of the response.** `{r} shape_distance$at_lower_bound` of the
+`{r} format(shape_distance$rows, big.mark = ",")` distances are exactly 0, and the others have
+two modes (@fig-authors-residuals). The diagnostic the script calls (DHARMa, uniformity of the
+simulated residuals) does not flag the model (P = `{r} format_p(shape_distance$uniformity_p)`),
+and the Q-Q plot is acceptable. The single residual SD of the model
+(`{r} sprintf("%.2f", residual_sd$model_residual_sd[1])`) nevertheless does not describe the
+data (@tbl-residual-sd): the spread of the residuals falls by almost half from the lowest to the
+highest fitted values.
+
+![Refit of the authors' distance model. Left: the response. Centre: residuals against fitted values, the sequences with zero distance in red. Right: normal Q-Q plot of the residuals.](output/figures/authors_distance_residuals.png){#fig-authors-residuals}
+
+```{r}
+#| label: tbl-residual-sd
+#| tbl-cap: "Refit of the authors' distance model: SD of the residuals by band of the fitted value (log10 units), with the share of sequences at zero and the share above 100 distance units, the reference line of the authors' figure."
+residual_sd_rows <- residual_sd %>%
+  mutate(
+    sd = sprintf("%.2f", residual_sd),
+    zero = sprintf("%.0f %%", 100 * share_zero),
+    active = sprintf("%.0f %%", 100 * share_active)
+  ) %>%
+  select(fitted_band, rows, sd, zero, active)
+
+kable(
+  residual_sd_rows,
+  format = "pipe",
+  align = "lrrrr",
+  col.names = c("Fitted value", "Sequences", "Residual SD", "At zero", "Above 100 units")
+)
+```
+
+With the authors' reference line as the cut, `{r} states_cut2$zero` sequences are at zero,
+`{r} states_cut2$low` below it and `{r} states_cut2$active` above, and
+`{r} sum(mixed_cells$cells)` of the 132 combinations of colour, cue and hour hold both kinds in
+shares between 0.2 and 0.8. The cut is the authors' line, not an estimate, and no two-state
+model has been fitted here; the point is only that the standard errors of the 198 slot-wise
+contrasts rest on a single SD that the residuals do not have.
+
 ## Re-analysis
 
 (If performed.) Model, priors, data source, diagnostics, what changes and what does not.

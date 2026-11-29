@@ -1,6 +1,8 @@
 # Methods inventory — protocol v0.4 — Secondi et al. 2026 (P003)
 
 Filled by Claude Code on 2026-11-25 (stage 1). Concern titles refer to `notes/03_concerns.md`.
+Items C4, C6, D1–D4, D7, E1, E4, F4 and H1 carry a "Stage 2" addition of 2026-11-29, with numbers
+from `output/tables/reproduction_*.csv` and `checks_*.csv` (`notes/05_reproduction_log.md`).
 
 ## A. Selection and provenance
 - A1 Track / source: `systematic`, batch B02 (selection v0.3): Animal Behaviour drawn at random
@@ -60,11 +62,15 @@ Filled by Claude Code on 2026-11-25 (stage 1). Concern titles refer to `notes/03
   1,800 s) and takes large values with almost no displacement ("What 'time spent moving' measures").
 - C4 Scale type: distance is non-negative with exact zeros (72 of 1,128) and a floor at 1.5;
   modelled as normal after log(x + 1). Time moving is a bounded duration; ordered beta after
-  scaling to [0, 1], a suitable family, fitted without the zeros.
+  scaling to [0, 1], a suitable family, fitted without the zeros. Stage 2: fitted without the
+  zeros on the deposited file; the published results are those of a fit with the 72 zeros in
+  (C6).
 - C5 Derived scores: none beyond the transformation. Units: mm in the paper, cm in the dataset.
 - C6 Missing data: text: 39 sequences discarded (3.3 %). Dataset: 38 without distance, 36 without
   distance to feeder, 110 without time moving; the 72 extra are the zero-distance sequences;
-  untracked sequences 32 with cues against 6 without. Handling: dropped; no discussion.
+  untracked sequences 32 with cues against 6 without. Handling: dropped; no discussion. Stage 2:
+  time moving, three-way term: P = 0.073 on the deposited file, 0.021 (as in Table 1) with the 72
+  zeros restored, 0.007 with all 110 set to 0.
 - C7 Measurement conditions / covariates: light at table level given for day and night; water
   temperature not reported; body size not measured or not used; test day, arena, capture site,
   site water colour and capture date are in the dataset.
@@ -72,12 +78,18 @@ Filled by Claude Code on 2026-11-25 (stage 1). Concern titles refer to `notes/03
 ## D. Model adequacy
 - D1 Model vs design: random intercepts for arena and for newt nested in site; no structure for
   the 22 repeated measures beyond the intercept; no test day ("Twenty-two repeated measures per
-  newt, time as an unordered factor").
+  newt, time as an unordered factor"). Stage 2: lag-1 residual autocorrelation within newt 0.39
+  (distance), 0.26 (time moving); arena variance estimated at zero.
 - D2 Distributional family: normal on log(x + 1) for distance; normal for distance to feeder;
-  ordered beta for time moving. See C4.
+  ordered beta for time moving. See C4. Stage 2: residual SD of the distance model from 0.81 to
+  0.44 across fitted values (model: 0.75); 113 of 132 cells mix low and active sequences
+  ("Families chosen after trying others", major since 2026-11-29).
 - D3 Assumption checks: "Heteroscedasticity and dispersion diagnostics confirmed the good fit of
-  the models" (DHARMa); nothing shown; residual autocorrelation not mentioned.
+  the models" (DHARMa); nothing shown; residual autocorrelation not mentioned. Stage 2: the
+  DHARMa uniformity test on the refits: distance D = 0.030, P = 0.26; time moving (zeros
+  restored) D = 0.046, P = 0.017; dispersion ratios 1.01 and 1.06.
 - D4 Interactions: the three-way interaction is the model; tested by likelihood ratio (42 df).
+  Stage 2: 75.113, P = 0.0013 (distance); 63.26, P = 0.019 with an AR(1) term within newt.
 - D5 Covariates: none. Body size acknowledged as missing.
 - D6 Multiplicity: three responses; 198 slot-wise pairwise comparisons per response reported
   through asterisks; adjustment "Tukey": from the script and Table S2, none for fish against
@@ -85,12 +97,17 @@ Filled by Claude Code on 2026-11-25 (stage 1). Concern titles refer to `notes/03
   slots ("About 200 slot-wise comparisons...").
 - D7 Model selection / reporting: backward selection by likelihood ratio tests; Table 1 gives one
   row for two responses and seven for the third; no coefficients, 132 fixed-effect parameters
-  ("The fitted model cannot be read...", major).
+  ("The fitted model cannot be read...", major). Stage 2: the three-way model is the worst of
+  three (with two-way only and additive) by AIC, BIC and prediction of left-out newts, for
+  distance and for time moving.
 - D8 Bayesian specifics: n/a.
 
 ## E. Internal consistency
 - E1 Test statistics vs descriptives: no descriptives are printed. The nine P values of Table 1
-  and the one in the text follow from their statistic and df (block A).
+  and the one in the text follow from their statistic and df (block A). Stage 2, refits on the
+  public dataset: distance reproduced (text statistic, Table S2, slots, R² 0.201 and 0.402
+  against 0.200 and 0.403); time moving reproduced only with the 72 zeros restored; feeder: same
+  conclusions, statistics off by up to 2.73.
 - E2 GRIM / GRIMMER: n/a (no means of integer data reported).
 - E3 Derived quantities: capture-to-test interval 4.89 ± 1.83 days in the text, 5.19 ± 1.80 in the
   dataset.
@@ -98,6 +115,8 @@ Filled by Claude Code on 2026-11-25 (stage 1). Concern titles refer to `notes/03
   Figure 2 match the slots listed in the text and Table S2. Units mm (paper) against cm (dataset).
   Table S3, captioned time spent moving, repeats Table S2 (195 of 198 estimates within 0.02) and
   does not hold the slots the text reports for time moving ("Supplementary Table S3 repeats...").
+  Stage 2: the refit gives 75.113, not Table 1's 75.209; S3 correlates at most 0.64 with the
+  fish against no fish contrasts of a time-moving refit.
 - E5 df and n: "53 individuals × 20 sequences" against 1,166 = 53 × 22; 21 and 42 df agree with 22
   slots. Discards: 39 against 38 / 36 / 110.
 - E6 Duplicated / contradictory text: placement "75 min before testing" against 15 + 30 min.
@@ -112,7 +131,8 @@ Filled by Claude Code on 2026-11-25 (stage 1). Concern titles refer to `notes/03
   in the paper (8 or 9, from the dataset).
 - F4 Software / code: R 4.4.1, glmmTMB, DHARMa, emmeans, ggeffects, MuMIn; EthoVision XT 17. Data
   public; script in the supplement (also loads corrplot, performance, gridExtra), with a missing
-  input file.
+  input file. Stage 2: the script was not executed (it does not run as supplied); its model and
+  contrast calls were copied. R 4.4.3, glmmTMB 1.1.10, emmeans 1.10.7, DHARMa 0.4.7 here.
 
 ## G. Inference
 - G1 Conclusions follow: that activity is lower with fish cues, most clearly in dark water in the
@@ -136,7 +156,11 @@ Filled by Claude Code on 2026-11-25 (stage 1). Concern titles refer to `notes/03
 ## H. Verdict (provisional) and summary
 - H1 Verdict: major concerns (provisional, stage 1; no critical issue). The effect of the cue in
   dark water looks real in the raw data; what is not established is the claim about timing and its
-  explanation. To be revisited after stages 2–4, which run on the authors' own data.
+  explanation. To be revisited after stages 2–4, which run on the authors' own data. After
+  stage 2 (2026-11-29): still major concerns, still provisional; no critical issue. The distance
+  analysis reproduces; the time-moving analysis does not from the deposited file; the model the
+  conclusion rests on shows serial correlation, a residual SD that is not constant, and no
+  support against its own reduced versions.
 - H2 Quality table: generated in `review.qmd`; overrides and reasons, if any: none.
 - H3 Estimates table: headline quantities to include: cue effect on distance by colour in the
   first six hours and in the rest of the run (ratio, interval); difference between colours; the

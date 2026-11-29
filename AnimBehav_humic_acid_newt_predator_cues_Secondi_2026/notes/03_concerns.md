@@ -13,11 +13,21 @@ the pairwise tests were adjusted, the supplement holds slot-wise contrasts with 
 and two new entries were added (Table S3; the script and its missing input file). Block I of the
 consistency script is from Claude's scratch run until Alberto re-runs it.
 
+Revised on 2026-11-29 after stage 2 (`notes/05_reproduction_log.md`): the authors' models were
+refitted on the public dataset and checked. Numbers marked "stage 2" are those of
+`output/tables/reproduction_*.csv` and `checks_*.csv` (Alberto's runs of 2026-11-28 and
+2026-11-29). Decisions by Alberto on 2026-11-29: the family concern is raised to major,
+confirmed; the finding that the three-way model is not supported against its own reduced versions
+goes inside "The fitted model cannot be read", not in a new entry; the authors are told about the
+deposited file only after they reply. No entry was added or removed: 23 entries, 23 registry rows.
+
 What is sound, for the record: the data are public under CC BY and the code is in the supplement;
 the models in the script are the models the Methods describe; Table S2 agrees with the Results
 text and with Figure 2 for distance travelled, slot by slot; allocation is balanced within capture site and within test day; tracking is automated; all nine P
 values of Table 1 follow from their statistic and df; the raw data do show a large difference in
-the dark water treatment in the first hours of the run.
+the dark water treatment in the first hours of the run. Stage 2: the analysis of distance
+travelled reproduces from the public dataset (the statistic of the Results text to the third
+decimal, the 198 contrasts of Table S2 to rounding, every reported slot, both R²).
 
 ## Design
 
@@ -103,9 +113,19 @@ the dark water treatment in the first hours of the run.
   were set to 0 (the 72 zero-distance sequences only, or also the 38 untracked ones, which would
   then count as "no movement") cannot be told from the supplied materials. The evidence tag stays
   `confirmed` for the dataset as published; what the fitted model used is `needs-data`.
-- How to check further: ask the authors for the second file; stage 2 refits the time-moving model
-  with the 72 zeros restored (the ordered beta family has a point mass at 0 for this purpose),
-  with all 110 set to 0, and with none, and compares each with the Results text.
+- Stage 2 (2026-11-29, block J and K): on the deposited file, with the 110 missing values
+  dropped (1,056 rows), the three-way term of the time-moving model has a likelihood ratio of
+  55.942 on 42 df, P = 0.073, against 62.697, P = 0.021 in Table 1, and the fish against no fish
+  slots below 0.05 are not those of the Results. With the 72 zero-distance sequences given a time
+  moving of 0 and the 38 untracked ones left missing (1,128 rows) the refit gives 62.593,
+  P = 0.021, and the same seven slots as the Results. With all 110 set to 0 it gives 67.852,
+  P = 0.007, and other slots. Tags: that the published time-moving results are not obtained from
+  the deposited data is `confirmed`; that the unsupplied file holds the 72 zeros and no others is
+  `inferred` (it rests on the match, the file has not been seen). The entry stays `major`,
+  `confirmed`: the tag was already `confirmed` for the dataset, and the part that was
+  `needs-data` (what the fitted model used) is now `inferred`.
+- How to check further: ask the authors for the second file (asked on 2026-11-28, point 1 of the
+  letter). Stage 3 keeps the zeros in the model.
 
 ### What "time spent moving" measures
 - Code: MEA-CONSTR — Severity: major — Evidence: inferred
@@ -129,7 +149,11 @@ the dark water treatment in the first hours of the run.
 - Why it matters: "could not be tracked with enough reliability" depends on the treatment, so the
   discards are not ignorable by default; an immobile or hidden animal is both harder to track and
   less active.
-- How to check further: ask why each sequence was discarded; sensitivity analysis at stage 2.
+- Stage 2 (block J and K): with the 38 untracked sequences set to a distance of 0 the three-way
+  statistic for distance is 79.928 (P = 0.0004) against 75.113, and the slots below 0.05 change
+  (clear water: five in place of three; dark water: five in place of six). A bound, not an
+  estimate: nothing says that an untracked newt was still.
+- How to check further: ask why each sequence was discarded.
 
 ### Body size, test day and time in captivity not used
 - Code: MEA-COVAR — Severity: minor — Evidence: confirmed
@@ -151,8 +175,16 @@ the dark water treatment in the first hours of the run.
   intercept assumes they are, which makes slot-wise standard errors too small when activity runs in
   bouts, and the likelihood ratio test of the interaction anticonservative. Treating the hours as
   unordered also discards the information that makes a claim about timing testable.
-- How to check further: stage 2 refits the model as described and examines residual
-  autocorrelation within newt; stage 3 fits time as a smooth or with an autoregressive structure.
+- Stage 2 (2026-11-29, block O): in the refitted distance model the residuals of the same newt
+  one hour apart correlate 0.39 (positive in 46 of 53 newts), 0.14 at two hours; for time moving
+  0.26 (37 of 53). An AR(1) term within newt added to the authors' distance model: likelihood
+  ratio 215.9 on 2 df, AIC 2,718.0 against 2,929.9, residual SD 0.26 against 0.75. With that term
+  in both models the three-way test is 63.26 on 42 df, P = 0.019, against 75.11, P = 0.0013. The
+  statement that the random intercept does not account for the dependence, `confirmed` at stage 1
+  as a description of the model, is now `confirmed` on the data as well. The AR(1) term is a
+  check on the authors' model, not the model this review proposes.
+- How to check further: stage 3 fits time as a smooth, with a structure for the serial
+  correlation.
 
 ### About 200 slot-wise comparisons per response, the fish comparisons unadjusted
 - Code: MOD-MULT — Severity: major — Evidence: confirmed
@@ -175,7 +207,7 @@ the dark water treatment in the first hours of the run.
   with a few planned contrasts.
 
 ### Families chosen after trying others
-- Code: MOD-FAMILY — Severity: minor — Evidence: inferred
+- Code: MOD-FAMILY — Severity: major — Evidence: confirmed
 - Location: Methods (ll. 196–202)
 - What: distance travelled is modelled as normal after log(x + 1), "after unsuccessfully attempting
   to fit other distributions"; 72 of 1,128 values are exact zeros and the smallest non-zero value
@@ -186,7 +218,23 @@ the dark water treatment in the first hours of the run.
   The paper's own words support no more than this: it was adopted "after unsuccessfully
   attempting to fit other distributions", and which ones is not said. Stays `minor`, `inferred`
   until the residuals of the refitted model are seen; to be raised if they show misfit.
-- How to check further: stage 2 (DHARMa on the refitted model), stage 3 (hurdle or Tweedie).
+- Stage 2 (2026-11-29, blocks N and Q), and the change of severity and tag. The DHARMa
+  uniformity test the script calls does not flag the refitted distance model (D = 0.030,
+  P = 0.26), so the sentence of the Methods is reproduced as far as it goes. What the test does
+  not show: (1) 72 of the 1,128 responses are exactly 0, a point mass outside a normal model;
+  (2) the residual SD is not one number: 0.81 where the fitted value is below 1.5, 0.44 where it
+  is 3 or above, against the single 0.75 of the model; (3) with the authors' own reference line
+  (log10 = 2) the sequences are 72 at 0, 485 low and 571 active, and 113 of the 132 cells hold
+  both kinds in shares between 0.2 and 0.8; a two-normal mixture on the non-zero log distances
+  has AIC 2,357.0 against 2,584.9 for one normal. The standard errors of Table S2 and the 198
+  slot-wise tests rest on the single SD. Alberto, 2026-11-29: raised to `major`, as foreseen on
+  2026-11-27 ("to be raised if they show misfit"). `inferred` → `confirmed`: at stage 1 the
+  consequence of the zeros for the fit was an assumption; the misfit is now read on the refitted
+  model. What stays `inferred` is the title's point, that the family was a fallback. Caveats kept
+  from the log: the cut at 2 is the authors' line, not estimated; the mixture has no covariates
+  and places its boundary at 2.90; no two-state model has been fitted.
+- How to check further: stage 3 (zeros as their own part, distance on a log link; a two-state
+  model at stage 4), as in the direction recorded in the STATUS of 2026-11-28 (evening).
 
 ### The fitted model cannot be read: one 42-df test per response
 - Code: MOD-SELECT — Severity: major — Evidence: confirmed
@@ -205,24 +253,45 @@ the dark water treatment in the first hours of the run.
   comparisons. A model with a few interpretable parameters (for example a cue effect per colour
   in the early and late part of the run, or a smooth of time by cell) would carry the estimate
   the claim needs.
-- The test itself (added 2026-11-27, `inferred` until stage 2): the likelihood ratio test
+- The test itself (added 2026-11-27 as `inferred`; `confirmed` at stage 2, see the next point):
+  the likelihood ratio test
   treats the 22 recordings of a newt as independent given its random intercept. They are
   consecutive hours of one animal; if the residuals are serially correlated the test is too
   liberal, and "P = 0.001" for the 42-df interaction overstates the evidence. A model with 132
   cell means also fits the sample better than a smaller one by construction, so in-sample fit
   (the R² of 0.46 and 0.85) says nothing about whether the extra parameters describe newts or
   noise.
-- How to check this: stage 2, on the refitted model: autocorrelation of the residuals within
-  newt; prediction of newts left out of the fit (cross-validation by newt, never by sequence)
-  for the 132-parameter model against smaller ones.
+- Stage 2 (2026-11-29, blocks O and P; placed here, not in a new entry, at Alberto's decision):
+  both parts hold on the data. Serial correlation: lag-1 residual autocorrelation 0.39, and the
+  three-way P is 0.019 with an AR(1) term against 0.0013 without (entry "Twenty-two repeated
+  measures"). Overfitting: of the authors' model and its two reduced versions, the authors' is
+  the worst on every index, for both responses.
+
+  | response | model | parameters | AIC | BIC | RMSE, left-out newts |
+  |---|---|---|---|---|---|
+  | distance, log10(x + 1) | three-way (authors) | 136 | 2,929.9 | 3,613.8 | 0.961 |
+  | | two-way interactions only | 94 | 2,921.0 | 3,393.7 | 0.954 |
+  | | additive | 29 | 2,864.9 | 3,010.8 | 0.925 |
+  | time moving, zeros restored | three-way (authors) | 138 | −1,036.5 | −342.6 | 0.315 |
+  | | two-way interactions only | 96 | −1,057.9 | −575.2 | 0.314 |
+  | | additive | 31 | −1,127.4 | −971.5 | 0.309 |
+
+  The 42-df term passes its likelihood ratio test (75.1) and does not pay for its parameters by
+  AIC (it would need more than 84), by BIC, or in predicting newts left out of the fit (each of
+  the 53 in turn for distance; 10 folds of newts for time moving). What this does not say: that
+  there is no cue by colour effect. The three candidates are the authors' nested models, in which
+  that effect enters through 0, 2 or 44 parameters; the differences in RMSE are small (0.961
+  against 0.925) and have no interval. The paragraph "The test itself" is now `confirmed`.
 - History: drafted on 2026-11-25 as "Backward selection, one row reported", minor. Raised to
   major and rewritten on 2026-11-27 at Alberto's decision after his reading of the paper: the
   model as reported gives the reader nothing to interpret. The script (2026-11-27) shows the
   selection sequence for distance to the feeder (seven refits, down to time slot only) and none
   for the other two responses, as described; it also calls `MuMIn::dredge` on the distance model
   under the name of the feeder model, with no result reported.
-- How to check further: stage 2 refits the model and prints its coefficients and variance
-  components; stage 3 specifies the alternative in `notes/04_analysis_plan.md` before fitting.
+- Variance components of the refitted distance model (stage 2, block M; log10 units): arena
+  0.000, site 0.212, newt 0.380, residual 0.750. The arena variance is estimated at zero.
+- How to check further: stage 3 specifies the alternative in `notes/04_analysis_plan.md` before
+  fitting.
 
 ## Internal consistency
 
@@ -234,6 +303,10 @@ the dark water treatment in the first hours of the run.
   Placement "75 min before testing" against 15 + 30 min in the next paragraph. Figure 2 prints
   "0010" for 0100; its caption says "(log10 + 1)"; the Figure 1 caption has a stray "(right)" and
   calls the box plots "Bars".
+- Stage 2 (block J): the refit on the public dataset gives 75.113, the statistic of the text.
+  Table 1's 75.209 is obtained from no copy tried. For time moving, Table 1 has 62.697 and the
+  refit that matches everything else 62.593. Both printed statistics are about 0.1 above the
+  refit, with the same P to three decimals; cause not known (`needs-data` for the cause only).
 - Why it matters: none of these changes a result; they are recorded.
 - How to check further: none needed.
 
@@ -248,8 +321,13 @@ the dark water treatment in the first hours of the run.
   5.19 ± 1.80 in the dataset (range 3–8 in both). First capture 28 May in the text, 29 May in the
   dataset. Test-day labels do not follow the dates (the day labelled 1 is 5 June, after the days
   labelled 2, 4 and 5), and the first five test dates are not "four consecutive days" plus a fifth.
+- Stage 2 (block L), distance to the feeder: the seven likelihood ratio statistics of Table 1
+  are not obtained exactly. On the 1,130 rows that have the response the largest difference is
+  2.73 (colour by slot: 54.85 against 57.58); on the 1,128 rows that also have a distance
+  travelled it is 1.43. All seven P values fall on the same side of 0.05 as in Table 1.
 - Why it matters: the unit is a factor of ten on every distance in the figures; the dates matter
-  only if day enters a model. The missing-value count is its own entry above.
+  only if day enters a model. The missing-value count is its own entry above. The feeder
+  statistics change no conclusion.
 - How to check further: ask the authors which is right.
 
 ### Supplementary Table S3 repeats Table S2
@@ -267,9 +345,17 @@ the dark water treatment in the first hours of the run.
   model on a slightly different copy of the data (inferred: the script's Figure 2 code carries
   two sets of asterisks, one commented "Not NA_corrected dataset", and they are the sets of S2
   and of S3).
-- How to check further: stage 2 fits the distance model on the supplied data and on the data
-  with zeros restored and compares both with S2 and S3; ask the authors for the time-moving
-  contrasts.
+- Stage 2 (2026-11-29, block K): Table S3 resembles no refit of the time-moving model. The
+  correlation of its 66 fish against no fish estimates with those of the time-moving refits is
+  0.47 (deposited file), 0.64 (72 zeros restored) and 0.63 (all 110 set to 0); with the distance
+  refit it is 0.999. Stays `major`, `confirmed`. Which copy of the data gives S3 exactly is not
+  found: the distance refit on the deposited file differs from S3 by up to 0.21 in the estimate,
+  and restoring the 72 zeros of time moving leaves the distance column as it is. The distance
+  refit with the 38 untracked sequences set to 0 was not compared with S3 (open). The time-moving contrasts the supplement lacks are
+  computed in `output/tables/reproduction_K_time_moving_contrasts_zeros_restored.csv` (logit
+  scale, from the CC BY data).
+- How to check further: ask the authors for the time-moving contrasts and for the data behind
+  S3 (asked on 2026-11-28, point 2 of the letter).
 
 ## Reporting
 
@@ -287,9 +373,13 @@ the dark water treatment in the first hours of the run.
   depends on which copy of the data is used, and the supplied materials do not say which copy
   produced which published result. Sharing the script is what makes this visible, and is to the
   authors' credit.
-- For Alberto: severity is a judgement; `minor` is defensible if stage 2 reproduces everything
-  from the supplied file.
-- How to check further: stage 2; ask for the second file.
+- Stage 2 (2026-11-29): the condition written here at stage 1 for lowering the severity
+  ("`minor` is defensible if stage 2 reproduces everything from the supplied file") is not met.
+  Distance reproduces from the supplied file; time moving does not (P = 0.073 against 0.021),
+  and does once the 72 zeros are restored, which is by inference the content of the missing
+  file. Stays `major`, `confirmed`. For Alberto: this follows the stage 1 note and was not asked
+  again on 2026-11-29; say if it should be otherwise.
+- How to check further: ask for the second file (asked on 2026-11-28).
 
 ### No estimate of any effect in the article
 - Code: REP-EFFECT — Severity: major — Evidence: confirmed
