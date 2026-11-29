@@ -1,21 +1,61 @@
-# Read CmdStan draws from $FITS_DIR, compute diagnostics and summaries, save SMALL artefacts.
-# Never copy the CSV draws into the project tree.
-library(cmdstanr)   # read_cmdstan_csv only; no fitting from R
-library(posterior)
-library(bayesplot)
-library(loo)
-library(tidyverse)
-here_art <- function(...) here::here("<ARTICLE_DIR>", ...)
-fits_dir <- file.path(Sys.getenv("FITS_DIR"), "<ARTICLE_DIR>")
-stopifnot(dir.exists(fits_dir))
+# 03_postprocess.R — Secondi et al. 2026, Animal Behaviour (P003)
+#
+# Stage 4: read the CmdStan draws of one model from $FITS_DIR, check convergence and save small
+# summaries. The draws stay on the archive disk: the CSV files are never copied into the
+# project tree. Nothing is fitted from R; cmdstanr is loaded for read_cmdstan_csv only.
+# Inputs : $FITS_DIR/AnimBehav_humic_acid_newt_predator_cues_Secondi_2026/<model>_<chain>.csv
+#          (written by run_model.sh)
+# Outputs: output/tables/<model>_summary.csv (every variable: summary and convergence measures)
+#          output/tables/<model>_draws_subset.rds (draws of the parameters of interest only)
+# Run    : Rscript AnimBehav_humic_acid_newt_predator_cues_Secondi_2026/R/03_postprocess.R
+#
+# Skeleton: fill model_name and parameters_of_interest; add bayesplot and loo when they are used.
 
-model <- "<model>"
-files <- list.files(fits_dir, pattern = paste0("^", model, "_[0-9]+\\.csv$"), full.names = TRUE)
-fit   <- read_cmdstan_csv(files)
+library(cmdstanr)
+library(posterior)
+library(readr)
+
+# Paths ----
+
+article_name <- "AnimBehav_humic_acid_newt_predator_cues_Secondi_2026"
+article_dir <- here::here(article_name)
+
+# Scratch runs redirect the output folder with the environment variable.
+tables_dir <- Sys.getenv("P003_TABLES", file.path(article_dir, "output/tables"))
+
+# The draws are on the archive disk, which must be mounted.
+fits_dir <- file.path(Sys.getenv("FITS_DIR"), article_name)
+stopifnot(
+  nzchar(Sys.getenv("FITS_DIR")),
+  dir.exists(fits_dir)
+)
+
+# Read the draws ----
+
+model_name <- "<model>"
+parameters_of_interest <- c("<parameter>")
+
+# One CSV file per chain, named <model>_<chain>.csv.
+draw_files <- list.files(
+  fits_dir,
+  pattern = paste0("^", model_name, "_[0-9]+\\.csv$"),
+  full.names = TRUE
+)
+stopifnot(length(draw_files) > 0)
+fit <- read_cmdstan_csv(draw_files)
 draws <- as_draws_df(fit$post_warmup_draws)
 
-diag <- summarise_draws(draws, default_convergence_measures())
-stopifnot(all(diag$rhat < 1.01, na.rm = TRUE))
-write_csv(summarise_draws(draws), here_art("output/tables", paste0(model, "_summary.csv")))
-saveRDS(subset_draws(draws, variable = c("<parameters of interest>")),
-        here_art("output/tables", paste0(model, "_draws_subset.rds")))
+# Convergence ----
+
+# R-hat below 1.01 for every variable; constants have no R-hat and are left out.
+convergence <- summarise_draws(draws, default_convergence_measures())
+stopifnot(all(convergence$rhat < 1.01, na.rm = TRUE))
+
+# Summaries ----
+
+draws_summary <- summarise_draws(draws)
+write_csv(draws_summary, file.path(tables_dir, paste0(model_name, "_summary.csv")))
+
+# Draws of the parameters of interest, small enough for the project tree.
+draws_subset <- subset_draws(draws, variable = parameters_of_interest)
+saveRDS(draws_subset, file.path(tables_dir, paste0(model_name, "_draws_subset.rds")))

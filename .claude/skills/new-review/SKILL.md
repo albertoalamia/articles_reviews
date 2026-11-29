@@ -36,7 +36,11 @@ paper, runs scripts, sends mail, commits.
 1. Name: `<Journal>_<short_title>_<FirstAuthor>_<Year>` (e.g.
    `SciRep_cognitive_impairment_cerebrovascular_events_Shi_2026`). Copy the skeleton:
    `cp -r _template <dir>` (Alberto), then delete `<dir>/shell.nix` unless the paper needs
-   extra packages.
+   extra packages. The three scripts in `<dir>/R/` are skeletons in the R style of the root
+   `CLAUDE.md`: in each, replace `<ARTICLE_DIR>` with the folder name, `P0xx` with the registry
+   id (it names the environment variables `P0xx_TABLES`, `P0xx_DERIVED` that redirect a scratch
+   run) and the `<FirstAuthor> et al. <Year>, <Journal>` of the header; the example lines
+   (`#   `) are replaced when the script is written at its stage.
 2. `registry/papers.csv`: next `P0xx`; columns id, dir, track, source, doi, journal, year,
    first_author, field, version_reviewed, protocol_version, status, date_added,
    date_review_published, verdict, authors_contacted, reply_received, pubpeer_url. Status
