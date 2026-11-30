@@ -90,11 +90,12 @@ severity, evidence, location, note; quote the paper in `note`, notes with commas
    `<dir>/correspondence/addresses.local` (gitignored; lines `key = address`) and refer to them
    by key: `To: {key}` in drafts, "key `x` in `addresses.local`" in the contacts table.
    The fetch script replaces addresses in filed replies with `[address]`.
-   `<dir>/correspondence/contacts.md`: a table of authors (role, name, address key, affiliation) from
+   `<dir>/correspondence/contacts.md` (skeleton copied with the folder): a table of authors (role, name, address key, affiliation) from
    the paper's author block, with the line of the full text it came from; the data availability
    statement verbatim; a "Log" table (Date, Direction, To/From, Channel, Summary, File) as the
    **last table in the file** (`tools/fetch_email.py` appends to it).
-2. Draft `<dir>/correspondence/YYYY-MM-DD_data_request_DRAFT.md` in the format of
+2. Draft `<dir>/correspondence/YYYY-MM-DD_data_request_DRAFT.md` (skeleton copied with the
+   folder; rename it with the date) in the format of
    `tools/send_email.py`: a title line, `To:` / `Subject:` header, `---`, body, `---`, notes for
    sending. The body, in this order and in plain prose:
    - who Alberto is and why the question matters to him clinically (one paragraph, specific);
@@ -120,9 +121,9 @@ severity, evidence, location, note; quote the paper in `note`, notes with commas
    the Log row in `contacts.md` with the reply deadline (send date + 21 days), fills
    `authors_contacted` in the registry, sets status `authors-contacted`, and writes the deadline
    in the STATUS entry.
-4. Replies: Alberto fetches with `tools/fetch_email.py --article <dir> --sent-file <SENT file>`;
-   received messages are Markdown in `correspondence/`, attachments in `data/raw/authors/`
-   with `RECEIVED_LOG.md`; raw `.eml` never committed. Record every message sent and received.
+4. Replies, later messages and the closing of the window are a conversation of their own,
+   `P00x correspondence: ...`, under the skill `correspondence`. Record every message sent and
+   received.
 
 Privacy: never put Alberto's email address or name in a request to an external service; the
 credentials live in `~/.config/gmail_sender/`, outside the repo. The sandbox plugin refuses

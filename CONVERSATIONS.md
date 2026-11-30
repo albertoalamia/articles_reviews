@@ -16,7 +16,7 @@ Each line below is one conversation. Open it from the repository root, inside th
 | paper, stage 3 | `P00x stage 3: plan` then `P00x stage 3: fit` | plan v1.0 committed; stage 3 tables and checks committed |
 | paper, stage 4 | `P00x stage 4: programs and prior predictive` then `P00x stage 4: runs and post-processing` | programs compile and prior predictive checked; side-by-side table committed |
 | paper, stage 5 | `P00x stage 5: write-up` then `P00x stage 5: render and publish` | review and primer drafted; `draft: false` pushed, registry `published` |
-| paper, correspondence | `P00x correspondence: <what arrived or is due>` | message filed, log row, decision recorded, reply drafted for Alberto to send |
+| paper, correspondence | `P00x correspondence: reply from <name>`, `P00x correspondence: send <what>`, `P00x correspondence: window closed` (skill `correspondence`) | message filed, log row, decision recorded, reply drafted for Alberto to send |
 | repository | `repo: <topic>` (protocol version, selection rule, templates, lib, skills, site) | the change is committed and the protocol Changes section or `protocol/proposals.md` updated |
 
 Split a unit further when a step needs a run by Alberto that takes time to review (as S1–S5 of a

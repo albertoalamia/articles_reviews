@@ -28,7 +28,7 @@ Article-specific context for Claude Code. Repo-wide rules are in the root `CLAUD
 - `notes/04_analysis_plan.md` — the shared specification for stages 3 (frequentist) and 4
   (Bayesian): estimands, family, structure, contrasts, priors; written before fitting.
 - `correspondence/` — every message sent (`tools/send_email.py`) and received
-  (`tools/fetch_email.py`), plus `contacts.md` with the log table.
+  (`tools/fetch_email.py`), plus `contacts.md` with the log table (skill `correspondence`).
 - `data/raw/` — numbers as extracted from tables/figures (one CSV per table, with an
   `EXTRACTION_LOG.md` saying where each came from) or data received from the authors.
 - `data/derived/` — tidy data and `*.json` for CmdStan, produced by `R/01_prepare_data.R`.
@@ -36,7 +36,6 @@ Article-specific context for Claude Code. Repo-wide rules are in the root `CLAUD
 - `run_model.sh` — compiles with CmdStan and samples; draws go to `$FITS_DIR/<this dir>/<model>/`.
 - `R/0x_*.R` — numbered scripts: prepare, consistency checks, post-process, figures.
 - `output/figures`, `output/tables` — small artefacts only.
-- `correspondence/` — what was sent to the authors and what came back, dated.
 - `review.qmd` — the public review. `draft: true` until authors have been contacted.
 
 ## STATUS

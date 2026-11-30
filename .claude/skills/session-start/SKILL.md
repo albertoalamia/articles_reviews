@@ -19,7 +19,8 @@ which one you took it to be.
 - For a repository unit: `protocol/checklist.md` Changes, `protocol/proposals.md`, and the
   `_template/` files the change touches.
 - The skills the unit will use: `dagify` (model graphs), `render-check` (after any render),
-  `new-review` (stage 1 scaffolding), `session-end` (closing).
+  `new-review` (stage 1 scaffolding), `correspondence` (a correspondence unit), `session-end`
+  (closing).
 
 ## 2. Check the environment (read-only)
 
