@@ -83,6 +83,50 @@ No estimate of any effect in the article; slot-wise contrasts with SE in supplem
 
 <!-- Update at the end of every session. Newest entry first. -->
 
+### 2026-11-30 — Correspondence: Secondi replies and engages; answer sent; call on 2026-12-03
+- Done: `correspondence/2026-11-30_reply_secondi_RECEIVED.md` (fetched by Alberto at 18:23; Gmail
+  id `1a22cf9e622c58e7`, same thread as the notice; no attachment, no address left, no personal
+  data beyond names). Secondi asks what the commentary is for, accepts his study being taken as
+  an example of a more refined method, offers "the details that seem to be missing", proposes an
+  online meeting (slots in the week of 2026-11-30, little availability until 2026-12-18) and
+  asks for the timeline. None of the seven points or seven requests is answered yet.
+  `correspondence/2026-11-30_answer_SENT.md`, drafted by Claude, sent by Alberto at 18:57 (Gmail
+  id `1a22d9b1b2913a81`), Cc Blanchet, Loehr, Arzel. Log rows in `contacts.md`; registry
+  `authors_contacted` and `reply_received`. `tools/quote_audit.py`: 288 verbatim words (limit 400).
+  Nothing changed in the notes, the plan, `review.qmd` or `registry/issues.csv`.
+- Decided (and why), by Alberto: (1) the meeting is accepted, **Thursday 2026-12-03, 15:00 CET**
+  (the quickest way to the facts requested). (2) A written summary follows the call, sent to
+  Secondi to correct; only what he confirms in writing is used or quoted (every message is on
+  record; a call is not a message). (3) No publication date. Since he has answered, the term of
+  2026-12-19 no longer applies: the authors receive the full text first and have **all the time
+  they need** for the response, with no term, and it is published with the review. (4) The
+  update on the deposited file, parked on 2026-11-29, went in this answer (numbers from
+  `output/tables/reproduction_J_three_way_lrt.csv`). (5) Place of publication named to the
+  authors: the programme's site only. **No PubPeer for now**; if that changes they are told with
+  the full text. (6) Purpose stated in Alberto's words (refined methods made usable, support on
+  request; the programme's broader aim). By Claude, kept by Alberto: the sentence that the
+  commentary has two parts, the second an appraisal of the article's methods and reporting with
+  critical remarks, so that his agreement does not rest on the "example for a method" reading.
+- Dates in force: call 2026-12-03 15:00 CET. No reply window and no publication date: publication
+  waits for the full text and for the authors' response, without a term. A consequence to keep
+  in mind at stage 5: with no term, a silent author after the full text has no date to close on;
+  a date would have to be agreed with them in writing.
+- Open questions: who sends the link for the call (the letter offers either). The second data
+  file and the seven requests, expected at or after the call. The skill `correspondence` has no
+  procedure for a call (row in `protocol/proposals.md`, 2026-11-30). Carried over unchanged from
+  2026-11-29 (evening): Alberto's reading of the plan; the 0.1 gap in Table 1; which copy gives
+  Table S3; R² of the ordered beta model; history before `daba5a5`; Table S1 and Figure S2.
+  Closed: "the update to the authors on the deposited file".
+- Next step: stage 3 resumes where the entry of 2026-11-29 (evening) left it (S1 of plan §8:
+  `R/01_prepare_data.R` and the first block of `R/06_fit_frequentist.R`; its "done when" stands).
+  After the call: Alberto's notes of it become `correspondence/2026-12-03_call_summary_DRAFT.md`,
+  sent to Secondi for correction. A later fetch is run on both `_SENT.md` files (the answer may
+  have opened its own Gmail thread). Anything he sends (the second file, contrasts) is filed
+  under `data/raw/authors/` and stays local: add the `.gitignore` line before that commit.
+- Open the next conversation with: `P003 stage 3: fit`; after the call,
+  `P003 correspondence: send summary of the call of 2026-12-03`; if he writes first,
+  `P003 correspondence: reply from Secondi`.
+
 ### 2026-11-29 (evening) — Stage 3 plan v1.0 drafted, for Alberto's reading
 - Done: `notes/04_analysis_plan.md` v1.0 (sections 1–8; nothing fitted, no script written, no
   new look at the data). Four steps: A the authors' model (stage 2, estimands on the cm scale
