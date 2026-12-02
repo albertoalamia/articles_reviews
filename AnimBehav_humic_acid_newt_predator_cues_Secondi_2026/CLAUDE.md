@@ -121,10 +121,11 @@ No estimate of any effect in the article; slot-wise contrasts with SE in supplem
   two kinds of sequence of block Q being within cells; condition 3 of plan §5 only asks that
   the replicates cover the observed value. t* of E3b in A: clear 6 (4 to 21), medium 2 (1 to
   17), dark 2 (2 to 4) (`stage3_A_deepest_hour.csv`).
-- Open questions: the folds (above). Carried over unchanged: who sends the link for the call;
+- Open questions: the folds (above). Carried over unchanged:
   the second data file and the seven requests; the 0.1 gap in Table 1; which copy gives Table
   S3; R² of the ordered beta model; history before `daba5a5`; Table S1 and Figure S2.
-- Dates in force: call with Secondi **2026-12-03, 15:00 CET**. No reply window, no publication date.
+- Dates in force: call with Secondi **2026-12-03, 15:00 CET**; information requested from him by
+  **2027-01-15**, movable (correspondence entry below). No reply window, no publication date.
 - Next step: S2 of plan §8, after this commit. Claude extends `R/06_fit_frequentist.R`: the
   random structures R0–R3 under M3 and the rule of §4, then B and C under M0–M3, estimands,
   diagnostics, the 10-fold scores, sensitivity (a)–(e); tables `output/tables/stage3_*.csv`,
@@ -140,25 +141,29 @@ No estimate of any effect in the article; slot-wise contrasts with SE in supplem
 - Done: `correspondence/2026-12-02_reply_secondi_RECEIVED.md` filed (Gmail id
   `1a23750260e82cc9`): he confirms Thursday 2026-12-03, 15:00 CET, leaves the link to Alberto
   and will try to gather some of the information before the meeting; no attachment. Log row and
-  registry `reply_received`. `correspondence/2026-12-02_acknowledgement_DRAFT.md` drafted: the
-  Google Meet link, and no deadline for the information requested. **Not recorded as sent**: at
-  the end of the conversation the file was still `_DRAFT.md` with no `Sent:` line, although
-  Alberto reported it sent; no Log row and no `authors_contacted` entry for it yet.
-- Decided (and why), by Alberto: (1) the authors have all the time they need to collect the
-  information requested on 2026-11-28, with no term. (2) **The email exchange with authors is
+  registry `reply_received`. `correspondence/2026-12-02_acknowledgement_SENT.md` (local), sent
+  by Alberto at 22:26 (Gmail id `1a238a67dad1933c`): the Google Meet link and the planning date
+  below. Log row and registry `authors_contacted`. (A first report of "sent" at about 22:00 was
+  the dry run only; the text was revised before the real send.)
+- Decided (and why), by Alberto: (1) a loose date for the information requested on 2026-11-28:
+  **Friday 2027-01-15**, moved if Secondi asks; after it the analysis proceeds on what is
+  available, and what arrives later is used until the full text is sent (revised in the evening
+  from "no term": with no date the review has nothing to close on; mid-January because he is
+  busy until 2026-12-18 and the holidays follow). Written to him on 2026-12-02 (binding); to be
+  repeated in the written summary of the call. (2) **The email exchange with authors is
   private and stays local**: `*_RECEIVED.md`, `*_SENT.md` and `*_DRAFT.md` are gitignored, and the
   three P003 messages already pushed are removed from the index (kept on disk; the history is
   not rewritten for now). The Log in `contacts.md` stays committed; from now on a received
   message is summarised there in our own words. Rules updated in the root `CLAUDE.md`,
   `CONVERSATIONS.md`, the template and the skill `correspondence`; open points in
   `protocol/proposals.md` (2026-12-02). (3) The meeting link is kept out of every committed file.
-- Open questions: whether the acknowledgement went out (Gmail Sent folder), and how. The Log
+- Dates in force: call 2026-12-03, 15:00 CET; information requested by **2027-01-15**, movable.
+  No publication date; the response to the full text has no term (answer of 2026-11-30).
+- Open questions: The Log
   rows of 2026-11-30 still quote Secondi's message verbatim. The local messages have no copy in
   git and need a backup. The open questions of 2026-11-30 stand.
-- Next step: settle the acknowledgement (send it with the script, or, if it went by hand, rename
-  the file to `_SENT.md` with a `Sent:` line marked as written by hand, then the Log row and the
-  registry). Stage 3 continues from its own files, uncommitted in the tree on 2026-12-02
-  (`R/06_fit_frequentist.R`, `R/06_functions.R`, `notes/04_analysis_plan.md`).
+- Next step: the call; Alberto takes notes for the written summary. A later fetch is run on the
+  three `_SENT.md` files. Stage 3 continues from its own entry (above).
 - Open the next conversation with: `P003 stage 3: fit`; after the call,
   `P003 correspondence: send summary of the call of 2026-12-03`.
 
