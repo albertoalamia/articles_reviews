@@ -1,0 +1,71 @@
+analysis,what_changed,converged,pd_hessian,step,estimand,symbol,colour,window,estimate,lower,upper,draws_not_finite,raw
+planned,nothing,TRUE,TRUE,C,E1,R,clear,evening,0.966151235290251,0.3034991829078333,2.967904413679907,0,0.9365827657294273
+planned,nothing,TRUE,TRUE,C,E1,R,medium,evening,0.4492927445658113,0.14315164912774092,1.4197139764328561,0,0.7494511872854265
+planned,nothing,TRUE,TRUE,C,E1,R,dark,evening,0.14543695399640225,0.04613093535708709,0.44106064438963605,0,0.15142608579062847
+planned,nothing,TRUE,TRUE,C,E2,Q,medium,evening,0.46503355598446744,0.09309521287934613,2.4011053618576446,0,0.8001974995789513
+planned,nothing,TRUE,TRUE,C,E2,Q,dark,evening,0.15053228592385962,0.031056067134301323,0.7379154622342647,0,0.16167934253273936
+planned,nothing,TRUE,TRUE,C,E3a,F,clear,late against evening,-0.5653234968740033,-1.7422068334559249,0.627754558084016,0,-0.3610027423707618
+planned,nothing,TRUE,TRUE,C,E3a,F,medium,late against evening,0.09970159144627266,-1.0866399263867121,1.2763597172885097,0,-0.2722493892759302
+planned,nothing,TRUE,TRUE,C,E3a,G,medium,late against evening,0.665025088320276,-0.9989627508153216,2.3245971636159184,0,0.08875335309483162
+planned,nothing,TRUE,TRUE,C,E3a,F,dark,late against evening,1.3555478663810436,0.22688204995327552,2.4776033553842765,0,0.9316413856104659
+planned,nothing,TRUE,TRUE,C,E3a,G,dark,late against evening,1.920871363255047,0.27459950618495765,3.516620505671135,0,1.2926441279812277
+a,the 38 untracked sequences counted as zeros (zero part),TRUE,TRUE,C,E1,R,clear,evening,0.9402218453398525,0.29487983890746905,2.878995566519534,0,0.9365827657294273
+a,the 38 untracked sequences counted as zeros (zero part),TRUE,TRUE,C,E1,R,medium,evening,0.42627465479063725,0.1348454230153619,1.3648108616595849,0,0.7494511872854265
+a,the 38 untracked sequences counted as zeros (zero part),TRUE,TRUE,C,E1,R,dark,evening,0.13328698824857663,0.04177103019750594,0.40384395536265166,0,0.15142608579062847
+a,the 38 untracked sequences counted as zeros (zero part),TRUE,TRUE,C,E2,Q,medium,evening,0.4533766758381965,0.09086737142398407,2.3435668470470636,0,0.8001974995789513
+a,the 38 untracked sequences counted as zeros (zero part),TRUE,TRUE,C,E2,Q,dark,evening,0.14176121189823954,0.029048956274170333,0.7013486738148426,0,0.16167934253273936
+a,the 38 untracked sequences counted as zeros (zero part),TRUE,TRUE,C,E3a,F,clear,late against evening,-0.5638924432761059,-1.734757115686791,0.6252147180162214,0,-0.3610027423707618
+a,the 38 untracked sequences counted as zeros (zero part),TRUE,TRUE,C,E3a,F,medium,late against evening,0.11211942339888492,-1.080604758870025,1.2885996318393087,0,-0.2722493892759302
+a,the 38 untracked sequences counted as zeros (zero part),TRUE,TRUE,C,E3a,G,medium,late against evening,0.6760118666749908,-0.9915293761807752,2.3359499086343947,0,0.08875335309483162
+a,the 38 untracked sequences counted as zeros (zero part),TRUE,TRUE,C,E3a,F,dark,late against evening,1.365977986123014,0.23918377351203818,2.4939812700638817,0,0.9316413856104659
+a,the 38 untracked sequences counted as zeros (zero part),TRUE,TRUE,C,E3a,G,dark,late against evening,1.9298704293991198,0.28108888682701594,3.5259675920818676,0,1.2926441279812277
+b1,"linear spline with knots at t = 4, 8, 13, 17 (positive part)",TRUE,TRUE,C,E1,R,clear,evening,0.9272525531931338,0.30182204896122056,2.9310858523649297,0,0.9365827657294273
+b1,"linear spline with knots at t = 4, 8, 13, 17 (positive part)",TRUE,TRUE,C,E1,R,medium,evening,0.48727045617475084,0.14855619654045615,1.5573094680796986,0,0.7494511872854265
+b1,"linear spline with knots at t = 4, 8, 13, 17 (positive part)",TRUE,TRUE,C,E1,R,dark,evening,0.11797065720421282,0.03755630197705199,0.3764662663078856,0,0.15142608579062847
+b1,"linear spline with knots at t = 4, 8, 13, 17 (positive part)",TRUE,TRUE,C,E2,Q,medium,evening,0.5254991798046408,0.10260217999023231,2.758771017826398,0,0.8001974995789513
+b1,"linear spline with knots at t = 4, 8, 13, 17 (positive part)",TRUE,TRUE,C,E2,Q,dark,evening,0.12722602574451058,0.025434638225541456,0.6320832139163457,0,0.16167934253273936
+b1,"linear spline with knots at t = 4, 8, 13, 17 (positive part)",TRUE,TRUE,C,E3a,F,clear,late against evening,-0.5196692948832025,-1.7108770007162581,0.6863170527088179,0,-0.3610027423707618
+b1,"linear spline with knots at t = 4, 8, 13, 17 (positive part)",TRUE,TRUE,C,E3a,F,medium,late against evening,-0.01940673371119994,-1.2087624173328093,1.1987500910637316,0,-0.2722493892759302
+b1,"linear spline with knots at t = 4, 8, 13, 17 (positive part)",TRUE,TRUE,C,E3a,G,medium,late against evening,0.5002625611720025,-1.2150914607220031,2.2077783049281514,0,0.08875335309483162
+b1,"linear spline with knots at t = 4, 8, 13, 17 (positive part)",TRUE,TRUE,C,E3a,F,dark,late against evening,1.7743522169900454,0.6084999427812925,2.9161627819456255,0,0.9316413856104659
+b1,"linear spline with knots at t = 4, 8, 13, 17 (positive part)",TRUE,TRUE,C,E3a,G,dark,late against evening,2.2940215118732477,0.6047288715650418,3.9725197414311255,0,1.2926441279812277
+b2,"natural cubic spline, knots at t = 8, 13 (positive part)",TRUE,TRUE,C,E1,R,clear,evening,0.8828955413054592,0.2627304083540514,2.8188869828624377,0,0.9365827657294273
+b2,"natural cubic spline, knots at t = 8, 13 (positive part)",TRUE,TRUE,C,E1,R,medium,evening,0.45025922741168933,0.14229147939857462,1.4395751482848413,0,0.7494511872854265
+b2,"natural cubic spline, knots at t = 8, 13 (positive part)",TRUE,TRUE,C,E1,R,dark,evening,0.14197080660994915,0.045882677684816346,0.4460485115501434,0,0.15142608579062847
+b2,"natural cubic spline, knots at t = 8, 13 (positive part)",TRUE,TRUE,C,E2,Q,medium,evening,0.5099801803800379,0.10123178624492035,2.637431134300347,0,0.8001974995789513
+b2,"natural cubic spline, knots at t = 8, 13 (positive part)",TRUE,TRUE,C,E2,Q,dark,evening,0.16080136320546995,0.03177076984959603,0.8661471138941432,0,0.16167934253273936
+b2,"natural cubic spline, knots at t = 8, 13 (positive part)",TRUE,TRUE,C,E3a,F,clear,late against evening,-0.4215836128513884,-1.600087807742257,0.7307848635932653,0,-0.3610027423707618
+b2,"natural cubic spline, knots at t = 8, 13 (positive part)",TRUE,TRUE,C,E3a,F,medium,late against evening,0.1062993905442311,-1.0283633616139691,1.270040491321518,0,-0.2722493892759302
+b2,"natural cubic spline, knots at t = 8, 13 (positive part)",TRUE,TRUE,C,E3a,G,medium,late against evening,0.5278830033956194,-1.0815201673312884,2.1699265612610703,0,0.08875335309483162
+b2,"natural cubic spline, knots at t = 8, 13 (positive part)",TRUE,TRUE,C,E3a,F,dark,late against evening,1.4011512461169886,0.25999363919561824,2.543962406399727,0,0.9316413856104659
+b2,"natural cubic spline, knots at t = 8, 13 (positive part)",TRUE,TRUE,C,E3a,G,dark,late against evening,1.822734858968377,0.18565196983052223,3.454324409485672,0,1.2926441279812277
+c,"random intercepts for site and test day, days since capture (positive part, R1)",TRUE,TRUE,C,E1,R,clear,evening,0.966420854765905,0.3553543378566661,2.6790803662805343,0,0.9365827657294273
+c,"random intercepts for site and test day, days since capture (positive part, R1)",TRUE,TRUE,C,E1,R,medium,evening,0.4273973067986552,0.14581197388269232,1.2192538671087638,0,0.7494511872854265
+c,"random intercepts for site and test day, days since capture (positive part, R1)",TRUE,TRUE,C,E1,R,dark,evening,0.14604222751963628,0.05298701619506227,0.4059870314182643,0,0.15142608579062847
+c,"random intercepts for site and test day, days since capture (positive part, R1)",TRUE,TRUE,C,E2,Q,medium,evening,0.4422476032992719,0.1025543189769277,1.8922389202751317,0,0.8001974995789513
+c,"random intercepts for site and test day, days since capture (positive part, R1)",TRUE,TRUE,C,E2,Q,dark,evening,0.1511165935621411,0.0366347349430844,0.6536088868615452,0,0.16167934253273936
+c,"random intercepts for site and test day, days since capture (positive part, R1)",TRUE,TRUE,C,E3a,F,clear,late against evening,-0.560737138338424,-1.7298588400232802,0.6141120286890419,0,-0.3610027423707618
+c,"random intercepts for site and test day, days since capture (positive part, R1)",TRUE,TRUE,C,E3a,F,medium,late against evening,0.09000166044184665,-1.1001461545835085,1.2769356235254767,0,-0.2722493892759302
+c,"random intercepts for site and test day, days since capture (positive part, R1)",TRUE,TRUE,C,E3a,G,medium,late against evening,0.6507387987802706,-1.0022442160043794,2.3246321012221283,0,0.08875335309483162
+c,"random intercepts for site and test day, days since capture (positive part, R1)",TRUE,TRUE,C,E3a,F,dark,late against evening,1.3383484127724095,0.2310720542802809,2.463139001817056,0,0.9316413856104659
+c,"random intercepts for site and test day, days since capture (positive part, R1)",TRUE,TRUE,C,E3a,G,dark,late against evening,1.8990855511108333,0.2608190233840708,3.4987898178352514,0,1.2926441279812277
+d,gamma with log link (positive part),TRUE,TRUE,C,E1,R,clear,evening,0.980447869504271,0.3223462131657224,2.944895449743217,0,0.9365827657294273
+d,gamma with log link (positive part),TRUE,TRUE,C,E1,R,medium,evening,0.4600870809037338,0.15094052895349305,1.3782081200252896,0,0.7494511872854265
+d,gamma with log link (positive part),TRUE,TRUE,C,E1,R,dark,evening,0.1493764984773931,0.04859789604433115,0.4516253236979787,0,0.15142608579062847
+d,gamma with log link (positive part),TRUE,TRUE,C,E2,Q,medium,evening,0.46926215581085473,0.10011462607913375,2.2249434516383615,0,0.8001974995789513
+d,gamma with log link (positive part),TRUE,TRUE,C,E2,Q,dark,evening,0.15235537056439327,0.03303944014876145,0.7357604811352675,0,0.16167934253273936
+d,gamma with log link (positive part),TRUE,TRUE,C,E3a,F,clear,late against evening,-0.5134072049187491,-1.7388844329365893,0.6729723454328899,0,-0.3610027423707618
+d,gamma with log link (positive part),TRUE,TRUE,C,E3a,F,medium,late against evening,-0.001699150211419087,-1.159752511795115,1.1601587100780901,0,-0.2722493892759302
+d,gamma with log link (positive part),TRUE,TRUE,C,E3a,G,medium,late against evening,0.51170805470733,-1.1956848178793338,2.1952910526547718,0,0.08875335309483162
+d,gamma with log link (positive part),TRUE,TRUE,C,E3a,F,dark,late against evening,1.204038842369692,0.07732421815244422,2.327711618227517,0,0.9316413856104659
+d,gamma with log link (positive part),TRUE,TRUE,C,E3a,G,dark,late against evening,1.717446047288441,0.06491754419111959,3.3839574764339457,0,1.2926441279812277
+e,cue by colour term in the zero part,TRUE,TRUE,C,E1,R,clear,evening,0.8816473366893945,0.27462280407143075,2.7171382905709844,0,0.9365827657294273
+e,cue by colour term in the zero part,TRUE,TRUE,C,E1,R,medium,evening,0.4701775978814602,0.15006784231598702,1.4810749295172114,0,0.7494511872854265
+e,cue by colour term in the zero part,TRUE,TRUE,C,E1,R,dark,evening,0.1583774827508548,0.04935451839969891,0.4892113925834385,0,0.15142608579062847
+e,cue by colour term in the zero part,TRUE,TRUE,C,E2,Q,medium,evening,0.5332944118529157,0.10690283495246486,2.7598849966009302,0,0.8001974995789513
+e,cue by colour term in the zero part,TRUE,TRUE,C,E2,Q,dark,evening,0.17963813438779933,0.03614365646569155,0.916231406955093,0,0.16167934253273936
+e,cue by colour term in the zero part,TRUE,TRUE,C,E3a,F,clear,late against evening,-0.5051129111041138,-1.6764621859960016,0.6908807995434108,0,-0.3610027423707618
+e,cue by colour term in the zero part,TRUE,TRUE,C,E3a,F,medium,late against evening,0.07119768647438207,-1.1119009330559104,1.2498415943205339,0,-0.2722493892759302
+e,cue by colour term in the zero part,TRUE,TRUE,C,E3a,G,medium,late against evening,0.5763105975784959,-1.0902165184634023,2.2534576384797282,0,0.08875335309483162
+e,cue by colour term in the zero part,TRUE,TRUE,C,E3a,F,dark,late against evening,1.3108821887251727,0.17431777615819363,2.4353237986644416,0,0.9316413856104659
+e,cue by colour term in the zero part,TRUE,TRUE,C,E3a,G,dark,late against evening,1.8159950998292866,0.1645852797030425,3.4311067627055736,0,1.2926441279812277

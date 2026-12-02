@@ -75,8 +75,12 @@ No estimate of any effect in the article; slot-wise contrasts with SE in supplem
   cross-validation on parallel worker processes (`P003_CORES`, default all cores but one).
   Stage 3 (plan §8): `R/01_prepare_data.R` also writes `data/derived/design_M3.csv`,
   `design_columns.csv`, `folds.csv` and the tables `stage3_observed_T1_T2.csv`,
-  `stage3_moving_by_distance.csv`; `R/06_fit_frequentist.R` grows step by step (S1: step A, the
-  authors' model, estimands on the cm scale, `output/tables/stage3_A_*.csv`, `stage3_summary.csv`).
+  `stage3_moving_by_distance.csv`; `R/06_fit_frequentist.R` (S1: block A, the authors' model,
+  estimands on the cm scale, `output/tables/stage3_A_*.csv`; S2: blocks R, M, E, D, S, F, steps
+  B and C, 19 more `stage3_*.csv` tables, figures `stage3_residuals.png` and
+  `stage3_cue_ratio_by_hour.png`; `stage3_summary.csv` is the table to read first). Its
+  functions are in `R/06_functions.R`, sourced by the script and by its worker processes
+  (`P003_CORES`); stage 4 takes the estimand and score functions from there.
 - `output/figures`, `output/tables` — small artefacts only.
 - `correspondence/` — what was sent to the authors and what came back, dated.
 - `review.qmd` — the public review. `draft: true` until authors have been contacted. Since
@@ -86,6 +90,77 @@ No estimate of any effect in the article; slot-wise contrasts with SE in supplem
 ## STATUS
 
 <!-- Update at the end of every session. Newest entry first. -->
+
+### 2026-12-02 (night) — Stage 3, S2 done: steps B and C fitted; stage 3 closed
+- Done: `R/06_functions.R`, new (estimands, designs, quadrature, covariance of a newt's series,
+  fits, draws, scores). `R/06_fit_frequentist.R`: block A as committed, then blocks R, M, E, D,
+  S, F. Plan v1.4 (one row in §7, eight points). Prepared by Claude with scratch runs; run by
+  Alberto on 2026-12-02 (about 1.5 minutes on 11 workers); every table and both figures in the
+  tree are byte-identical to the scratch run, the three `stage3_A_*` tables to commit 35fc67b,
+  `sequences.csv` unchanged. A serial run (`P003_CORES=1`) gave the same tables in scratch. All
+  numbers below are in `output/tables/stage3_summary.csv` unless a file is named.
+  - The three checks of S2. (1) The 10 fits of B and C (M0–M3 and cell means, R1) and the zero
+    part converge with a positive-definite Hessian, no SD at the boundary; 0 of 100 fold fits
+    not converged. (2) M3 against the 132 cell means, 10-fold log score: +65.3 (SE 16.4) in B,
+    +73.2 (SE 14.4) in C; AIC lower by 72.2 and 86.5. (3) C, whole run, six cells: share of
+    zeros observed 0.005 to 0.108, fitted 0.023 to 0.154, largest absolute difference 0.046;
+    fitted mean distance 1.17 to 2.06 times the observed (B: 1.60 to 3.02).
+  - Random structures under M3. The unstructured random slopes fail in B R2, B R3 and C R3 and
+    are refitted diagonal; C R2 converges unstructured. Log score minus R1: B R0 −116.1 (SE
+    19.7), B R2 −107.5 (16.9), B R3 0.0; C R0 −138.6 (21.9), C R2 −41.6 (16.6), C R3 0.0 (R3
+    diagonal has three slope SDs at the boundary and is R1). **R1 goes on.**
+  - Code checks: the authors' model refitted with cell-means columns has the likelihood of
+    block A (difference 1.8e-08); the log-likelihoods of B and C (M3) recomputed with the
+    scoring functions agree with glmmTMB (4.3e-12, 5.2e-12); the zero part by 21-node
+    quadrature −227.675 against −227.534 by Laplace.
+  - E1, evening R_c: B clear 0.66 (0.19 to 2.26), medium 0.34 (0.10 to 1.22), dark 0.10 (0.03
+    to 0.34); C clear 0.97 (0.30 to 2.97), medium 0.45 (0.14 to 1.42), dark 0.15 (0.05 to
+    0.44); raw 0.94, 0.75, 0.15. E2, Q dark, evening: B 0.15 (0.03 to 0.89), C 0.15 (0.03 to
+    0.74). E3a, dark: F 1.82 (0.68 to 2.98) in B, 1.36 (0.23 to 2.48) in C; G 2.12 (0.46 to
+    3.83) in B, 1.92 (0.27 to 3.52) in C; F for clear and medium and G for medium include 0
+    (`stage3_B_estimands.csv`, `stage3_C_estimands.csv`). E3b, t*: dark 0 (0 to 0) in B, 0 (0
+    to 13) in C; clear 8 (8 to 21) in both; medium 8 (0 to 13) and 8 (0 to 21)
+    (`stage3_*_deepest_hour.csv`). E5: B newt SD 0.353, AR(1) SD 0.765, correlation 0.483,
+    residual SD 0.289 (log10); C positive part 0.671, 1.458, 0.637, 0.802 (ln); zero part newt
+    SD 1.33 (`stage3_E5_dependence.csv`).
+  - E6, 10-fold log score. B: M1 − M0 3.2 (SE 4.0), M2 − M1 −4.1 (1.2), M3 − M2 2.8 (5.5),
+    M3 − M1 −1.3 (5.6). C: −0.6 (3.3), −4.1 (1.3), −0.2 (4.5), −4.3 (4.9). A, B, C under M3:
+    CRPS 0.5509, 0.5387, 0.5346 (log10 scale); log score of B minus A 168.9 (SE 27.2,
+    `stage3_score_differences.csv`).
+  - Diagnostics, residuals decorrelated by the fitted covariance: lag-1 autocorrelation 0.52 to
+    0.01 (B), 0.55 to −0.01 (C); SD by band of fitted value 0.95 to 1.32 (B), 0.50 to 1.07 (C);
+    mean by hour within ±0.34; heavy left tail (`stage3_residuals.png`).
+  - Sensitivity (a)–(e) on C, all fits converge: dark water, evening R 0.12 to 0.16, Q 0.13 to
+    0.18 (upper limits 0.63 to 0.92), G 1.72 to 2.29, every interval of G above 0 (lowest
+    lower limit 0.06, in (d)).
+  - 7 glmmTMB warnings, all from the failed unstructured fits and one fold fit of B R3.
+  - `tools/quote_audit.py`: 288 verbatim words (limit 400). Nothing rendered; registry
+    unchanged (`reanalysis`); no new concern entered (see Open questions).
+- Decided (and why): **10 folds kept, by Alberto, 2026-12-02** (at most one newt of a cell per
+  fold; closes the open question of S1). R1 goes on, by the rule of plan §4 (no random-slope
+  structure beats it; R2 is worse by more than 2 SE). The eight points of plan §7 v1.4, by
+  Claude, fixed in the code before any result was read; Alberto ran the script without
+  overruling any, and each can still be reopened before S3 since stage 4 copies them.
+- To state in the review, both together: the dark-water intervals exclude no effect (R, Q, F,
+  G) in B and in C and across the sensitivity analyses, while the cue terms (M1, M2, M3) do not
+  improve the prediction of left-out newts by 2 SE over M0 or M1. Absolute means are inflated
+  in B and less in C; ratios are what is read. C's positive part is not homoscedastic (SD 0.50
+  to 1.07 by fitted band): a point for the HMM of stage 4 (step D) and for T1/T2 there.
+- Open questions: whether the E6 result and the heteroscedasticity become rows in
+  `notes/03_concerns.md` or stay as results of the re-analysis (Alberto, at the write-up; not
+  entered now). Carried over unchanged: the second data file and the seven requests; the 0.1
+  gap in Table 1; which copy gives Table S3; R² of the ordered beta model; history before
+  `daba5a5`; Table S1 and Figure S2.
+- Dates in force: call with Secondi **2026-12-03, 15:00 CET**; information requested from him by
+  **2027-01-15**, movable. No reply window, no publication date.
+- Next step: S3 of plan §8. Claude writes the three Stan programs (`normal_spline_ar1.stan` and
+  the two others of plan §5), JSON per run from `R/01_prepare_data.R`, the `run_model.sh`
+  switches, the prior-predictive block of `R/03_postprocess.R`, the DAGs (`dagify`). Alberto
+  runs the prior-only runs and `Rscript <art>/R/03_postprocess.R --prior`. Done when the
+  programs compile, the generated quantities are recomputed in R within 1e-4, the forward
+  algorithm matches a brute-force sum on a short series, and the prior predictive is as in §5.
+- Open the next conversation with: `P003 stage 4: programs and prior predictive`; after the
+  call, `P003 correspondence: send summary of the call of 2026-12-03`.
 
 ### 2026-12-02 — Stage 3, S1 done: design, folds, T1 and T2, estimands of the authors' model
 - Done: `R/01_prepare_data.R` extended (stage 2 part untouched): hours of the run, basis, design
