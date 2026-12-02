@@ -1,0 +1,54 @@
+newt,colour,fish,fold
+r14,clear,no fish,1
+n14,clear,fish,1
+n4,medium,no fish,1
+n3,medium,fish,1
+n6,dark,no fish,1
+r1,dark,fish,1
+h2,clear,no fish,2
+n1,clear,fish,2
+n17,medium,no fish,2
+r7,medium,fish,2
+r11,dark,fish,2
+n13,clear,no fish,3
+s11,clear,fish,3
+s8,medium,no fish,3
+r15,medium,fish,3
+r18,dark,no fish,3
+n2,clear,no fish,4
+r5,clear,fish,4
+s4,medium,no fish,4
+s7,medium,fish,4
+s6,dark,no fish,4
+n5,dark,fish,4
+s2,clear,no fish,5
+r3,clear,fish,5
+r10,medium,no fish,5
+r9,medium,fish,5
+s10,dark,no fish,5
+r17,dark,fish,5
+s12,clear,no fish,6
+r13,clear,fish,6
+h4,medium,no fish,6
+r12,dark,no fish,6
+s9,dark,fish,6
+n9,clear,fish,7
+r8,medium,no fish,7
+h3,medium,fish,7
+n8,dark,no fish,7
+s5,dark,fish,7
+r6,clear,no fish,8
+h1,clear,fish,8
+n12,medium,no fish,8
+l2,dark,no fish,8
+n7,dark,fish,8
+r4,clear,no fish,9
+r16,medium,no fish,9
+s3,medium,fish,9
+r2,dark,no fish,9
+l1,dark,fish,9
+n10,clear,no fish,10
+s1,clear,fish,10
+n11,medium,fish,10
+n15,dark,no fish,10
+n16,dark,fish,10

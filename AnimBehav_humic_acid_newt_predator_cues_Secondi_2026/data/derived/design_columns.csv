@@ -1,0 +1,25 @@
+column,block,element,term,in_M0,in_M1,in_M2,in_M3
+alpha_clear_0,alpha_clear,0,level at 15:30,TRUE,TRUE,TRUE,TRUE
+alpha_clear_1,alpha_clear,1,"slope per hour, evening",TRUE,TRUE,TRUE,TRUE
+alpha_clear_2,alpha_clear,2,change of slope at lights off,TRUE,TRUE,TRUE,TRUE
+alpha_clear_3,alpha_clear,3,change of slope at lights on,TRUE,TRUE,TRUE,TRUE
+alpha_medium_0,alpha_medium,0,level at 15:30,TRUE,TRUE,TRUE,TRUE
+alpha_medium_1,alpha_medium,1,"slope per hour, evening",TRUE,TRUE,TRUE,TRUE
+alpha_medium_2,alpha_medium,2,change of slope at lights off,TRUE,TRUE,TRUE,TRUE
+alpha_medium_3,alpha_medium,3,change of slope at lights on,TRUE,TRUE,TRUE,TRUE
+alpha_dark_0,alpha_dark,0,level at 15:30,TRUE,TRUE,TRUE,TRUE
+alpha_dark_1,alpha_dark,1,"slope per hour, evening",TRUE,TRUE,TRUE,TRUE
+alpha_dark_2,alpha_dark,2,change of slope at lights off,TRUE,TRUE,TRUE,TRUE
+alpha_dark_3,alpha_dark,3,change of slope at lights on,TRUE,TRUE,TRUE,TRUE
+gamma_0,gamma,0,level at 15:30,FALSE,TRUE,TRUE,TRUE
+gamma_1,gamma,1,"slope per hour, evening",FALSE,TRUE,TRUE,TRUE
+gamma_2,gamma,2,change of slope at lights off,FALSE,TRUE,TRUE,TRUE
+gamma_3,gamma,3,change of slope at lights on,FALSE,TRUE,TRUE,TRUE
+delta_medium_0,delta_medium,0,level at 15:30,FALSE,FALSE,TRUE,TRUE
+delta_medium_1,delta_medium,1,"slope per hour, evening",FALSE,FALSE,FALSE,TRUE
+delta_medium_2,delta_medium,2,change of slope at lights off,FALSE,FALSE,FALSE,TRUE
+delta_medium_3,delta_medium,3,change of slope at lights on,FALSE,FALSE,FALSE,TRUE
+delta_dark_0,delta_dark,0,level at 15:30,FALSE,FALSE,TRUE,TRUE
+delta_dark_1,delta_dark,1,"slope per hour, evening",FALSE,FALSE,FALSE,TRUE
+delta_dark_2,delta_dark,2,change of slope at lights off,FALSE,FALSE,FALSE,TRUE
+delta_dark_3,delta_dark,3,change of slope at lights on,FALSE,FALSE,FALSE,TRUE

@@ -1,0 +1,7 @@
+block,check,result,detail
+A,The authors' distance model refitted here against the refit of stage 2,same fit,"SD arena 0.0000, site 0.212, newt 0.380, residual 0.750 (log10 units); largest absolute difference from stage 2 5.6e-17; optimiser converged: TRUE; Hessian positive definite: TRUE"
+A,"Variance parameters at the boundary, not drawn",1 held at its estimate,"theta_1|Arena.1: SD below 1e-03, standard error of its log SD 1993; 135 of 136 parameters drawn, 10000 draws, seed 20261129"
+A,"E1, evening window: R_c from the authors' model against the raw ratio of mean distances",same direction in the three colours,"clear: A 0.71 (0.23 to 2.09), raw 0.94 | medium: A 0.32 (0.11 to 1.02), raw 0.75 | dark: A 0.09 (0.03 to 0.27), raw 0.15"
+A,Absolute means of A on the cm scale against the raw means,descriptive,"exp((ln 10)^2 v^2 / 2) = 7.35 at the estimate (v^2 = 0.752); evening means, model over raw: from 0.99 to 3.83 across the six cells"
+A,Draws with an estimand that is not finite,none,smallest cell mean over all draws 0.08 cm
+-,Warnings raised by glmmTMB during the fits,none,

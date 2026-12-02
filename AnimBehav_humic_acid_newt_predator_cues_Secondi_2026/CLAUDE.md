@@ -73,6 +73,10 @@ No estimate of any effect in the article; slot-wise contrasts with SE in supplem
   Since 2026-11-29 these five scripts are in the R style of the root `CLAUDE.md`; the versions
   before that are in `R/legacy/` (same outputs; kept for reference, not run). `05` runs its
   cross-validation on parallel worker processes (`P003_CORES`, default all cores but one).
+  Stage 3 (plan §8): `R/01_prepare_data.R` also writes `data/derived/design_M3.csv`,
+  `design_columns.csv`, `folds.csv` and the tables `stage3_observed_T1_T2.csv`,
+  `stage3_moving_by_distance.csv`; `R/06_fit_frequentist.R` grows step by step (S1: step A, the
+  authors' model, estimands on the cm scale, `output/tables/stage3_A_*.csv`, `stage3_summary.csv`).
 - `output/figures`, `output/tables` — small artefacts only.
 - `correspondence/` — what was sent to the authors and what came back, dated.
 - `review.qmd` — the public review. `draft: true` until authors have been contacted. Since
@@ -82,6 +86,55 @@ No estimate of any effect in the article; slot-wise contrasts with SE in supplem
 ## STATUS
 
 <!-- Update at the end of every session. Newest entry first. -->
+
+### 2026-12-02 — Stage 3, S1 done: design, folds, T1 and T2, estimands of the authors' model
+- Done: `R/01_prepare_data.R` extended (stage 2 part untouched): hours of the run, basis, design
+  matrix of M3 with M0–M2 as subsets of its columns (12, 16, 18, 24; rank 24 on the tracked
+  rows), folds, observed T1 and T2, time moving against distance. `R/06_fit_frequentist.R`, new,
+  first block (step A). Plan v1.3 (three rows in §7; the version line, left at 1.1, corrected).
+  `data/derived/DERIVATION_LOG.md`. Prepared by Claude on 2026-11-30 with a scratch run; both
+  scripts run by Alberto on 2026-12-02, outputs read by Claude in the tree. The checks of S1:
+  `sequences.csv` unchanged (sha256 `e9b08654…7c4c`); folds of 6 5 5 6 6 5 5 5 5 5 newts, at
+  most one newt of a cell in a fold; the refit is that of stage 2 (four SDs within 1e-16,
+  converged, no warning); evening R_c of A against the raw ratio of means, same direction in the
+  three colours: clear 0.71 (0.23 to 2.09) against 0.94, medium 0.32 (0.11 to 1.02) against
+  0.75, dark 0.09 (0.03 to 0.27) against 0.15 (`output/tables/stage3_summary.csv`). Observed
+  T1 = 0.464 (1,056 sequences), T2 = 0.398 (1,060 pairs) (`stage3_observed_T1_T2.csv`).
+  `tools/quote_audit.py`: 288 verbatim words (limit 400). Nothing rendered; registry unchanged
+  (`reanalysis`); no new concern.
+- Decided (and why), all by Claude and each for Alberto to overrule before S2 (plan §7, v1.3):
+  (1) **folds**: the plan's check "every cell in each fold" is impossible (cells of 8 or 9
+  newts, 10 folds); 10 folds kept, at most one newt of a cell per fold, so seven folds lack one
+  cell; the alternative is 8 folds. Alberto asked what a fold and a cell are and whether the
+  article cross-validates (it does not: none in the text or the script) and has **not yet said
+  which of the two he keeps**. (2) A random-effect SD below 0.001 is held at its estimate in the
+  draws (arena: 0.00004, standard error of its log about 2,000); 135 of 136 parameters drawn.
+  (3) T1 with the small-sample skewness and kurtosis; T2 the Pearson correlation over pooled
+  consecutive tracked pairs, as block O. The two functions are in `R/01_prepare_data.R` and
+  stage 4 must use the same.
+- To keep in mind, not part of the S1 check: A's absolute means are 0.99 to 3.83 times the raw
+  ones in the evening window (back-transformation factor 7.35, v² = 0.752) and their upper
+  limits are very wide (the log SD of site is poorly determined); the ratios are less affected.
+  F of E3a for medium water is +0.44 (−0.48 to 1.36) in A and −0.27 in the raw means; for dark
+  water 2.12 (1.22 to 3.06) and 0.93. T1 observed is below 0.556 (the value of a uniform
+  distribution): the pooled non-zero log distances are not bimodal by this coefficient, the
+  two kinds of sequence of block Q being within cells; condition 3 of plan §5 only asks that
+  the replicates cover the observed value. t* of E3b in A: clear 6 (4 to 21), medium 2 (1 to
+  17), dark 2 (2 to 4) (`stage3_A_deepest_hour.csv`).
+- Open questions: the folds (above). Carried over unchanged: who sends the link for the call;
+  the second data file and the seven requests; the 0.1 gap in Table 1; which copy gives Table
+  S3; R² of the ordered beta model; history before `daba5a5`; Table S1 and Figure S2.
+- Dates in force: call with Secondi **2026-12-03, 15:00 CET**. No reply window, no publication date.
+- Next step: S2 of plan §8, after this commit. Claude extends `R/06_fit_frequentist.R`: the
+  random structures R0–R3 under M3 and the rule of §4, then B and C under M0–M3, estimands,
+  diagnostics, the 10-fold scores, sensitivity (a)–(e); tables `output/tables/stage3_*.csv`,
+  figures. Alberto runs `Rscript <art>/R/06_fit_frequentist.R` (`P003_CORES`). Done when all
+  fits converge with a positive-definite Hessian (or the rule of §4 for R2 and R3 is applied
+  and reported), M3 is compared with the 132 cell means, and C's fitted share of zeros and
+  cell means are set against the observed.
+- Open the next conversation with: `P003 stage 3: fit` (S2; it may continue in this
+  conversation once S1 is committed); after the call,
+  `P003 correspondence: send summary of the call of 2026-12-03`.
 
 ### 2026-11-30 — Correspondence: Secondi replies and engages; answer sent; call on 2026-12-03
 - Done: `correspondence/2026-11-30_reply_secondi_RECEIVED.md` (fetched by Alberto at 18:23; Gmail

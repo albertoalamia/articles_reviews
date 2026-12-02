@@ -1,7 +1,8 @@
 # Analysis plan — stages 3 (frequentist) and 4 (Bayesian), Secondi et al. 2026 (P003)
 
-**Version 1.1 — 2026-11-29** (1.0 committed the same day as `04fd1ff`; 1.1 adds, under each equation,
-"where" and the description of every symbol; section 7). Any change after review is logged in
+**Version 1.3 — 2026-11-30** (1.0 committed on 2026-11-29 as `04fd1ff`; 1.1 and 1.2 add, under
+each equation, "where" and the description of every symbol; 1.3 records three points met while
+preparing S1, before any fit of B, C or D; section 7). Any change after review is logged in
 section 7 and bumps the version; the version in force is quoted in `review.qmd`. Execution
 follows the step schedule in section 8: Claude prepares one step, Alberto reviews and runs it,
 the output is checked against the step's criteria, the step is committed before the next is
@@ -647,3 +648,6 @@ of engine, both being read in Stan.
 | S3 | `P003 stage 4: programs and prior predictive` | the three Stan programs, JSON data per run, `run_model.sh` switches, prior-predictive block of `R/03_postprocess.R`, DAGs (`dagify`) | prior-only runs; `Rscript <art>/R/03_postprocess.R --prior` | programs compile; generated quantities recomputed in R from the draws within 1e-4; the forward algorithm against a brute-force sum over state paths on a short series; prior predictive as in section 5 |
 | S4 | `P003 stage 4: runs and post-processing` | `run_all.sh` (9 full and 90 fold runs, resumable), main block of `R/03_postprocess.R`: diagnostics, the three conditions, estimands, scores, the tables of section 6 | `./<art>/run_all.sh`; `Rscript <art>/R/03_postprocess.R` | section 5 thresholds; stage 3 against stage 4 as section 6 expects |
 | S5 | `P003 stage 5: write-up` | the re-analysis sections, "The models, written out", H3 table | render | — |
+| 2026-11-30 (v1.3, S1, before any fit of B, C, D) | **Folds.** The check of S1 "every cell in each fold" cannot be met: the cells hold 8 or 9 newts and there are 10 folds. Kept: 10 folds, stratified by cell, seed 20261129. The check becomes: folds of 5 or 6 newts, at most one newt of a cell in a fold (so a fold lacks at most one cell, and every training set holds at least 7 newts of each cell). Three folds hold the six cells, seven hold five | An error of the plan (Claude), found when the folds were built. The alternative, 8 folds with every cell in each, changes decision (7) of 2026-11-29 and is Alberto's to choose |
+| 2026-11-30 (v1.3, S1) | **Draws of the parameters (section 4).** A random-effect SD estimated below 0.001 is held at its estimate and its parameter is not drawn; the other parameters are drawn from their block of `vcov(fit, full = TRUE)`. In A this is the arena SD (0.00004; standard error of its log about 2,000); 135 of 136 parameters are drawn. The same rule will apply to any variance at the boundary in S2 | A normal draw of a log SD with that standard error gives infinite variances; the likelihood does not depend on the parameter there |
+| 2026-11-30 (v1.3, S1) | **T1 and T2 made exact (section 5, condition 3).** T1: $g_1$ and $g_2$ are the sample skewness and excess kurtosis with the small-sample correction (the form that goes with the term $3(n-1)^2/((n-2)(n-3))$). T2: the Pearson correlation over the pooled pairs of consecutive tracked hours, as in block O of stage 2. The functions are in `R/01_prepare_data.R`; stage 4 uses the same two | The plan named the statistics and left these two details open; fixed before any replicate exists |

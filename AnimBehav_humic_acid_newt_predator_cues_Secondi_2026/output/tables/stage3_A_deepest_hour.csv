@@ -1,0 +1,4 @@
+step,colour,symbol,estimate,lower,upper,share_draws_evening,share_draws_night,share_draws_morning,raw,share_draws_dark_earlier_than_clear
+A,clear,t*,6,4,21,0.6308,0.2822,0.087,11,NA
+A,medium,t*,2,1,17,0.5911,0.2963,0.1126,12,NA
+A,dark,t*,2,2,4,0.9994,1e-4,5e-4,2,0.9466
