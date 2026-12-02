@@ -51,6 +51,13 @@ token.json
 # Authors' email addresses: one local file per article, read by the send script
 **/correspondence/addresses.local
 
+# The email exchange with authors stays local (Alberto, 2026-12-02): messages received, sent and
+# drafted are never committed. The Log in contacts.md (dates, direction, summary) is committed.
+**/correspondence/*_RECEIVED.md
+**/correspondence/*_SENT.md
+**/correspondence/*_DRAFT.md
+!/_template/correspondence/*_DRAFT.md
+
 # Raw .eml copies of received mail (optional, tools/fetch_email.py --save-eml): headers and addresses stay local
 **/correspondence/eml/
 __pycache__/

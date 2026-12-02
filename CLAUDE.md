@@ -106,7 +106,10 @@ only short passages are ever quoted.
   full review before publication and their reply is published with it. If no reply arrives
   within three weeks of the request, publication proceeds without a second notice, as the request
   itself states. Record every message, sent and received, in `correspondence/` (send with
-  `tools/send_email.py`, fetch with `tools/fetch_email.py`).
+  `tools/send_email.py`, fetch with `tools/fetch_email.py`). The messages themselves stay local
+  (gitignored, 2026-12-02): the email exchange with authors is private. The Log in `contacts.md`
+  is committed, in our own words. Only a reply to the full text is published, with the review,
+  as the letters promise.
 - **Copyright and access.** `protocol/copyright.md`: a paper is classed at the scaffold (open
   licence, subscription, data licence); a subscription paper's PDF, full text, supplements and
   rasters stay local and are never shared; quotations are for criticism only, attributed, and a

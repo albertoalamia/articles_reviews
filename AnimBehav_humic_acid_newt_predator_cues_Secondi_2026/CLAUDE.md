@@ -136,6 +136,32 @@ No estimate of any effect in the article; slot-wise contrasts with SE in supplem
   conversation once S1 is committed); after the call,
   `P003 correspondence: send summary of the call of 2026-12-03`.
 
+### 2026-12-02 — Correspondence: Secondi confirms the call; the email exchange becomes local
+- Done: `correspondence/2026-12-02_reply_secondi_RECEIVED.md` filed (Gmail id
+  `1a23750260e82cc9`): he confirms Thursday 2026-12-03, 15:00 CET, leaves the link to Alberto
+  and will try to gather some of the information before the meeting; no attachment. Log row and
+  registry `reply_received`. `correspondence/2026-12-02_acknowledgement_DRAFT.md` drafted: the
+  Google Meet link, and no deadline for the information requested. **Not recorded as sent**: at
+  the end of the conversation the file was still `_DRAFT.md` with no `Sent:` line, although
+  Alberto reported it sent; no Log row and no `authors_contacted` entry for it yet.
+- Decided (and why), by Alberto: (1) the authors have all the time they need to collect the
+  information requested on 2026-11-28, with no term. (2) **The email exchange with authors is
+  private and stays local**: `*_RECEIVED.md`, `*_SENT.md` and `*_DRAFT.md` are gitignored, and the
+  three P003 messages already pushed are removed from the index (kept on disk; the history is
+  not rewritten for now). The Log in `contacts.md` stays committed; from now on a received
+  message is summarised there in our own words. Rules updated in the root `CLAUDE.md`,
+  `CONVERSATIONS.md`, the template and the skill `correspondence`; open points in
+  `protocol/proposals.md` (2026-12-02). (3) The meeting link is kept out of every committed file.
+- Open questions: whether the acknowledgement went out (Gmail Sent folder), and how. The Log
+  rows of 2026-11-30 still quote Secondi's message verbatim. The local messages have no copy in
+  git and need a backup. The open questions of 2026-11-30 stand.
+- Next step: settle the acknowledgement (send it with the script, or, if it went by hand, rename
+  the file to `_SENT.md` with a `Sent:` line marked as written by hand, then the Log row and the
+  registry). Stage 3 continues from its own files, uncommitted in the tree on 2026-12-02
+  (`R/06_fit_frequentist.R`, `R/06_functions.R`, `notes/04_analysis_plan.md`).
+- Open the next conversation with: `P003 stage 3: fit`; after the call,
+  `P003 correspondence: send summary of the call of 2026-12-03`.
+
 ### 2026-11-30 — Correspondence: Secondi replies and engages; answer sent; call on 2026-12-03
 - Done: `correspondence/2026-11-30_reply_secondi_RECEIVED.md` (fetched by Alberto at 18:23; Gmail
   id `1a22cf9e622c58e7`, same thread as the notice; no attachment, no address left, no personal

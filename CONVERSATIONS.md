@@ -56,10 +56,11 @@ the first is committed before the second starts.
 
 | what | where | committed |
 |---|---|---|
-| everything about a paper: notes, numbers, code, plans, logs, correspondence text, STATUS | the article folder | yes |
+| everything about a paper: notes, numbers, code, plans, logs, the correspondence Log (`contacts.md`), STATUS | the article folder | yes |
 | protocol, templates, shared code, skills, selection rule, these rules | `protocol/`, `_template/`, `lib/`, `.claude/skills/`, root | yes |
 | parked proposals for the protocol or the templates | `protocol/proposals.md` | yes |
 | authors' addresses | `<article>/correspondence/addresses.local` | no (gitignored) |
+| messages exchanged with authors: `*_RECEIVED.md`, `*_SENT.md`, `*_DRAFT.md` | `<article>/correspondence/` | no (gitignored, 2026-12-02; no copy in git, so they need their own backup) |
 | closed-access PDFs and full texts | `<article>/paper/` with `paper/README.md` naming them | no (per paper; CC-licensed papers may be committed) |
 | draws | `$FITS_DIR/<article>/` on the archive disk | no |
 | rendered site | `_site/` | no; `_freeze/` yes |

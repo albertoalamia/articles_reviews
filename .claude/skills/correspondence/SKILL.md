@@ -51,7 +51,8 @@ Write down, from the files and not from memory, each with the file it comes from
    to spam" has happened (P001): Alberto also looks at his own spam folder by hand.
 2. What the script wrote, which Claude then checks by reading:
    - `correspondence/YYYY-MM-DD_reply_<sender>_RECEIVED.md`: header block, body verbatim,
-     `Retrieved:` line. The body is never edited.
+     `Retrieved:` line. The body is never edited. The file stays local (gitignored, as every
+     `_SENT.md` and `_DRAFT.md`: the email exchange with authors is private, 2026-12-02).
    - `data/raw/authors/YYYY-MM-DD_<original name>` for each attachment, with a row (bytes,
      sha256, Gmail id) in `data/raw/authors/RECEIVED_LOG.md`.
    - a row appended to the Log of `contacts.md`, whose Summary cell holds only the subject line.
@@ -156,7 +157,8 @@ Skill `session-end`, with these particulars:
 - Registry: `authors_contacted`, `reply_received` as they stand now.
 - `python3 tools/quote_audit.py <dir>` for a class B paper: `correspondence/*.md` is counted, and
   a letter that quotes the paper adds to the 400 words.
-- `git status --short`: the `_RECEIVED.md` and `_SENT.md` files, `contacts.md`, `RECEIVED_LOG.md`,
-  the article `CLAUDE.md` and the registry are in the commit; `addresses.local`, `eml/`, and data
-  received without a public licence are not.
+- `git status --short`: `contacts.md`, `RECEIVED_LOG.md`, the article `CLAUDE.md` and the registry
+  are in the commit; the `_RECEIVED.md`, `_SENT.md` and `_DRAFT.md` files, `addresses.local`,
+  `eml/`, and data received without a public licence are not (gitignored). The Log row of a
+  received message is written in our own words, without verbatim quotation, since it is public.
 - Last line to Alberto: the next opening line and the nearest date.
