@@ -1,0 +1,65 @@
+comparison,from,first,second,score,difference,se,difference_over_se,higher_is_better,note
+M1 - M0,10 folds,C_M1,C_M0,log_score,0.36173458348356746,2.3324102291522237,0.15509046348808436,TRUE,sum over the 53 newts
+M1 - M0,10 folds,C_M1,C_M0,crps_log10,-6.423763718068422,5.2562159850470564,-1.2221270465945118,FALSE,"sum over the 1,128 sequences, paired over the 53 newts"
+M1 - M0,10 folds,C_M1,C_M0,crps_cm,-4101.174389148551,5212.910465481999,-0.7867340934215232,FALSE,"sum over the 1,128 sequences, paired over the 53 newts"
+M1 - M0,full data,C_M1,C_M0,elpd_loo,0.13400905957290377,2.3644803100926235,0.05667590421493265,TRUE,sum over the 53 newts
+M1 - M0,full data,C_M1,C_M0,elpd_waic,0.25010897836570223,2.35298803223094,0.10629419909482762,TRUE,sum over the 53 newts
+M2 - M1,10 folds,C_M2,C_M1,log_score,-2.654332859678405,1.005893824706274,-2.638780350852122,TRUE,sum over the 53 newts
+M2 - M1,10 folds,C_M2,C_M1,crps_log10,6.653376288790201,2.308111038245801,2.8826066764304663,FALSE,"sum over the 1,128 sequences, paired over the 53 newts"
+M2 - M1,10 folds,C_M2,C_M1,crps_cm,4355.163591665099,1886.0031263755222,2.309202742433812,FALSE,"sum over the 1,128 sequences, paired over the 53 newts"
+M2 - M1,full data,C_M2,C_M1,elpd_loo,-1.3470188644927532,0.8179010099645285,-1.6469216299796132,TRUE,sum over the 53 newts
+M2 - M1,full data,C_M2,C_M1,elpd_waic,-1.3468814556340192,0.8087268760397054,-1.6654342714930281,TRUE,sum over the 53 newts
+M3 - M2,10 folds,C_M3,C_M2,log_score,2.327775300400475,2.2086538302524485,1.053933970329072,TRUE,sum over the 53 newts
+M3 - M2,10 folds,C_M3,C_M2,crps_log10,-3.400871705457077,2.1413044364863327,-1.58822428399652,FALSE,"sum over the 1,128 sequences, paired over the 53 newts"
+M3 - M2,10 folds,C_M3,C_M2,crps_cm,-2133.6422764211593,1625.2411815229905,-1.3128157843143953,FALSE,"sum over the 1,128 sequences, paired over the 53 newts"
+M3 - M2,full data,C_M3,C_M2,elpd_loo,1.8572825602561949,2.3008287553518523,0.8072232911450081,TRUE,sum over the 53 newts
+M3 - M2,full data,C_M3,C_M2,elpd_waic,1.9982697231236983,2.334922515833276,0.8558184306216969,TRUE,sum over the 53 newts
+M3 - M1,10 folds,C_M3,C_M1,log_score,-0.32655755927792995,2.4158186377217032,-0.13517469986318925,TRUE,sum over the 53 newts
+M3 - M1,10 folds,C_M3,C_M1,crps_log10,3.252504583333124,2.2571520165944206,1.4409771957851942,FALSE,"sum over the 1,128 sequences, paired over the 53 newts"
+M3 - M1,10 folds,C_M3,C_M1,crps_cm,2221.52131524394,2404.7272850588633,0.9238142424909365,FALSE,"sum over the 1,128 sequences, paired over the 53 newts"
+M3 - M1,full data,C_M3,C_M1,elpd_loo,0.5102636957634417,2.427907160932944,0.21016606564452345,TRUE,sum over the 53 newts
+M3 - M1,full data,C_M3,C_M1,elpd_waic,0.6513882674896792,2.4545033251579125,0.2653849602944708,TRUE,sum over the 53 newts
+M1 - M0,10 folds,D_M1,D_M0,log_score,0.9263740985690987,6.310158867786888,0.1468067790334411,TRUE,sum over the 53 newts
+M1 - M0,10 folds,D_M1,D_M0,crps_log10,-15.24384651515188,10.257380352279744,-1.4861344701684844,FALSE,"sum over the 1,128 sequences, paired over the 53 newts"
+M1 - M0,10 folds,D_M1,D_M0,crps_cm,-12972.247704020225,12377.91021347645,-1.0480159801043547,FALSE,"sum over the 1,128 sequences, paired over the 53 newts"
+M1 - M0,full data,D_M1,D_M0,elpd_loo,0.22909156457339463,5.7280797585579055,0.039994478818337974,TRUE,sum over the 53 newts
+M1 - M0,full data,D_M1,D_M0,elpd_waic,0.5552420588491458,5.72262120838249,0.09702582761127501,TRUE,sum over the 53 newts
+M2 - M1,10 folds,D_M2,D_M1,log_score,-3.735115535203846,4.754154713835308,-0.7856529204516832,TRUE,sum over the 53 newts
+M2 - M1,10 folds,D_M2,D_M1,crps_log10,5.022733565801155,5.198221784570893,0.9662407211461016,FALSE,"sum over the 1,128 sequences, paired over the 53 newts"
+M2 - M1,10 folds,D_M2,D_M1,crps_cm,6314.3274388972595,7245.543176645235,0.8714774427472064,FALSE,"sum over the 1,128 sequences, paired over the 53 newts"
+M2 - M1,full data,D_M2,D_M1,elpd_loo,-1.4942088777199984,4.878441659263312,-0.30628815143925225,TRUE,sum over the 53 newts
+M2 - M1,full data,D_M2,D_M1,elpd_waic,-0.6511109338334364,5.071117857160766,-0.12839593797135343,TRUE,sum over the 53 newts
+M3 - M2,10 folds,D_M3,D_M2,log_score,1.8026484173950763,1.6408241122230285,1.098623797618871,TRUE,sum over the 53 newts
+M3 - M2,10 folds,D_M3,D_M2,crps_log10,-3.0029792493529284,2.140578693448552,-1.4028819676397961,FALSE,"sum over the 1,128 sequences, paired over the 53 newts"
+M3 - M2,10 folds,D_M3,D_M2,crps_cm,-3746.755736180914,2206.026619025441,-1.6984181894578056,FALSE,"sum over the 1,128 sequences, paired over the 53 newts"
+M3 - M2,full data,D_M3,D_M2,elpd_loo,1.9381192300097894,1.8547164515647474,1.0449679401801168,TRUE,sum over the 53 newts
+M3 - M2,full data,D_M3,D_M2,elpd_waic,1.7400828652375253,1.8091081900028438,0.9618456623286803,TRUE,sum over the 53 newts
+M3 - M1,10 folds,D_M3,D_M1,log_score,-1.9324671178087698,4.24823313768169,-0.4548872566968722,TRUE,sum over the 53 newts
+M3 - M1,10 folds,D_M3,D_M1,crps_log10,2.0197543164482266,4.027856611214783,0.5014464295537765,FALSE,"sum over the 1,128 sequences, paired over the 53 newts"
+M3 - M1,10 folds,D_M3,D_M1,crps_cm,2567.5717027163455,6133.551829567776,0.41861090833845277,FALSE,"sum over the 1,128 sequences, paired over the 53 newts"
+M3 - M1,full data,D_M3,D_M1,elpd_loo,0.4439103522897909,4.761002155955241,0.09323884714787015,TRUE,sum over the 53 newts
+M3 - M1,full data,D_M3,D_M1,elpd_waic,1.0889719314040889,4.756111153008479,0.22896267483472488,TRUE,sum over the 53 newts
+D - C (M0),10 folds,D_M0,C_M0,log_score,23.724470826575683,36.406306399865386,0.6516582749702784,TRUE,sum over the 53 newts
+D - C (M0),10 folds,D_M0,C_M0,crps_log10,9.799880186866556,12.890924013682937,0.7602154955272853,FALSE,"sum over the 1,128 sequences, paired over the 53 newts"
+D - C (M0),10 folds,D_M0,C_M0,crps_cm,-9262.221558751186,15655.212959201866,-0.5916381708054,FALSE,"sum over the 1,128 sequences, paired over the 53 newts"
+D - C (M0),full data,D_M0,C_M0,elpd_loo,25.17298831740932,36.24736486495854,0.6944777478636753,TRUE,sum over the 53 newts
+D - C (M0),full data,D_M0,C_M0,elpd_waic,25.148555026946568,36.268484651773456,0.6933996627762846,TRUE,sum over the 53 newts
+D - C (M1),10 folds,D_M1,C_M1,log_score,24.289110341661214,36.47062826954652,0.6659910041073506,TRUE,sum over the 53 newts
+D - C (M1),10 folds,D_M1,C_M1,crps_log10,0.9797973897830987,12.755888449216982,0.07681137959804309,FALSE,"sum over the 1,128 sequences, paired over the 53 newts"
+D - C (M1),10 folds,D_M1,C_M1,crps_cm,-18133.294873622857,17685.518993684615,-1.0253187865223599,FALSE,"sum over the 1,128 sequences, paired over the 53 newts"
+D - C (M1),full data,D_M1,C_M1,elpd_loo,25.26807082240981,36.23145442436754,0.6974070244725179,TRUE,sum over the 53 newts
+D - C (M1),full data,D_M1,C_M1,elpd_waic,25.45368810743001,36.287063171047116,0.7014535176751122,TRUE,sum over the 53 newts
+D - C (M2),10 folds,D_M2,C_M2,log_score,23.208327666135773,35.884781988054506,0.6467456782616505,TRUE,sum over the 53 newts
+D - C (M2),10 folds,D_M2,C_M2,crps_log10,-0.6508453332059476,14.449073883018169,-0.04504408645670216,FALSE,"sum over the 1,128 sequences, paired over the 53 newts"
+D - C (M2),10 folds,D_M2,C_M2,crps_cm,-16174.131026390698,20034.7578025056,-0.807303546458042,FALSE,"sum over the 1,128 sequences, paired over the 53 newts"
+D - C (M2),full data,D_M2,C_M2,elpd_loo,25.120880809182566,35.71951380738314,0.7032817116337721,TRUE,sum over the 53 newts
+D - C (M2),full data,D_M2,C_M2,elpd_waic,26.149458629230594,35.83218104359811,0.7297758011831249,TRUE,sum over the 53 newts
+D - C (M3),10 folds,D_M3,C_M3,log_score,22.683200783130374,36.29219380410826,0.6250159719075083,TRUE,sum over the 53 newts
+D - C (M3),10 folds,D_M3,C_M3,crps_log10,-0.2529528771017988,14.048587592269895,-0.018005573545413475,FALSE,"sum over the 1,128 sequences, paired over the 53 newts"
+D - C (M3),10 folds,D_M3,C_M3,crps_cm,-17787.244486150452,19180.37654657425,-0.9273668034075889,FALSE,"sum over the 1,128 sequences, paired over the 53 newts"
+D - C (M3),full data,D_M3,C_M3,elpd_loo,25.20171747893616,36.24128578360446,0.6953869581066963,TRUE,sum over the 53 newts
+D - C (M3),full data,D_M3,C_M3,elpd_waic,25.89127177134442,36.298932023379706,0.713279160793716,TRUE,sum over the 53 newts
+C (M3) - B (M3),10 folds,C_M3,B_M3,crps_log10,-2.037226480826683,2.0765902055355525,-0.9810440574149208,FALSE,"sum over the 1,128 sequences, paired over the 53 newts"
+C (M3) - B (M3),10 folds,C_M3,B_M3,crps_cm,-14634.458996485135,2689.1108858652747,-5.442118089442864,FALSE,"sum over the 1,128 sequences, paired over the 53 newts"
+D (M3) - B (M3),10 folds,D_M3,B_M3,crps_log10,-2.2901793579284817,13.873885135693937,-0.1650712353121938,FALSE,"sum over the 1,128 sequences, paired over the 53 newts"
+D (M3) - B (M3),10 folds,D_M3,B_M3,crps_cm,-32421.703482635585,18614.03862051672,-1.7417876981785037,FALSE,"sum over the 1,128 sequences, paired over the 53 newts"

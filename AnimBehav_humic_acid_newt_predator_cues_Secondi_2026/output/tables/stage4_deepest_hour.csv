@@ -1,0 +1,10 @@
+step,colour,symbol,estimate,lower,upper,share_draws_evening,share_draws_night,share_draws_morning,share_draws_dark_earlier_than_clear,raw
+B,clear,t*,8,0,21,0.0735,0.78225,0.14425,NA,11
+B,medium,t*,8,0,13,0.1755,0.66575,0.15875,NA,12
+B,dark,t*,0,0,0.2000000000007276,0.975,0.0035,0.0215,0.90475,2
+C,clear,t*,8,0,21,0.0335,0.72875,0.23775,NA,11
+C,medium,t*,8,0,21,0.15275,0.4625,0.38475,NA,12
+C,dark,t*,0,0,13,0.87,0.03975,0.09025,0.85575,2
+D,clear,t*,21,6,21,0.04225,0.3015,0.65625,NA,11
+D,medium,t*,9,2,21,0.1515,0.40075,0.44775,NA,12
+D,dark,t*,2,1,21,0.82625,0.09175,0.082,0.91,2

@@ -1,0 +1,5 @@
+program,statistic,definition,replicates,observed,replicate_median,replicate_lower,replicate_upper,share_replicates_below,replicates_not_finite,inside_95
+C,T1,"bimodality coefficient of log10(distance), sequences with distance above 0",1000,0.4638546727173349,0.33790599517387465,0.3027993592460137,0.37201687089137186,1,0,FALSE
+C,T2,"lag-1 autocorrelation of log10(distance + 1) within newt, centred on the newt's mean",1000,0.3975988090398404,0.27577971185169337,0.17350839174295346,0.379689355550584,0.988,0,FALSE
+D,T1,"bimodality coefficient of log10(distance), sequences with distance above 0",1000,0.4638546727173349,0.5006175492494234,0.4589368882423989,0.5407138304651702,0.042,0,TRUE
+D,T2,"lag-1 autocorrelation of log10(distance + 1) within newt, centred on the newt's mean",1000,0.3975988090398404,0.22669822254302396,0.14823437542814819,0.30419610992602203,1,0,FALSE

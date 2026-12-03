@@ -88,7 +88,15 @@ No estimate of any effect in the article; slot-wise contrasts with SE in supplem
   draws to `$FITS_DIR/<art>/<model>/<model>_<suffix>_<chain>.csv`; `R/03_postprocess.R --prior`
   (functions in `R/03_functions.R`, which uses those of `R/06_functions.R`) writes
   `output/tables/stage4_prior_*.csv` (`stage4_prior_checks.csv` first) and
-  `output/figures/stage4_prior_predictive.png`. The main block of `03_postprocess.R` comes at S4.
+  `output/figures/stage4_prior_predictive.png`.
+  Stage 4 (plan §8, S4): `run_all.sh` runs the 104 posterior runs through `run_model.sh` (9 on
+  the full data, 90 on the folds, 5 of sensitivity; resumable; `P003_JOBS` runs side by side; a
+  run with a divergent transition is done again at `adapt_delta` 0.99 and the first diagnose
+  file kept as `*_diagnose_delta095.txt`). `Rscript <art>/R/03_postprocess.R` (no option)
+  sources the main block, `R/03_posterior.R`: 19 tables `output/tables/stage4_*.csv`
+  (`stage4_summary.csv` first, then `stage4_conditions.csv` and `stage4_comparison.csv`) and
+  the figures `stage4_cue_ratio_by_hour.png`, `stage4_posterior_predictive.png`.
+  `R/01_functions.R` holds T1 and T2, sourced by `01_prepare_data.R` and by `03_postprocess.R`.
 - `output/figures`, `output/tables` — small artefacts only.
 - `correspondence/` — what was sent to the authors and what came back, dated.
 - `review.qmd` — the public review. `draft: true` until authors have been contacted. Since
@@ -98,6 +106,83 @@ No estimate of any effect in the article; slot-wise contrasts with SE in supplem
 ## STATUS
 
 <!-- Update at the end of every session. Newest entry first. -->
+
+### 2026-12-03 (night) — Stage 4, S4 done: 104 runs, the three conditions read; conclusions rest on C
+- Done: `run_all.sh`, new (104 runs through `run_model.sh`, `P003_JOBS` side by side, resumable,
+  one rerun at adapt_delta 0.99 after a divergence). `R/03_posterior.R`, new (the main block,
+  sourced by `R/03_postprocess.R` when `--prior` is absent). `R/03_functions.R` extended.
+  `R/01_functions.R`, new (T1 and T2, moved unchanged out of `R/01_prepare_data.R`; its 17
+  outputs sha256-identical in a scratch run). Plan v1.8 (§7, ten points, written with the
+  scripts and before the runs). Written by Claude and tried on scratch short chains (300
+  warmup, 250 draws, outputs in the scratchpad only). Run in the tree by Alberto on 2026-12-03:
+  `run_all.sh`, then `R/03_postprocess.R` (tables written 22:31). 19 tables
+  `output/tables/stage4_*.csv` (read `stage4_summary.csv` first) and two figures. All numbers
+  below are from those files.
+  - Sampler (`stage4_runs.csv`): 104 runs, 4 chains, 4,000 draws each; no divergent transition
+    in any run, so no rerun at 0.99; no iteration at the maximum tree depth; smallest E-BFMI
+    0.50. 92 of 104 runs within the thresholds of plan §5. The 12 outside: R-hat of tau in five
+    D runs (1.010 to 1.016; M3 fold 2, M0 folds 3 and 7, M1 fold 7, M2 fold 10) and of beta[19]
+    in D M3 × 4 (1.011); tail ESS of sigma or tau in five C runs (M1 full 387; M3 fold 1 362;
+    M1 fold 3 369; M2 fold 4 290; M2 fold 5 117, R-hat 1.011); **C M3 × 2: R-hat 1.034, bulk
+    ESS 139, tail ESS 32, all on sigma**. Full-data runs under M3: B, C and D all within.
+  - The three conditions for D (`stage4_conditions.csv`): **none met**. 1 sampling: 10 of 11
+    runs (M3 fold 2, R-hat of tau 1.0102 against below 1.01). 2 prediction: 10-fold log score
+    D − C +22.7, SE 36.3, ratio 0.63 (needed 2). 3 posterior predictive: T1 data 0.464,
+    replicates 0.459 to 0.541 (inside); T2 data 0.398, replicates 0.148 to 0.304 (outside).
+    By plan §5 the conclusions rest on C with the spline, D reported as it is. For C, reported
+    only: condition 1 not met (M3 fold 1, tail ESS of sigma 362); T1 replicates 0.303 to 0.372
+    and T2 0.174 to 0.380, data outside both.
+  - Estimands under M3, posterior median and central 95 % interval (`stage4_comparison.csv`).
+    Evening R: C clear 0.77 (0.33–1.92), medium 0.58 (0.20–1.66), dark 0.23 (0.08–0.64); D 0.72
+    (0.46–1.11), 0.64 (0.38–1.00), 0.22 (0.13–0.39). Q dark: C 0.31 (0.09–1.04), D 0.30
+    (0.17–0.60). F dark: C 0.97 (−0.12 to 2.06), D 0.47 (−0.07 to 1.07). G dark: C 1.16 (−0.23
+    to 2.56), D 0.65 (−0.02 to 1.34). t* in dark water in the evening window: share of draws B
+    0.975, C 0.87, D 0.83 (`stage4_deepest_hour.csv`).
+  - Stage 3 against stage 4 (`stage4_against_stage3.csv`): C under the planned prior, largest
+    gap 0.76 on the log scale (G dark 1.92 against 1.16), median absolute gap 0.43; with the
+    SDs × 4, largest 0.22, median 0.12 (G dark 1.80, 0.07 to 3.45); × 2, G dark 1.61 (0.01 to
+    3.17), from the run that did not converge. D: G dark 0.82 (0.03 to 1.62) at × 2, 0.89 (0.11
+    to 1.74) at × 4, 0.54 (−0.18 to 1.27) with one active-state mean. The scratch values of the
+    S3 entry are confirmed: the interval of G dark includes 0 under N(0, 1.5) and excludes it
+    under the wider priors, in C and in D.
+  - E6, 10-fold log score between mean structures (`stage4_score_differences.csv`): C, M1 − M0
+    +0.4 (SE 2.3), M2 − M1 −2.7 (1.0), M3 − M2 +2.3 (2.2), M3 − M1 −0.3 (2.4); D, +0.9 (6.3),
+    −3.7 (4.8), +1.8 (1.6), −1.9 (4.2). No mean structure predicts better than M0 by 2 SE.
+    PSIS-LOO, newts with Pareto k above 0.7, M0 to M3: C 0, 0, 0, 1; D 1, 3, 4, 6.
+  - Replicated datasets, by cell and window (decide nothing): share above 100 cm, C 18 of 18
+    inside, D 17 of 18; share of zeros, C 18 of 18, D 13 of 18.
+  - `tools/quote_audit.py`: 288 verbatim words (limit 400). Registry unchanged (`reanalysis`);
+    no new concern. `.gitignore`: `**/correspondence/*_brief.pdf` added (call papers stay
+    local; the glossary for the call, md and PDF, is in `correspondence/`, not committed).
+- Decided (and why): the ten points of plan §7 v1.8, by Claude, each for Alberto to overrule
+  (divergence rule on every run; posterior median; log score as the log of the posterior mean
+  density per newt; condition 1 on a fixed list of variables, constants skipped, t* allowed no
+  tail ESS; 1,000 replicates; the gap between the stages reported without a threshold).
+  Condition 1 is read as written: 1.0102 is not below 1.01. It changes nothing, since
+  conditions 2 and 3 fail by a wide margin.
+- Open questions (Alberto): (a) the 12 runs outside the thresholds. The plan allows one rerun
+  for divergences only. Proposal by Claude: run the 12 again with longer chains (2,000 warmup,
+  4,000 draws), as a deviation logged in plan §7, before the write-up; C M3 × 2 is the one
+  that matters, its numbers should not be quoted as they are. (b) sigma in C (and the residual
+  SD in B, 0.30, 0.02 to 0.47) is weakly separated from the AR(1) SD; this is the source of
+  the low tail ESS and belongs in the review's diagnostics. (c) How the review words the
+  dependence of F and G in dark water on the cue prior (plan §6 expected agreement of the two
+  stages; it holds only at × 4). (d) A gamma model with log link as main model instead of the
+  lognormal: asked by Alberto on 2026-12-03; stage 3 sensitivity (d) already has it for R and
+  Q; as a stage 4 model it would be a plan change; parked. (e) Carried over unchanged:
+  whether E6 and the heteroscedasticity become concerns; the second data file and the seven
+  requests; the 0.1 gap in Table 1; which copy gives Table S3; R² of the ordered beta model;
+  history before `daba5a5`; Table S1 and Figure S2; in DAG panel C the edge from τ_z to π.
+- Dates in force: the call with Secondi was set for 2026-12-03, 15:00 CET (its summary is its
+  own unit); information requested from him by **2027-01-15**, movable. No reply window, no
+  publication date.
+- Next step: stage 5. First, if Alberto agrees to (a), the 12 reruns (an option of
+  `run_all.sh` or 12 calls of `run_model.sh` with `--warmup 2000 --sampling 4000`, plan §7
+  row) and `Rscript <art>/R/03_postprocess.R` again. Then `review.qmd`: the table of plan §6
+  from `stage4_comparison.csv`, the conditions, the sensitivity, the two figures; render,
+  `render-check`. Done when the review renders with every number read from `output/tables/`.
+- Open the next conversation with: `P003 stage 5: write-up`; for the call,
+  `P003 correspondence: send summary of the call of 2026-12-03`.
 
 ### 2026-12-03 — Stage 4, S3 done: three Stan programs, data, prior predictive; priors changed (plan v1.6)
 - Done: `stan/normal_spline_ar1.stan` (B), `stan/twopart_lognormal_spline_ar1.stan` (C),

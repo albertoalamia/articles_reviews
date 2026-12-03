@@ -8,8 +8,12 @@
 # Contents: reading a run from the archive disk; the quantities that the Stan programs generate,
 # computed again in R from the draws of the parameters (cell means, estimands, density of each
 # newt's series), one function per program; the forward algorithm of the hidden Markov model
-# and a sum over all state paths to check it; the comparison of two sets of values.
-# Needs  : dplyr, tibble, posterior, cmdstanr (read_cmdstan_csv only) loaded by the caller.
+# and a sum over all state paths to check it; the comparison of two sets of values. For the
+# posterior runs (S4): the list of runs; the sampler's diagnostics of a run against the
+# thresholds of plan section 5; summaries of draws; the scores of the left-out newts of a fold
+# run; the terms of WAIC and PSIS-LOO; the replicated datasets and their statistics.
+# Needs  : dplyr, tibble, posterior, loo, cmdstanr (read_cmdstan_csv only) loaded by the
+#          caller; R/01_functions.R (T1, T2) sourced by the caller for the replicated datasets.
 
 # Reading a run ----
 
@@ -39,7 +43,8 @@ read_run <- function(fits_dir, model, suffix) {
     draws = plain_matrix(as_draws_matrix(fit$post_warmup_draws)),
     sampler = plain_matrix(as_draws_matrix(fit$post_warmup_sampler_diagnostics)),
     draws_by_chain = fit$post_warmup_draws,
-    chains = length(draw_files)
+    chains = length(draw_files),
+    metadata = fit$metadata
   )
 }
 
@@ -404,4 +409,510 @@ forward_against_brute_force <- function(draws, run_data, check_draws, check_slot
     finite = sum(both_finite),
     largest = max(abs(differences[both_finite]))
   )
+}
+
+# The posterior runs (S4) ----
+
+# The runs of run_all.sh, one row each: the nine models on the full data, the same on each of
+# the 10 folds, the five sensitivity runs. suffix is the name run_model.sh gives to the files.
+list_runs <- function() {
+  models <- tibble(
+    program = c("B", rep("C", 4), rep("D", 4)),
+    structure = c("M3", paste0("M", 0:3), paste0("M", 0:3))
+  )
+  full_runs <- models %>%
+    mutate(fold = 0, prior_scale = 1, kind = "full data")
+  fold_runs <- models %>%
+    slice(rep(seq_len(nrow(models)), times = 10)) %>%
+    mutate(fold = rep(1:10, each = nrow(models)), prior_scale = 1, kind = "fold")
+  sensitivity_runs <- tibble(
+    program = c("C", "C", "D", "D", "D"),
+    structure = c("M3", "M3", "M3", "M3", "M3_gcommon"),
+    fold = 0,
+    prior_scale = c(2, 4, 2, 4, 1),
+    kind = "sensitivity"
+  )
+  bind_rows(full_runs, fold_runs, sensitivity_runs) %>%
+    mutate(
+      model = programs$model[match(program, programs$program)],
+      suffix = paste0(
+        structure,
+        ifelse(fold > 0, paste0("_fold", fold), ""),
+        ifelse(prior_scale != 1, paste0("_ps", prior_scale), "")
+      ),
+      model_name = paste(program, structure, sep = "_")
+    )
+}
+
+# The variables of each program that condition 1 of plan section 5 reads: every parameter, and
+# every estimand (E1 to E5) that the program generates.
+checked_variables <- list(
+  B = c(
+    "beta", "tau", "omega", "rho", "sigma",
+    "m_window", "R", "Q", "F", "G", "R_hour", "t_star"
+  ),
+  C = c(
+    "beta", "tau", "omega", "rho", "sigma", "zeta", "tau_z", "z_q",
+    "m_window", "R", "Q", "F", "G", "R_hour", "t_star", "zero_difference", "R_positive"
+  ),
+  D = c(
+    "beta", "kappa", "kappa_0", "tau", "z_u", "pi_0", "mu_1", "sigma_1", "sigma_2", "lambda",
+    "m_window", "R", "Q", "F", "G", "R_hour", "t_star", "low_difference", "R_active",
+    "bout_length"
+  )
+)
+
+# The thresholds of condition 1 (plan section 5).
+sampler_thresholds <- list(
+  rhat = 1.01,
+  ess = 400,
+  ebfmi = 0.3,
+  share_max_treedepth = 0.01
+)
+
+# E-BFMI of one chain, as CmdStan's diagnose computes it: the sum of the squared changes of
+# the energy from one iteration to the next over the sum of its squared deviations.
+energy_bfmi <- function(energy) {
+  sum(diff(energy)^2) / sum((energy - mean(energy))^2)
+}
+
+# TRUE for a variable that does not vary over the draws (a cue ratio under M0, a t* that is the
+# same hour in every draw): it has no R-hat. The draws are written with 9 significant figures,
+# so a spread below 1e-7 of the size of the value is rounding.
+is_constant <- function(values) {
+  finite_values <- values[is.finite(values)]
+  if (length(finite_values) < 2) {
+    return(TRUE)
+  }
+  spread <- max(finite_values) - min(finite_values)
+  spread <= 1e-7 * max(1, abs(mean(finite_values)))
+}
+
+# Divergent transitions of the first attempt of a run that run_all.sh did again at adapt_delta
+# 0.99: read from the diagnose file it kept. NA if the run was not done again.
+first_attempt_divergences <- function(fits_dir, model, suffix) {
+  first_file <- file.path(fits_dir, model, paste0(model, "_", suffix, "_diagnose_delta095.txt"))
+  if (!file.exists(first_file)) {
+    return(NA_integer_)
+  }
+  diagnose_lines <- readLines(first_file)
+  divergence_line <- grep("transitions ended with a divergence", diagnose_lines, value = TRUE)
+  stopifnot(length(divergence_line) == 1)
+  as.integer(sub("^\\s*([0-9]+) of .*$", "\\1", divergence_line))
+}
+
+# The sampler's diagnostics of one run, as one row, with the verdict against the thresholds.
+# The R-hat and the effective sample sizes are those of the variables of checked_variables
+# that vary over the draws. t* is an hour and takes few values (0, 8, 13 or 21 with this
+# spline): where its 5 % and 95 % quantiles fall on its lowest or highest value the tail
+# effective sample size does not exist, and it is then read for the other variables only.
+sampler_diagnostics <- function(run, program_name) {
+  sampler <- run$sampler
+  draws_per_chain <- nrow(sampler) / run$chains
+  chain_of_draw <- rep(seq_len(run$chains), each = draws_per_chain)
+  bfmi_by_chain <- tapply(sampler[, "energy__"], chain_of_draw, energy_bfmi)
+  divergent <- sum(sampler[, "divergent__"])
+  share_max_treedepth <- mean(sampler[, "treedepth__"] >= run$metadata$max_treedepth)
+
+  # R-hat, bulk and tail effective sample size of the variables that vary.
+  checked_draws <- subset_draws(run$draws_by_chain, variable = checked_variables[[program_name]])
+  checked_names <- variables(checked_draws)
+  constant <- apply(run$draws[, checked_names, drop = FALSE], 2, is_constant)
+  varying_draws <- subset_draws(checked_draws, variable = checked_names[!constant])
+  convergence <- summarise_draws(varying_draws, "rhat", "ess_bulk", "ess_tail")
+  without_tail_ess <- is.na(convergence$ess_tail)
+  stopifnot(
+    !anyNA(convergence$rhat),
+    !anyNA(convergence$ess_bulk),
+    all(grepl("^t_star", convergence$variable[without_tail_ess]))
+  )
+  tail_ess <- convergence[!without_tail_ess, ]
+
+  meets_thresholds <- divergent == 0 &
+    max(convergence$rhat) < sampler_thresholds$rhat &
+    min(convergence$ess_bulk) > sampler_thresholds$ess &
+    min(tail_ess$ess_tail) > sampler_thresholds$ess &
+    min(bfmi_by_chain) > sampler_thresholds$ebfmi &
+    share_max_treedepth < sampler_thresholds$share_max_treedepth
+  tibble(
+    chains = run$chains,
+    draws = nrow(sampler),
+    adapt_delta = run$metadata$adapt_delta,
+    divergent = divergent,
+    share_max_treedepth = share_max_treedepth,
+    smallest_ebfmi = min(bfmi_by_chain),
+    variables_checked = sum(!constant),
+    variables_constant = sum(constant),
+    variables_without_tail_ess = sum(without_tail_ess),
+    largest_rhat = max(convergence$rhat),
+    largest_rhat_variable = convergence$variable[which.max(convergence$rhat)],
+    smallest_ess_bulk = min(convergence$ess_bulk),
+    smallest_ess_bulk_variable = convergence$variable[which.min(convergence$ess_bulk)],
+    smallest_ess_tail = min(tail_ess$ess_tail),
+    smallest_ess_tail_variable = tail_ess$variable[which.min(tail_ess$ess_tail)],
+    meets_thresholds = meets_thresholds
+  )
+}
+
+# Summaries of posterior draws ----
+
+# Posterior median, central 95 % interval and number of draws that are not finite, for each
+# column of a matrix of draws. The median takes the place of the estimate of stage 3.
+summarise_posterior <- function(values) {
+  tibble(
+    estimate = apply(values, 2, median, na.rm = TRUE),
+    lower = apply(values, 2, quantile, probs = interval_probabilities[1], na.rm = TRUE),
+    upper = apply(values, 2, quantile, probs = interval_probabilities[2], na.rm = TRUE),
+    draws_not_finite = colSums(!is.finite(values))
+  )
+}
+
+# The labels of E1, E2 and E3a in the order of compute_estimands(), with the name of each in
+# the Stan programs.
+estimand_labels <- function() {
+  one_set <- matrix(1, 1, nrow(cell_grid))
+  labels <- compute_estimands(one_set)$labels
+  labels %>%
+    mutate(stan_name = stan_estimand_names(labels))
+}
+
+# E1, E2 and E3a of one run, from the quantities that Stan generated: one row per estimand.
+posterior_estimands <- function(draws, step_name) {
+  labels <- estimand_labels()
+  labels %>%
+    mutate(step = step_name, .before = 1) %>%
+    bind_cols(summarise_posterior(draws[, labels$stan_name, drop = FALSE])) %>%
+    select(-stan_name)
+}
+
+# The mean over the slots of a window of a quantity that Stan wrote by cell and slot (the
+# probability of a zero, of the active state), for one cell: one value per draw.
+window_mean_of_cell <- function(draws, variable, cell_number, window_name) {
+  slots <- window_slots[[window_name]]
+  rowMeans(draws[, matrix_names(variable, cell_number, slots), drop = FALSE])
+}
+
+# E3b of one run: the cue ratio by hour with its pointwise band, and the hour at which it is
+# lowest, with the share of the draws that put it in each window and Pr(dark before clear).
+posterior_hourly <- function(draws, step_name) {
+  ratio_rows <- list()
+  deepest_rows <- list()
+  for (colour_number in 1:3) {
+    hourly_ratio <- draws[, matrix_names("R_hour", colour_number, 1:22), drop = FALSE]
+    ratio_rows[[colour_number]] <- tibble(
+      step = step_name,
+      colour = colour_names[colour_number],
+      slot = 1:22
+    ) %>%
+      mutate(t = slot - 1, hour = slot_hours[slot]) %>%
+      bind_cols(summarise_posterior(hourly_ratio))
+    deepest_hour <- draws[, sprintf("t_star[%d]", colour_number)]
+    deepest_rows[[colour_number]] <- tibble(
+      step = step_name,
+      colour = colour_names[colour_number],
+      symbol = "t*",
+      estimate = median(deepest_hour),
+      lower = quantile(deepest_hour, interval_probabilities[1], names = FALSE),
+      upper = quantile(deepest_hour, interval_probabilities[2], names = FALSE),
+      share_draws_evening = mean(deepest_hour <= 7),
+      share_draws_night = mean(deepest_hour >= 8 & deepest_hour <= 12),
+      share_draws_morning = mean(deepest_hour >= 13)
+    )
+  }
+  # Ties are not earlier, as at stage 3.
+  share_dark_earlier <- mean(draws[, "t_star[3]"] < draws[, "t_star[1]"])
+  deepest <- bind_rows(deepest_rows) %>%
+    mutate(
+      share_draws_dark_earlier_than_clear = ifelse(colour == "dark", share_dark_earlier, NA)
+    )
+  list(ratio_by_hour = bind_rows(ratio_rows), deepest_hour = deepest)
+}
+
+# Scores of the left-out newts of a fold run ----
+
+# log(mean(exp(values))), without overflow.
+log_mean_exp <- function(values) {
+  largest <- max(values)
+  largest + log(mean(exp(values - largest)))
+}
+
+# One row per newt of the fold that the run left out. Log score: the log of the posterior mean
+# of the density of the newt's series (random effects integrated out, as Stan wrote it in
+# log_lik). CRPS of each tracked sequence against the simulated new newt of the same cell, one
+# simulated value per draw, on the two scales. Squared error of the predicted mean of
+# log10(d + 1): the posterior mean of the linear predictor in B, the mean of the simulated
+# values in C and D (as at stage 3).
+score_fold_run <- function(run, run_row, newt_names) {
+  run_data <- run$data
+  draws <- run$draws
+  simulated_variable <- programs$simulated_variable[programs$program == run_row$program]
+  left_out <- which(run_data$fold == run_row$fold)
+  newt_rows <- list()
+  for (newt_number in left_out) {
+    slots <- newt_slots(run_data, newt_number)
+    cell_number <- run_data$cell[newt_number]
+    log_score <- log_mean_exp(draws[, sprintf("log_lik[%d]", newt_number)])
+    crps_log10 <- 0
+    crps_cm <- 0
+    squared_error <- 0
+    for (slot in slots$tracked) {
+      observed_cm <- slots$distance[slot]
+      observed_log10 <- log10(observed_cm + 1)
+      simulated <- draws[, sprintf("%s[%d,%d]", simulated_variable, cell_number, slot)]
+      if (run_row$program == "B") {
+        sample_log10 <- simulated
+        sample_cm <- 10^simulated - 1
+        predicted_mean <- mean(draws[, sprintf("eta[%d]", cell_columns(cell_number)[slot])])
+      } else {
+        sample_cm <- simulated
+        sample_log10 <- log10(simulated + 1)
+        predicted_mean <- mean(sample_log10)
+      }
+      crps_log10 <- crps_log10 + crps_from_sample(sample_log10, observed_log10)
+      crps_cm <- crps_cm + crps_from_sample(sample_cm, observed_cm)
+      squared_error <- squared_error + (observed_log10 - predicted_mean)^2
+    }
+    newt_rows[[length(newt_rows) + 1]] <- tibble(
+      model = run_row$model_name,
+      fold = run_row$fold,
+      newt = newt_names[newt_number],
+      sequences = length(slots$tracked),
+      log_score = log_score,
+      crps_log10 = crps_log10,
+      crps_cm = crps_cm,
+      squared_error = squared_error
+    )
+  }
+  bind_rows(newt_rows)
+}
+
+# WAIC and PSIS-LOO of a run on the full data, one term per newt (the density of its series
+# with its effects integrated out): the two loo objects and the terms by newt.
+information_criteria <- function(run, model_name, newt_names) {
+  log_density <- run$draws[, vector_names("log_lik", seq_along(newt_names)), drop = FALSE]
+  draws_per_chain <- nrow(log_density) / run$chains
+  chain_of_draw <- rep(seq_len(run$chains), each = draws_per_chain)
+  relative_efficiency <- loo::relative_eff(exp(log_density), chain_id = chain_of_draw)
+  # loo warns when a Pareto k is high; the values are in the tables, by newt and in total.
+  psis_loo <- suppressWarnings(loo::loo(log_density, r_eff = relative_efficiency))
+  waic <- suppressWarnings(loo::waic(log_density))
+  by_newt <- tibble(
+    model = model_name,
+    newt = newt_names,
+    elpd_loo = psis_loo$pointwise[, "elpd_loo"],
+    pareto_k = psis_loo$diagnostics$pareto_k,
+    elpd_waic = waic$pointwise[, "elpd_waic"],
+    p_waic = waic$pointwise[, "p_waic"]
+  )
+  totals <- tibble(
+    model = model_name,
+    elpd_waic = waic$estimates["elpd_waic", "Estimate"],
+    p_waic = waic$estimates["p_waic", "Estimate"],
+    waic = waic$estimates["waic", "Estimate"],
+    newts_p_waic_above_0.4 = sum(by_newt$p_waic > 0.4),
+    elpd_loo = psis_loo$estimates["elpd_loo", "Estimate"],
+    se_elpd_loo = psis_loo$estimates["elpd_loo", "SE"],
+    p_loo = psis_loo$estimates["p_loo", "Estimate"],
+    looic = psis_loo$estimates["looic", "Estimate"],
+    largest_pareto_k = max(by_newt$pareto_k),
+    newts_pareto_k_above_0.7 = sum(by_newt$pareto_k > 0.7)
+  )
+  list(by_newt = by_newt, totals = totals)
+}
+
+# Replicated datasets (condition 3 of plan section 5) ----
+
+# The data as a matrix of newts by slots, NA where the sequence was not tracked.
+observed_distances <- function(run_data) {
+  distances <- run_data$distance
+  distances[run_data$tracked == 0] <- NA
+  distances
+}
+
+# One replicated dataset from a draw of the full run: the same newts, NA at the same untracked
+# hours. d_rep is written by Stan by newt and slot.
+replicated_distances <- function(draws, draw_number, run_data) {
+  newt_of_column <- rep(seq_len(run_data$J), times = run_data$T)
+  slot_of_column <- rep(seq_len(run_data$T), each = run_data$J)
+  replicate_names <- matrix_names("d_rep", newt_of_column, slot_of_column)
+  distances <- matrix(draws[draw_number, replicate_names], run_data$J, run_data$T)
+  distances[run_data$tracked == 0] <- NA
+  distances
+}
+
+# T1 and T2 of a dataset (matrix of newts by slots, NA where untracked), with the two functions
+# of R/01_functions.R that gave the observed values at stage 3.
+predictive_statistics <- function(distances) {
+  tracked_values <- distances[!is.na(distances)]
+  series <- tibble(
+    newt = rep(seq_len(nrow(distances)), times = ncol(distances)),
+    slot = rep(seq_len(ncol(distances)), each = nrow(distances)),
+    distance = as.vector(distances)
+  )
+  c(
+    T1 = bimodality_coefficient(log10(tracked_values[tracked_values > 0])),
+    T2 = lag1_autocorrelation(series)$value
+  )
+}
+
+# Shares of zeros and of sequences above the threshold in the six cells and three windows of a
+# dataset: a vector of 36 values, the 18 shares of zeros first, cell within window.
+shares_by_cell_window <- function(distances, cell_of_newt, threshold_cm) {
+  share_zero <- numeric()
+  share_above <- numeric()
+  for (window_name in reported_windows[1:3]) {
+    for (cell_number in 1:6) {
+      values <- distances[cell_of_newt == cell_number, window_slots[[window_name]]]
+      share_zero <- c(share_zero, mean(values == 0, na.rm = TRUE))
+      share_above <- c(share_above, mean(values > threshold_cm, na.rm = TRUE))
+    }
+  }
+  c(share_zero, share_above)
+}
+
+# The bands of the share of sequences above the threshold, as in block Q of stage 2.
+share_breaks <- c(-Inf, 0.2, 0.4, 0.6, 0.8, Inf)
+share_labels <- c("0 to 0.2", "0.2 to 0.4", "0.4 to 0.6", "0.6 to 0.8", "0.8 to 1")
+
+# SD of log10(d + 1) within each of the 132 cells (colour, cue, slot) against the share of its
+# sequences above the threshold: the mean SD of the cells of each band (NA for a band with no
+# cell), then the number of cells of each band. A vector of 10 values.
+cell_sd_by_share <- function(distances, cell_of_newt, threshold_cm) {
+  cell_sd <- numeric()
+  cell_share <- numeric()
+  for (cell_number in 1:6) {
+    values <- distances[cell_of_newt == cell_number, , drop = FALSE]
+    cell_sd <- c(cell_sd, apply(log10(values + 1), 2, sd, na.rm = TRUE))
+    cell_share <- c(cell_share, colMeans(values > threshold_cm, na.rm = TRUE))
+  }
+  band <- cut(cell_share, share_breaks, labels = share_labels)
+  mean_sd <- tapply(cell_sd, band, mean)
+  cells <- table(band)
+  c(as.vector(mean_sd), as.vector(cells))
+}
+
+# E4 and E5 from the posterior draws ----
+
+# One row of a table of estimands: the labels and the summary of one vector of draws.
+posterior_row <- function(step_name, estimand, symbol, colour, window_name, values) {
+  labels <- tibble(
+    step = step_name,
+    estimand = estimand,
+    symbol = symbol,
+    colour = colour,
+    window = window_name
+  )
+  bind_cols(labels, summarise_posterior(matrix(values, ncol = 1)))
+}
+
+# E4 of program C, by colour and window: the probability of a zero with and without cue (the
+# newt intercept averaged out), their difference, and the ratio of the mean distances of the
+# sequences that are not zeros.
+posterior_e4_c <- function(draws) {
+  e4_rows <- list()
+  for (colour_number in 1:3) {
+    colour_name <- colour_names[colour_number]
+    for (window_name in reported_windows) {
+      window_number <- match(window_name, reported_windows)
+      zero_cue <- window_mean_of_cell(draws, "pi_zero", 2 * colour_number, window_name)
+      zero_no_cue <- window_mean_of_cell(draws, "pi_zero", 2 * colour_number - 1, window_name)
+      zero_difference <- draws[, sprintf("zero_difference[%d,%d]", colour_number, window_number)]
+      positive_ratio <- draws[, sprintf("R_positive[%d,%d]", colour_number, window_number)]
+      e4_rows[[length(e4_rows) + 1]] <- bind_rows(
+        posterior_row(
+          "C",
+          "E4",
+          "probability of a zero, with cue",
+          colour_name,
+          window_name,
+          zero_cue
+        ),
+        posterior_row(
+          "C",
+          "E4",
+          "probability of a zero, without cue",
+          colour_name,
+          window_name,
+          zero_no_cue
+        ),
+        posterior_row(
+          "C",
+          "E4",
+          "difference in the probability of a zero",
+          colour_name,
+          window_name,
+          zero_difference
+        ),
+        posterior_row(
+          "C",
+          "E4",
+          "ratio of mean distance when not a zero",
+          colour_name,
+          window_name,
+          positive_ratio
+        )
+      )
+    }
+  }
+  bind_rows(e4_rows)
+}
+
+# E4 of program D, by colour and window: the probability of the low state with and without
+# cue (the newt intercept averaged out) and their difference; by colour, the ratio of the
+# median distances of the active state, which does not change with the hour.
+posterior_e4_d <- function(draws) {
+  e4_rows <- list()
+  for (colour_number in 1:3) {
+    colour_name <- colour_names[colour_number]
+    for (window_name in reported_windows) {
+      window_number <- match(window_name, reported_windows)
+      low_cue <- 1 - window_mean_of_cell(draws, "p_active", 2 * colour_number, window_name)
+      low_no_cue <- 1 - window_mean_of_cell(draws, "p_active", 2 * colour_number - 1, window_name)
+      low_difference <- draws[, sprintf("low_difference[%d,%d]", colour_number, window_number)]
+      e4_rows[[length(e4_rows) + 1]] <- bind_rows(
+        posterior_row(
+          "D",
+          "E4",
+          "probability of the low state, with cue",
+          colour_name,
+          window_name,
+          low_cue
+        ),
+        posterior_row(
+          "D",
+          "E4",
+          "probability of the low state, without cue",
+          colour_name,
+          window_name,
+          low_no_cue
+        ),
+        posterior_row(
+          "D",
+          "E4",
+          "difference in the probability of the low state",
+          colour_name,
+          window_name,
+          low_difference
+        )
+      )
+    }
+    active_ratio <- draws[, sprintf("R_active[%d]", colour_number)]
+    e4_rows[[length(e4_rows) + 1]] <- posterior_row(
+      "D",
+      "E4",
+      "ratio of the median distance in the active state",
+      colour_name,
+      "every hour",
+      active_ratio
+    )
+  }
+  bind_rows(e4_rows)
+}
+
+# E5: the parameters of the dependence within a newt, one row per parameter of the table
+# given (columns step, scale, parameter, variable; variable is the name in the draws).
+posterior_e5 <- function(draws, parameter_table) {
+  parameter_table %>%
+    select(step, scale, parameter) %>%
+    bind_cols(summarise_posterior(draws[, parameter_table$variable, drop = FALSE]))
 }

@@ -1,0 +1,71 @@
+analysis,meets_thresholds,divergent,step,estimand,symbol,colour,window,estimate,lower,upper,draws_not_finite
+planned,TRUE,0,C,E1,R,clear,evening,0.7722377135,0.3256518878,1.9213061042500001,0
+planned,TRUE,0,C,E1,R,medium,evening,0.582396189,0.19529662445,1.6638386447500004,0
+planned,TRUE,0,C,E1,R,dark,evening,0.234390111,0.08343137371,0.6398513062500001,0
+planned,TRUE,0,C,E2,Q,medium,evening,0.7531004244999999,0.21265293205,2.6184826777500008,0
+planned,TRUE,0,C,E2,Q,dark,evening,0.305668098,0.08640212737000001,1.0392048595000007,0
+planned,TRUE,0,C,E3a,F,clear,late against evening,-0.1930584065,-1.1881328427500002,0.8048621129000004,0
+planned,TRUE,0,C,E3a,F,medium,late against evening,-0.01962231625,-1.077415295,1.07046725525,0
+planned,TRUE,0,C,E3a,F,dark,late against evening,0.967576603,-0.11675737387499999,2.0572922495,0
+planned,TRUE,0,C,E3a,G,medium,late against evening,0.1841588235,-1.1999962789999998,1.5473818890000002,0
+planned,TRUE,0,C,E3a,G,dark,late against evening,1.164822355,-0.23377762045,2.56135696,0
+"cue-term priors, SD x 2",FALSE,0,C,E1,R,clear,evening,0.928974543,0.30693630665,2.7608019670000004,0
+"cue-term priors, SD x 2",FALSE,0,C,E1,R,medium,evening,0.5499621379999999,0.1701933881,1.7971269025,0
+"cue-term priors, SD x 2",FALSE,0,C,E1,R,dark,evening,0.192019778,0.0639728095225,0.6221947455500001,0
+"cue-term priors, SD x 2",FALSE,0,C,E2,Q,medium,evening,0.5879415779999999,0.126645140575,2.7674893132500027,0
+"cue-term priors, SD x 2",FALSE,0,C,E2,Q,dark,evening,0.2092456875,0.04347835001,0.9692746534500003,0
+"cue-term priors, SD x 2",FALSE,0,C,E3a,F,clear,late against evening,-0.4484628335,-1.5769185002500001,0.7279294258000003,0
+"cue-term priors, SD x 2",FALSE,0,C,E3a,F,medium,late against evening,0.023796513800000002,-1.1489973409999998,1.20672315375,0
+"cue-term priors, SD x 2",FALSE,0,C,E3a,F,dark,late against evening,1.1492461999999999,0.03287356930500001,2.1949276697500006,0
+"cue-term priors, SD x 2",FALSE,0,C,E3a,G,medium,late against evening,0.4709444525,-1.18683229875,2.103895085500001,0
+"cue-term priors, SD x 2",FALSE,0,C,E3a,G,dark,late against evening,1.60776233,0.009837270280000043,3.1662965522500004,0
+"cue-term priors, SD x 4",TRUE,0,C,E1,R,clear,evening,1.009110405,0.328247292425,3.363149354500002,0
+"cue-term priors, SD x 4",TRUE,0,C,E1,R,medium,evening,0.5305450405,0.16325295804999998,1.781883278250001,0
+"cue-term priors, SD x 4",TRUE,0,C,E1,R,dark,evening,0.18060722699999998,0.055674020182500006,0.5777575986500002,0
+"cue-term priors, SD x 4",TRUE,0,C,E2,Q,medium,evening,0.5219244905,0.10047721870000001,2.6657173267500016,0
+"cue-term priors, SD x 4",TRUE,0,C,E2,Q,dark,evening,0.177412003,0.032539966074999996,0.9200951538500006,0
+"cue-term priors, SD x 4",TRUE,0,C,E3a,F,clear,late against evening,-0.567521562,-1.8015088314999999,0.6018315531750001,0
+"cue-term priors, SD x 4",TRUE,0,C,E3a,F,medium,late against evening,0.027251545000000002,-1.1281433562499998,1.2042079312500005,0
+"cue-term priors, SD x 4",TRUE,0,C,E3a,F,dark,late against evening,1.212850145,0.010141276245500052,2.37257602275,0
+"cue-term priors, SD x 4",TRUE,0,C,E3a,G,medium,late against evening,0.6072640745,-1.018258731,2.2525460902500005,0
+"cue-term priors, SD x 4",TRUE,0,C,E3a,G,dark,late against evening,1.796607105,0.07475036467000008,3.4500858212500005,0
+planned,TRUE,0,D,E1,R,clear,evening,0.7200656679999999,0.463627453,1.10967148925,0
+planned,TRUE,0,D,E1,R,medium,evening,0.636367138,0.38431313975000003,1.0041403684999999,0
+planned,TRUE,0,D,E1,R,dark,evening,0.218565868,0.132413478025,0.39017379682500014,0
+planned,TRUE,0,D,E2,Q,medium,evening,0.8813527114999999,0.48442525677500003,1.5860078760000003,0
+planned,TRUE,0,D,E2,Q,dark,evening,0.3049536075,0.16536751787499998,0.598408747275,0
+planned,TRUE,0,D,E3a,F,clear,late against evening,-0.1718604145,-0.6266903129000001,0.30436067040000014,0
+planned,TRUE,0,D,E3a,F,medium,late against evening,-0.0927627845,-0.612119088875,0.43575253022500016,0
+planned,TRUE,0,D,E3a,F,dark,late against evening,0.47086500350000005,-0.0700527749675,1.07081524775,0
+planned,TRUE,0,D,E3a,G,medium,late against evening,0.07565338255,-0.549912889675,0.7075144970000001,0
+planned,TRUE,0,D,E3a,G,dark,late against evening,0.6519611475,-0.015545181047499971,1.3360243255,0
+"cue-term priors, SD x 2",TRUE,0,D,E1,R,clear,evening,0.7554377004999999,0.4611319538,1.2830312317500001,0
+"cue-term priors, SD x 2",TRUE,0,D,E1,R,medium,evening,0.5990245935,0.34372358825000005,1.0005585265,0
+"cue-term priors, SD x 2",TRUE,0,D,E1,R,dark,evening,0.185024669,0.11050986665000001,0.35002364565000005,0
+"cue-term priors, SD x 2",TRUE,0,D,E2,Q,medium,evening,0.788206561,0.3731813283,1.5446278605000012,0
+"cue-term priors, SD x 2",TRUE,0,D,E2,Q,dark,evening,0.2446966725,0.1214603756,0.54823034285,0
+"cue-term priors, SD x 2",TRUE,0,D,E3a,F,clear,late against evening,-0.286097332,-0.811089744875,0.24282524125000016,0
+"cue-term priors, SD x 2",TRUE,0,D,E3a,F,medium,late against evening,-0.0895058809,-0.65470811965,0.47229875235000013,0
+"cue-term priors, SD x 2",TRUE,0,D,E3a,F,dark,late against evening,0.5281094820000001,-0.07719949540249994,1.1399972790000001,0
+"cue-term priors, SD x 2",TRUE,0,D,E3a,G,medium,late against evening,0.187639054,-0.5127396361249998,0.9249451789,0
+"cue-term priors, SD x 2",TRUE,0,D,E3a,G,dark,late against evening,0.824334683,0.03099282231750002,1.6204264725,0
+"cue-term priors, SD x 4",FALSE,0,D,E1,R,clear,evening,0.7788110155000001,0.46509747560000003,1.3187644537500003,0
+"cue-term priors, SD x 4",FALSE,0,D,E1,R,medium,evening,0.5905915425,0.32943867025,0.9841067040500002,0
+"cue-term priors, SD x 4",FALSE,0,D,E1,R,dark,evening,0.1718616775,0.1018750302,0.3181131808,0
+"cue-term priors, SD x 4",FALSE,0,D,E2,Q,medium,evening,0.7528638194999999,0.354540909,1.59072605275,0
+"cue-term priors, SD x 4",FALSE,0,D,E2,Q,dark,evening,0.222010037,0.10622773480000001,0.49003605620000024,0
+"cue-term priors, SD x 4",FALSE,0,D,E3a,F,clear,late against evening,-0.35004126599999996,-0.9014115713,0.18103054992500006,0
+"cue-term priors, SD x 4",FALSE,0,D,E3a,F,medium,late against evening,-0.095429459,-0.663836207725,0.4616256249500003,0
+"cue-term priors, SD x 4",FALSE,0,D,E3a,F,dark,late against evening,0.5412438465,-0.07450269301249998,1.1562324130000001,0
+"cue-term priors, SD x 4",FALSE,0,D,E3a,G,medium,late against evening,0.257876007,-0.48391993144999995,1.0304746722500002,0
+"cue-term priors, SD x 4",FALSE,0,D,E3a,G,dark,late against evening,0.8886365305,0.11304324040000002,1.7365547265000003,0
+one active-state mean,TRUE,0,D,E1,R,clear,evening,0.7492034185,0.4980030843,1.1148397927499998,0
+one active-state mean,TRUE,0,D,E1,R,medium,evening,0.655759103,0.39153319822500005,0.9831931149500002,0
+one active-state mean,TRUE,0,D,E1,R,dark,evening,0.3427322745,0.19623654375000002,0.619849526275,0
+one active-state mean,TRUE,0,D,E2,Q,medium,evening,0.8670848339999999,0.497635404525,1.47612884775,0
+one active-state mean,TRUE,0,D,E2,Q,dark,evening,0.4541863135,0.2502775399,0.8771815915,0
+one active-state mean,TRUE,0,D,E3a,F,clear,late against evening,-0.1963071435,-0.70099050255,0.2755270040750001,0
+one active-state mean,TRUE,0,D,E3a,F,medium,late against evening,-0.1064623795,-0.657271936325,0.44538128945,0
+one active-state mean,TRUE,0,D,E3a,F,dark,late against evening,0.33973615599999996,-0.26995478860000005,0.979044996,0
+one active-state mean,TRUE,0,D,E3a,G,medium,late against evening,0.0881667994,-0.5765408396,0.7621240699,0
+one active-state mean,TRUE,0,D,E3a,G,dark,late against evening,0.54391039,-0.18458150069999998,1.2701987485000001,0

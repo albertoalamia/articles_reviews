@@ -59,6 +59,7 @@ token.json
 !/_template/correspondence/*_DRAFT.md
 # Working papers for a call with authors (brief, notes) stay local too (Alberto, 2026-12-03).
 **/correspondence/*_brief.md
+**/correspondence/*_brief.pdf
 
 # Raw .eml copies of received mail (optional, tools/fetch_email.py --save-eml): headers and addresses stay local
 **/correspondence/eml/

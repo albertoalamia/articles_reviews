@@ -1,0 +1,88 @@
+step,estimand,symbol,colour,window,estimate,lower,upper,draws_not_finite
+C,E4,"probability of a zero, with cue",clear,evening,0.10223432842499999,0.0490043111228125,0.19404446335937503,0
+C,E4,"probability of a zero, without cue",clear,evening,0.0584081243375,0.025508495493437502,0.12163770440093757,0
+C,E4,difference in the probability of a zero,clear,evening,0.042348684299999995,-0.0133388962725,0.11490651665,0
+C,E4,ratio of mean distance when not a zero,clear,evening,0.818416121,0.34361383435,2.0170762682500003,0
+C,E4,"probability of a zero, with cue",clear,night,0.05961548074,0.027400681743499997,0.12232505402500002,0
+C,E4,"probability of a zero, without cue",clear,night,0.0321928026,0.013407166854,0.0743280771545,0
+C,E4,difference in the probability of a zero,clear,night,0.025816644,-0.008468006408999997,0.07639602794999999,0
+C,E4,ratio of mean distance when not a zero,clear,night,0.4987225705,0.21151317382499998,1.1706425595000003,0
+C,E4,"probability of a zero, with cue",clear,morning,0.03272015370555556,0.013043119543277778,0.07768822267,0
+C,E4,"probability of a zero, without cue",clear,morning,0.017035107005555557,0.00626740326061111,0.04490502993888889,0
+C,E4,difference in the probability of a zero,clear,morning,0.01463041265,-0.00486956407975,0.048653570235000033,0
+C,E4,ratio of mean distance when not a zero,clear,morning,0.7205018345,0.32117540997500005,1.7040946885,0
+C,E4,"probability of a zero, with cue",clear,whole run,0.064192487575,0.03021404781340909,0.12832712148693182,0
+C,E4,"probability of a zero, without cue",clear,whole run,0.03565126766590909,0.015540103311795455,0.07878687674829547,0
+C,E4,difference in the probability of a zero,clear,whole run,0.0273688606,-0.009149538539250001,0.07807980809250001,0
+C,E4,ratio of mean distance when not a zero,clear,whole run,0.7326896895,0.38182293725,1.4439089815000006,0
+C,E4,"probability of a zero, with cue",medium,evening,0.09216269398125,0.040490001923125005,0.189104514234375,0
+C,E4,"probability of a zero, without cue",medium,evening,0.052077265675,0.021073519257500003,0.11795518590531251,0
+C,E4,difference in the probability of a zero,medium,evening,0.0382944983,-0.0118164432425,0.10933564315000001,0
+C,E4,ratio of mean distance when not a zero,medium,evening,0.6120472770000001,0.20556886400000002,1.7648787882500006,0
+C,E4,"probability of a zero, with cue",medium,night,0.05329229974,0.022043306983,0.11883334504000002,0
+C,E4,"probability of a zero, without cue",medium,night,0.028333729119999998,0.011078951274150001,0.07161375389300005,0
+C,E4,difference in the probability of a zero,medium,night,0.023358769799999998,-0.007369041663249999,0.07277049896250001,0
+C,E4,ratio of mean distance when not a zero,medium,night,0.438001823,0.147060866425,1.2056172902500006,0
+C,E4,"probability of a zero, with cue",medium,morning,0.02908725233888889,0.01066260250813889,0.07372267717305557,0
+C,E4,"probability of a zero, without cue",medium,morning,0.015054527540555557,0.0053207532545,0.043915348825000027,0
+C,E4,difference in the probability of a zero,medium,morning,0.0129553866,-0.0042149168432499984,0.04537667695750001,0
+C,E4,ratio of mean distance when not a zero,medium,morning,0.6884792955,0.25657042077500003,1.8019635055000005,0
+C,E4,"probability of a zero, with cue",medium,whole run,0.05774767778636364,0.024898163854829552,0.12383608669738638,0
+C,E4,"probability of a zero, without cue",medium,whole run,0.03146457884022727,0.01269239246375,0.07547180007431821,0
+C,E4,difference in the probability of a zero,medium,whole run,0.02476305435,-0.007459657681249996,0.07447997900750002,0
+C,E4,ratio of mean distance when not a zero,medium,whole run,0.6017756814999999,0.25839629315,1.4013634955000005,0
+C,E4,"probability of a zero, with cue",dark,evening,0.200637858,0.10955062228000001,0.32816406453749997,0
+C,E4,"probability of a zero, without cue",dark,evening,0.124109689925,0.0615605388,0.22988403649375003,0
+C,E4,difference in the probability of a zero,dark,evening,0.0750102238,-0.0238209761425,0.17690460795000004,0
+C,E4,ratio of mean distance when not a zero,dark,evening,0.25528123950000003,0.09112244611249999,0.700616886825,0
+C,E4,"probability of a zero, with cue",dark,night,0.12699913559999998,0.0648454416125,0.22209468478500002,0
+C,E4,"probability of a zero, without cue",dark,night,0.07346268511,0.034599912284,0.151871809495,0
+C,E4,difference in the probability of a zero,dark,night,0.05185733335,-0.0161258933325,0.1302068901,0
+C,E4,ratio of mean distance when not a zero,dark,night,0.5916743445,0.2175306354,1.6040959912500006,0
+C,E4,"probability of a zero, with cue",dark,morning,0.07458396355,0.0335603858038889,0.14967080499166668,0
+C,E4,"probability of a zero, without cue",dark,morning,0.040987048400000003,0.016403383756583335,0.0996166841188889,0
+C,E4,difference in the probability of a zero,dark,morning,0.03190741785,-0.0105846640325,0.08868640477,0
+C,E4,ratio of mean distance when not a zero,dark,morning,0.685853935,0.25813597255,1.9349796350000001,0
+C,E4,"probability of a zero, with cue",dark,whole run,0.13244816241363638,0.06980217797272727,0.2250936624568182,0
+C,E4,"probability of a zero, without cue",dark,whole run,0.07869507831818182,0.038276723748750005,0.15594638708772735,0
+C,E4,difference in the probability of a zero,dark,whole run,0.052483642750000004,-0.016434220402499995,0.13004211382499997,0
+C,E4,ratio of mean distance when not a zero,dark,whole run,0.389331246,0.16826741025,0.8836316524750003,0
+D,E4,"probability of the low state, with cue",clear,evening,0.6215667820624999,0.44301616529375,0.7746893128515626,0
+D,E4,"probability of the low state, without cue",clear,evening,0.46846194900000004,0.2990781654875,0.6525890344812499,0
+D,E4,difference in the probability of the low state,clear,evening,0.149672448,-0.059371805552500004,0.35098600015000003,0
+D,E4,"probability of the low state, with cue",clear,night,0.8397662713,0.654544578205,0.9395064774385,0
+D,E4,"probability of the low state, without cue",clear,night,0.6693097864,0.44581571370500006,0.8414922186,0
+D,E4,difference in the probability of the low state,clear,night,0.162400742,-0.021801848944999997,0.3649853393500001,0
+D,E4,"probability of the low state, with cue",clear,morning,0.8168097006555556,0.6520601780055556,0.9248885544466668,0
+D,E4,"probability of the low state, without cue",clear,morning,0.6649272247222222,0.45853812035277774,0.8243494256250001,0
+D,E4,difference in the probability of the low state,clear,morning,0.151383528,-0.028101012579999994,0.3363533103000001,0
+D,E4,"probability of the low state, with cue",clear,whole run,0.7501673517136364,0.6050531865000001,0.8527203921254545,0
+D,E4,"probability of the low state, without cue",clear,whole run,0.5946605000454546,0.4269745868102273,0.7348514071181818,0
+D,E4,difference in the probability of the low state,clear,whole run,0.1526577575,0.004926398721000002,0.31159783630000004,0
+D,E4,ratio of the median distance in the active state,clear,every hour,0.9433870289999999,0.7387269621,1.20346468325,0
+D,E4,"probability of the low state, with cue",medium,evening,0.5860185535,0.37486991386250007,0.7791678663615625,0
+D,E4,"probability of the low state, without cue",medium,evening,0.3256273316875,0.17607107596249996,0.52274368200625,0
+D,E4,difference in the probability of the low state,medium,evening,0.2523366975,-0.003328347963999981,0.49029828672500003,0
+D,E4,"probability of the low state, with cue",medium,night,0.7988880811000001,0.557723073375,0.9314783247149999,0
+D,E4,"probability of the low state, without cue",medium,night,0.5447856141,0.3249534971,0.75222899188,0
+D,E4,difference in the probability of the low state,medium,night,0.246859854,-0.03388981749499999,0.4892616589,0
+D,E4,"probability of the low state, with cue",medium,morning,0.7987122566666667,0.5903688819499999,0.9248828992947222,0
+D,E4,"probability of the low state, without cue",medium,morning,0.6222211768888889,0.42289934607222224,0.7983525792833334,0
+D,E4,difference in the probability of the low state,medium,morning,0.171739971,-0.06716953935,0.40388627525000015,0
+D,E4,"probability of the low state, with cue",medium,whole run,0.7187275870909091,0.5388592025727273,0.8464569413455681,0
+D,E4,"probability of the low state, without cue",medium,whole run,0.4972148512727273,0.3393271712125,0.6500502056556818,0
+D,E4,difference in the probability of the low state,medium,whole run,0.21733999250000002,0.013880014277500009,0.41104342115,0
+D,E4,ratio of the median distance in the active state,medium,every hour,0.9471273355000001,0.7604944204,1.191049922,0
+D,E4,"probability of the low state, with cue",dark,evening,0.84264338075,0.6505775856593751,0.9430080869225,0
+D,E4,"probability of the low state, without cue",dark,evening,0.3694283128125,0.20757309444687502,0.568696177634375,0
+D,E4,difference in the probability of the low state,dark,evening,0.459063583,0.234023948525,0.6476383381249999,0
+D,E4,"probability of the low state, with cue",dark,night,0.8610500601,0.637667720925,0.966135853917,0
+D,E4,"probability of the low state, without cue",dark,night,0.6098882616,0.382898801825,0.802696615235,0
+D,E4,difference in the probability of the low state,dark,night,0.2408548485,-0.0027590066187499983,0.47671843372500006,0
+D,E4,"probability of the low state, with cue",dark,morning,0.9208048047388889,0.7600773775633334,0.9841282492435833,0
+D,E4,"probability of the low state, without cue",dark,morning,0.780029016,0.5818714882750001,0.9133073618963888,0
+D,E4,difference in the probability of the low state,dark,morning,0.132709569,-0.034366507909999996,0.3190142223000001,0
+D,E4,"probability of the low state, with cue",dark,whole run,0.8746391749454545,0.7351916485051135,0.9511079345538159,0
+D,E4,"probability of the low state, without cue",dark,whole run,0.5914390524931818,0.43732665010227273,0.7266335398081819,0
+D,E4,difference in the probability of the low state,dark,whole run,0.277259582,0.11767636834999999,0.4338348273,0
+D,E4,ratio of the median distance in the active state,dark,every hour,0.5493426185000001,0.4008994543,0.7718592752250001,0

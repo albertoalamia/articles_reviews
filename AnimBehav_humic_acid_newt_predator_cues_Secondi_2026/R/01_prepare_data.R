@@ -14,6 +14,7 @@
 #         (see data/derived/DERIVATION_LOG.md)
 #         output/tables/stage3_observed_T1_T2.csv, stage3_moving_by_distance.csv
 #         JSON for CmdStan is written here at stage 4, not before.
+# The functions of T1 and T2 are in R/01_functions.R (since 2026-12-03, for stage 4).
 # Run   : Rscript AnimBehav_humic_acid_newt_predator_cues_Secondi_2026/R/01_prepare_data.R
 
 library(dplyr)
@@ -206,40 +207,9 @@ stopifnot(
 
 # Stage 3: observed T1 and T2 (plan section 5, condition 3), before any fit ----
 
-# T1: bimodality coefficient (g1^2 + 1) / (g2 + 3 (n - 1)^2 / ((n - 2) (n - 3))), with g1 the
-# sample skewness and g2 the sample excess kurtosis, both with the small-sample correction.
-# 5/9 = 0.556 is the value of a uniform distribution; above it, two modes are suggested.
-bimodality_coefficient <- function(values) {
-  n <- length(values)
-  deviations <- values - mean(values)
-  second_moment <- mean(deviations^2)
-  third_moment <- mean(deviations^3)
-  fourth_moment <- mean(deviations^4)
-  skewness_raw <- third_moment / second_moment^1.5
-  kurtosis_raw <- fourth_moment / second_moment^2 - 3
-  skewness <- sqrt(n * (n - 1)) / (n - 2) * skewness_raw
-  kurtosis <- (n - 1) / ((n - 2) * (n - 3)) * ((n + 1) * kurtosis_raw + 6)
-  (skewness^2 + 1) / (kurtosis + 3 * (n - 1)^2 / ((n - 2) * (n - 3)))
-}
-
-# T2: lag-1 autocorrelation of log10(distance + 1) within newt. Each newt's values are centred
-# on its own mean; the correlation is taken over all pairs of consecutive tracked hours, pooled
-# over newts. The data frame has one row per newt and slot (22 per newt), distance NA if untracked.
-lag1_autocorrelation <- function(series) {
-  consecutive_pairs <- series %>%
-    arrange(newt, slot) %>%
-    group_by(newt) %>%
-    mutate(
-      centred = log10(distance + 1) - mean(log10(distance + 1), na.rm = TRUE),
-      centred_next_hour = lead(centred)
-    ) %>%
-    ungroup() %>%
-    filter(!is.na(centred), !is.na(centred_next_hour))
-  list(
-    value = cor(consecutive_pairs$centred, consecutive_pairs$centred_next_hour),
-    pairs = nrow(consecutive_pairs)
-  )
-}
+# The two statistics, T1 (bimodality_coefficient) and T2 (lag1_autocorrelation), are in
+# R/01_functions.R, which stage 4 sources too.
+source(file.path(article_dir, "R/01_functions.R"))
 
 non_zero_log_distance <- log10(sequences$distance[sequences$tracked & !sequences$zero_distance])
 observed_t1 <- bimodality_coefficient(non_zero_log_distance)

@@ -11,8 +11,12 @@
 #         on the first six slots of every newt.
 #      P: the prior predictive of plan section 5: cell means between 1 and 10,000 cm, cue
 #         ratios between 0.01 and 100, share of zeros and of sequences above 100 cm.
-#   The main block (S4: diagnostics, the three conditions, estimands, scores) is not written yet.
-# The functions are in R/03_functions.R and R/06_functions.R.
+#   without --prior (S4): the main block, on the 104 posterior runs of run_all.sh: the
+#      sampler of every run, the estimands, the scores, the replicated datasets, the three
+#      conditions of plan section 5, stage 3 against stage 4. It is written in R/03_posterior.R,
+#      which this script sources after the paths and the helpers; its header lists its inputs
+#      and outputs (output/tables/stage4_summary.csv is the table to read first).
+# The functions are in R/03_functions.R, R/06_functions.R and R/01_functions.R (T1, T2).
 #
 # Inputs : $FITS_DIR/AnimBehav_humic_acid_newt_predator_cues_Secondi_2026/<model>/
 #          <model>_M3_prior_<chain>.csv (run_model.sh <model> M3 --prior-only)
@@ -21,6 +25,7 @@
 #          stage4_prior_generated_quantities.csv, stage4_prior_predictive.csv
 #          output/figures/stage4_prior_predictive.png
 # Run    : Rscript AnimBehav_humic_acid_newt_predator_cues_Secondi_2026/R/03_postprocess.R --prior
+#          Rscript AnimBehav_humic_acid_newt_predator_cues_Secondi_2026/R/03_postprocess.R
 #          (P003_SUFFIX names another run to check in place of M3_prior, for scratch use)
 
 library(cmdstanr)
@@ -44,6 +49,7 @@ figures_dir <- Sys.getenv("P003_FIGURES", file.path(article_dir, "output/figures
 # The functions of stage 3 (constants, estimands, quadrature, densities) and of stage 4.
 source(file.path(article_dir, "R/06_functions.R"))
 source(file.path(article_dir, "R/03_functions.R"))
+source(file.path(article_dir, "R/01_functions.R"))
 
 # The draws are on the archive disk, which must be mounted.
 fits_dir <- file.path(Sys.getenv("FITS_DIR"), article_name)
@@ -55,9 +61,6 @@ stopifnot(
 # Which block to run.
 arguments <- commandArgs(trailingOnly = TRUE)
 run_prior <- "--prior" %in% arguments
-if (!run_prior) {
-  stop("only --prior is written (step S3 of the plan); the main block comes with step S4")
-}
 
 # Write a table to the output folder.
 write_table <- function(table_to_write, file_name) {
@@ -75,6 +78,12 @@ add_check <- function(block, program, check, result, detail) {
     detail = detail
   )
   check_rows[[length(check_rows) + 1]] <<- check_row
+}
+
+# Without --prior: the main block (S4), written in its own file; nothing below it is run.
+if (!run_prior) {
+  source(file.path(article_dir, "R/03_posterior.R"))
+  quit(save = "no")
 }
 
 # Settings ----

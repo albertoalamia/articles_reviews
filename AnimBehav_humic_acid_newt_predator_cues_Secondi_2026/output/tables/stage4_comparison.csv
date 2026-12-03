@@ -1,0 +1,61 @@
+estimand,symbol,colour,window,source,step,estimate,lower,upper,estimate_is
+E1,R,clear,evening,"A, the authors' model on the cm scale",A,0.705297196216636,0.23021440071811491,2.093721592376942,"maximum likelihood; interval from 10,000 parameter draws"
+E1,R,clear,evening,stage 3 B,B,0.6619064042701951,0.18761173848274468,2.262237028735753,"maximum likelihood; interval from 10,000 parameter draws"
+E1,R,clear,evening,stage 4 B,B,0.5538705925,0.224258072825,1.4199242127500002,posterior median; central 95 % interval
+E1,R,clear,evening,stage 3 C,C,0.966151235290251,0.3034991829078333,2.967904413679907,"maximum likelihood; interval from 10,000 parameter draws"
+E1,R,clear,evening,stage 4 C,C,0.7722377135,0.3256518878,1.9213061042500001,posterior median; central 95 % interval
+E1,R,clear,evening,stage 4 D,D,0.7200656679999999,0.463627453,1.10967148925,posterior median; central 95 % interval
+E1,R,medium,evening,"A, the authors' model on the cm scale",A,0.32383293756286524,0.10705555365649076,1.0197391636652395,"maximum likelihood; interval from 10,000 parameter draws"
+E1,R,medium,evening,stage 3 B,B,0.3402053363896251,0.09663046533128487,1.2165473957215804,"maximum likelihood; interval from 10,000 parameter draws"
+E1,R,medium,evening,stage 4 B,B,0.4355073275,0.14094247665,1.32525632875,posterior median; central 95 % interval
+E1,R,medium,evening,stage 3 C,C,0.4492927445658113,0.14315164912774092,1.419713976432856,"maximum likelihood; interval from 10,000 parameter draws"
+E1,R,medium,evening,stage 4 C,C,0.582396189,0.19529662445,1.6638386447500004,posterior median; central 95 % interval
+E1,R,medium,evening,stage 4 D,D,0.636367138,0.38431313975000003,1.0041403684999999,posterior median; central 95 % interval
+E1,R,dark,evening,"A, the authors' model on the cm scale",A,0.08856118936119732,0.02910045355197808,0.2676397216414746,"maximum likelihood; interval from 10,000 parameter draws"
+E1,R,dark,evening,stage 3 B,B,0.1003695816784618,0.02943597530728184,0.339270092240654,"maximum likelihood; interval from 10,000 parameter draws"
+E1,R,dark,evening,stage 4 B,B,0.16595412799999998,0.0562617495225,0.4900766143000001,posterior median; central 95 % interval
+E1,R,dark,evening,stage 3 C,C,0.14543695399640225,0.04613093535708709,0.4410606443896361,"maximum likelihood; interval from 10,000 parameter draws"
+E1,R,dark,evening,stage 4 C,C,0.234390111,0.08343137371,0.6398513062500001,posterior median; central 95 % interval
+E1,R,dark,evening,stage 4 D,D,0.218565868,0.132413478025,0.39017379682500014,posterior median; central 95 % interval
+E2,Q,medium,evening,"A, the authors' model on the cm scale",A,0.45914394570115113,0.0997718020459922,2.308630712413373,"maximum likelihood; interval from 10,000 parameter draws"
+E2,Q,medium,evening,stage 3 B,B,0.5139780098739621,0.087567386215015,2.9969527333677957,"maximum likelihood; interval from 10,000 parameter draws"
+E2,Q,medium,evening,stage 4 B,B,0.7834596905,0.21083272395000002,2.8726249555000005,posterior median; central 95 % interval
+E2,Q,medium,evening,stage 3 C,C,0.46503355598446744,0.09309521287934612,2.401105361857645,"maximum likelihood; interval from 10,000 parameter draws"
+E2,Q,medium,evening,stage 4 C,C,0.7531004244999999,0.21265293205,2.6184826777500008,posterior median; central 95 % interval
+E2,Q,medium,evening,stage 4 D,D,0.8813527114999999,0.48442525677500003,1.5860078760000003,posterior median; central 95 % interval
+E2,Q,dark,evening,"A, the authors' model on the cm scale",A,0.12556577544368297,0.02635341621961389,0.6128255124796241,"maximum likelihood; interval from 10,000 parameter draws"
+E2,Q,dark,evening,stage 3 B,B,0.15163712124696438,0.02682613922710001,0.8930088472946235,"maximum likelihood; interval from 10,000 parameter draws"
+E2,Q,dark,evening,stage 4 B,B,0.299391639,0.0808053265425,1.0505622610000003,posterior median; central 95 % interval
+E2,Q,dark,evening,stage 3 C,C,0.15053228592385962,0.03105606713430132,0.7379154622342647,"maximum likelihood; interval from 10,000 parameter draws"
+E2,Q,dark,evening,stage 4 C,C,0.305668098,0.08640212737000001,1.0392048595000007,posterior median; central 95 % interval
+E2,Q,dark,evening,stage 4 D,D,0.3049536075,0.16536751787499998,0.598408747275,posterior median; central 95 % interval
+E3a,F,clear,late against evening,"A, the authors' model on the cm scale",A,-0.24175631047565027,-1.1709988107046836,0.6901981224108095,"maximum likelihood; interval from 10,000 parameter draws"
+E3a,F,clear,late against evening,stage 3 B,B,-0.30022599819492857,-1.528485700127585,0.9260847008737532,"maximum likelihood; interval from 10,000 parameter draws"
+E3a,F,clear,late against evening,stage 4 B,B,0.12156689,-0.924616938075,1.14883332875,posterior median; central 95 % interval
+E3a,F,clear,late against evening,stage 3 C,C,-0.5653234968740033,-1.7422068334559249,0.627754558084016,"maximum likelihood; interval from 10,000 parameter draws"
+E3a,F,clear,late against evening,stage 4 C,C,-0.1930584065,-1.1881328427500002,0.8048621129000004,posterior median; central 95 % interval
+E3a,F,clear,late against evening,stage 4 D,D,-0.1718604145,-0.6266903129000001,0.30436067040000014,posterior median; central 95 % interval
+E3a,F,medium,late against evening,"A, the authors' model on the cm scale",A,0.4373192446118589,-0.4844705787266588,1.3630795909045843,"maximum likelihood; interval from 10,000 parameter draws"
+E3a,F,medium,late against evening,stage 3 B,B,0.48001798693033415,-0.7639341965225429,1.7398843672334596,"maximum likelihood; interval from 10,000 parameter draws"
+E3a,F,medium,late against evening,stage 4 B,B,0.34574316650000003,-0.786843361225,1.498822657,posterior median; central 95 % interval
+E3a,F,medium,late against evening,stage 3 C,C,0.09970159144627266,-1.086639926386712,1.2763597172885095,"maximum likelihood; interval from 10,000 parameter draws"
+E3a,F,medium,late against evening,stage 4 C,C,-0.01962231625,-1.077415295,1.07046725525,posterior median; central 95 % interval
+E3a,F,medium,late against evening,stage 4 D,D,-0.0927627845,-0.612119088875,0.43575253022500016,posterior median; central 95 % interval
+E3a,F,dark,late against evening,"A, the authors' model on the cm scale",A,2.1207870799544315,1.2208551851102845,3.0599638422040143,"maximum likelihood; interval from 10,000 parameter draws"
+E3a,F,dark,late against evening,stage 3 B,B,1.8208267236799232,0.677069233240642,2.9811562232956588,"maximum likelihood; interval from 10,000 parameter draws"
+E3a,F,dark,late against evening,stage 4 B,B,1.38331709,0.281685930425,2.4817986110000003,posterior median; central 95 % interval
+E3a,F,dark,late against evening,stage 3 C,C,1.3555478663810436,0.22688204995327552,2.4776033553842765,"maximum likelihood; interval from 10,000 parameter draws"
+E3a,F,dark,late against evening,stage 4 C,C,0.967576603,-0.11675737387499999,2.0572922495,posterior median; central 95 % interval
+E3a,F,dark,late against evening,stage 4 D,D,0.47086500350000005,-0.0700527749675,1.07081524775,posterior median; central 95 % interval
+E3a,G,medium,late against evening,"A, the authors' model on the cm scale",A,0.6790755550875092,-0.6472650135759356,2.0096508847266796,"maximum likelihood; interval from 10,000 parameter draws"
+E3a,G,medium,late against evening,stage 3 B,B,0.7802439851252627,-0.9453626159856356,2.5732549479031483,"maximum likelihood; interval from 10,000 parameter draws"
+E3a,G,medium,late against evening,stage 4 B,B,0.22366189549999999,-1.17741196425,1.6751659927500004,posterior median; central 95 % interval
+E3a,G,medium,late against evening,stage 3 C,C,0.665025088320276,-0.9989627508153216,2.3245971636159184,"maximum likelihood; interval from 10,000 parameter draws"
+E3a,G,medium,late against evening,stage 4 C,C,0.1841588235,-1.1999962789999998,1.5473818890000002,posterior median; central 95 % interval
+E3a,G,medium,late against evening,stage 4 D,D,0.07565338255,-0.549912889675,0.7075144970000001,posterior median; central 95 % interval
+E3a,G,dark,late against evening,"A, the authors' model on the cm scale",A,2.3625433904300817,1.074822311911467,3.677061968831335,"maximum likelihood; interval from 10,000 parameter draws"
+E3a,G,dark,late against evening,stage 3 B,B,2.121052721874852,0.46083294553172344,3.8283919862777576,"maximum likelihood; interval from 10,000 parameter draws"
+E3a,G,dark,late against evening,stage 4 B,B,1.2481390650000002,-0.11858789347499997,2.7012058157500007,posterior median; central 95 % interval
+E3a,G,dark,late against evening,stage 3 C,C,1.920871363255047,0.27459950618495765,3.516620505671135,"maximum likelihood; interval from 10,000 parameter draws"
+E3a,G,dark,late against evening,stage 4 C,C,1.164822355,-0.23377762045,2.56135696,posterior median; central 95 % interval
+E3a,G,dark,late against evening,stage 4 D,D,0.6519611475,-0.015545181047499971,1.3360243255,posterior median; central 95 % interval
