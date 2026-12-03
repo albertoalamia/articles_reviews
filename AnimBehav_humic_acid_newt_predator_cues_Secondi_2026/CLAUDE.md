@@ -142,10 +142,10 @@ No estimate of any effect in the article; slot-wise contrasts with SE in supplem
   N(0, 1.5) on the cue terms, not the code. The standard errors of the dark-water cue terms are
   about 1 on the log scale, so that prior is not weak for these data, and the conclusion on
   the time course in dark water is sensitive to it.
-- Open questions (Alberto): (a) D passed the check under the first priors and was changed with
-  B and C for the same kind of prior on the same linear predictor: Claude's extension, to
-  confirm or to revert. (b) The cue prior stays N(0, 1.5) (Claude's advice: no second change
-  after seeing posteriors) and the sensitivity run is × 2 as planned, × 4, or both. (c) The
+- Open questions (Alberto): (a) Decided by Alberto on 2026-12-03: D keeps the knot-value
+  priors, although it had passed the check under the first ones, so that C and D differ by
+  the model and not by the kind of prior. (b) Decided by Alberto on 2026-12-03, after the commit of S3: the
+  cue prior stays N(0, 1.5) and the sensitivity runs are both × 2 and × 4 (plan v1.7, §7). (c) The
   sentence of plan §6 on the expected agreement of the two stages is left as written; the
   review will have to say that it did not hold. (d) The functions of T1 and T2 are inside
   `R/01_prepare_data.R`; S4 needs them in a functions file. Carried over unchanged: whether E6
@@ -156,7 +156,9 @@ No estimate of any effect in the article; slot-wise contrasts with SE in supplem
   After that render Claude changed the chunk (in panel D the node u moved off the edge from κ;
   in panel C the label of the zero indicator shortened), so **the review must be rendered once
   more**, and the stale tracked file `_freeze/<art>/review/figure-html/fig-model-dags-1.png`
-  (the template's chunk label) removed with `git rm`.
+  (the template's chunk label) removed with `git rm`. Done by Alberto at 10:16 and committed
+  (`6e788fc`); the four panels checked by Claude afterwards. Left for the write-up: in panel C
+  the edge from τ_z to π touches the node of the zero-part predictor.
 - Dates in force: call with Secondi **2026-12-03, 15:00 CET**; information requested from him by
   **2027-01-15**, movable. No reply window, no publication date.
 - Next step: S4 of plan §8. Claude writes `run_all.sh` (9 full and 90 fold runs, the two
