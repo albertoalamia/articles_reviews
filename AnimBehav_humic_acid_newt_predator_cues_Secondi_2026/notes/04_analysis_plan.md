@@ -1,9 +1,11 @@
 # Analysis plan — stages 3 (frequentist) and 4 (Bayesian), Secondi et al. 2026 (P003)
 
-**Version 1.4 — 2026-12-02** (1.0 committed on 2026-11-29 as `04fd1ff`; 1.1 and 1.2 add, under
+**Version 1.6 — 2026-12-03** (1.0 committed on 2026-11-29 as `04fd1ff`; 1.1 and 1.2 add, under
 each equation, "where" and the description of every symbol; 1.3 records three points met while
 preparing S1; 1.4 the points left open by section 4 and fixed while preparing S2, before its
-results were read; section 7). Any change after review is logged in
+results were read; 1.5 the points left open by section 5 and fixed while writing the Stan
+programs of S3, and E4 and E5 in symbols; 1.6 the priors of the spline coefficients, changed
+after the prior predictive check of S3; section 7). Any change after review is logged in
 section 7 and bumps the version; the version in force is quoted in `review.qmd`. Execution
 follows the step schedule in section 8: Claude prepares one step, Alberto reviews and runs it,
 the output is checked against the step's criteria, the step is committed before the next is
@@ -415,6 +417,46 @@ E4 in D: $1 - \int p_t(u)\,\mathrm N(u)\,du$ by cell, and $e^{g_{c,\text{fish}} 
 g_{c,\text{no fish}}}$. E5 in D: $\kappa$, and the expected length of an active bout at the
 mean of $\eta$.
 
+**E4 and E5 as the programs compute them** (v1.5; the quantities are those of section 1, written
+out when the generated quantities were coded). In C:
+
+$$\Delta^{0}_c(W) = \bar\pi_{c,\text{fish}}(W) - \bar\pi_{c,\text{no fish}}(W), \qquad
+R^{+}_c(W) = \frac{\bar m^{+}_{c,\text{fish}}(W)}{\bar m^{+}_{c,\text{no fish}}(W)}, \qquad
+m^{+}_{cf}(t) = \exp\!\big(\eta_{cf}(t) + \tfrac12 v^2\big),$$
+
+where
+
+- $c$, $f$, $t$, $W$: colour, cue, hour of the run and window, as in section 1; a bar with
+  $(W)$ is the mean over the slots of $W$, as for $\bar m_{cf}(W)$.
+- $\pi_{cf}(t)$: the probability of a zero for a new newt of cell $(c, f)$ at hour $t$, as in C
+  above; $\Delta^{0}_c(W)$: the cue effect on that probability in colour $c$, a difference of
+  probabilities (`zero_difference` in the program).
+- $m^{+}_{cf}(t)$: the mean distance (cm) of a sequence that is not a zero; $\eta_{cf}(t)$ and
+  $v^2$ as in C above (`m_positive`).
+- $R^{+}_c(W)$: the cue effect on the distance of the sequences that are not zeros, a ratio of
+  window means (`R_positive`).
+
+In D:
+
+$$\Delta^{\text{low}}_c(W) = \bar p_{c,\text{no fish}}(W) - \bar p_{c,\text{fish}}(W), \qquad
+R^{\text{act}}_c = e^{\,g_{c,\text{fish}} - g_{c,\text{no fish}}}, \qquad
+L = \frac{1}{1 - \operatorname{logit}^{-1}(\bar\eta + \kappa)},$$
+
+where
+
+- $p_{cf}(t) = \int p_t(u)\,\mathrm N(u \mid 0, \tau^2)\,du$: the probability of the active
+  state for a new newt of cell $(c, f)$ at hour $t$, with $p_t(u)$ the recursion of D above
+  (`p_active`); $\bar p_{cf}(W)$ its mean over the slots of $W$.
+- $\Delta^{\text{low}}_c(W)$: the cue effect on the probability of the low state in colour
+  $c$, with cue minus without, a difference of probabilities (`low_difference`).
+- $g_{cf}$: as in D above; $R^{\text{act}}_c$: the ratio of the median distance of an active
+  sequence with cue to that without, in colour $c$ (`R_active`).
+- $\operatorname{logit}^{-1}$, $\kappa$: as in D above; $\bar\eta$: the mean of $\eta_{cf}(t)$
+  over the 132 cells and hours.
+- $L$: the expected number of consecutive active sequences (hours) once a newt is active, for
+  a newt with $u = 0$ at the mean of $\eta$ (`bout_length`); $L = 1$ means no persistence
+  beyond one sequence.
+
 Limitations, stated in advance. All steps: $t$ is clock time and time since the cue at once;
 knots at the light changes may not be where the response changes, and one line over the first
 eight hours is a coarse description of a fading effect (sensitivity: more knots, section 4);
@@ -494,9 +536,19 @@ estimand, which a graph has no notation for.
 ### 3b.5 DAGs of the stage 4 programs
 
 One graph per program with `lib/model_dag.R` (skill `dagify`, convention of Levy and Mislevy),
-drawn in `review.qmd` from the programs once they exist (S3): `normal_spline_ar1.stan`,
-`twopart_lognormal_spline_ar1.stan`, `hmm2_spline_transitions.stan`. The design matrix is data
-(`X`, built in R for M0–M3), so one program serves the four mean structures.
+drawn in `review.qmd` (chunk `fig-model-dags-p003`) from the programs written at S3. The design
+matrix is data (`X`, the 132 cells, built in R for M0–M3), so one program serves the four mean
+structures. Nodes, each a line of the file; D is drawn in two panels.
+
+| program | prior constants | parameters | covariates | derived | data |
+|---|---|---|---|---|---|
+| `normal_spline_ar1.stan` | of `beta` by kind of column; of the three SDs; of `rho` | `beta`, `tau`, `omega`, `sigma`, `rho` | `X` | `eta`, `covariance` (Σ), `v2`, `m`, `R` and `Q`, `F` and `G` | `y` |
+| `twopart_lognormal_spline_ar1.stan` | as B; of `zeta`; of `tau_z`; of `z_q` | as B; `zeta`, `tau_z`, `z_q` | `X`, `Z` | as B; `logit_zero`, `q`, `pi_zero` | `y` (ln d, d > 0), `is_zero` |
+| `hmm2_spline_transitions.stan`, likelihood | of `beta`; of `kappa` and `kappa_0`; of `tau`; of `z_u`; of `pi_0`; of `mu_1`; of `sigma_1` and `sigma_2`; of `lambda` | `beta`, `kappa_0`, `kappa`, `tau`, `z_u`, `pi_0`, `mu_1`, `sigma_1`, `sigma_2`, `lambda` | `X`, `X_g` | `eta`, `u`, `g` | `distance` |
+| the same, estimands | — | `kappa_0`, `kappa`, `tau`, `pi_0`, `mu_1`, `sigma_1`, `sigma_2` | — | `eta`, `g`, `p_active`, `m`, `R` and `Q`, `F` and `G` | — |
+
+Left out of the graphs: sizes and switches, the fold of a newt, the quadrature nodes, `m_window`,
+`R_hour`, `t_star`, the E4 and E5 quantities, `log_lik`, the simulated series.
 
 ## 4. Stage 3 specifics (frequentist)
 
@@ -560,19 +612,38 @@ drawn in `review.qmd` from the programs once they exist (S3): `normal_spline_ar1
 ## 5. Stage 4 specifics (Bayesian)
 
 - Priors, on the natural-log scale of C; B uses the same divided by $\ln 10$. Written before
-  any fit; the locations of the intercepts use what block Q showed and say so.
+  any fit; the locations of the intercepts use what block Q showed and say so. Since v1.6 the
+  priors of the spline coefficients are set on the values of each broken line at four hours of
+  the run, not on its level and slope terms (section 7 says why and what the first version
+  was):
+
+  $$\nu_a(s) = b(s)^\top a, \qquad s \in \{0, 8, 13, 21\}, \qquad
+  a \in \{\alpha_{\text{clear}}, \alpha_{\text{medium}}, \alpha_{\text{dark}}, \gamma,
+  \delta_{\text{medium}}, \delta_{\text{dark}}\},$$
+
+  where
+
+  - $a$: one of the six vectors of four coefficients of section 3 (the curve without cue of a
+    colour, the cue effect in clear water, the difference of the cue effect in medium or dark
+    water);
+  - $b(s)$: the spline basis of section 3 at hour $s$; $s$: the start of the run (15:30), the
+    two knots (lights off, lights on) and the last sequence;
+  - $\nu_a(s)$: the value of the broken line $a$ at hour $s$, on the scale of $\eta$. The
+    four values and the four coefficients of a line determine each other (a linear change of
+    variables, so the prior on the values is a prior on the coefficients with no correction
+    term). Between two of the four hours the line is the straight segment between its values.
+    Under M2 a $\delta_c$ has its level alone, which is its value at every hour.
 
   | parameter | prior | scale it implies |
   |---|---|---|
-  | $\alpha_c$, intercept (B, C) | N(ln 100, 2) | 100 cm, a factor 7 either way at 1 SD |
-  | $\alpha_c$, slopes per hour; $\gamma$, $\delta_c$ slopes | N(0, 0.25) | a factor 1.3 per hour at 1 SD; 7 over eight hours |
-  | $\gamma$, $\delta_c$, intercept | N(0, 1.5) | a cue ratio between 1/20 and 20 at 2 SD |
+  | $\nu_{\alpha_c}(s)$, each of the four hours (B, C) | N(ln 100, 2), independent | 100 cm, a factor 7 either way at 1 SD, at every hour; a slope of the evening has SD 0.35 per hour |
+  | $\nu_\gamma(s)$, $\nu_{\delta_c}(s)$, each of the four hours | N(0, 1.5), independent | a cue ratio between 1/20 and 20 at 2 SD, at every hour; a slope of the evening has SD 0.27 per hour |
   | $\tau$, $\omega$, $\sigma$, $\tau_z$, $\sigma_1$, $\sigma_2$ | half-N(0, 1.5) | |
   | $\rho$ | Uniform(−1, 1) | |
   | $\zeta_0$ | N(−3, 1.5) | 5 % zeros at the centre |
   | $\zeta_c$, $\zeta_f$, $\zeta_t$ | N(0, 1) | |
-  | D: $\alpha_c$ intercept | N(0, 1.5) | probability of becoming active from 5 % to 95 % at 2 SD |
-  | D: slopes, cue terms | as above, on the logit scale | |
+  | D: $\nu_{\alpha_c}(s)$, each of the four hours | N(0, 1.5), independent | probability of becoming active from 5 % to 95 % at 2 SD, at every hour |
+  | D: $\nu_\gamma(s)$, $\nu_{\delta_c}(s)$ | as above, on the logit scale | |
   | D: $\kappa$, $\kappa_0$ | N(0, 2) | persistence not assumed |
   | D: $\tau$ | half-N(0, 1.5) | |
   | D: $\pi_0$ | Beta(1, 4) | |
@@ -639,6 +710,13 @@ of engine, both being read in Stan.
 |---|---|---|
 | 2026-11-29 (v1.1, before any fit) | Every displayed equation is followed by "where" and a list describing each symbol: the estimands of section 1 (now displayed; the contrasts of E2 and E3a named $Q_c$ and $G_c$), the mean structure of section 3, the paper's model in 3b.1, B, C and D in 3b.2. No model, estimand, prior, threshold or rule changed | Alberto, reading the render of v1.0: an equation is followed at once by the description of each of its elements |
 | 2026-11-29 (v1.2, before any fit) | The lists under C and D in 3b.2 now define $\operatorname{logit}$, $\operatorname{logit}^{-1}$, the indicator $1[s = 2]$ and $s$. Nothing else changed | Alberto, reading D: the inverse logit was used without a description |
+| 2026-11-30 (v1.3, S1, before any fit of B, C, D) | **Folds.** The check of S1 "every cell in each fold" cannot be met: the cells hold 8 or 9 newts and there are 10 folds. Kept: 10 folds, stratified by cell, seed 20261129. The check becomes: folds of 5 or 6 newts, at most one newt of a cell in a fold (so a fold lacks at most one cell, and every training set holds at least 7 newts of each cell). Three folds hold the six cells, seven hold five | An error of the plan (Claude), found when the folds were built. The alternative, 8 folds with every cell in each, changes decision (7) of 2026-11-29 and is Alberto's to choose |
+| 2026-11-30 (v1.3, S1) | **Draws of the parameters (section 4).** A random-effect SD estimated below 0.001 is held at its estimate and its parameter is not drawn; the other parameters are drawn from their block of `vcov(fit, full = TRUE)`. In A this is the arena SD (0.00004; standard error of its log about 2,000); 135 of 136 parameters are drawn. The same rule will apply to any variance at the boundary in S2 | A normal draw of a log SD with that standard error gives infinite variances; the likelihood does not depend on the parameter there |
+| 2026-11-30 (v1.3, S1) | **T1 and T2 made exact (section 5, condition 3).** T1: $g_1$ and $g_2$ are the sample skewness and excess kurtosis with the small-sample correction (the form that goes with the term $3(n-1)^2/((n-2)(n-3))$). T2: the Pearson correlation over the pooled pairs of consecutive tracked hours, as in block O of stage 2. The functions are in `R/01_prepare_data.R`; stage 4 uses the same two | The plan named the statistics and left these two details open; fixed before any replicate exists |
+| 2026-12-02 (v1.4, S2, written with the script, before Alberto's run) | **Section 4 made exact**, eight points. (1) *Left-out newt under A*: its series is scored as that of a new newt from a new site and a new arena (the three random-intercept variances in the covariance); stage 2, block P, used the fitted site and arena intercepts and a density per sequence, so the two numbers differ. (2) *Zero part of C*: the same five-parameter model under M0–M3 and R0–R3; only the positive part changes. (3) *Rule for R2 and R3*: the structure as finally fitted (unstructured, or diagonal after a failed unstructured fit) is the one compared with R1; a fold fit is scored where the optimiser stopped, and the number of fold fits not converged is reported. (4) *Information criteria of C*: the likelihood is that of the distance with its point mass (zero part + positive part − sum of ln d), the parameters of the two parts added. (5) *RMSE*: predicted mean of log10(d + 1) from the linear predictor in A and B, from the mean of the 2,000 simulated series in C; on the cm scale a simulated value of A or B is 10^y − 1 and can fall below 0. (6) *Sensitivity*: (a) and (e) change the zero part only, (b) and (d) the positive part only; (c) adds site, test day and days since capture to the positive part only, under R1, and the cell means are those of a newt at the mean number of days. (7) *Seeds*: draws of the normal part 20261129, of the zero part 20261130; simulated series 20261129 + 1,000 × fold + the number of the model. (8) The functions are in `R/06_functions.R`, sourced by the script and by its worker processes | Section 4 left these open; fixed in the code before any result of S2 was read by Alberto. Claude saw the results of its scratch run while debugging, after the choices were coded; none was changed afterwards |
+| 2026-12-02 (v1.5, S3, written with the programs, before Alberto's runs) | **Section 5 made exact**, nine points. (1) *Data*: one JSON file per program and mean structure (`data/derived/stan_data/`, 10 files: B M3; C and D M0–M3; D with one $g$); the design is that of the 132 cells and a newt reads the rows of its cell; the fold, the prior-only run and the scale of the cue-term priors are switches that `run_model.sh` writes into a copy of the file. (2) *Priors of the spline coefficients*: assigned in the program by the kind of each column (level or slope term, colour curve or cue term), the values being those of section 5; the multiplier of the sensitivity analysis acts on the cue terms (levels and slope terms of $\gamma$ and $\delta_c$) only. (3) *$g$ under M1*: $\ln g$ is a level per colour, each N(ln 3, 0.5), plus one shift with the cue, N(0, 0.5); section 5 gave no prior for the shift. (4) *Seeds*: 20261129 + 1,000 × program (B 1, C 2, D 3) + 100 × structure (0–3) + fold (0 for the full data); a prior-only or sensitivity run has the seed of the run it goes with. (5) *Replicated datasets* (condition 3): an effect that is sampled is kept (the newt intercept $q_i$ of the zero part of C, $u_i$ of D), an effect that is integrated out is drawn again (newt intercept and AR(1) path of the normal part of B and C); states and distances of D are drawn again. B simulates $\log_{10}(d+1)$, C and D the distance. (6) *E4 and E5* are written in symbols in 3b.2; the bout length is taken at $u = 0$ and at the mean of $\eta$ over the 132 cells. (7) *The check of S3* "within 1e-4": the absolute difference between Stan and R divided by the larger of 1 and the size of the value; every draw for the cell means and the estimands, the first 100 draws for the density of each newt's series; the draws are written with 9 significant figures. The forward algorithm is checked on the first six slots of the 53 newts, at 5 draws. (8) *Prior predictive*: "mostly" is read as more than half of the values inside the range, by window; "not concentrated at 0 or 1" as more than half of the draws with a share strictly between 0 and 1 among the 132 sequences of one simulated new newt per cell. (9) *$t^*_c$*: the first minimum of $R_c(t)$, as `which.min` at stage 3 | Section 5 left these open. Claude, while writing the programs; each for Alberto to overrule before S4. Point (8) is a reading of the plan's words, not a threshold the plan gave. To test the code Claude ran, in scratch, the prior-only runs and one run of each program on the full data under M3, and saw those posteriors; the nine points were coded before those runs and none was changed after them |
+| 2026-12-02 (v1.5, S3) | **A defect found by the check of S3 and corrected before any run by Alberto.** The first version of the three programs took $t^*_c$ from `sort_indices_asc` applied to a row of a matrix; in CmdStan 2.36 that call returned 0 or 1 whatever the row, and the R recomputation disagreed in 82 % of the prior draws of D. The programs now find the first minimum with a loop written in the file; Stan and R agree in every draw | Recorded because it is what the check is for; no other generated quantity was affected (largest difference 8e-05 in B, 8e-08 in C, 6e-08 in D, scratch run) |
+| 2026-12-03 (v1.6, S3, after the prior predictive check, before any run of S4) | **Priors of the spline coefficients (section 5).** First version: level of a colour curve N(ln 100, 2), each slope term N(0, 0.25), level of a cue term N(0, 1.5), slope terms of a cue term N(0, 0.25) (D: N(0, 1.5) for the level of a curve, on the logit scale). Now: the value of each broken line at $t$ = 0, 8, 13 and 21 has the prior that its level had (N(ln 100, 2) for a colour curve, N(0, 1.5) for a cue term; D: N(0, 1.5) for both), independently; the multiplier of the sensitivity analysis acts on the values of the cue terms. The programs carry `knot_design` (data) and `knot_value`; the kinds of `term` are two. The SDs, $\rho$, the zero part and the other parameters of D are unchanged. Point (2) of v1.5 is replaced by this row | The check of section 5 failed for B and C under the first version: share of the prior cell means between 1 and 10,000 cm 0.64, 0.55, 0.42 (B) and 0.67, 0.58, 0.44 (C) in the evening, night and morning windows; share of $R_c(W)$ between 0.01 and 100: 0.94, 0.75, 0.52 and 0.95, 0.77, 0.53. Three slope terms of SD 0.25 add up over 21 hours. Decided by Alberto on 2026-12-02, on Claude's proposal. **Not blind:** before proposing it Claude had run, in scratch, each program once on the full data under M3 to test the likelihoods, and had seen that the first priors also pulled the estimates (evening $R$ in dark water 0.18 in B and 0.24 in C against 0.10 and 0.15 at stage 3; stage 3 changes of slope up to −1.04 against a prior SD of 0.25); Alberto was told with the proposal. D passed the check under the first version (0.76 to 0.79; 0.92 to 0.93) and is changed with B and C so that the three programs put the same kind of prior on the same linear predictor: Claude's extension of the decision, for Alberto to overrule. Under the new priors, scratch runs: B 0.69, 0.69, 0.68 and 1.00, 0.99, 0.99; C 0.71, 0.72, 0.71 and 1.00, 1.00, 1.00; D 0.76, 0.75, 0.76 and 0.94, 0.94, 0.94 |
 
 ## 8. Execution schedule
 
@@ -649,7 +727,3 @@ of engine, both being read in Stan.
 | S3 | `P003 stage 4: programs and prior predictive` | the three Stan programs, JSON data per run, `run_model.sh` switches, prior-predictive block of `R/03_postprocess.R`, DAGs (`dagify`) | prior-only runs; `Rscript <art>/R/03_postprocess.R --prior` | programs compile; generated quantities recomputed in R from the draws within 1e-4; the forward algorithm against a brute-force sum over state paths on a short series; prior predictive as in section 5 |
 | S4 | `P003 stage 4: runs and post-processing` | `run_all.sh` (9 full and 90 fold runs, resumable), main block of `R/03_postprocess.R`: diagnostics, the three conditions, estimands, scores, the tables of section 6 | `./<art>/run_all.sh`; `Rscript <art>/R/03_postprocess.R` | section 5 thresholds; stage 3 against stage 4 as section 6 expects |
 | S5 | `P003 stage 5: write-up` | the re-analysis sections, "The models, written out", H3 table | render | — |
-| 2026-11-30 (v1.3, S1, before any fit of B, C, D) | **Folds.** The check of S1 "every cell in each fold" cannot be met: the cells hold 8 or 9 newts and there are 10 folds. Kept: 10 folds, stratified by cell, seed 20261129. The check becomes: folds of 5 or 6 newts, at most one newt of a cell in a fold (so a fold lacks at most one cell, and every training set holds at least 7 newts of each cell). Three folds hold the six cells, seven hold five | An error of the plan (Claude), found when the folds were built. The alternative, 8 folds with every cell in each, changes decision (7) of 2026-11-29 and is Alberto's to choose |
-| 2026-11-30 (v1.3, S1) | **Draws of the parameters (section 4).** A random-effect SD estimated below 0.001 is held at its estimate and its parameter is not drawn; the other parameters are drawn from their block of `vcov(fit, full = TRUE)`. In A this is the arena SD (0.00004; standard error of its log about 2,000); 135 of 136 parameters are drawn. The same rule will apply to any variance at the boundary in S2 | A normal draw of a log SD with that standard error gives infinite variances; the likelihood does not depend on the parameter there |
-| 2026-11-30 (v1.3, S1) | **T1 and T2 made exact (section 5, condition 3).** T1: $g_1$ and $g_2$ are the sample skewness and excess kurtosis with the small-sample correction (the form that goes with the term $3(n-1)^2/((n-2)(n-3))$). T2: the Pearson correlation over the pooled pairs of consecutive tracked hours, as in block O of stage 2. The functions are in `R/01_prepare_data.R`; stage 4 uses the same two | The plan named the statistics and left these two details open; fixed before any replicate exists |
-| 2026-12-02 (v1.4, S2, written with the script, before Alberto's run) | **Section 4 made exact**, eight points. (1) *Left-out newt under A*: its series is scored as that of a new newt from a new site and a new arena (the three random-intercept variances in the covariance); stage 2, block P, used the fitted site and arena intercepts and a density per sequence, so the two numbers differ. (2) *Zero part of C*: the same five-parameter model under M0–M3 and R0–R3; only the positive part changes. (3) *Rule for R2 and R3*: the structure as finally fitted (unstructured, or diagonal after a failed unstructured fit) is the one compared with R1; a fold fit is scored where the optimiser stopped, and the number of fold fits not converged is reported. (4) *Information criteria of C*: the likelihood is that of the distance with its point mass (zero part + positive part − sum of ln d), the parameters of the two parts added. (5) *RMSE*: predicted mean of log10(d + 1) from the linear predictor in A and B, from the mean of the 2,000 simulated series in C; on the cm scale a simulated value of A or B is 10^y − 1 and can fall below 0. (6) *Sensitivity*: (a) and (e) change the zero part only, (b) and (d) the positive part only; (c) adds site, test day and days since capture to the positive part only, under R1, and the cell means are those of a newt at the mean number of days. (7) *Seeds*: draws of the normal part 20261129, of the zero part 20261130; simulated series 20261129 + 1,000 × fold + the number of the model. (8) The functions are in `R/06_functions.R`, sourced by the script and by its worker processes | Section 4 left these open; fixed in the code before any result of S2 was read by Alberto. Claude saw the results of its scratch run while debugging, after the choices were coded; none was changed afterwards |

@@ -385,19 +385,154 @@ The adjustment set for the effect of X on Y is `{r} fmt_sets(adjustmentSets(g, "
 $$ \ldots $$
 
 ```{r}
-#| label: fig-model-dags   # the fig- prefix is required: without it Quarto numbers every panel (a) and misplaces the caption
+#| label: fig-model-dags-p003
+#| message: false
 #| fig-width: 6.5
-#| fig-height: 4
+#| fig-height: 6
 #| fig-dpi: 150
 #| layout-ncol: 2
-#| fig-subcap:            # one short entry per program; without it Quarto repeats fig-cap under every panel
-#|   - "<model>"
-#| fig-cap: "The Bayesian models as graphs, one node per quantity of each Stan program: prior constants (yellow), parameters (green), derived quantities (grey), covariates (blue), data (red)."
+#| fig-subcap:
+#|   - "B: the authors' response with a spline mean and serial correlation"
+#|   - "C: two parts, zeros and the log of positive distances"
+#|   - "D, likelihood: two hidden states, covariates on the transitions"
+#|   - "D, from the parameters to the estimands"
+#| fig-cap: "The three Bayesian programs of stage 4 as graphs, one node per quantity of the Stan file (`stan/`): prior constants (yellow, written beside the node), parameters (green), derived quantities (grey), covariates (blue), data (red). Indices: i newt, c cell (colour and cue; colour alone in R, Q, F, G), t hour of the run, W window of hours, k column of the design. The priors of the spline coefficients are set on the values of each broken line at the start of the run, at the two knots and at the end (m and s by kind of line: colour curve or cue term); in B the priors are those of C divided by ln 10. In C, the data node z marks the sequences of a newt with a distance of 0. In B and C the newt intercept and the AR(1) path are integrated out, so Σ carries τ, ω, ρ and σ; in D the hidden states are summed out by the forward algorithm and are not a node."
 source(here::here("lib/model_dag.R"))
-nodes <- data.frame(name = c("h", "mu", "y"), label = c("N*'(0, 1)'", "mu", "y[i]"),
-                    group = c("hyperparameter", "parameter", "observed"), x = c(0, 1, 2), y = c(1, 1, 1))
-edges <- data.frame(from = c("h", "mu"), to = c("mu", "y"))
-model_dag(nodes, edges, title = "<model>.stan")
+
+# Labels of the prior constants (plotmath).
+normal_label <- function(location, scale) {
+  sprintf("N*'(%s, %s)'", location, scale)
+}
+half_normal_label <- function(scale) {
+  sprintf("N^'+'*'(0, %s)'", scale)
+}
+by_term_label <- "N*'('*m[k]*', '*s[k]*')'"
+
+# The normal part shared by programs B and C: spline coefficients, newt intercept, AR(1) and
+# residual integrated into the covariance of a newt's series.
+normal_part_nodes <- function(sd_scale, y_label) {
+  data.frame(
+    name = c(
+      "h_beta", "h_sd", "h_rho",
+      "beta", "tau", "omega", "sigma", "rho",
+      "X", "eta", "Sigma", "v2", "y", "m", "RQ", "FG"
+    ),
+    label = c(
+      by_term_label, half_normal_label(sd_scale), "U*'(-1, 1)'",
+      "beta[k]", "tau", "omega", "sigma", "rho",
+      "X[ct]", "eta[ct]", "Sigma", "v^2", y_label, "m[ct]",
+      "atop(R[cW], Q[cW])", "atop(F[c], G[c])"
+    ),
+    group = c(
+      rep("hyperparameter", 3),
+      rep("parameter", 5),
+      "covariate", "derived", "derived", "derived", "observed", "derived", "derived", "derived"
+    ),
+    x = c(0, 0, 0, 1, 1, 1, 1, 1, 2, 3, 3, 3, 4.2, 4.2, 5.3, 5.3),
+    y = c(4, 2, 0, 4, 3, 2, 1, 0, 4.8, 4, 0.6, 2.2, 1.6, 3.4, 4, 2.8)
+  )
+}
+normal_part_edges <- data.frame(
+  from = c(
+    "h_beta", "h_sd", "h_sd", "h_sd", "h_rho",
+    "X", "beta", "tau", "omega", "sigma", "rho", "tau", "omega", "sigma",
+    "eta", "Sigma", "eta", "v2", "m", "m"
+  ),
+  to = c(
+    "beta", "tau", "omega", "sigma", "rho",
+    "eta", "eta", "Sigma", "Sigma", "Sigma", "Sigma", "v2", "v2", "v2",
+    "y", "y", "m", "m", "RQ", "FG"
+  )
+)
+
+# Program B: the normal part on log10(d + 1); priors on the log10 scale (1.5 / ln 10 = 0.65).
+b_nodes <- normal_part_nodes("0.65", "bold(y)[i]")
+b_edges <- normal_part_edges
+
+# Program C: the normal part on ln d for d > 0, and the zero part with a sampled newt intercept.
+c_zero_nodes <- data.frame(
+  name = c("h_zeta", "h_tau_z", "h_z", "zeta", "tau_z", "z_q", "Z", "lz", "q", "zero", "pi"),
+  label = c(
+    "atop(N*'(-3, 1.5)', N*'(0, 1)')", half_normal_label("1.5"), normal_label(0, 1),
+    "zeta", "tau[z]", "z[i]", "Z[ct]", "zeta*minute*Z[ct]", "q[i]", "bold(z)[i]", "pi[ct]"
+  ),
+  group = c(
+    "hyperparameter", "hyperparameter", "hyperparameter",
+    "parameter", "parameter", "parameter", "covariate", "derived", "derived", "observed", "derived"
+  ),
+  x = c(0, 0, 0, 1, 1, 1, 2, 3, 3, 4.2, 5.3),
+  y = c(-1.2, -2.2, -3.2, -1.2, -2.2, -3.2, -0.4, -1.2, -2.8, -2.2, 0.6)
+)
+c_zero_edges <- data.frame(
+  from = c("h_zeta", "h_tau_z", "h_z", "Z", "zeta", "tau_z", "z_q", "lz", "q", "lz", "tau_z", "pi"),
+  to = c("zeta", "tau_z", "z_q", "lz", "lz", "q", "q", "zero", "zero", "pi", "pi", "m")
+)
+c_nodes <- rbind(normal_part_nodes("1.5", "ln~bold(d)[i]"), c_zero_nodes)
+c_edges <- rbind(normal_part_edges, c_zero_edges)
+
+# Program D, first panel: priors, parameters and the likelihood (states summed out by the
+# forward algorithm, so they are not a node).
+d_nodes <- data.frame(
+  name = c(
+    "h_beta", "h_kappa", "h_tau", "h_z", "h_pi", "h_mu", "h_sd", "h_lambda",
+    "beta", "kappa_0", "kappa", "tau", "z_u", "pi_0", "mu_1", "sigma_1", "sigma_2", "lambda",
+    "X", "X_g", "eta", "u", "g", "d"
+  ),
+  label = c(
+    by_term_label, normal_label(0, 2), half_normal_label("1.5"), normal_label(0, 1),
+    "'Beta(1, 4)'", normal_label("log 50", 1), half_normal_label("1.5"),
+    normal_label("log 3", "0.5"),
+    "beta[k]", "kappa[0]", "kappa", "tau", "z[i]", "pi[0]", "mu[1]", "sigma[1]", "sigma[2]",
+    "lambda", "X[ct]", "X[g]", "eta[ct]", "u[i]", "g[c]", "bold(d)[i]"
+  ),
+  group = c(
+    rep("hyperparameter", 8),
+    rep("parameter", 10),
+    "covariate", "covariate", "derived", "derived", "derived", "observed"
+  ),
+  x = c(0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 3, 2.2, 3, 4.4),
+  y = c(9, 7.5, 6, 5, 4, 3, 1.5, 0, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0, 9.8, -0.8, 9, 5.2, 0, 4.5)
+)
+d_edges <- data.frame(
+  from = c(
+    "h_beta", "h_kappa", "h_kappa", "h_tau", "h_sd", "h_sd", "h_z", "h_pi", "h_mu", "h_lambda",
+    "X", "beta", "tau", "z_u", "X_g", "lambda",
+    "eta", "kappa_0", "kappa", "u", "pi_0", "mu_1", "sigma_1", "sigma_2", "g"
+  ),
+  to = c(
+    "beta", "kappa_0", "kappa", "tau", "sigma_1", "sigma_2", "z_u", "pi_0", "mu_1", "lambda",
+    "eta", "eta", "u", "u", "g", "g",
+    "d", "d", "d", "d", "d", "d", "d", "d", "d"
+  )
+)
+
+# Program D, second panel: from the parameters to the estimands (generated quantities).
+d_estimand_nodes <- data.frame(
+  name = c(
+    "kappa_0", "kappa", "tau", "pi_0", "mu_1", "sigma_1", "sigma_2",
+    "eta", "g", "p", "m", "RQ", "FG"
+  ),
+  label = c(
+    "kappa[0]", "kappa", "tau", "pi[0]", "mu[1]", "sigma[1]", "sigma[2]",
+    "eta[ct]", "g[c]", "bar(p)[ct]", "m[ct]", "atop(R[cW], Q[cW])", "atop(F[c], G[c])"
+  ),
+  group = c(rep("parameter", 7), rep("derived", 6)),
+  x = c(1, 1, 1, 1, 1, 1, 1, 1, 1, 2.4, 3.6, 4.8, 4.8),
+  y = c(7, 6, 5, 3, 2, 1, 0, 8, -1, 6.5, 3, 3.8, 2.2)
+)
+d_estimand_edges <- data.frame(
+  from = c("eta", "kappa_0", "kappa", "tau", "p", "pi_0", "mu_1", "sigma_1", "sigma_2", "g", "m", "m"),
+  to = c("p", "p", "p", "p", "m", "m", "m", "m", "m", "m", "RQ", "FG")
+)
+
+model_dag(b_nodes, b_edges, "normal_spline_ar1.stan")
+model_dag(c_nodes, c_edges, "twopart_lognormal_spline_ar1.stan")
+model_dag(d_nodes, d_edges, "hmm2_spline_transitions.stan: likelihood")
+model_dag(
+  d_estimand_nodes,
+  d_estimand_edges,
+  "hmm2_spline_transitions.stan: estimands"
+)
 ```
 
 | symbol | the paper | this review | read as |

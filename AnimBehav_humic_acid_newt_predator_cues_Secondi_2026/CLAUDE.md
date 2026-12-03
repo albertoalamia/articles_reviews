@@ -81,6 +81,14 @@ No estimate of any effect in the article; slot-wise contrasts with SE in supplem
   `stage3_cue_ratio_by_hour.png`; `stage3_summary.csv` is the table to read first). Its
   functions are in `R/06_functions.R`, sourced by the script and by its worker processes
   (`P003_CORES`); stage 4 takes the estimand and score functions from there.
+  Stage 4 (plan §8, S3): `stan/normal_spline_ar1.stan` (B), `twopart_lognormal_spline_ar1.stan`
+  (C), `hmm2_spline_transitions.stan` (D); `R/01_prepare_data.R` also writes
+  `data/derived/stan_data/<model>_<structure>.json` (10 files) and `stan_newts.csv`;
+  `run_model.sh <model> <structure> [--prior-only] [--fold K] [--prior-scale X]` writes the
+  draws to `$FITS_DIR/<art>/<model>/<model>_<suffix>_<chain>.csv`; `R/03_postprocess.R --prior`
+  (functions in `R/03_functions.R`, which uses those of `R/06_functions.R`) writes
+  `output/tables/stage4_prior_*.csv` (`stage4_prior_checks.csv` first) and
+  `output/figures/stage4_prior_predictive.png`. The main block of `03_postprocess.R` comes at S4.
 - `output/figures`, `output/tables` — small artefacts only.
 - `correspondence/` — what was sent to the authors and what came back, dated.
 - `review.qmd` — the public review. `draft: true` until authors have been contacted. Since
@@ -90,6 +98,74 @@ No estimate of any effect in the article; slot-wise contrasts with SE in supplem
 ## STATUS
 
 <!-- Update at the end of every session. Newest entry first. -->
+
+### 2026-12-03 — Stage 4, S3 done: three Stan programs, data, prior predictive; priors changed (plan v1.6)
+- Done: `stan/normal_spline_ar1.stan` (B), `stan/twopart_lognormal_spline_ar1.stan` (C),
+  `stan/hmm2_spline_transitions.stan` (D), one program for M0–M3 (the design of the 132 cells
+  is data). `R/01_prepare_data.R`: stage 4 block (10 JSON files in `data/derived/stan_data/`,
+  `stan_newts.csv`); the files of stages 2–3 are unchanged (sha256 checked before and after).
+  `run_model.sh` rewritten (`<model> <structure>`, `--prior-only`, `--fold`, `--prior-scale`,
+  9 significant figures, `SKIP_DONE`). `R/03_functions.R`, new; `R/03_postprocess.R --prior`.
+  Chunk `fig-model-dags-p003` in `review.qmd` (four panels). Plan v1.5 and v1.6 (§3b.2 E4 and E5
+  in symbols, §3b.5, §5 priors, three rows in §7; the v1.3 and v1.4 rows, which sat under the §8
+  table, moved back into §7). `DERIVATION_LOG.md`. Written by Claude with scratch runs; run in
+  the tree on 2026-12-03 by Alberto (prior runs and a render at 10:06–10:07) and again by
+  Claude at his request (10:09–10:10, same seeds, draws overwritten). All numbers below are in
+  `output/tables/stage4_prior_checks.csv` unless marked as scratch.
+  - The four checks of S3. (1) The three programs compile; prior-only runs under M3: 0
+    divergent, largest R-hat 1.004, smallest bulk ESS 2,434. (2) Generated quantities, Stan
+    against R (cell means, E1–E3, t*, density of each newt's series): largest difference
+    1.3e-05 (B), 1.6e-07 (C), 9.9e-08 (D), limit 1e-4
+    (`stage4_prior_generated_quantities.csv`). (3) Forward algorithm against the sum over 64
+    state paths, 265 series of six slots: 4.4e-12. (4) Prior predictive, share inside the
+    plan's ranges in the evening, night and morning windows: cell means in 1–10,000 cm B 0.69,
+    0.69, 0.68; C 0.71, 0.72, 0.71; D 0.76, 0.75, 0.76; R in 0.01–100 B 1.00, 0.99, 0.99; C
+    1.00, 1.00, 1.00; D 0.94, 0.94, 0.94 (`stage4_prior_predictive.csv`,
+    `output/figures/stage4_prior_predictive.png`).
+  - A defect found by check (2) and corrected: t* taken from `sort_indices_asc` on a matrix
+    row was wrong in most draws; replaced by a loop in the three files (plan §7).
+  - `tools/quote_audit.py`: 288 verbatim words (limit 400). Registry unchanged (`reanalysis`);
+    no new concern.
+- Decided (and why): **priors of the spline coefficients on the values of each broken line at
+  t = 0, 8, 13, 21, by Alberto, 2026-12-02**, on Claude's proposal, because under the first
+  priors (level and slope terms) B and C failed the prior predictive check in the morning
+  window (cell means 0.42 and 0.44; R 0.52 and 0.53). The change is not blind: Claude had seen
+  scratch posteriors before proposing it, and plan §7 (v1.6) says so. The nine points of plan
+  §7 v1.5 by Claude (data layout, seeds, replicates, the reading of "mostly" as more than half,
+  the 1e-4 rule), each for Alberto to overrule before S4.
+- To keep in mind for S4, **scratch values, not in any file** (the scratchpad was cleared; S4
+  reproduces them): under the v1.6 priors the full-data runs under M3 took about 3 minutes
+  each, no divergence. Stage 4 does not agree with stage 3 to "a few percent" as plan §6
+  expects: C, evening R clear 0.77 against 0.97, dark 0.23 against 0.15; G dark 1.16 (−0.23 to
+  2.56) against 1.92 (0.27 to 3.52); B and D alike in direction. With the cue-term SDs
+  multiplied by 4, C returns to stage 3 (G dark 1.80, 0.07 to 3.45): the gap is the prior
+  N(0, 1.5) on the cue terms, not the code. The standard errors of the dark-water cue terms are
+  about 1 on the log scale, so that prior is not weak for these data, and the conclusion on
+  the time course in dark water is sensitive to it.
+- Open questions (Alberto): (a) D passed the check under the first priors and was changed with
+  B and C for the same kind of prior on the same linear predictor: Claude's extension, to
+  confirm or to revert. (b) The cue prior stays N(0, 1.5) (Claude's advice: no second change
+  after seeing posteriors) and the sensitivity run is × 2 as planned, × 4, or both. (c) The
+  sentence of plan §6 on the expected agreement of the two stages is left as written; the
+  review will have to say that it did not hold. (d) The functions of T1 and T2 are inside
+  `R/01_prepare_data.R`; S4 needs them in a functions file. Carried over unchanged: whether E6
+  and the heteroscedasticity become concerns; the second data file and the seven requests; the
+  0.1 gap in Table 1; which copy gives Table S3; R² of the ordered beta model; history before
+  `daba5a5`; Table S1 and Figure S2.
+- Render: Alberto rendered `review.qmd` at 10:07 (HTML; the 90-byte draft page is expected).
+  After that render Claude changed the chunk (in panel D the node u moved off the edge from κ;
+  in panel C the label of the zero indicator shortened), so **the review must be rendered once
+  more**, and the stale tracked file `_freeze/<art>/review/figure-html/fig-model-dags-1.png`
+  (the template's chunk label) removed with `git rm`.
+- Dates in force: call with Secondi **2026-12-03, 15:00 CET**; information requested from him by
+  **2027-01-15**, movable. No reply window, no publication date.
+- Next step: S4 of plan §8. Claude writes `run_all.sh` (9 full and 90 fold runs, the two
+  sensitivity runs, resumable with `SKIP_DONE=1`) and the main block of `R/03_postprocess.R`
+  (diagnostics, the three conditions, estimands, scores, the tables of plan §6). Alberto runs
+  `./<art>/run_all.sh` and `Rscript <art>/R/03_postprocess.R`. Done when the thresholds of
+  plan §5 are read for every run and stage 3 is set against stage 4 as plan §6 asks.
+- Open the next conversation with: `P003 stage 4: runs and post-processing`; after the call,
+  `P003 correspondence: send summary of the call of 2026-12-03`.
 
 ### 2026-12-02 (night) — Stage 3, S2 done: steps B and C fitted; stage 3 closed
 - Done: `R/06_functions.R`, new (estimands, designs, quadrature, covariance of a newt's series,

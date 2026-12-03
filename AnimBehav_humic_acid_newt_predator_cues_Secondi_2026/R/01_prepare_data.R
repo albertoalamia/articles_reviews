@@ -289,3 +289,183 @@ cat("design_M3.csv:", nrow(design_rows), "rows,", ncol(design_m3), "columns of t
 cat("folds.csv: sizes", paste(fold_sizes$n, collapse = " "), "\n")
 print(observed_statistics, width = 200)
 print(moving_by_distance, n = Inf)
+
+# Stage 4: data for the Stan programs (plan section 5, step S3) ----
+
+# One JSON file per program and mean structure, in data/derived/stan_data/. The switches
+# (prior_only, prior_scale, holdout_fold) are written at their defaults; run_model.sh sets them
+# in a copy of the file, so a file here is never changed by a run.
+library(jsonlite)
+
+# The constants and functions of stage 3: the 132 cells, the designs, the quadrature.
+source(file.path(article_dir, "R/06_functions.R"))
+stan_data_dir <- file.path(derived_dir, "stan_data")
+dir.create(stan_data_dir, showWarnings = FALSE)
+
+# The design of the 132 cells, columns of M3, rows in the order of cell_grid.
+planned_basis <- linear_spline_basis(c(knot_lights_off, knot_lights_on))
+grid_design_m3 <- build_design(planned_basis, cell_grid$colour, cell_grid$fish, cell_grid$slot)
+
+# It must be the design of the sequences: each sequence has the row of its cell and slot.
+sequence_grid_row <- cell_slot_index(sequences$colour, sequences$fish, sequences$slot)
+stopifnot(
+  identical(colnames(grid_design_m3), colnames(design_m3)),
+  max(abs(grid_design_m3[sequence_grid_row, ] - design_m3)) == 0
+)
+
+# The priors are set on the values of each broken line at the start of the run, at the two
+# knots and at the end (plan section 5, v1.6): the four basis rows at those hours turn the four
+# coefficients of a line into its four values.
+knot_hours <- c(0, knot_lights_off, knot_lights_on, 21)
+basis_at_knots <- planned_basis[knot_hours + 1, ]
+
+# Kind of each value, for its prior: 1 a value of the curve of a colour, 2 a value of a cue
+# term (gamma, delta).
+column_term <- 1 + !grepl("^alpha", design_columns$block)
+
+# The matrix that turns the coefficients of a mean structure into the knot values, block by
+# block: a line with its four coefficients gets the four basis rows; a term with its level
+# alone (delta under M2) is its own value.
+knot_design_matrix <- function(columns_used) {
+  blocks_used <- design_columns$block[columns_used]
+  knot_design <- matrix(0, sum(columns_used), sum(columns_used))
+  for (block_name in unique(blocks_used)) {
+    in_block <- which(blocks_used == block_name)
+    if (length(in_block) == 4) {
+      knot_design[in_block, in_block] <- basis_at_knots
+    } else {
+      stopifnot(length(in_block) == 1)
+      knot_design[in_block, in_block] <- 1
+    }
+  }
+  knot_design
+}
+
+# The zero part of step C for the 132 cells: intercept, medium, dark, cue, t / 10.
+zero_grid_design <- cbind(
+  intercept = 1,
+  medium = as.numeric(cell_grid$colour == "medium"),
+  dark = as.numeric(cell_grid$colour == "dark"),
+  cue = as.numeric(cell_grid$fish == "fish"),
+  t10 = (cell_grid$slot - 1) / 10
+)
+
+# The six cells in the order of cell_grid: colour and cue of each.
+six_cells <- cell_grid %>%
+  filter(slot == 1) %>%
+  select(cell, colour, fish)
+
+# The design of ln g (step D) for the six cells: one g per colour (M0), colour plus cue (M1),
+# one per cell (M2, M3), one in all (sensitivity of plan section 5). g_term: 1 a level,
+# 2 the shift with the cue.
+active_mean_design <- function(structure) {
+  colour_columns <- cbind(
+    clear = as.numeric(six_cells$colour == "clear"),
+    medium = as.numeric(six_cells$colour == "medium"),
+    dark = as.numeric(six_cells$colour == "dark")
+  )
+  if (structure == "common") {
+    design <- matrix(1, 6, 1)
+    terms <- 1
+  } else if (structure == "M0") {
+    design <- colour_columns
+    terms <- c(1, 1, 1)
+  } else if (structure == "M1") {
+    design <- cbind(colour_columns, cue = as.numeric(six_cells$fish == "fish"))
+    terms <- c(1, 1, 1, 2)
+  } else {
+    design <- diag(6)
+    terms <- rep(1, 6)
+  }
+  list(design = unname(design), terms = terms)
+}
+
+# Newts in the order of the folds file, one row of distances per newt, one column per slot.
+newt_table <- folds %>%
+  arrange(newt) %>%
+  mutate(cell = match(paste(colour, fish), paste(six_cells$colour, six_cells$fish)))
+distance_wide <- matrix(NA_real_, nrow(newt_table), 22)
+distance_wide[cbind(match(sequences$newt, newt_table$newt), sequences$slot)] <- sequences$distance
+tracked_wide <- !is.na(distance_wide)
+distance_filled <- ifelse(tracked_wide, distance_wide, -1)
+stopifnot(
+  sum(tracked_wide) == 1128,
+  sum(distance_filled == 0) == 72,
+  !anyNA(newt_table$cell),
+  all(count(newt_table, cell)$n %in% c(8, 9)),
+  all(six_cells$colour[newt_table$cell] == newt_table$colour),
+  all(six_cells$fish[newt_table$cell] == newt_table$fish)
+)
+
+# What every program reads, whatever the mean structure.
+common_data <- list(
+  J = nrow(newt_table),
+  T = 22,
+  cell = newt_table$cell,
+  tracked = tracked_wide * 1,
+  distance = distance_filled,
+  fold = newt_table$fold,
+  holdout_fold = 0,
+  prior_only = 0,
+  prior_scale = 1
+)
+quadrature_data <- list(
+  n_nodes = quadrature_nodes,
+  node = quadrature$nodes,
+  weight = quadrature$weights
+)
+
+# The data of one run: program B, C or D; mean structure M0 to M3; g_structure for D only.
+stan_data <- function(program, structure, g_structure = structure) {
+  columns_used <- structure_columns(colnames(grid_design_m3), structure)
+  mean_data <- list(
+    K = sum(columns_used),
+    X = unname(grid_design_m3[, columns_used, drop = FALSE]),
+    knot_design = unname(knot_design_matrix(columns_used)),
+    term = column_term[columns_used]
+  )
+  run_data <- c(common_data, mean_data)
+  if (program == "C") {
+    run_data <- c(run_data, list(Z = unname(zero_grid_design)), quadrature_data)
+  }
+  if (program == "D") {
+    active_mean <- active_mean_design(g_structure)
+    # I() keeps g_term an array in the JSON when it has one element.
+    active_mean_data <- list(
+      K_g = length(active_mean$terms),
+      X_g = active_mean$design,
+      g_term = I(active_mean$terms)
+    )
+    run_data <- c(run_data, active_mean_data, quadrature_data)
+  }
+  run_data
+}
+
+# The runs of plan section 5: B under M3; C and D under M0-M3; D with one g (sensitivity).
+program_files <- c(
+  B = "normal_spline_ar1",
+  C = "twopart_lognormal_spline_ar1",
+  D = "hmm2_spline_transitions"
+)
+stan_runs <- tibble(
+  program = c("B", rep("C", 4), rep("D", 5)),
+  structure = c("M3", paste0("M", 0:3), paste0("M", 0:3), "M3"),
+  g_structure = c(rep(NA, 5), paste0("M", 0:3), "common"),
+  suffix = c("M3", paste0("M", 0:3), paste0("M", 0:3), "M3_gcommon")
+)
+for (run_number in seq_len(nrow(stan_runs))) {
+  run <- stan_runs[run_number, ]
+  run_data <- stan_data(run$program, run$structure, run$g_structure)
+  file_name <- paste0(program_files[run$program], "_", run$suffix, ".json")
+  write_json(
+    run_data,
+    file.path(stan_data_dir, file_name),
+    auto_unbox = TRUE,
+    digits = NA,
+    matrix = "rowmajor"
+  )
+}
+
+# The newts in the order of the Stan data, for the post-processing.
+write_csv(newt_table, file.path(derived_dir, "stan_newts.csv"))
+cat("stan_data/:", nrow(stan_runs), "JSON files;", nrow(newt_table), "newts in stan_newts.csv\n")

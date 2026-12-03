@@ -38,3 +38,29 @@ Folds: newts shuffled within their cell, cells laid end to end (clear, medium, d
 fish), folds dealt in turn in a random order. Folds of 5 or 6 newts with at most one newt of a
 cell each; a fold cannot hold all six cells every time, the cells having 8 or 9 newts (plan §7).
 The script stops if a fold breaks either rule.
+
+## Stage 4 (2026-12-03, plan v1.6, step S3)
+
+`sequences.csv`, `design_M3.csv`, `design_columns.csv` and `folds.csv` are unchanged (compared
+byte for byte after the script was extended).
+
+| file | written by | from | content |
+|---|---|---|---|
+| `stan_data/<program>_<structure>.json` | `R/01_prepare_data.R` | `sequences.csv`, `folds.csv`, the design of the 132 cells | the data of one Stan program under one mean structure: 10 files (`normal_spline_ar1_M3`; `twopart_lognormal_spline_ar1_M0` to `_M3`; `hmm2_spline_transitions_M0` to `_M3` and `_M3_gcommon`) |
+| `stan_newts.csv` | `R/01_prepare_data.R` | `folds.csv` | the 53 newts in the order of the Stan data (alphabetical): `newt`, `colour`, `fish`, `fold`, `cell` |
+
+Keys of a JSON file: `J` = 53 newts; `T` = 22 slots; `cell` of each newt (1 clear no fish,
+2 clear fish, 3 medium no fish, 4 medium fish, 5 dark no fish, 6 dark fish); `tracked` (53 × 22,
+1 if the sequence has a distance); `distance` (53 × 22, cm as supplied, −1 where untracked: the
+programs never read those entries); `fold` of each newt; `K`, `X` (132 × K: the design of the
+cells, row = (cell − 1) × 22 + slot, the columns of the mean structure), `knot_design` (K × K:
+it turns the coefficients into the values of each broken line at t = 0, 8, 13, 21, on which the
+priors are set; plan v1.6) and `term` (kind of each value: 1 of the curve of a colour, 2 of a
+cue term). Program C adds `Z` (132 × 5: intercept, medium, dark, cue, t / 10)
+and the 21 Gauss-Hermite nodes and weights of stage 3 (`n_nodes`, `node`, `weight`). Program D
+adds the nodes and the design of ln g for the six cells (`K_g`, `X_g`, `g_term`: one g per colour
+under M0, colour plus cue under M1, one per cell under M2 and M3, one in all in `_gcommon`).
+The switches `holdout_fold` = 0, `prior_only` = 0, `prior_scale` = 1 are written at these
+defaults; `run_model.sh` sets them in a copy on the archive disk, never in these files.
+No value of the authors is changed; 1,128 tracked sequences and 72 zeros are counted again
+before writing.
