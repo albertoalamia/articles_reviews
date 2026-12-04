@@ -92,7 +92,9 @@ No estimate of any effect in the article; slot-wise contrasts with SE in supplem
   Stage 4 (plan §8, S4): `run_all.sh` runs the 104 posterior runs through `run_model.sh` (9 on
   the full data, 90 on the folds, 5 of sensitivity; resumable; `P003_JOBS` runs side by side; a
   run with a divergent transition is done again at `adapt_delta` 0.99 and the first diagnose
-  file kept as `*_diagnose_delta095.txt`). `Rscript <art>/R/03_postprocess.R` (no option)
+  file kept as `*_diagnose_delta095.txt`). `rerun_longer.sh` (plan v1.9): the 12 runs that were
+  outside the sampler thresholds, with 2,000 warmup and 4,000 sampling iterations per chain;
+  first diagnose file kept as `*_diagnose_w1000.txt`. `Rscript <art>/R/03_postprocess.R` (no option)
   sources the main block, `R/03_posterior.R`: 19 tables `output/tables/stage4_*.csv`
   (`stage4_summary.csv` first, then `stage4_conditions.csv` and `stage4_comparison.csv`) and
   the figures `stage4_cue_ratio_by_hour.png`, `stage4_posterior_predictive.png`.
@@ -106,6 +108,35 @@ No estimate of any effect in the article; slot-wise contrasts with SE in supplem
 ## STATUS
 
 <!-- Update at the end of every session. Newest entry first. -->
+
+### 2026-12-04 — Stage 4, S4 closed: the 12 runs done again with longer chains; all 104 within the thresholds
+- Done: `rerun_longer.sh` (new, plan v1.9) run by Alberto on 2026-12-03 (the 12 runs ended between 23:08 and 23:47), then
+  `R/03_postprocess.R` (tables written 2026-12-04, 08:14). The 12 runs now have 16,000 draws
+  (2,000 warmup, 4,000 sampling per chain), the other 92 have 4,000. This entry replaces the
+  numbers of the entry below where they differ; the tables of the first runs are in `7b7db77`.
+  - Sampler (`stage4_runs.csv`): **104 of 104 runs within the thresholds**; no divergent
+    transition, no run at 0.99. In the 12: largest R-hat 1.002; smallest tail ESS 702 (sigma,
+    C M2 fold 5). Over all runs: largest R-hat 1.009, smallest bulk ESS 621, tail ESS 404.
+  - Conditions for D (`stage4_conditions.csv`): 1 sampling **met** (11 of 11; largest R-hat
+    1.009); 2 prediction not met (D − C +22.6, SE 36.3, ratio 0.62); 3 posterior predictive
+    not met (T2: data 0.398, replicates 0.148 to 0.304; T1 inside). The conclusions rest on C.
+    C, reported only: condition 1 met (11 of 11), condition 3 not met (T1 and T2 outside).
+  - Sensitivity, G dark (`stage4_sensitivity.csv`): C planned 1.16 (−0.23 to 2.56), × 2 **1.59
+    (−0.02 to 3.16)**, × 4 1.80 (0.07 to 3.45); D planned 0.65 (−0.02 to 1.34), × 2 0.82 (0.03
+    to 1.62), × 4 0.88 (0.10 to 1.70). So in C the interval excludes 0 only at × 4 (the first,
+    unconverged × 2 run had 0.01 to 3.17); in D at × 2 and × 4. Stage 3 against stage 4 for C at
+    × 2: largest gap 0.33 (G dark), median 0.21.
+  - E6: C M3 − M1 −0.4 (SE 2.4); D M1 − M0 +0.8 (6.3), M2 − M1 −3.7 (4.7), M3 − M2 +1.7 (1.6),
+    M3 − M1 −2.0 (4.3); the others as below. The estimands under the planned priors (full-data
+    runs under M3) are unchanged: those runs were not among the 12.
+- Decided (and why): nothing new; plan v1.9 §7 has the rerun and says it was not blind.
+- Open questions: (b) to (e) of the entry below, unchanged; (a) is closed.
+- Dates in force: information requested from Secondi by **2027-01-15**, movable.
+- Next step: stage 5, `review.qmd`: the table of plan §6 from `stage4_comparison.csv`, the
+  conditions, the sensitivity, the two figures; render, `render-check`. Done when the review
+  renders with every number read from `output/tables/`.
+- Open the next conversation with: `P003 stage 5: write-up`; for the call,
+  `P003 correspondence: send summary of the call of 2026-12-03`.
 
 ### 2026-12-03 (night) — Stage 4, S4 done: 104 runs, the three conditions read; conclusions rest on C
 - Done: `run_all.sh`, new (104 runs through `run_model.sh`, `P003_JOBS` side by side, resumable,
@@ -160,7 +191,11 @@ No estimate of any effect in the article; slot-wise contrasts with SE in supplem
   tail ESS; 1,000 replicates; the gap between the stages reported without a threshold).
   Condition 1 is read as written: 1.0102 is not below 1.01. It changes nothing, since
   conditions 2 and 3 fail by a wide margin.
-- Open questions (Alberto): (a) the 12 runs outside the thresholds. The plan allows one rerun
+- Decided by Alberto, 2026-12-03 (night), after reading the results above: the 12 runs are
+  done again with 2,000 warmup and 4,000 sampling iterations per chain, same seeds
+  (`rerun_longer.sh`, new; plan v1.9, §7; first diagnose files kept as `_diagnose_w1000.txt`).
+  The numbers of this entry are those of the first runs, committed before the rerun.
+- Open questions (Alberto): (a) the 12 runs outside the thresholds (decided, see above). The plan allows one rerun
   for divergences only. Proposal by Claude: run the 12 again with longer chains (2,000 warmup,
   4,000 draws), as a deviation logged in plan §7, before the write-up; C M3 × 2 is the one
   that matters, its numbers should not be quoted as they are. (b) sigma in C (and the residual
