@@ -15,15 +15,65 @@ title-block-banner: false
 comments: false
 ---
 
-A review here starts where the journal's peer review stopped. Each one applies the same
-[protocol](protocol.qmd) to one published paper: design,
-measurement, model adequacy, internal consistency of the reported numbers, reporting-guideline
-compliance, and whether the conclusions follow. Every numerical check is reproducible from the
-code in the [repository](https://github.com/albertoalamia/articles_reviews). Authors are
-contacted before a review is posted and their replies are added. The reviews criticise methods
-and numbers, not the people who produced them.
+*After Peer Review* publishes methodological reviews of research papers in psychiatry and animal
+behaviour. Each review takes one published paper and asks whether its methods and its reported
+numbers support its conclusions. The reviews criticise methods and numbers, not the people who
+produced them.
 
 **Science anyone can check.**
+
+## What a review contains
+
+Every paper goes through the same written [protocol](protocol.qmd), whose version is stated in
+the review. A review reports:
+
+- **A verdict**, stated first: *sound*, *minor concerns*, *major concerns* or *conclusions not
+  supported*. Well-analysed papers are reviewed too, and said to be so.
+- **The appraisal**: design, measurement, adequacy of the statistical model, internal consistency
+  of the reported numbers, compliance with reporting guidelines, and whether the conclusions
+  follow from the results.
+- **Recomputed numbers.** The statistics in the paper's text, tables and figures are checked
+  against each other.
+- **A re-analysis, where the data allow it**: first the authors' own analysis, repeated; then an
+  alternative model fitted twice, by frequentist and by Bayesian methods, with the two sets of
+  results side by side.
+- **The authors' reply**, when they send one.
+
+## How to read a concern
+
+Each concern carries a severity (critical, major or minor) and an evidence tag:
+
+| Tag | Meaning |
+|---|---|
+| *Confirmed* | It follows from the paper's own numbers. |
+| *Inferred* | It depends on a stated assumption about what was done. |
+| *Needs data* | Only the raw data or the code can settle it. |
+
+## How papers are chosen
+
+Papers enter by one of two tracks, which are never pooled.
+
+- **Systematic.** Papers are drawn at random from a fixed list of journals, by a
+  [rule written in advance](protocol.qmd#selection) and without prior suspicion. This track
+  estimates how common serious methodological problems are.
+- **Selected.** Papers are chosen for their interest or suggested by colleagues. The protocol is
+  the same; the purpose is to comment, not to count.
+
+## Authors and readers
+
+- **Right of reply.** The corresponding authors are contacted before anything is posted: they
+  are asked for their data and told that a commentary will be published. Authors who engage
+  receive the full review before publication, and their reply is published with it.
+- **Reproducibility.** Every number in a review comes from code in the public
+  [repository](https://github.com/albertoalamia/articles_reviews), where each check can be run
+  again.
+- **Corrections.** Errors in a review are corrected in place and logged. Report one, or suggest
+  a paper, by opening an [issue](https://github.com/albertoalamia/articles_reviews/issues) or
+  commenting under the review.
+
+More on the programme and its author is on the [About](about.qmd) page.
+
+## Reviews
 
 ::: {#reviews}
 :::
@@ -36,12 +86,43 @@ and numbers, not the people who produced them.
 #| message: false
 #| results: asis
 source(here::here("lib/quality_table.R"))
-pt <- programme_table()
-if (nrow(pt) == 0) {
-  cat("No review is published yet; the first two are with their authors for reply.")
+
+# Published reviews, one row each, from the registry
+published_reviews <- programme_table()
+
+# Papers in the registry whose review is not published yet
+registry_papers <- read.csv(
+  here::here("registry/papers.csv"),
+  stringsAsFactors = FALSE
+)
+papers_in_preparation <- sum(registry_papers$status != "published")
+
+programme_columns <- c(
+  "Paper",
+  "Field",
+  "Track",
+  "Verdict",
+  "Critical",
+  "Major",
+  "Minor",
+  "Confirmed",
+  "Inferred",
+  "Needs data",
+  "Worst domain"
+)
+
+if (nrow(published_reviews) == 0) {
+  no_review_message <- sprintf(
+    "No review is published yet. %d papers are in preparation; each review is posted after its authors have had the chance to reply.",
+    papers_in_preparation
+  )
+  cat(no_review_message)
 } else {
-  knitr::kable(pt[, c("Paper", "Field", "Track", "Verdict", "Critical", "Major", "Minor", "Confirmed", "Inferred", "Needs data", "Worst domain")],
-               format = "pipe", align = "llllrrrrrrl",
-               caption = "Issue counts per published review, from the registry (protocol H2). Systematic and selected tracks are never pooled.")
+  knitr::kable(
+    published_reviews[, programme_columns],
+    format = "pipe",
+    align = "llllrrrrrrl",
+    caption = "Issue counts per published review, from the registry (protocol H2). Systematic and selected tracks are never pooled."
+  )
 }
 ```
