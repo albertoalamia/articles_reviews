@@ -6,6 +6,26 @@ author: Alberto Alamia
 categories: [ethology, primer, italiano]
 lang: it
 draft: true
+format:
+  html: default
+  pdf:
+    pdf-engine: xelatex
+    documentclass: article
+    papersize: a4
+    geometry: margin=22mm
+    fontsize: 10pt
+    mainfont: texgyrepagella
+    mainfontoptions:
+      - Extension=.otf
+      - UprightFont=*-regular
+      - BoldFont=*-bold
+      - ItalicFont=*-italic
+      - BoldItalicFont=*-bolditalic
+    toc: true
+    toc-depth: 2
+    number-sections: false
+    colorlinks: true
+    echo: false
 comments: false
 ---
 

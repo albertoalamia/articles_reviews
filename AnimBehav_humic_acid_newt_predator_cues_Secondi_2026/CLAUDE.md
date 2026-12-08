@@ -102,10 +102,10 @@ No estimate of any effect in the article; slot-wise contrasts with SE in supplem
 - `output/figures`, `output/tables` — small artefacts only.
 - `correspondence/` — what was sent to the authors and what came back, dated.
 - `review.qmd` — the public review, complete since 2026-12-08 (protocol sections, stage 2,
-  re-analysis, the models written out, H3 table); HTML only, no PDF block yet. `draft: true`
-  until the right of reply is satisfied.
+  re-analysis, the models written out, H3 table); HTML and PDF. `draft: true` until the right
+  of reply is satisfied.
 - `primer.qmd`, `primer_it.qmd` — the plain-language companion, English and Italian, same
-  tables as the review; HTML only, `draft: true`.
+  tables as the review; HTML and PDF, `draft: true`.
 
 ## STATUS
 
@@ -141,19 +141,26 @@ No estimate of any effect in the article; slot-wise contrasts with SE in supplem
   open the call files. (7) Primers: both analyses (maximum likelihood, planned prior) are given
   for Q and G in dark water, the prior described as a cautious assumption against very large
   effects; the Italian primer drafted now at Alberto's request, not after the reply as for P001.
-- Open questions: the PDF of the review numbers its tables 1 to 6 and 8 to 13 (seen in a PDF
-  render of 08:37 made without a format block; cause not found); the three pages have no PDF
-  format block, needed to send the full text; Italian terms of the primer for Alberto to check
+- Later the same day, after the commit of the drafts (`P003 stage 5` continued at Alberto's
+  request): PDF format blocks added to the three pages (those of the P001 review and primers:
+  XeLaTeX, A4, TeX Gyre Pagella, `fig-pos: H` and small longtables in the review). Rendered by
+  Alberto at 17:22: review 20 pages, primers 3 pages each; Claude read every page as a raster.
+  Three defects of the review's PDF corrected in the source: the table of the four steps had no
+  caption and took number 7 in the PDF only (now captioned, `tbl-steps`, so HTML and PDF number
+  the tables alike, 1 to 13); the headers of the conditions table and of the quality table ran
+  into each other (new helpers: `padded_kable`, as `kb` in P001, for the first;
+  `set_column_widths`, which writes the dashes of the pipe table, for the second, where
+  padding was not enough).
+- Open questions: Italian terms of the primer for Alberto to check
   (tritone punteggiato, pesce persico, prova); the review does not link to the primers yet.
   Carried over: the second data file and the seven requests; the 0.1 gap in Table 1; which copy
   gives Table S3; R² of the ordered beta model; history before `daba5a5`; Table S1 and Figure
   S2; in DAG panel C the edge from τ_z to π; a gamma model as stage 4 model (parked).
 - Dates in force: information requested from Secondi by **2027-01-15**, movable. No reply
   window, no publication date.
-- Next step: the summary of the call (its own unit). Then, for publication: PDF format blocks
-  (from the P001 review and primer), links from the review to the primers, render to PDF,
-  `render-check` on the pages (table numbering first), full text sent to the authors. Done when
-  the PDFs are checked and the sent copy is filed.
+- Next step: the summary of the call (its own unit). Then, for publication: links from the
+  review to the primers, a last render, full text (the three PDFs) sent to the authors. Done
+  when the sent copy is filed.
 - Open the next conversation with:
   `P003 correspondence: send summary of the call of 2026-12-03`; then
   `P003 stage 5: render and publish`.

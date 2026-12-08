@@ -5,6 +5,34 @@ date: 2026-11-25
 author: Alberto Alamia
 categories: [ethology, systematic track, re-analysis]
 draft: true
+format:
+  html: default
+  pdf:
+    pdf-engine: xelatex
+    documentclass: article
+    papersize: a4
+    geometry: margin=22mm
+    fontsize: 10pt
+    mainfont: texgyrepagella
+    mainfontoptions:
+      - Extension=.otf
+      - UprightFont=*-regular
+      - BoldFont=*-bold
+      - ItalicFont=*-italic
+      - BoldItalicFont=*-bolditalic
+    toc: true
+    toc-depth: 2
+    number-sections: false
+    colorlinks: true
+    echo: false
+    # Figures are placed where they are written: a floating figure deferred past a longtable
+    # can be flushed onto a full page and lost (P001, 2026-11-19).
+    fig-pos: H
+    include-in-header:
+      text: |
+        \usepackage{float}
+        \usepackage{etoolbox}
+        \AtBeginEnvironment{longtable}{\footnotesize}
 params:
   protocol_version: "0.4"
   track: "systematic"
@@ -51,6 +79,29 @@ format_p <- function(p_value) {
 format_number <- function(value, digits = 2) {
   number_text <- formatC(value, format = "f", digits = digits, big.mark = ",")
   sub("-", "−", number_text, fixed = TRUE)
+}
+
+# A pipe table whose headers are padded to a minimum width, so that narrow columns do not
+# run into each other in the PDF
+padded_kable <- function(table_rows, align, col.names = names(table_rows), min_width = 11) {
+  names(table_rows) <- formatC(col.names, width = min_width, flag = "-")
+  kable(table_rows, format = "pipe", align = align)
+}
+
+# Sets the relative widths of the columns of a pipe table: pandoc reads them from the number
+# of dashes under each header when a row is longer than a line
+set_column_widths <- function(pipe_table, widths) {
+  separator_cells <- strsplit(pipe_table[2], "|", fixed = TRUE)[[1]][-1]
+  stopifnot(length(separator_cells) == length(widths))
+  starts_with_colon <- startsWith(separator_cells, ":")
+  ends_with_colon <- endsWith(separator_cells, ":")
+  new_cells <- paste0(
+    ifelse(starts_with_colon, ":", "-"),
+    strrep("-", widths),
+    ifelse(ends_with_colon, ":", "-")
+  )
+  pipe_table[2] <- paste0("|", paste(new_cells, collapse = "|"), "|")
+  pipe_table
 }
 
 # Formats an estimate with its interval
@@ -122,7 +173,8 @@ the deposited file.
 #| label: tbl-quality
 #| tbl-cap: "Issues by protocol domain, from the registry (`registry/issues.csv`). Rating rule (protocol H2): any critical issue, conclusions at risk; any major, major concerns; only minor, minor concerns; none, no concern found. The verdict above is the overall judgement; the table counts the entries behind it."
 quality_table("P003") %>%
-  kable(format = "pipe", align = "lrrrrrrll")
+  kable(format = "pipe", align = "lrrrrrrll") %>%
+  set_column_widths(c(17, 10, 8, 8, 13, 12, 8, 13, 44))
 ```
 
 The review has four parts. The first (Design to "Do the conclusions follow?") applies the
@@ -936,6 +988,9 @@ cause. The equations are in "The models, written out".
 | C | two parts: whether the distance is 0; the log of the distance when it is not | as B for the positive part; colour, cue and a linear trend for the zeros | as B for the positive part; newt intercept for the zeros | maximum likelihood; Stan |
 | D | two hidden states, low and active, each with its own distribution of distance | as B, on the probability of becoming or staying active | newt intercept; the state of the hour before | Stan only |
 
+: The four steps of the re-analysis: what each one models, how the mean and the dependence
+within a newt are written, and how it is fitted. {#tbl-steps}
+
 The broken line has knots at lights off (23:30, hour 8) and at lights on (04:30, hour 13), fixed
 from the Methods and not searched. Four nested mean structures: **M0**, no cue effect; **M1**,
 a cue effect that varies over the run, the same in the three colours; **M2**, M1 with a constant
@@ -1132,9 +1187,8 @@ condition_rows <- conditions %>%
   ) %>%
   select(program, condition, observed, met, decides)
 
-kable(
+padded_kable(
   condition_rows,
-  format = "pipe",
   align = "lllll",
   col.names = c("Model", "Condition", "Observed", "Result", "Decides")
 )
