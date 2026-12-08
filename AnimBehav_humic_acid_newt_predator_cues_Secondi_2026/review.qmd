@@ -1,64 +1,513 @@
 ---
-title: "Humic acid and the response of newts to predator olfactory cues: a methodological review"
-description: "Systematic-track review of Secondi et al. (Animal Behaviour 2026). In progress."
+title: "Humic acid and the response of newts to predator cues: a large early effect in dark water, and a claim about timing the analysis cannot carry"
+description: "Systematic-track review of Secondi et al. (Animal Behaviour 2026). The analysis of distance travelled reproduces from the deposited data; the claim that newts respond earlier in darker water is read off unadjusted tests hour by hour, in a model where time has no order. A re-analysis estimates the size of the cue effect and its time course, with intervals."
 date: 2026-11-25
 author: Alberto Alamia
-categories: [ethology, systematic track]
+categories: [ethology, systematic track, re-analysis]
 draft: true
 params:
   protocol_version: "0.4"
   track: "systematic"
 ---
 
+```{r}
+#| label: setup
+#| message: false
+#| warning: false
+library(dplyr)
+library(tidyr)
+library(knitr)
+source(here::here("lib/quality_table.R"))
+
+# Folders of the article
+article_dir <- here::here("AnimBehav_humic_acid_newt_predator_cues_Secondi_2026")
+tables_dir <- file.path(article_dir, "output", "tables")
+raw_dir <- file.path(article_dir, "data", "raw")
+
+# Reads one table written by the scripts of the article
+read_table <- function(file_name) {
+  read.csv(
+    file.path(tables_dir, file_name),
+    check.names = FALSE,
+    stringsAsFactors = FALSE
+  )
+}
+
+# Reads one file of numbers transcribed from the paper
+read_raw <- function(file_name) {
+  read.csv(
+    file.path(raw_dir, file_name),
+    check.names = FALSE,
+    stringsAsFactors = FALSE
+  )
+}
+
+# Formats a P value: three decimals, four below 0.01
+format_p <- function(p_value) {
+  ifelse(p_value < 0.01, sprintf("%.4f", p_value), sprintf("%.3f", p_value))
+}
+
+# Formats a number with a fixed count of decimals and a true minus sign
+format_number <- function(value, digits = 2) {
+  number_text <- formatC(value, format = "f", digits = digits, big.mark = ",")
+  sub("-", "−", number_text, fixed = TRUE)
+}
+
+# Formats an estimate with its interval
+format_interval <- function(estimate, lower, upper, digits = 2) {
+  sprintf(
+    "%s (%s to %s)",
+    format_number(estimate, digits),
+    format_number(lower, digits),
+    format_number(upper, digits)
+  )
+}
+```
+
 ::: {.callout-note appearance="simple"}
 **Paper reviewed.** Secondi J., Blanchet C. C., Xu O., Loehr J., Arzel C. (2026). *Increasing humic acid concentration alters the intensity and the diel response of newts to predator olfactory cues*. Animal Behaviour, 241, 123735. [doi:10.1016/j.anbehav.2026.123735](https://doi.org/10.1016/j.anbehav.2026.123735).
-Version: accepted manuscript / version of record. Protocol version `{r} params$protocol_version`,
-track `{r} params$track`. Authors contacted on YYYY-MM-DD; reply: pending / received
-(see the end of this page).
+Version: version of record. Protocol version `{r} params$protocol_version`, track
+`{r} params$track`. The authors were contacted on 2026-11-28 with notice of this commentary and
+a list of questions; the corresponding author replied on 2026-11-30 (see
+[Right of reply](#right-of-reply)).
 :::
 
 ## Summary
 
+```{r}
+#| label: summary-numbers
+# The table of plan section 6: ten estimands, six sources
+comparison <- read_table("stage4_comparison.csv")
+
+# Names of the sources, as the post-processing script writes them
+source_authors <- "A, the authors' model on the cm scale"
+source_b3 <- "stage 3 B"
+source_b4 <- "stage 4 B"
+source_c3 <- "stage 3 C"
+source_c4 <- "stage 4 C"
+source_d4 <- "stage 4 D"
+
+# One cell of the comparison table, as "estimate (lower to upper)"
+comparison_text <- function(symbol_wanted, colour_wanted, source_wanted) {
+  comparison_row <- comparison %>%
+    filter(
+      symbol == symbol_wanted,
+      colour == colour_wanted,
+      source == source_wanted
+    )
+  stopifnot(nrow(comparison_row) == 1)
+  format_interval(comparison_row$estimate, comparison_row$lower, comparison_row$upper)
+}
+```
+
 ::: {.verdict}
-**Verdict:** sound | minor concerns | major concerns | conclusions not supported.
-Two or three sentences on why.
+**Verdict: conclusions not supported** for the claim of the title and of the abstract that the
+response to predator cues comes earlier in darker water, and for its reading as an anticipation
+of the predator's activity. **Major concerns** for the study as a whole.
+The data are public and the analysis of distance travelled reproduces from them. They show one
+thing clearly: in the darkest water, over the first eight hours of the run, newts with perch
+cue covered about a quarter of the distance of newts without
+(`{r} comparison_text("R", "dark", source_c4)`; 1 means no difference). The claim about timing
+does not follow from the analysis reported. Time enters the model as 22 unordered labels, so no
+quantity in it means "earlier"; the claim is read off which of 66 unadjusted hourly tests fall
+below 0.05; every run starts at 15:30, so the hour of the day is also the time since the cue was
+poured. In the re-analysis the cue effect in clear water is not determined by these data
+(`{r} comparison_text("R", "clear", source_c4)`), and whether the time course differs between
+dark and clear water depends on the prior of the cue terms. The article reports no estimate of
+any effect, and the analysis of the second response, time spent moving, is not obtained from
+the deposited file.
 :::
 
 ```{r}
 #| label: tbl-quality
-#| tbl-cap: "Issues by protocol domain, from the registry. Rating rule (protocol H2): any critical issue, conclusions at risk; any major, major concerns; only minor, minor concerns; none, no concern found."
-source(here::here("lib/quality_table.R"))
-quality_table("P003") |> knitr::kable(format = "pipe", align = "lrrrrrrll")
+#| tbl-cap: "Issues by protocol domain, from the registry (`registry/issues.csv`). Rating rule (protocol H2): any critical issue, conclusions at risk; any major, major concerns; only minor, minor concerns; none, no concern found. The verdict above is the overall judgement; the table counts the entries behind it."
+quality_table("P003") %>%
+  kable(format = "pipe", align = "lrrrrrrll")
 ```
+
+The review has four parts. The first (Design to "Do the conclusions follow?") applies the
+appraisal protocol to the text, tables, figures, supplement and dataset. The second refits the
+authors' models on the dataset they deposited and checks them. The third is a re-analysis,
+planned before it was fitted: a model with few parameters for the question of the paper, fitted
+by maximum likelihood and in Stan, with every deviation from the plan logged. The fourth writes
+the models out, the paper's and this review's, and says what each estimate means. Every number
+below is produced by code in the repository.
+
+Each concern carries an evidence tag: *confirmed* (follows from the paper's own text, tables,
+supplement or dataset), *inferred* (depends on a stated assumption) or *needs data* (only
+information the authors hold can settle it).
+
+What is sound, before the concerns. The dataset is public under CC BY and the analysis script is
+in the supplement; the models in the script are the models the Methods describe; the allocation
+to the six groups is balanced within capture site and within test day; tracking is automated;
+the P values of Table 1 follow from their statistics and degrees of freedom; supplementary Table
+S2 agrees with the Results and with Figure 2 for distance travelled, hour by hour. Without the
+shared data and script none of what follows could have been checked.
 
 ## What the paper does
 
-Design, sample, outcomes, primary analysis, in the authors' own terms.
+```{r}
+#| label: stage1-numbers
+# Numbers transcribed from the paper (data/raw/EXTRACTION_LOG.md)
+paper_numbers <- read_raw("text_numbers.csv")
+
+# One number of the paper, by its name in the transcription
+paper_number <- function(quantity_wanted) {
+  paper_row <- paper_numbers %>%
+    filter(quantity == quantity_wanted)
+  stopifnot(nrow(paper_row) == 1)
+  paper_row$value
+}
+
+# Tables of the stage 1 checks (R/02_consistency_checks.R)
+consistency_summary <- read_table("consistency_summary.csv")
+missing_by_fish <- read_table("consistency_B_missing_by_fish.csv")
+missing_by_cell <- read_table("consistency_B_missing_by_cell.csv")
+missing_by_newt <- read_table("consistency_B_missing_by_newt.csv")
+moving_distance <- read_table("consistency_C_time_moving_vs_distance.csv")
+first_six <- read_table("consistency_H_first_six_slots.csv")
+pairwise_tests <- read_table("consistency_F_pairwise_tests.csv")
+pairwise_reported <- read_table("consistency_F_pairwise_reported.csv")
+adjustment <- read_table("consistency_I_adjustment.csv")
+capture_to_test <- read_table("consistency_D_capture_to_test.csv")
+
+# Sequences: all, untracked, at zero distance, without a time moving
+sequences_total <- sum(missing_by_fish$sequences)
+untracked_total <- sum(missing_by_fish$not_tracked)
+zero_total <- sum(missing_by_fish$zero_distance)
+moving_missing_total <- sum(missing_by_fish$time_moving_missing)
+with_cue <- missing_by_fish %>%
+  filter(fish == "Fish")
+without_cue <- missing_by_fish %>%
+  filter(fish == "No fish")
+untracked_top_three <- sum(sort(missing_by_newt$not_tracked, decreasing = TRUE)[1:3])
+newts_per_cell <- range(missing_by_cell$newts)
+
+# One value of the table of time moving against distance
+moving_value <- function(quantity_wanted) {
+  moving_row <- moving_distance %>%
+    filter(quantity == quantity_wanted)
+  stopifnot(nrow(moving_row) == 1)
+  moving_row$value
+}
+
+# Median distance in the first six hours, by colour and cue
+early_block <- first_six %>%
+  filter(grepl("slots 1-6", block))
+early_dark <- early_block %>%
+  filter(colour == "Dark")
+early_clear <- early_block %>%
+  filter(colour == "Clear")
+
+# Hourly comparisons: how many, how many reported, how many after adjustment
+fish_tests <- pairwise_tests %>%
+  filter(grepl("^fish vs no fish", family))
+colour_tests <- pairwise_tests %>%
+  filter(grepl("^colour pairs", family))
+both_responses <- pairwise_tests %>%
+  filter(family == "both families, two responses")
+fish_adjustment <- adjustment %>%
+  filter(table == "S2", family == "fish vs no fish")
+
+# Days from capture to test, paper against dataset
+capture_dataset <- capture_to_test %>%
+  filter(source == "dataset, one value per newt")
+```
+
+A laboratory experiment on `{r} paper_number("n_newts")` male smooth newts (*Lissotriton
+vulgaris*) caught in five ponds of southern Finland in May and June 2024. Two factors between
+animals: water colour (clear, medium, dark: `{r} paper_number("colour_clear")`,
+`{r} paper_number("colour_medium")` and `{r} paper_number("colour_dark")` mg Pt/litre, obtained
+with a commercial humic acid) and olfactory cue (`{r} paper_number("fish_cue_volume")` ml of
+water from a tank holding a perch, or aged water); `{r} newts_per_cell[1]` or
+`{r} newts_per_cell[2]` newts in each of the six groups. Each newt was tested once, alone, in a
+30 × 25 cm arena. Every run starts at 15:30, 30 minutes after the cue is poured, and lasts 22
+hours: one 30-minute video sequence each hour, tracked by software. Three responses per
+sequence: distance travelled, time spent moving, mean distance to a feeder. Light follows a
+fixed regime, with night from 23:30 to 04:30.
+
+Analysis as described: mixed models with the three-way interaction of colour, cue and time
+sequence, the last "coded as a factor"; random intercepts for arena and for newt nested in site;
+normal errors for distance after a log(x + 1) transformation, an ordered beta model for the
+proportion of time moving; likelihood ratio tests, a backward selection, and "Tukey" comparisons
+hour by hour. The article reports, for distance travelled and for time moving, one test each:
+the three-way interaction on 42 degrees of freedom (Table 1). The conclusions: "Predation risk
+strongly attenuated activity"; "This response occurred earlier in the dark water group than in
+the control group"; and, as an explanation, "Newts may anticipate the shift in the activity of
+the predator".
+
+A note on words. The paper calls the 22 sequences "time" and reads them as hours of the day.
+This review says *hours of the run*, counted from the first sequence at 15:30, because that is
+what the design fixes (see Design). Distances are in centimetres, as the dictionary of the
+dataset has them; the paper says millimetres (see Internal consistency).
 
 ## Design
 
+::: {.evidence-confirmed}
+**Time of day cannot be separated from time since exposure** (major). Every newt was put in its
+arena, received the cue water, and was recorded from 15:30 for 22 hours. No run started at
+another hour. The first sequence is at once 15:30 on the clock, the first hour after handling
+and the first hour after the cue: three quantities, one variable.
+:::
+
+The main claim is about timing. The difference in dark water sits in the first six hours of the
+run and is gone by about 21:00: median distance in those hours
+`{r} format_number(early_dark[["Fish"]], 0)` cm with cue against
+`{r} format_number(early_dark[["No fish"]], 0)` cm without, and
+`{r} format_number(early_clear[["Fish"]], 0)` against
+`{r} format_number(early_clear[["No fish"]], 0)` cm in clear water. A response that is strongest
+right after the cue is poured and then fades (habituation, decay of the cue, recovery from
+handling), at a rate that depends on the water, gives the same figure as a response tuned to the
+hour of the day. Only runs started at different hours would tell the two apart.
+
+::: {.evidence-inferred}
+**Water colour is manipulated with humic acid, which changes more than light** (major). The
+three colours are three concentrations of a humic acid product. Light in the water of the arenas
+was not measured. The Discussion itself notes that dissolved organic carbon can impair olfaction
+in aquatic animals, and the cue is olfactory. The paper's reading is visual. The assumption
+behind the tag: that nothing in the paper isolates the optical route from a chemical one.
+:::
+
+A chemical action of humic substances on the cue, on its detection or on the animal would
+produce the same cue by colour interaction. A design with neutral-density filters, or with a dye
+that carries no humic substances, would separate light from chemistry. The section "What the
+design identifies" computes what the structure of the experiment allows.
+
+::: {.evidence-needs-data}
+**One source of predator cue** (minor). The cue water came from one tank holding a perch. The
+number of perch used over the eight test days and the batch of water used on each day are not
+stated; the newts of one day share a batch, and neither day nor batch is in the model.
+:::
+
+::: {.evidence-confirmed}
+**No sample size justification** (minor). `{r} paper_number("n_newts")` newts in six groups, no
+power analysis or precision target, and a model with 132 group-by-hour means. Each hourly
+comparison of two groups rests on at most 9 animals against 9.
+:::
+
+::: {.evidence-confirmed}
+**No registration; the prediction about timing is not the finding** (minor). Two opposite
+predictions for water colour are both stated in the Introduction. The one specific prediction
+about timing is a change at dusk; the finding is a difference in the afternoon, which the
+Discussion describes as coming "long before sunset and twilight". The reading of the timing was
+formed after the data were seen.
+:::
+
 ## Measurement
 
+::: {.evidence-confirmed}
+**Sequences with zero distance are missing from the time-moving data** (major). In the deposited
+dataset the distance travelled is missing in `{r} untracked_total` sequences and the time spent
+moving in `{r} moving_missing_total` of `{r} format_number(sequences_total, 0)`. The
+`{r} zero_total` extra missing values are exactly the `{r} zero_total` sequences in which the
+distance is 0: a newt that did not move for 30 minutes is recorded as "not available", not as 0
+seconds of movement. Of the `{r} moving_missing_total`, `{r} with_cue$time_moving_missing` are
+with cue and `{r} without_cue$time_moving_missing` without. The paper reports
+`{r} paper_number("n_sequences_discarded")` discarded sequences
+(`{r} paper_number("pct_sequences_discarded")` %) for all analyses.
+:::
+
+The consequence for the published analysis of time moving is in "Reproducing the authors'
+analysis": the result of Table 1 is obtained only when those `{r} zero_total` sequences count as
+0 seconds.
+
+::: {.evidence-inferred}
+**What "time spent moving" measures** (major). No definition of "moving" is given. The median is
+`{r} format_number(moving_value("median time moving, s"), 0)` s out of 1,800: by this measure a
+newt moves `{r} format_number(100 * moving_value("median time moving, s") / 1800, 0)` % of the
+time. Of the `{r} moving_value("sequences with distance below 10 units")`
+sequences with a distance below 10 cm,
+`{r} moving_value("of which time moving above 600 s")` have more than 600 s of "moving". The
+rank correlation with distance travelled is
+`{r} format_number(moving_value("Spearman correlation, distance and time moving"), 2)`. The
+assumption behind the tag is about the software setting, which the paper does not give.
+:::
+
+The variable is presented as a second measure of activity that confirms the first. A measure
+near its ceiling that registers minutes of movement without displacement measures something
+else (movement of the body or tail, jitter of the tracking). For this reason, and because the
+copy of the data the authors analysed is known only by inference, the re-analysis below is on
+distance travelled alone.
+
+::: {.evidence-confirmed}
+**Untracked sequences are concentrated in the cue treatment** (minor). Of the
+`{r} untracked_total` sequences without a distance, `{r} with_cue$not_tracked` are with cue and
+`{r} without_cue$not_tracked` without; three newts account for `{r} untracked_top_three` of
+them. A newt that is still or hidden is both harder to track and less active, so these sequences
+are not missing at random by default. The reasons for each discard are not given.
+:::
+
+::: {.evidence-confirmed}
+**Covariates in the dataset and not in the models** (minor). Body size was not recorded, as the
+authors say. Test day (eight sessions) and days since capture (3 to 8) are in the dataset and
+are not used.
+:::
+
 ## Model adequacy
+
+Four concerns, all major, all confirmed. They are stated here; the evidence from the refit is
+in "Reproducing the authors' analysis", and the model is written in symbols in "The models,
+written out".
+
+::: {.evidence-confirmed}
+**Twenty-two repeated measures per newt, time as an unordered factor.** Time enters as a factor
+with 22 levels; the repeated measures of a newt are handled by a random intercept alone.
+Consecutive hours of the same animal are then treated as exchangeable. In the refit the
+residuals of the same newt one hour apart are correlated, and the P value of the three-way
+interaction changes by an order of magnitude when that correlation is modelled.
+:::
+
+::: {.evidence-confirmed}
+**About 200 hourly comparisons per response, the cue comparisons unadjusted.** For each response
+the Results compare cue against no cue in each colour at each hour (`{r} fish_tests$tests`
+comparisons) and each pair of colours within each cue group at each hour
+(`{r} colour_tests$tests`): `{r} both_responses$tests` for the two responses.
+`{r} sum(pairwise_reported$reported_significant)` are reported at P < 0.05, all as "Tukey"
+tests. The script computes the cue comparisons one per colour and hour, so there is nothing for
+the adjustment to act on; for the colour pairs the adjustment covers the three pairs of one
+hour, never the 22 hours. The printed P values of the `{r} fish_tests$tests` cue comparisons of
+Table S2 are the unadjusted P values of the printed z ratios.
+:::
+
+With no difference anywhere,
+`{r} format_number(fish_tests[["expected_false_positives_at_0.05"]], 1)` of the
+`{r} fish_tests$tests` cue comparisons would be expected below 0.05.
+`{r} fish_adjustment$significant_printed` are below 0.05 as printed; with a Holm adjustment over
+the `{r} fish_tests$tests`, computed from the printed z,
+`{r} fish_adjustment$significant_holm_over_slots` remain, both in dark water. Three of the five
+outside dark water are the basis of the sentence that distance was reduced over three hours in
+clear water, and of the reading that the response in clear water comes later.
+
+::: {.evidence-confirmed}
+**The family of the distance model.** Distance is modelled as normal after log(x + 1), adopted,
+in the words of the Methods, "after unsuccessfully attempting to fit other distributions".
+`{r} zero_total` of the distances are exactly 0 and the smallest non-zero value is 1.5 cm. The
+diagnostics are said to confirm the fit and are not shown. In the refit the test the script
+calls does not flag the model, and the residual spread is nevertheless not one number: it falls
+by almost half from the lowest to the highest fitted values.
+:::
+
+::: {.evidence-confirmed}
+**The fitted model cannot be read: one 42-df test per response.** The model has 132 fixed
+parameters for `{r} paper_number("n_newts")` newts. For distance and for time moving the
+backward selection stops at its first step, and Table 1 prints one row per response. No
+coefficient, no lower-order term and no variance component is reported, in the article or in the
+supplement.
+:::
+
+A test on 42 degrees of freedom says that the 132 means are not additive in some way. It does
+not say in which way, at which hours or in which direction. The question of the paper needs an
+interaction of the three factors, so the interaction is not the problem; its form is. With time
+unordered, nothing in the model can mean "earlier" or "later", and the answer is then sought in
+the hourly comparisons.
 
 ## Internal consistency
 
 ```{r}
-#| label: setup
-#| message: false
-source(here::here("lib/consistency.R"))
+#| label: tbl-consistency
+#| tbl-cap: "Numbers of the paper that disagree with each other or with the deposited dataset (stage 1 checks, `R/02_consistency_checks.R`). None changes a result; the count of missing values has its own entry under Measurement."
+consistency_rows <- consistency_summary %>%
+  filter(
+    result == "inconsistent",
+    block != "I",
+    !grepl("^Test-day", check)
+  ) %>%
+  select(check, detail)
+
+kable(
+  consistency_rows,
+  format = "pipe",
+  align = "ll",
+  col.names = c("Check", "What was found")
+)
 ```
 
-Recomputations from the reported numbers go here, each with a short interpretation and an
-evidence tag, e.g.
+::: {.evidence-confirmed}
+**Minor inconsistencies** (two entries, minor). Those of @tbl-consistency, and: the placement of
+the newt 75 minutes before testing against 15 + 30 minutes in the next paragraph of the Methods;
+the first capture on 28 May in the text and 29 May in the dataset; the labels of the test days,
+which do not follow the dates; "0010" for 0100 on an axis of Figure 2. The unit matters to a
+reader of the figures: it is a factor of ten on every distance.
+:::
 
 ::: {.evidence-confirmed}
-The reported mean change does not equal the difference of the condition means.
+**Supplementary Table S3 repeats Table S2** (major). Table S2 is captioned as the contrasts for
+distance travelled, Table S3 as those for the proportion of time moving, a different response on
+a different scale. The two tables agree almost entry by entry, and the hours Table S3 marks
+below 0.05 are not the hours the Results give for time moving. The numbers are in "Reproducing
+the authors' analysis". The contrasts behind every statement of the Results on time moving are
+therefore not in the supplement.
 :::
 
 ## Reporting
 
+::: {.evidence-confirmed}
+**No estimate of any effect in the article** (major). The article reports likelihood ratio
+tests, R² and asterisks. No mean, difference, ratio or interval is given for any contrast;
+Figure 1 pools the 22 hours. "Predation risk strongly attenuated activity" has no number. The
+supplement does hold estimates: Table S2 gives 198 hourly contrasts for distance on the
+log10(x + 1) scale, with standard errors. Its caption announces 95 % limits, which the table
+does not have. No contrast is aggregated over hours, none is brought back to the scale of
+distance, and nothing estimates the quantity of the title, a difference in timing between
+colours.
+:::
+
+::: {.evidence-confirmed}
+**The script does not run as supplied and reads a file that is not supplied** (major). The
+script loads a second data file over the first, with the comment "NAs converted to 0"; that file
+is in neither the supplement nor the Zenodo record. Some chunks call objects that are never
+created. The asterisks of the figures are typed by hand, in two versions for Figure 2. At least
+one reported asterisk (clear water, the fifth hour) depends on which copy of the data is used,
+and the materials do not say which copy produced which result.
+:::
+
+Sharing the script is what makes this visible, and it is to the authors' credit.
+
+::: {.evidence-confirmed}
+**Reporting guideline** (minor). No guideline is cited (ARRIVE applies). The method of
+randomisation, the definition of "moving", the number of perch and the reasons for discarding
+sequences are not given; each is needed to judge a concern above.
+:::
+
 ## Do the conclusions follow?
+
+::: {.evidence-confirmed}
+**A claim about timing rests on which hours pass P < 0.05** (major). That the response "occurred
+earlier" in dark water is read off the position of the asterisks: the first six hours in dark
+water; the fifth, seventh and ninth in clear water. The Discussion's "reduced over 6 h in dark
+water and over 3 h in clear water" counts significant hours
+(`{r} paper_number("hours_reduced_dark")` and `{r} paper_number("hours_reduced_clear")`). No
+quantity that describes timing (onset, peak, duration) is estimated or compared between colours.
+:::
+
+A difference between "significant here" and "not significant there" is not a test of a shift.
+The same data are also described by "a large early effect in dark water, little or none in
+clear water": a difference in size, not in timing. The re-analysis estimates both readings. In
+clear water the ratio of mean distance with cue to that without, over the first eight hours, is
+`{r} comparison_text("R", "clear", source_c4)`: the data do not say whether the cue reduces
+distance in clear water at all, and so cannot say when it does.
+
+::: {.evidence-confirmed}
+**The mechanism of the abstract** (major). The explanation offered is that newts anticipate an
+earlier peak of perch activity in darker water. No perch activity was measured; the light regime
+was the same in the three colours; the first hours are also the hours after handling and after
+the cue. The authors mark the sentence with "may". It is the sentence that gives the result its
+meaning, and this study has no data behind it.
+:::
+
+::: {.evidence-confirmed}
+**Detection in all colours** (minor). The Discussion states that "our results demonstrate that
+perch cues were well detected in all water colour treatments". In clear water the two curves
+differ at three non-adjacent hours of 22, without adjustment, and the interval of the cue ratio
+quoted above runs from a threefold reduction to a doubling. If the cue had little effect in
+clear water, the paper's reading of the colour effect (same detection, different response) loses
+its premise.
+:::
+
+::: {.evidence-confirmed}
+**Scope** (minor). The animals are `{r} paper_number("n_newts")` males from five ponds of one
+area, each alone in a glass tank; the title says "newts". The authors state both limits.
+:::
 
 ## Reproducing the authors' analysis
 
@@ -74,22 +523,6 @@ read from the tables those two scripts write.
 ```{r}
 #| label: stage2-setup
 #| message: false
-library(dplyr)
-library(knitr)
-
-# Folder of the tables written by the stage 2 scripts
-article_dir <- here::here("AnimBehav_humic_acid_newt_predator_cues_Secondi_2026")
-tables_dir <- file.path(article_dir, "output", "tables")
-
-# Reads one stage 2 table
-read_table <- function(file_name) {
-  read.csv(
-    file.path(tables_dir, file_name),
-    check.names = FALSE,
-    stringsAsFactors = FALSE
-  )
-}
-
 # The tables this section reads
 three_way <- read_table("reproduction_J_three_way_lrt.csv")
 slots <- read_table("reproduction_K_significant_slots.csv")
@@ -109,11 +542,6 @@ copy_distance <- "as supplied (38 untracked dropped)"
 copy_supplied <- "as supplied (110 missing dropped)"
 copy_zeros <- "72 zeros restored (38 untracked dropped)"
 copy_all_zero <- "all 110 missing set to 0"
-
-# Formats a P value: three decimals, four below 0.01
-format_p <- function(p_value) {
-  ifelse(p_value < 0.01, sprintf("%.4f", p_value), sprintf("%.3f", p_value))
-}
 ```
 
 ### What reproduces and what does not
@@ -350,39 +778,1022 @@ contrasts rest on a single SD that the residuals do not have.
 
 ## Re-analysis
 
-(If performed.) Model, priors, data source, diagnostics, what changes and what does not.
-Stan code and data in the repository.
+Stages 3 and 4 of the protocol, on the authors' deposited dataset; nothing is reconstructed,
+digitised or simulated. The distance analysis reproduces, so the question is not whether Table 1
+follows from the data but what the data support. The re-analysis estimates, with intervals, how
+large the cue effect is in each water colour on the scale of distance, whether it differs
+between colours, and whether its time course differs between colours, which is the claim of the
+title. The specification was written before any model was fitted
+(`notes/04_analysis_plan.md`, version 1.9 in force); what was fixed in advance, what was decided
+later and what was decided after results had been seen is logged there (section 7) and
+summarised below.
+
+**The plan was not blind to the data.** Stage 1 had tabulated the raw medians by group and block
+of hours; stage 2 had refitted the authors' models and described the response (the zeros, two
+kinds of sequence, serial correlation, a large difference in dark water in the first six hours).
+The choice of the families was made after those descriptions. What was fixed without a further
+look: the time structure and its knots (from the light regime of the Methods), the windows of
+the estimands, the nested mean structures, the scoring rules and their thresholds.
+
+```{r}
+#| label: reanalysis-setup
+# Stage 3 (R/06_fit_frequentist.R)
+random_structures <- read_table("stage3_random_structures.csv")
+score_differences_stage3 <- read_table("stage3_score_differences.csv")
+sensitivity_stage3 <- read_table("stage3_sensitivity.csv")
+diagnostics_fitted <- read_table("stage3_diagnostics_by_fitted.csv")
+fitted_observed <- read_table("stage3_fitted_against_observed.csv")
+
+# Stage 4 (run_all.sh, rerun_longer.sh, R/03_postprocess.R)
+runs <- read_table("stage4_runs.csv")
+conditions <- read_table("stage4_conditions.csv")
+posterior_predictive <- read_table("stage4_posterior_predictive.csv")
+predictive_shares <- read_table("stage4_predictive_shares.csv")
+estimands_stage4 <- read_table("stage4_estimands.csv")
+prior_sensitivity <- read_table("stage4_sensitivity.csv")
+against_stage3 <- read_table("stage4_against_stage3.csv")
+deepest_hour <- read_table("stage4_deepest_hour.csv")
+ratio_by_hour <- read_table("stage4_cue_ratio_by_hour.csv")
+reduction_parts <- read_table("stage4_E4.csv")
+dependence_stage4 <- read_table("stage4_E5_dependence.csv")
+scores <- read_table("stage4_scores.csv")
+score_differences_stage4 <- read_table("stage4_score_differences.csv")
+
+# One difference of scores with its standard error, as "difference (SE x)"
+difference_text <- function(score_table, comparison_wanted, first_wanted, digits = 1) {
+  difference_row <- score_table %>%
+    filter(
+      comparison == comparison_wanted,
+      first == first_wanted,
+      score == "log_score"
+    )
+  stopifnot(nrow(difference_row) == 1)
+  sprintf(
+    "%s (SE %s)",
+    format_number(difference_row$difference, digits),
+    format_number(difference_row$se, digits)
+  )
+}
+
+# The 10-fold rows of the stage 4 score differences
+score_differences_folds <- score_differences_stage4 %>%
+  filter(from == "10 folds")
+```
+
+### Data and estimands
+
+The unit is the newt (`{r} paper_number("n_newts")`), each in one of six groups, with 22
+sequences. Analysed: the `{r} format_number(sequences_total - untracked_total, 0)` sequences
+with a distance, of which `{r} zero_total` are exactly 0. The `{r} untracked_total` untracked
+sequences are left missing, which assumes that, given the other hours of the newt and its
+group, being untracked says nothing more about the distance; a sensitivity analysis sets them
+to 0. Every estimand is built from one quantity,
+
+$$m_{cf}(t) = \mathrm E\big[d \mid c, f, t\big], \qquad
+\bar m_{cf}(W) = \frac{1}{|W|} \sum_{t \in W} m_{cf}(t),$$
+
+where
+
+- $d$: the distance travelled in one 30-minute sequence, in cm, zeros included;
+- $c$: the water colour (clear, medium, dark); $f$: the cue (fish: perch water; no fish: aged
+  water);
+- $t = 0, \dots, 21$: the hour of the run, counted from the first sequence at 15:30. It is at
+  once time of day, time since handling and time since the cue; no estimand separates them;
+- $m_{cf}(t)$: the expected distance of a new newt of colour $c$ and cue $f$ in the sequence at
+  hour $t$, averaged over newts (not the value for a newt with its random effect at zero);
+- $W$: a window of hours, fixed from the light regime: **evening**, hours 0 to 7 (15:30 to
+  23:30, light); **night**, hours 8 to 12; **morning**, hours 13 to 21 (04:30 to 13:00, light);
+  **late**, night and morning together; or the whole run. $|W|$: the number of hours in $W$;
+- $\bar m_{cf}(W)$: the mean of $m_{cf}(t)$ over the hours of $W$.
+
+The size of the cue effect, and its difference between colours:
+
+$$R_c(W) = \frac{\bar m_{c,\text{fish}}(W)}{\bar m_{c,\text{no fish}}(W)}, \qquad
+Q_c(W) = \frac{R_c(W)}{R_{\text{clear}}(W)}, \quad c \in \{\text{medium}, \text{dark}\},$$
+
+where
+
+- $\bar m_{c,\text{fish}}(W)$, $\bar m_{c,\text{no fish}}(W)$: the window means defined above,
+  for the two cue groups of colour $c$;
+- $R_c(W)$: the cue ratio, mean distance with cue over mean distance without, in colour $c$
+  over the window $W$;
+- $Q_c(W)$: the cue ratio in colour $c$ relative to the cue ratio in clear water.
+
+Reads as: $R = 0.5$ means that with perch cue a newt in that water covers half the distance it
+covers without, over those hours; 1 means no difference. It is a ratio of mean distances, so it
+is carried mostly by the active sequences, not by a typical one. $Q = 1$ means the same
+proportional reduction in both waters; 0.25 means a reduction four times as strong in colour $c$
+as in clear water. $Q$ is the cue by colour interaction as one number with an interval, in
+place of a 42-df test. The headline window is the evening.
+
+The time course, which is the claim "earlier in dark water":
+
+$$F_c = \ln R_c(W_{\text{late}}) - \ln R_c(W_{\text{evening}}), \qquad
+G_c = F_c - F_{\text{clear}}, \quad c \in \{\text{medium}, \text{dark}\},$$
+
+where
+
+- $W_{\text{evening}}$: hours 0 to 7; $W_{\text{late}}$: hours 8 to 21;
+- $R_c(\cdot)$: the cue ratio over that window, as above; $\ln$: the natural logarithm;
+- $F_c$: the change of the cue effect in colour $c$ from the first eight hours to the rest of
+  the run, on the log scale;
+- $G_c$: how that change in colour $c$ differs from the change in clear water.
+
+Reads as: $F_c > 0$, the reduction is stronger in the first eight hours than afterwards (it
+fades); $F_c < 0$, it is stronger later; $G_c = 0$, the same time course as in clear water. The
+paper's reading (early in dark water, later in clear water) needs
+$F_{\text{dark}} > 0 > F_{\text{clear}}$. "A large early effect in dark water and little
+anywhere in clear water" gives $F_{\text{dark}} > 0$, and $F_{\text{clear}}$ near 0 with
+$R_{\text{clear}}$ near 1 throughout.
+
+$$R_c(t) = \frac{m_{c,\text{fish}}(t)}{m_{c,\text{no fish}}(t)}, \qquad
+t^*_c = \arg\min_{t \in \{0, \dots, 21\}} R_c(t),$$
+
+where
+
+- $R_c(t)$: the cue ratio at the single hour $t$, drawn as a curve with a pointwise band
+  (@fig-cue-ratio);
+- $t^*_c$: the hour of the run at which the ratio is lowest in colour $c$, that is, at which the
+  reduction is deepest.
+
+Reads as: when the reduction is deepest. With the broken line used here $t^*_c$ falls at the
+start, at a knot or at the end; where $R_c(t)$ is near 1 throughout it is not defined in any
+useful sense, and its interval says so.
+
+No P value is attached to any of these; intervals are 95 %. All are estimated from the mean
+structure in which the cue effect is free in each colour (M3 below), whatever the comparison of
+mean structures says: no estimate is taken from a model selected on the same data.
+
+### Four steps, one change at a time
+
+Each step changes one thing, so that a difference between two columns of the results has one
+cause. The equations are in "The models, written out".
+
+| step | response and family | mean | dependence within a newt | fitted |
+|:--|:-------|:-------|:-------|:----|
+| A | log10(distance + 1), normal: the authors' model | 132 means, one per colour, cue and hour | random intercepts (arena, site, newt) | maximum likelihood |
+| B | as A | a broken line over the run for each colour, and one for the cue effect | newt intercept, serial correlation between hours, residual | maximum likelihood; Stan |
+| C | two parts: whether the distance is 0; the log of the distance when it is not | as B for the positive part; colour, cue and a linear trend for the zeros | as B for the positive part; newt intercept for the zeros | maximum likelihood; Stan |
+| D | two hidden states, low and active, each with its own distribution of distance | as B, on the probability of becoming or staying active | newt intercept; the state of the hour before | Stan only |
+
+The broken line has knots at lights off (23:30, hour 8) and at lights on (04:30, hour 13), fixed
+from the Methods and not searched. Four nested mean structures: **M0**, no cue effect; **M1**,
+a cue effect that varies over the run, the same in the three colours; **M2**, M1 with a constant
+shift per colour (colours differ in the size of the cue effect, not in its time course); **M3**,
+a cue effect free in each colour, in size and in time course. C was planned to carry the
+conclusions unless D met three conditions set in advance (below).
+
+### Stage 3: maximum likelihood
+
+```{r}
+#| label: stage3-numbers
+# Random structures under M3: the planned one (R1) against the others
+structure_row <- function(model_wanted) {
+  random_structures %>%
+    filter(model == model_wanted)
+}
+structure_text <- function(model_wanted) {
+  one_structure <- structure_row(model_wanted)
+  sprintf(
+    "%s (SE %s)",
+    format_number(one_structure$log_score_minus_r1, 1),
+    format_number(one_structure$se_of_difference, 1)
+  )
+}
+
+# Fitted against observed means over the whole run, six groups
+whole_run <- fitted_observed %>%
+  filter(window == "whole run")
+
+# Residuals of C decorrelated by the fitted covariance: SD by band of the fitted value
+decorrelated_c <- diagnostics_fitted %>%
+  filter(step == "C")
+
+# Sensitivity analyses (a) to (e) on C, dark water
+sensitivity_dark <- sensitivity_stage3 %>%
+  filter(colour == "dark")
+sensitivity_g <- sensitivity_dark %>%
+  filter(symbol == "G")
+sensitivity_r <- sensitivity_dark %>%
+  filter(symbol == "R")
+```
+
+All fits converge with a positive-definite Hessian. Three results decide how the rest is read.
+
+**Serial correlation.** With the mean structure M3, a model with a newt intercept alone (the
+authors' kind of random part) predicts newts left out of the fit worse than the planned one,
+with a first-order autoregressive term: difference in the 10-fold log score
+`{r} structure_text("B_M3_R0")` in B and `{r} structure_text("C_M3_R0")` in C. Random slopes
+per newt on the three segments of the line do not do better than the planned structure
+(`{r} structure_text("B_M3_R2")` in B, `{r} structure_text("C_M3_R2")` in C; with slopes and the
+autoregressive term together the slope variances are estimated at zero). By the rule written in
+the plan the planned structure goes on to everything else.
+
+**The broken line against the 132 means.** With the same random part, the line with 24 mean
+parameters predicts left-out newts better than one free mean per colour, cue and hour: 10-fold
+log score `{r} difference_text(score_differences_stage3, "M3 - cell means", "B_M3_R1")` in B and
+`{r} difference_text(score_differences_stage3, "M3 - cell means", "C_M3_R1")` in C. And B under
+M3 predicts better than the authors' model A, on the same response:
+`{r} difference_text(score_differences_stage3, "B (M3) - A", "B_M3_R1")`.
+
+**What the fits do not get right.** Absolute means are too high: over the whole run the fitted
+mean distance of the six groups is `{r} format_number(min(whole_run$B_over_observed), 2)` to
+`{r} format_number(max(whole_run$B_over_observed), 2)` times the observed one in B and
+`{r} format_number(min(whole_run$C_over_observed), 2)` to
+`{r} format_number(max(whole_run$C_over_observed), 2)` times in C. The log of the non-zero
+distances has two modes within most groups, which inflates the variance, and the variance
+enters the mean of a log-normal. Ratios between cue groups are less exposed, the factor being
+common to the two arms, and ratios are what this review reads. The positive part of C is also
+not homoscedastic: the SD of its decorrelated residuals runs from
+`{r} format_number(min(decorrelated_c$sd_decorrelated), 2)` to
+`{r} format_number(max(decorrelated_c$sd_decorrelated), 2)` across bands of the fitted value,
+where 1 is expected. This is what step D was meant to address.
+
+```{r}
+#| label: tbl-sensitivity-stage3
+#| tbl-cap: "Stage 3, step C, dark water: the planned analysis and five sensitivity analyses, maximum likelihood with 95 % intervals. Cue ratio and cue ratio relative to clear water over the evening window (1 means no difference); change of the log cue ratio from evening to late, and that change relative to clear water (0 means no difference)."
+sensitivity_rows <- sensitivity_dark %>%
+  mutate(cell = format_interval(estimate, lower, upper)) %>%
+  select(analysis, what_changed, symbol, cell) %>%
+  pivot_wider(names_from = symbol, values_from = cell)
+
+kable(
+  sensitivity_rows,
+  format = "pipe",
+  align = "llllll",
+  col.names = c(
+    "Analysis",
+    "What changed",
+    "Cue ratio",
+    "Relative to clear",
+    "Change, late against evening",
+    "Change relative to clear"
+  )
+)
+```
+
+Across the five sensitivity analyses the cue ratio in dark water over the evening stays between
+`{r} format_number(min(sensitivity_r$estimate), 2)` and
+`{r} format_number(max(sensitivity_r$estimate), 2)`, and the interval of the change relative to
+clear water stays above 0 (lowest lower limit
+`{r} format_number(min(sensitivity_g$lower), 2)`).
+
+### Stage 4: the same models in Stan
+
+```{r}
+#| label: stage4-numbers
+# Sampler: the 104 runs
+runs_total <- nrow(runs)
+runs_within <- sum(runs$meets_thresholds)
+runs_divergent <- sum(runs$divergent > 0)
+runs_longer <- sum(runs$draws > 4000)
+runs_full <- sum(runs$kind == "full data")
+runs_fold <- sum(runs$kind == "fold")
+runs_sensitivity <- sum(runs$kind == "sensitivity")
+
+# The three conditions for D, and conditions 1 and 3 computed for C
+condition_row <- function(program_wanted, condition_wanted) {
+  one_condition <- conditions %>%
+    filter(program == program_wanted, condition == condition_wanted)
+  stopifnot(nrow(one_condition) == 1)
+  one_condition
+}
+conditions_met_d <- conditions %>%
+  filter(program == "D") %>%
+  summarise(met = sum(met))
+
+# Condition 2: 10-fold log score of D minus that of C under M3
+prediction_d_c <- score_differences_folds %>%
+  filter(comparison == "D - C (M3)", score == "log_score")
+
+# Condition 3: the two statistics in the data and in the replicated datasets
+predictive_row <- function(program_wanted, statistic_wanted) {
+  one_statistic <- posterior_predictive %>%
+    filter(program == program_wanted, statistic == statistic_wanted)
+  stopifnot(nrow(one_statistic) == 1)
+  one_statistic
+}
+predictive_text <- function(program_wanted, statistic_wanted) {
+  one_statistic <- predictive_row(program_wanted, statistic_wanted)
+  sprintf(
+    "%s to %s",
+    format_number(one_statistic$replicate_lower, 3),
+    format_number(one_statistic$replicate_upper, 3)
+  )
+}
+observed_t1 <- predictive_row("C", "T1")$observed
+observed_t2 <- predictive_row("C", "T2")$observed
+
+# Shares of zeros in the 18 groups by window: how many inside the replicates
+zeros_inside <- predictive_shares %>%
+  filter(quantity == "share of zeros") %>%
+  group_by(program) %>%
+  summarise(inside = sum(inside_95), cells = n())
+zeros_inside_c <- zeros_inside %>%
+  filter(program == "C")
+zeros_inside_d <- zeros_inside %>%
+  filter(program == "D")
+```
+
+**Priors.** Weakly informative, written before any fit. For the spline they are set on the value
+of each broken line at four hours of the run (the start, the two knots, the end): N(ln 100, 2)
+for the curve of a colour without cue, so 100 cm with a factor of 7 either way at one SD; N(0,
+1.5) for the cue effect and for its difference between colours, so a cue ratio between 1/20 and
+20 at two SDs. Half-normal(0, 1.5) for the SDs, uniform for the serial correlation. The full
+list is in the plan (section 5) and on the graphs of @fig-model-dags-p003. This is the second
+version of the spline priors. The first, on the level and the slopes of each line, failed the
+prior predictive check set in the plan and was replaced before any posterior run by Alberto; the
+replacement was not blind, since scratch runs made to test the code had shown that the first
+priors also pulled the estimates (plan, section 7, v1.6).
+
+**Sampler.** `{r} runs_total` runs through CmdStan, four chains each: `{r} runs_full` on the
+full data, `{r} runs_fold` on the 10 folds of newts, `{r} runs_sensitivity` for sensitivity.
+`{r} runs_divergent` runs had a divergent transition. After the first pass
+`{r} runs_total - runs_longer` runs were within the thresholds of the plan (R-hat below 1.01,
+bulk and tail effective sample sizes above 400 for every parameter and estimand) and
+`{r} runs_longer` were not; those `{r} runs_longer` were run again with longer chains (2,000 warmup and 4,000 sampling iterations
+in place of 1,000 and 1,000), same seeds. This is a deviation from the plan, decided after the
+first results had been read, and logged as such (v1.9). After it `{r} runs_within` of
+`{r} runs_total` runs are within the thresholds: largest R-hat
+`{r} format_number(max(runs$largest_rhat), 3)`, smallest bulk and tail effective sample sizes
+`{r} format_number(min(runs$smallest_ess_bulk), 0)`
+and `{r} format_number(min(runs$smallest_ess_tail), 0)`. The estimands of @tbl-comparison come from
+full-data runs that were not among the 12.
+
+**Which model carries the conclusions.** The plan set three conditions, all under M3, for the
+two-state model D to be the primary model; otherwise the conclusions rest on C.
+
+```{r}
+#| label: tbl-conditions
+#| tbl-cap: "The three conditions of the plan for the two-state model D, with the two that can be computed for the two-part model C (reported; they decide nothing for C). T1: bimodality coefficient of the log10 of the non-zero distances. T2: correlation of log10(distance + 1) between consecutive hours of the same newt."
+condition_rows <- conditions %>%
+  mutate(
+    met = ifelse(met, "met", "not met")
+  ) %>%
+  select(program, condition, observed, met, decides)
+
+kable(
+  condition_rows,
+  format = "pipe",
+  align = "lllll",
+  col.names = c("Model", "Condition", "Observed", "Result", "Decides")
+)
+```
+
+D meets `{r} conditions_met_d$met` of its three conditions. It does not predict left-out newts
+better than C by the margin required (difference in the 10-fold log score
+`{r} format_number(prediction_d_c$difference, 1)`, standard error
+`{r} format_number(prediction_d_c$se, 1)`; twice the standard error was required), and its
+replicated datasets have too little correlation between consecutive hours. **The conclusions
+therefore rest on C**, and D is reported beside it as it is.
+
+C does not pass the posterior predictive check either, and this limits what follows
+(@fig-posterior-predictive). The bimodality coefficient of the data is
+`{r} format_number(observed_t1, 3)`; the datasets replicated from C give
+`{r} predictive_text("C", "T1")`, those from D `{r} predictive_text("D", "T1")`. The correlation
+between consecutive hours is `{r} format_number(observed_t2, 3)` in the data,
+`{r} predictive_text("C", "T2")` in the replicates of C and `{r} predictive_text("D", "T2")` in
+those of D. So C does not reproduce the two kinds of sequence, D does; neither reproduces the
+full strength of the dependence from one hour to the next. The share of zeros by group and
+window is inside the replicates in `{r} zeros_inside_c$inside` of `{r} zeros_inside_c$cells`
+cases for C and in `{r} zeros_inside_d$inside` of `{r} zeros_inside_d$cells` for D.
+
+![Posterior predictive check under M3: the two statistics fixed in the plan, in 1,000 datasets replicated from each model (grey) and in the data (line).](output/figures/stage4_posterior_predictive.png){#fig-posterior-predictive}
+
+### Results
+
+```{r}
+#| label: tbl-comparison
+#| tbl-cap: "The estimands in the six fits, under M3. A, and stage 3 of B and C: maximum-likelihood value, interval from 10,000 draws of the parameters. Stage 4: posterior median and central 95 % interval, planned priors. Cue ratios: 1 means no difference between cue and no cue. Changes: on the log scale, 0 means no difference. The conclusions rest on C at stage 4."
+symbol_names <- c(
+  R = "Cue ratio, evening",
+  Q = "Cue ratio relative to clear water, evening",
+  F = "Change of the log cue ratio, late against evening",
+  G = "That change relative to clear water"
+)
+
+comparison_rows <- comparison %>%
+  mutate(
+    quantity = paste(unname(symbol_names[symbol]), colour, sep = ": "),
+    cell = format_interval(estimate, lower, upper)
+  ) %>%
+  select(quantity, source, cell) %>%
+  pivot_wider(names_from = source, values_from = cell)
+
+kable(
+  comparison_rows,
+  format = "pipe",
+  align = "lllllll",
+  col.names = c(
+    "Quantity",
+    "A, authors' model",
+    "B, stage 3",
+    "B, stage 4",
+    "C, stage 3",
+    "**C, stage 4**",
+    "D, stage 4"
+  )
+)
+```
+
+![The cue ratio hour by hour under M3, by water colour (columns) and step (rows): stage 4 (line, 95 % band), stage 3 (dashed), and the raw ratio of the mean distances (points). Logarithmic scale; the grey line at 1 is no difference.](output/figures/stage4_cue_ratio_by_hour.png){#fig-cue-ratio}
+
+```{r}
+#| label: results-numbers
+# Cue ratio over the evening: raw ratio of the mean distances, by colour
+raw_ratio <- function(colour_wanted) {
+  raw_row <- estimands_stage4 %>%
+    filter(
+      step == "C",
+      symbol == "R",
+      colour == colour_wanted,
+      window == "evening"
+    )
+  stopifnot(nrow(raw_row) == 1)
+  format_number(raw_row$raw, 2)
+}
+
+# One estimand of C or D under one prior of the cue terms
+prior_text <- function(step_wanted, analysis_wanted, symbol_wanted, colour_wanted = "dark") {
+  prior_row <- prior_sensitivity %>%
+    filter(
+      step == step_wanted,
+      analysis == analysis_wanted,
+      symbol == symbol_wanted,
+      colour == colour_wanted
+    )
+  stopifnot(nrow(prior_row) == 1)
+  format_interval(prior_row$estimate, prior_row$lower, prior_row$upper)
+}
+prior_double <- "cue-term priors, SD x 2"
+prior_fourfold <- "cue-term priors, SD x 4"
+
+# Gap between stage 3 and stage 4 for C, by prior of the cue terms
+gaps_c <- against_stage3 %>%
+  filter(step == "C") %>%
+  group_by(cue_prior) %>%
+  summarise(
+    largest = max(abs(gap_log)),
+    median = median(abs(gap_log))
+  )
+gap_text <- function(prior_wanted, column_wanted) {
+  gap_row <- gaps_c %>%
+    filter(cue_prior == prior_wanted)
+  stopifnot(nrow(gap_row) == 1)
+  format_number(gap_row[[column_wanted]], 2)
+}
+
+# Raw cue ratio in dark water in the third, fourth and fifth hour of the run
+raw_early_dark <- ratio_by_hour %>%
+  filter(step == "C", colour == "dark", t %in% 2:4)
+
+# The deepest hour in dark water
+deepest_row <- function(step_wanted, colour_wanted) {
+  deepest_hour %>%
+    filter(step == step_wanted, colour == colour_wanted)
+}
+
+# What the reduction is made of, dark water
+reduction_text <- function(step_wanted, symbol_wanted, window_wanted) {
+  reduction_row <- reduction_parts %>%
+    filter(
+      step == step_wanted,
+      symbol == symbol_wanted,
+      colour == "dark",
+      window == window_wanted
+    )
+  stopifnot(nrow(reduction_row) == 1)
+  format_interval(reduction_row$estimate, reduction_row$lower, reduction_row$upper)
+}
+
+# Dependence within a newt
+dependence_text <- function(step_wanted, parameter_wanted, digits = 2) {
+  dependence_row <- dependence_stage4 %>%
+    filter(step == step_wanted, parameter == parameter_wanted)
+  stopifnot(nrow(dependence_row) == 1)
+  format_interval(
+    dependence_row$estimate,
+    dependence_row$lower,
+    dependence_row$upper,
+    digits
+  )
+}
+```
+
+::: {.evidence-confirmed}
+**In dark water the cue reduces the distance travelled in the first eight hours.** The cue ratio
+over the evening is `{r} comparison_text("R", "dark", source_c4)` in C at stage 4,
+`{r} comparison_text("R", "dark", source_c3)` by maximum likelihood,
+`{r} comparison_text("R", "dark", source_d4)` in D and
+`{r} comparison_text("R", "dark", source_authors)` in the authors' own model brought to the
+scale of distance; the raw ratio of the mean distances is `{r} raw_ratio("dark")`. Every
+interval excludes 1, in every step, engine, prior and sensitivity analysis. The tag is
+*confirmed* because the statement does not depend on the choice among the models fitted here.
+:::
+
+::: {.evidence-confirmed}
+**In clear and in medium water these data do not determine the cue effect.** Clear:
+`{r} comparison_text("R", "clear", source_c4)` (raw `{r} raw_ratio("clear")`); medium:
+`{r} comparison_text("R", "medium", source_c4)` (raw `{r} raw_ratio("medium")`). Both intervals
+run from a reduction to a third or less to an increase. Eight or nine newts per group do not
+separate "no effect" from "half the distance". The change over the run in clear water,
+`{r} comparison_text("F", "clear", source_c4)`, has an interval that includes 0 in every fit, so
+nothing supports a response that comes later in clear water.
+:::
+
+::: {.evidence-inferred}
+**Whether the cue effect differs between dark and clear water, and whether its time course
+does, depends on the prior of the cue terms.** By maximum likelihood the cue ratio in dark water
+relative to clear water is `{r} comparison_text("Q", "dark", source_c3)` and the change of the
+time course relative to clear water `{r} comparison_text("G", "dark", source_c3)`: both
+intervals exclude no difference. With the planned prior they are
+`{r} comparison_text("Q", "dark", source_c4)` and `{r} comparison_text("G", "dark", source_c4)`:
+both include it. With the prior SDs doubled, `{r} prior_text("C", prior_double, "Q")` and
+`{r} prior_text("C", prior_double, "G")`; multiplied by four,
+`{r} prior_text("C", prior_fourfold, "Q")` and `{r} prior_text("C", prior_fourfold, "G")`. In
+D, which did not meet its conditions, they are `{r} comparison_text("Q", "dark", source_d4)` and
+`{r} comparison_text("G", "dark", source_d4)` under the planned prior. The tag is *inferred*
+because the answer rests on an assumption about how large a cue effect can be.
+:::
+
+The plan expected the two stages to agree closely and said that a larger difference would be
+looked into before anything was read. They do not agree closely under the planned prior: over
+the ten numbers of @tbl-comparison the gap between stage 3 and stage 4 for C is at most
+`{r} gap_text("planned, N(0, 1.5)", "largest")` on the log scale (median
+`{r} gap_text("planned, N(0, 1.5)", "median")`); with the prior SDs doubled
+`{r} gap_text("SD x 2", "largest")` (median `{r} gap_text("SD x 2", "median")`); multiplied by
+four `{r} gap_text("SD x 4", "largest")` (median `{r} gap_text("SD x 4", "median")`). The gap
+shrinks as the prior widens, which is how a prior acts and not how a coding difference would;
+the quantities the Stan programs generate were recomputed in R from the draws before the runs,
+and agree. A prior
+N(0, 1.5) on the value of a cue term at each of four hours says that a twenty-fold reduction is
+two SDs away. In dark water the raw ratio in the third, fourth and fifth hour of the run is at
+most `{r} format_number(max(raw_early_dark$raw), 3)` (@fig-cue-ratio), so this prior is not weak against these data, and with 8 or 9 newts per group
+it moves the estimates towards 1. The two engines are therefore reported as they are, side by
+side, with the prior named as the reason they differ.
+
+```{r}
+#| label: tbl-prior-sensitivity
+#| tbl-cap: "Dark water: the four estimands under the planned prior of the cue terms, with its SDs multiplied by 2 and by 4, and in D with one mean of the active state for all groups. First row: maximum likelihood (stage 3). Posterior median and central 95 % interval."
+analysis_names <- c(
+  "planned" = "planned prior, N(0, 1.5)",
+  "cue-term priors, SD x 2" = "prior SDs × 2",
+  "cue-term priors, SD x 4" = "prior SDs × 4",
+  "one active-state mean" = "one mean of the active state"
+)
+
+likelihood_row <- comparison %>%
+  filter(source == source_c3, colour == "dark") %>%
+  mutate(
+    model = "C, maximum likelihood",
+    cell = format_interval(estimate, lower, upper)
+  ) %>%
+  select(model, symbol, cell) %>%
+  pivot_wider(names_from = symbol, values_from = cell)
+
+prior_rows <- prior_sensitivity %>%
+  filter(colour == "dark") %>%
+  mutate(
+    model = paste(step, unname(analysis_names[analysis]), sep = ", "),
+    cell = format_interval(estimate, lower, upper)
+  ) %>%
+  select(model, symbol, cell) %>%
+  pivot_wider(names_from = symbol, values_from = cell)
+
+kable(
+  bind_rows(likelihood_row, prior_rows),
+  format = "pipe",
+  align = "lllll",
+  col.names = c(
+    "Fit",
+    "Cue ratio, evening",
+    "Relative to clear",
+    "Change, late against evening",
+    "Change relative to clear"
+  )
+)
+```
+
+**The deepest hour.** In dark water the hour at which the cue ratio is lowest is hour
+`{r} deepest_row("C", "dark")$estimate` of the run in C, its start
+(`{r} format_number(100 * deepest_row("C", "dark")$share_draws_evening, 0)` % of the draws place
+it in the evening window), and hour `{r} deepest_row("D", "dark")$estimate` in D
+(`{r} format_number(100 * deepest_row("D", "dark")$share_draws_evening, 0)` %). In clear water
+its interval covers the whole run (hours `{r} deepest_row("C", "clear")$lower` to
+`{r} deepest_row("C", "clear")$upper` in C), as expected of a ratio that stays near 1. The
+probability that the deepest hour is earlier in dark than in clear water is
+`{r} format_number(deepest_row("C", "dark")$share_draws_dark_earlier_than_clear, 2)` in C and
+`{r} format_number(deepest_row("D", "dark")$share_draws_dark_earlier_than_clear, 2)` in D. It
+measures where a deep minimum is against where a shallow curve happens to be lowest, and is not
+a test that a response of the same kind comes earlier.
+
+**What the reduction is made of**, in dark water over the evening. In C the cue raises the
+probability of a sequence with no movement at all by
+`{r} reduction_text("C", "difference in the probability of a zero", "evening")`, and the ratio
+of the mean distance of the sequences that are not zeros is
+`{r} reduction_text("C", "ratio of mean distance when not a zero", "evening")`. In D the cue
+raises the probability of the low state by
+`{r} reduction_text("D", "difference in the probability of the low state", "evening")`, and the
+median distance of an active sequence with cue is
+`{r} reduction_text("D", "ratio of the median distance in the active state", "every hour")`
+times that without. The two models cut "still" differently (an exact zero against a hidden low
+state), so the two decompositions are not the same quantity. In C the reduction is carried by
+the distance of the sequences that are not zeros, and the interval of the difference in the
+probability of a zero includes 0. In D it is carried mostly by a higher probability of the low
+state, with a smaller reduction of the distance when active. The two are compatible: a low
+sequence that is not an exact zero belongs to the positive part of C.
+
+**Dependence within a newt.** In C the correlation of the serial term between consecutive hours
+is `{r} dependence_text("C, positive part", "ar1_correlation")`. In D, once a newt is active it
+stays so for `{r} dependence_text("D", "expected length of an active bout", 1)` consecutive
+hourly sequences on average. The authors' random intercept leaves this out.
+
+**What the cue terms are worth in prediction.**
+
+```{r}
+#| label: tbl-mean-structures
+#| tbl-cap: "Difference in the 10-fold log score for left-out newts between nested mean structures, summed over the 53 newts, with its standard error (paired over newts). Positive: the first structure predicts better."
+structure_comparisons <- c("M1 - M0", "M2 - M1", "M3 - M2", "M3 - M1")
+
+differences_stage3 <- score_differences_stage3 %>%
+  filter(comparison %in% structure_comparisons, score == "log_score") %>%
+  mutate(model = paste0(substr(first, 1, 1), ", stage 3"))
+
+differences_stage4 <- score_differences_folds %>%
+  filter(comparison %in% structure_comparisons, score == "log_score") %>%
+  mutate(model = paste0(substr(first, 1, 1), ", stage 4"))
+
+structure_rows <- bind_rows(differences_stage3, differences_stage4) %>%
+  mutate(
+    cell = sprintf("%s (SE %s)", format_number(difference, 1), format_number(se, 1))
+  ) %>%
+  select(model, comparison, cell) %>%
+  pivot_wider(names_from = comparison, values_from = cell)
+
+kable(
+  structure_rows,
+  format = "pipe",
+  align = "lllll",
+  col.names = c("Model", "M1 − M0", "M2 − M1", "M3 − M2", "M3 − M1")
+)
+```
+
+No mean structure with a cue effect predicts left-out newts better than the one without (M0) by
+twice the standard error, in any model or engine; the only differences beyond twice their
+standard error go against M2, the constant shift per colour. This must be read together with the first
+result above. The intervals say that a large effect in dark water in the evening is in these
+data; the scores say that, newt by newt, knowing the cue group adds little to the prediction of
+22 hours of distance, most of which lie outside that window and vary greatly between animals.
+The scores are not evidence that the cue has no effect; they are a measure of how much of the
+variation between newts the treatments account for, and it is small.
+
+```{r}
+#| label: tbl-scores
+#| tbl-cap: "Scores by step and mean structure. AIC, BIC (with n = 53 newts) and the stage 3 log score from the maximum-likelihood fits; WAIC, PSIS-LOO (one term per newt), the stage 4 log score and the CRPS from the Stan fits. Log scores are for the 53 left-out newts over 10 folds, higher is better; CRPS is on the log10(distance + 1) scale, lower is better. The likelihood of B is that of log10(distance + 1), that of C and D is that of the distance with its point mass at 0: the first row is not comparable with the others except by CRPS."
+# A number, or a dash where the fit does not exist
+number_or_dash <- function(value, digits) {
+  ifelse(is.na(value), "—", format_number(value, digits))
+}
+
+score_rows <- scores %>%
+  mutate(
+    parameters = number_or_dash(stage3_parameters, 0),
+    aic = number_or_dash(stage3_AIC, 1),
+    bic = number_or_dash(stage3_BIC_53_newts, 1),
+    log_score_stage3 = number_or_dash(stage3_log_score, 1),
+    waic = format_number(waic, 1),
+    looic = format_number(looic, 1),
+    log_score_stage4 = format_number(log_score, 1),
+    crps = format_number(crps_log10, 4)
+  ) %>%
+  select(
+    step,
+    mean_structure,
+    parameters,
+    aic,
+    bic,
+    log_score_stage3,
+    waic,
+    looic,
+    newts_pareto_k_above_0.7,
+    log_score_stage4,
+    crps
+  )
+
+kable(
+  score_rows,
+  format = "pipe",
+  align = "llrrrrrrrrr",
+  col.names = c(
+    "Step",
+    "Mean",
+    "Parameters",
+    "AIC",
+    "BIC",
+    "Log score, stage 3",
+    "WAIC",
+    "PSIS-LOO",
+    "Newts with k > 0.7",
+    "Log score, stage 4",
+    "CRPS"
+  )
+)
+```
+
+### Limits of the re-analysis
+
+- It is not blind: the families were chosen after the descriptions of stage 2, the spline priors
+  were changed once, and twelve runs were lengthened after their first results were read. Each
+  is logged in the plan with what had been seen.
+- Neither C nor D reproduces the dependence between consecutive hours in full, and C does not
+  reproduce the two kinds of sequence. The intervals of C are therefore likely to be somewhat
+  too narrow, not too wide.
+- One straight segment over the first eight hours is a coarse description of an effect that is
+  deepest in the third to fifth hour and fades (@fig-cue-ratio): the fitted ratio in dark
+  water in those hours is well above the raw one. The sensitivity analysis with knots every
+  four hours gives a larger change relative to clear water, not a smaller one
+  (@tbl-sensitivity-stage3).
+- The absolute means of B and C are too high, as shown above; only ratios are read.
+- The hour of the run is clock time and time since the cue at once. Nothing in a re-analysis of
+  these data separates them.
+- The two states of D are a description, not a finding.
+- Time spent moving and distance to the feeder are not re-analysed.
 
 ## The models, written out
 
-Protocol H4. The paper's model in notation, what each parameter is, what the paper reads it as,
-what the p-values test; then the re-analysis model, its causal diagram and the graphical model of
-the Stan program. Drafted in `notes/04_analysis_plan.md` section 3b.
+Protocol H4. The paper's model in symbols, with what each term is, what the paper reads it as
+and what it hides; the hypotheses its P values test; what the structure of the experiment
+identifies; then the models of this review in the same notation, with their limits, and the
+graph of each Stan program.
 
 ### What the paper fits
 
-$$ \ldots $$
+From the Methods and, for the base of the logarithm, from the script. For newt $i$ at time
+sequence $k$:
 
-| where | $H_0$ in symbols | was $H_0$ the question? | what the number hides |
-|---|---|---|---|
-| | | | |
+$$y_{ik} = \log_{10}(d_{ik} + 1) = \mu_{c(i),f(i),k} + a_{\text{arena}(i)} + s_{\text{site}(i)} + b_i + \varepsilon_{ik},$$
+
+where
+
+- $i$: the newt; $k = 1, \dots, 22$: the time sequence, a label with no order in this model;
+  $c(i)$, $f(i)$: the colour and the cue of newt $i$;
+- $d_{ik}$: the distance (cm) of newt $i$ in sequence $k$; $y_{ik}$: the response as analysed;
+- $\mu_{cfk}$: the mean of $y$ for colour $c$, cue $f$ and sequence $k$, for a newt with all
+  random terms at zero; 3 × 2 × 22 = 132 of them, written by the authors as main effects,
+  two-way terms and 42 three-way terms;
+- $a_{\text{arena}(i)}$: the deviation shared by the newts tested in the same arena position;
+  $s_{\text{site}(i)}$: by the newts caught in the same pond; $b_i$: the deviation of newt $i$
+  over its whole run. Each is normal with mean 0 and its own SD;
+- $\varepsilon_{ik}$: what is left for the sequence, normal with mean 0 and one SD, independent
+  between the sequences of the same newt.
+
+None of these is reported. In the refit of stage 2 the four SDs are
+`{r} format_number(distance_variance$sd_arena, 3)` (arena),
+`{r} format_number(distance_variance$sd_site, 3)` (site),
+`{r} format_number(distance_variance$sd_newt, 3)` (newt) and
+`{r} format_number(distance_variance$sd_residual, 3)` (residual), in log10 units.
+
+What $\mu_{cfk}$ is: the mean of $\log_{10}(d + 1)$ in one group at one hour, estimated from 8
+or 9 newts. A difference of two of them is the log of a ratio of shifted geometric means; it is
+not a ratio of mean distances, and the "+ 1" matters where distances are small. What the paper
+reads them as: "reduced" or not, hour by hour, from P < 0.05. What they hide: the residuals of
+consecutive hours of one newt are taken as independent (in the refit they correlate
+`{r} sprintf("%.2f", lag1_distance$autocorrelation)`); one SD is assumed for all sequences; the
+`{r} zero_total` exact zeros sit inside the normal model; and time has no order, so no parameter
+and no function of the parameters means "earlier".
+
+| Where | Null hypothesis | Was it the question? | What the number hides |
+|:-----|:--------|:--------|:---------|
+| Table 1, three-way term, 42 df | the 132 means $\mu_{cfk}$ are additive up to two-way interactions | no: the question is how the cue effect differs between colours and when; "not additive in some way" does not answer it | which of the 42 directions departs, and by how much; the independence the test assumes (P = `{r} format_p(ar1_without$three_way_p)`; `{r} format_p(ar1_with$three_way_p)` with a serial-correlation term) |
+| Results, cue against no cue, `{r} fish_tests$tests` per response | $\mu_{c,\text{fish},k} = \mu_{c,\text{no fish},k}$, one colour and hour at a time | no: an hour is not a hypothesis; the claim is about the pattern over hours | the estimate behind each asterisk (in Table S2 only); no adjustment over the `{r} fish_tests$tests`; "significant here, not there" is not a test of a difference in timing |
+| Results, pairs of colours, `{r} colour_tests$tests` per response | $\mu_{cfk} = \mu_{c'fk}$ | no | as above; adjusted over the three pairs of one hour only |
+| Methods, residual tests | residuals uniform; dispersion 1 | a model check, sound in itself | pooled over all sequences it does not see the zeros or the SD that changes with the fitted value (refit: P = `{r} format_p(shape_distance$uniformity_p)`) |
 
 ### What the design identifies
 
 ```{r}
 #| label: dag-structure
-#| include: false
-# causal structure from notes/04_analysis_plan.md §3b.4; adjustment sets and paths are quoted in the text
+#| message: false
 library(dagitty)
-g <- dagitty('dag { X [exposure] Y [outcome] X -> Y }')
-fmt_sets <- function(s) if (length(s) == 0) "none" else paste(sapply(s, \(v) paste0("{", paste(v, collapse = ", "), "}")), collapse = "; ")
+
+# The causal structure of the question (notes/04_analysis_plan.md, section 3b.4), with the
+# node Tracked declared as wanted and with or without an edge from the cue to it
+design_graph <- function(tracked_declaration, cue_to_tracked) {
+  cue_edge <- ifelse(cue_to_tracked, "Cue -> Tracked", "")
+  graph_text <- sprintf(
+    "dag {
+      Colour   [exposure]
+      Cue      [exposure]
+      Activity [outcome]
+      Light
+      Chem
+      Detect   [latent]
+      Time
+      Diel
+      Handling
+      CueConc
+      Batch
+      Newt
+      %s
+      Colour -> Light     Colour -> Chem
+      Light -> Activity   Chem -> Detect      Chem -> Activity
+      Cue -> Detect       Detect -> Activity
+      Time -> Diel        Time -> Handling    Time -> CueConc
+      Diel -> Activity    Handling -> Activity  CueConc -> Detect
+      Batch -> Detect     Batch -> Activity   Newt -> Activity
+      Activity -> Tracked Colour -> Tracked
+      %s
+    }",
+    tracked_declaration,
+    cue_edge
+  )
+  dagitty(graph_text)
+}
+
+# All sequences; tracked sequences only; the same with an edge from the cue to tracking
+graph_all <- design_graph("Tracked", FALSE)
+graph_tracked <- design_graph("Tracked [adjusted]", FALSE)
+graph_tracked_cue <- design_graph("Tracked [adjusted]", TRUE)
+
+# Number of valid adjustment sets for the total effect of one exposure on activity
+count_sets <- function(graph, exposure) {
+  length(adjustmentSets(graph, exposure, "Activity", effect = "total"))
+}
+
+# The directed paths from one exposure to activity, as text
+path_text <- function(graph, exposure) {
+  directed_paths <- paths(graph, exposure, "Activity", directed = TRUE)$paths
+  paste(gsub(" -> ", " → ", directed_paths), collapse = "; ")
+}
+
+# The set needed for the direct effect of colour, as text
+direct_sets <- adjustmentSets(graph_all, "Colour", "Activity", effect = "direct")
+direct_text <- paste(unlist(direct_sets), collapse = " and ")
+
+# Number of directed paths from colour to activity
+colour_paths <- length(paths(graph_all, "Colour", "Activity", directed = TRUE)$paths)
 ```
 
-The adjustment set for the effect of X on Y is `{r} fmt_sets(adjustmentSets(g, "X", "Y"))` …
+The causal structure of the question was written in the plan before fitting, every edge with
+its source: stated by the paper, standard for the design, or assumed here. It is a statement
+about the structure of the problem, not about what the authors believe. Nodes: Colour and Cue
+(randomised); Activity (distance in a sequence); Light and Chem, the light reaching the newt
+and the chemical action of humic substances, neither measured; Detect, the cue as perceived;
+Time, the hour of the run, with its three children Diel (phase of the day), Handling (recovery)
+and CueConc (cue left in the water); Batch (test day and its cue water); Newt; Tracked (whether
+the sequence was tracked). The sets and paths below are computed by dagitty from that structure.
+
+- **Total effects.** Colour and Cue are randomised. With all sequences, the number of valid
+  adjustment sets for the total effect on Activity is `{r} count_sets(graph_all, "Colour")` for
+  Colour and `{r} count_sets(graph_all, "Cue")` for Cue, in both cases the empty set: no
+  adjustment is needed, and the comparison of groups estimates the effect.
+- **Light or chemistry.** Colour reaches Activity by `{r} colour_paths` directed paths
+  (`{r} path_text(graph_all, "Colour")`). Separating them needs adjustment for
+  `{r} direct_text`, and neither was measured. "Visual" against "chemical" is not identified
+  by any analysis of these data.
+- **Tracked sequences only.** The analysis keeps the tracked sequences. Tracked is a child of
+  Activity (a still newt is harder to track) and of Colour (tracking in dark water was not
+  validated). Conditioning on it, the number of valid adjustment sets is
+  `{r} count_sets(graph_tracked, "Colour")` for Colour and
+  `{r} count_sets(graph_tracked, "Cue")` for Cue; with an edge from Cue to Tracked
+  (`{r} with_cue$not_tracked` of the `{r} untracked_total` untracked sequences are with cue) it
+  is `{r} count_sets(graph_tracked_cue, "Colour")`
+  and `{r} count_sets(graph_tracked_cue, "Cue")`. The loss of `{r} untracked_total` sequences can
+  bias both contrasts, and no adjustment within these data removes it; the sensitivity analysis
+  that counts them as zeros bounds it on one side.
+- **What a graph cannot show.** Diel, Handling and CueConc are deterministic functions of Time,
+  because every run starts at 15:30: the time course of the cue effect cannot be assigned to
+  any one of them. And the quantity of interest is the interaction of Colour and Cue, for which
+  a graph has no notation.
 
 ### What this review fits
 
-$$ \ldots $$
+**The mean, shared by B, C and D.** For newt $i$ in colour $c$ with cue indicator $f_i$:
+
+$$\eta_{it} = b(t)^\top \big[\alpha_c + f_i\,(\gamma + \delta_c)\big], \qquad
+b(t) = \big(1,\ t,\ (t-8)_+,\ (t-13)_+\big), \qquad \delta_{\text{clear}} = 0,$$
+
+where
+
+- $i$: the newt; $c = c(i)$: its water colour; $t = 0, \dots, 21$: the hour of the run;
+- $\eta_{it}$: the linear predictor of newt $i$ at hour $t$, before any random term. Its scale
+  depends on the step: the mean of $\log_{10}(d + 1)$ in B; the mean of $\ln d$ of a sequence
+  with $d > 0$ in C; the log odds of being active at $t$ after a low hour in D;
+- $b(t)$: the four terms of a broken line, with $(x)_+ = x$ if $x > 0$ and 0 otherwise. For a
+  vector $a = (a_0, a_1, a_2, a_3)$, $b(t)^\top a$ is the line with value $a_0$ at 15:30, slope
+  $a_1$ per hour in the evening, $a_1 + a_2$ in the night and $a_1 + a_2 + a_3$ in the morning;
+- $\alpha_c = (\alpha_{c0}, \alpha_{c1}, \alpha_{c2}, \alpha_{c3})$, one vector per colour: the
+  curve over the run of newts **without cue** in colour $c$;
+- $f_i$: 1 if newt $i$ received perch water, 0 if aged water;
+- $\gamma = (\gamma_0, \gamma_1, \gamma_2, \gamma_3)$: the **cue effect in clear water**, as a
+  broken line: $b(t)^\top \gamma$ is the difference in $\eta$ between a newt with cue and one
+  without, in clear water, at hour $t$;
+- $\delta_c = (\delta_{c0}, \delta_{c1}, \delta_{c2}, \delta_{c3})$ for medium and for dark
+  water, zero for clear: **how the cue effect in colour $c$ differs from that in clear water**.
+  These eight numbers are the cue by colour interaction, in place of the paper's 42. M0 sets
+  $\gamma$ and $\delta$ to zero; M1 sets $\delta$ to zero; M2 frees $\delta_{c0}$ alone; M3
+  frees all.
+
+**B.** The authors' response, with the mean above and serial correlation:
+
+$$\begin{aligned}
+y_{it} &= \log_{10}(d_{it} + 1) = \eta_{it} + u_i + w_{it} + \varepsilon_{it}, \\
+m_{cf}(t) &= 10^{\eta_{cf}(t)}\, \exp\!\big(\tfrac12 (\ln 10)^2 v^2\big) - 1, \qquad
+v^2 = \tau^2 + \omega^2 + \sigma^2,
+\end{aligned}$$
+
+where
+
+- $y_{it}$: the response; $d_{it}$: the distance (cm) of newt $i$ at hour $t$; $\eta_{it}$: the
+  mean structure above, and $\eta_{cf}(t)$ its value for colour $c$ and cue $f$;
+- $u_i$: how far newt $i$ is, over its whole run, above or below the curve of its group,
+  normal with mean 0 and SD $\tau$;
+- $w_{it}$: a deviation of newt $i$ that carries over from one hour to the next, a stationary
+  first-order autoregressive process with SD $\omega$ and correlation $\rho$ between its values
+  one hour apart ($\rho^2$ two hours apart, across untracked hours too);
+- $\varepsilon_{it}$: what is left, independent from hour to hour, normal with mean 0 and SD
+  $\sigma$;
+- $v^2$: the total variance of a sequence around $\eta$;
+- $m_{cf}(t)$: the mean distance of the estimands, as in "Data and estimands". The same formula
+  with $\mu_{cfk}$ and the four variances of the paper's model gives the estimands of A.
+
+**C.** Two parts. Whether the distance is 0, and the log of the distance when it is not:
+
+$$\begin{aligned}
+\operatorname{logit}\Pr(d_{it} = 0) &= \zeta^\top x_{it} + q_i, \\
+\ln d_{it} &= \eta_{it} + u_i + w_{it} + \varepsilon_{it} \quad \text{for } d_{it} > 0, \\
+m_{cf}(t) &= \big(1 - \pi_{cf}(t)\big)\, \exp\!\big(\eta_{cf}(t) + \tfrac12 v^2\big),
+\end{aligned}$$
+
+where
+
+- $\operatorname{logit}(p) = \ln\frac{p}{1-p}$: the log odds of a probability $p$;
+- $x_{it}$: an intercept, the indicators of medium and of dark water, the cue indicator and
+  $t/10$; $\zeta$: their five coefficients, on the log-odds scale. The zero part is small on
+  purpose: `{r} zero_total` zeros do not carry a broken line per group;
+- $q_i$: the propensity of newt $i$ to stay still for a whole sequence, normal with mean 0 and
+  SD $\tau_z$, independent of $u_i$;
+- $\eta_{it}$, $u_i$, $w_{it}$, $\varepsilon_{it}$, $\tau$, $\omega$, $\rho$, $\sigma$, $v^2$:
+  as in B, now for $\ln d$ of the sequences with $d > 0$;
+- $\pi_{cf}(t)$: the probability of a zero for a new newt of colour $c$ and cue $f$ at hour
+  $t$, that is the inverse logit of $\zeta^\top x_{cf}(t) + q$ averaged over the distribution of
+  $q$ (by Gauss–Hermite quadrature, 21 nodes, in both engines);
+- $m_{cf}(t)$: the probability of a sequence that is not a zero times the mean distance of such
+  a sequence.
+
+**D.** Each sequence is in one of two hidden states, $S_{it} = 1$ (low: still or nearly so) or
+$S_{it} = 2$ (active), and the covariates act on the passage between them:
+
+$$\begin{aligned}
+\Pr(S_{it} = 2 \mid S_{i,t-1} = s) &= \operatorname{logit}^{-1}\!\big(\eta_{it} + u_i + \kappa\, 1[s = 2]\big), \\
+\Pr(S_{i0} = 2) &= \operatorname{logit}^{-1}\!\big(\eta_{i0} + u_i + \kappa_0\big),
+\end{aligned}$$
+
+where
+
+- $S_{it}$: the state of newt $i$ at hour $t$, not observed; $s$: the state at the hour before;
+- $\operatorname{logit}^{-1}(x) = \frac{1}{1 + e^{-x}}$: the inverse logit, which turns a value
+  on the log-odds scale into a probability (0 gives 0.5, 2 gives 0.88, −2 gives 0.12);
+- $1[s = 2]$: 1 when the newt was active the hour before and 0 when it was low;
+- $\eta_{it}$: the mean structure above, here the log odds that a newt with $u_i = 0$ is active
+  at $t$ when it was low the hour before;
+- $u_i$: the propensity of newt $i$ to be active over its whole run, normal with mean 0 and SD
+  $\tau$;
+- $\kappa$: persistence, how much higher the log odds of being active are after an active hour
+  than after a low one; $\kappa_0$: the same kind of shift for the first sequence, which has no
+  hour before.
+
+What is observed given the state:
+
+$$\begin{aligned}
+S_{it} = 1:&\quad d_{it} = 0 \text{ with probability } \pi_0, \text{ otherwise } \ln d_{it} \sim \mathrm N(\mu_1, \sigma_1^2), \\
+S_{it} = 2:&\quad \ln d_{it} \sim \mathrm N(\mu_1 + g_{cf}, \sigma_2^2),
+\end{aligned}$$
+
+where
+
+- $\pi_0$: the probability that a low sequence has a distance of exactly 0;
+- $\mu_1$, $\sigma_1$: the mean and SD of $\ln d$ in a low sequence that is not 0;
+- $g_{cf} > 0$: how far the mean of $\ln d$ of an active sequence is above that of a low one,
+  for colour $c$ and cue $f$; $e^{g_{cf}}$ is the ratio of the two medians. Its sign orders the
+  states and fixes their labels;
+- $\sigma_2$: the SD of $\ln d$ in an active sequence. An untracked sequence carries no
+  information on the state.
+
+The hidden states are summed out by the forward algorithm, written in the Stan program with one
+transition matrix per hour. The mean distance $m_{cf}(t)$ is then the mean of a low sequence
+times the probability of being low at $t$, plus the mean of an active sequence times the
+probability of being active, averaged over newts; the probability of being active is carried
+forward one hour at a time from the two equations above. In D the cue ratio $R_c(t)$ is
+therefore a derived quantity and not a coefficient.
+
+**Limits, stated in the plan before fitting.** All steps: knots at the light changes may not be
+where the response changes; 8 or 9 newts per group; untracked hours assumed uninformative. B:
+the "+ 1" and the single SD of the authors' model remain. C: the low non-zero sequences stay in
+the positive part, whose log has two modes within groups, so $v^2$ is inflated and the absolute
+means are fragile. D: two states are a description; the mean of the active state does not vary
+over the run; dependence beyond the hour before goes through $u_i$ alone; the priors of the two
+locations were written after the response had been described at stage 2.
 
 ```{r}
 #| label: fig-model-dags-p003
@@ -535,31 +1946,115 @@ model_dag(
 )
 ```
 
-| symbol | the paper | this review | read as |
-|---|---|---|---|
-| | | | |
+### Parameters side by side
+
+```{r}
+#| label: parameters-numbers
+# Table 1 and the Results text, as printed
+table1 <- read_raw("table1_lrt.csv")
+table1_distance <- table1 %>%
+  filter(source == "Table 1", response == "Total distance")
+text_distance <- table1 %>%
+  filter(source == "Results text", response == "Total distance")
+table1_moving <- table1 %>%
+  filter(source == "Table 1", response == "Time spent moving")
+
+# Probability of a zero in dark water over the evening, with and without cue (C)
+zero_with_cue <- reduction_text("C", "probability of a zero, with cue", "evening")
+zero_without_cue <- reduction_text("C", "probability of a zero, without cue", "evening")
+```
+
+| Symbol | The paper | This review (C, stage 4, unless said) | Read as |
+|:----|:-------|:---------|:---------|
+| $\mu_{cfk}$, 132 means | fitted, not reported | replaced by $\eta_{cf}(t)$: 24 parameters under M3 | the curve of each group over the run, on the scale of the step |
+| three-way term | likelihood ratio `{r} text_distance$lrt` (text), `{r} table1_distance$lrt` (Table 1), 42 df | $\delta_c$, 8 parameters, summarised by $Q_{\text{dark}}$ = `{r} comparison_text("Q", "dark", source_c4)` and $G_{\text{dark}}$ = `{r} comparison_text("G", "dark", source_c4)` | how the cue effect differs between colours, in size and in time course |
+| $\mu_{c,\text{fish},k} - \mu_{c,\text{no fish},k}$ | Table S2: `{r} fish_tests$tests` hourly values on the log10 scale, read by asterisk | $R_c$ over the evening: `{r} comparison_text("R", "clear", source_c4)` (clear), `{r} comparison_text("R", "medium", source_c4)` (medium), `{r} comparison_text("R", "dark", source_c4)` (dark) | ratio of the mean distance with cue to that without |
+| timing | no parameter; the position of the asterisks | $F_{\text{dark}}$ = `{r} comparison_text("F", "dark", source_c4)`, $F_{\text{clear}}$ = `{r} comparison_text("F", "clear", source_c4)` | whether the reduction fades or builds over the run |
+| SDs of arena, site, newt, residual | not reported (refit: `{r} format_number(distance_variance$sd_arena, 3)`, `{r} format_number(distance_variance$sd_site, 3)`, `{r} format_number(distance_variance$sd_newt, 3)`, `{r} format_number(distance_variance$sd_residual, 3)`; log10 units) | $\tau$ = `{r} dependence_text("C, positive part", "newt_sd")`, $\omega$ = `{r} dependence_text("C, positive part", "ar1_sd")`, $\rho$ = `{r} dependence_text("C, positive part", "ar1_correlation")`, $\sigma$ = `{r} dependence_text("C, positive part", "residual_sd")` (natural-log units) | spread between newts; how far one hour tells the next; what is left |
+| zeros | inside $\log_{10}(0 + 1) = 0$ | $\pi$ in dark water over the evening: `{r} zero_with_cue` with cue, `{r} zero_without_cue` without | how often a newt does not move at all |
+| states | not in the model | D: an active bout lasts `{r} dependence_text("D", "expected length of an active bout", 1)` hourly sequences | activity comes in bouts |
 
 ## What the estimates mean
 
-Protocol H3. One row per headline quantity; the left half is the paper, the right half the
-re-analysis (or, without one, the correct reading of the paper's own quantity, G7). Numbers from
-`data/raw/` and `output/tables/`, never typed.
+Protocol H3. Each row sets what the paper reports beside the quantity the re-analysis estimates
+for the same question, and says what each number is. The paper's values are those transcribed in
+`data/raw/`; the re-analysis values are those of step C under M3, by maximum likelihood
+(stage 3) and in Stan with the planned priors (stage 4: posterior median and 95 % interval), from
+`output/tables/`.
 
-| Quantity | The paper reports | The paper reads it as | What it is | Re-analysis estimate | What it means |
-|---|---|---|---|---|---|
-| | | "verbatim sentence" | scale, population, role, reference | stage 3 / stage 4 | one plain sentence |
+| Quantity | The paper reports | What that number is | Re-analysis | What that number is |
+|:-----|:-------|:----------|:--------|:----------|
+| Cue effect in dark water | asterisks at the first six hours; "strongly attenuated" | Six of `{r} fish_tests$tests` unadjusted hourly tests on the log10(x + 1) scale; no size is given in the article | stage 3: `{r} comparison_text("R", "dark", source_c3)`; stage 4: `{r} comparison_text("R", "dark", source_c4)` | Mean distance with perch cue over mean distance without, in dark water, hours 0 to 7 of the run. 0.25 means a quarter of the distance. The interval excludes 1 in every analysis |
+| Cue effect in clear water | asterisks at three non-adjacent hours; reduced "over 3 h" | Three unadjusted tests of the 22 in clear water, where 22 × 0.05 = 1.1 are expected below 0.05 with no difference | stage 3: `{r} comparison_text("R", "clear", source_c3)`; stage 4: `{r} comparison_text("R", "clear", source_c4)` | The same ratio in clear water. The interval runs from a threefold reduction to a doubling: the data do not determine it |
+| Cue effect in medium water | asterisks at two hours | As above | stage 3: `{r} comparison_text("R", "medium", source_c3)`; stage 4: `{r} comparison_text("R", "medium", source_c4)` | The same ratio in medium water; not determined either |
+| Does the cue effect differ between colours? | three-way interaction, likelihood ratio `{r} table1_distance$lrt` on 42 df, P = `{r} table1_distance$p_reported` | A test that 132 means are not additive, assuming independent hours within a newt; P = `{r} format_p(ar1_with$three_way_p)` when serial correlation is modelled. It has no direction and no size | dark relative to clear, evening. Stage 3: `{r} comparison_text("Q", "dark", source_c3)`; stage 4: `{r} comparison_text("Q", "dark", source_c4)` | The cue ratio in dark water divided by that in clear water. 1 means the same proportional reduction. Below 1 by maximum likelihood; the interval reaches 1 under the planned prior |
+| Is the response earlier in dark water? | no estimate; the response "occurred earlier" | A reading of where the asterisks fall, in a model where time has no order | change from evening to late, dark relative to clear. Stage 3: `{r} comparison_text("G", "dark", source_c3)`; stage 4: `{r} comparison_text("G", "dark", source_c4)` | How much more the reduction fades after the first eight hours in dark water than in clear water, on the log scale. 0 means the same time course. Above 0 by maximum likelihood and with wide priors; the interval includes 0 under the planned prior. In either case it describes time since the cue as much as time of day |
+| Is the response later in clear water? | implied by "earlier" in dark water | — | change from evening to late in clear water. Stage 3: `{r} comparison_text("F", "clear", source_c3)`; stage 4: `{r} comparison_text("F", "clear", source_c4)` | Below 0 would mean a reduction that builds up later in the run. The interval includes 0 in every fit |
+| Fit of the model | R² `{r} paper_number("r2_marginal_distance")` and `{r} paper_number("r2_conditional_distance")` | In-sample fit of a model with 132 means, which says nothing on whether the extra parameters describe newts or noise | 10-fold log score, broken line minus 132 means: `{r} difference_text(score_differences_stage3, "M3 - cell means", "C_M3_R1")` | How much better newts left out of the fit are predicted with 24 mean parameters than with 132; positive favours the smaller model |
+| Time spent moving | three-way interaction, likelihood ratio `{r} table1_moving$lrt`, P = `{r} table1_moving$p_reported` | Obtained only when the `{r} zero_total` sequences with zero distance, deposited as missing, count as 0 s | not re-analysed; refit on the deposited file: P = `{r} format_p(moving_supplied$p_refit)` | The same test on the data as deposited |
 
 ## What would settle the open points
 
+From the authors, as asked on 2026-11-28: the second data file the script reads and the
+contrasts for time spent moving; the software settings that define "moving" and the smallest
+distance recorded; the number of perch and the batch of cue water used on each test day; the
+light in the arenas by colour; the reason each sequence was discarded; whether any run started
+at an hour other than 15:30; body size, if measured. With the second file the analysis of time
+moving can be reproduced and the tag on the file's content moves from *inferred* to *confirmed*
+or is withdrawn. With the reasons for the discards the assumption on the untracked sequences can
+be checked.
+
+From a new experiment, since no analysis of these data can supply it: runs started at different
+hours of the day, to separate the hour from the time since the cue; a manipulation of light
+without humic substances (filters, or a dye), to separate vision from chemistry; and more
+animals per group, since the cue effect in clear water, which the timing claim needs as its
+reference, is not determined with 9.
+
 ## Minor
+
+Two statistics of Table 1 are about 0.1 above the refit, with the same P to three decimals; the
+cause is not known. The comparisons are called "Tukey" tests where, for cue against no cue,
+there is one comparison per family and so no adjustment. The caption of Table S2 announces
+confidence limits that the table does not print. The variance of the arena intercept is
+estimated at zero in the refit. The capture-to-test interval is
+`{r} paper_number("capture_to_test_mean")` ± `{r} paper_number("capture_to_test_sd")` days in
+the text and `{r} format_number(capture_dataset$mean, 2)` ±
+`{r} format_number(capture_dataset$sd, 2)` in the dataset. Slips in two figure captions.
 
 ## Right of reply
 
-Sent to the corresponding author on YYYY-MM-DD. Reply received on YYYY-MM-DD and reproduced
-here with permission / summarised. Changes made to the review in response: ...
+Notice of this commentary was sent to the corresponding author, with three co-authors in copy,
+on 2026-11-28, with seven points not reconciled between article, dataset and supplement and
+seven requests for information. The corresponding author replied on 2026-11-30: he asked what
+the commentary is for, offered to provide the missing details and proposed a call, which took
+place on 2026-12-03. Nothing said in the call is used in this text: a written summary goes to
+him for correction, and only what he confirms in writing will be used or quoted. The information
+requested is expected by 2027-01-15, a date that moves if he asks. The full text of this review
+will be sent to the authors before publication; they have the time they need to respond, and
+their response will be published with it.
+
+<!-- TODO before publication: date the full text was sent; reply received on YYYY-MM-DD and
+reproduced here with permission, or summarised; changes made to the review in response. -->
 
 ## Reproducibility
 
 All numbers above are produced by the code in
-`<this folder>/` of the [repository](https://github.com/albertoalamia/articles_reviews).
-Environment pinned in `shell.nix`.
+`AnimBehav_humic_acid_newt_predator_cues_Secondi_2026/` of the
+[repository](https://github.com/albertoalamia/articles_reviews), from the authors' dataset
+(Zenodo, [10.5281/zenodo.18200379](https://doi.org/10.5281/zenodo.18200379), CC BY 4.0), a copy
+of which is in `data/raw/authors/`:
+
+- numbers of the paper and stage 1 checks: `data/raw/` (`EXTRACTION_LOG.md`),
+  `R/02_consistency_checks.R`;
+- stage 2: `R/01_prepare_data.R`, `R/04_reproduce_authors.R`, `R/05_authors_model_checks.R`,
+  read in `notes/05_reproduction_log.md`;
+- stage 3: `R/06_fit_frequentist.R`, with its functions in `R/06_functions.R`;
+- stage 4: `stan/*.stan`, `run_model.sh`, `run_all.sh`, `rerun_longer.sh`,
+  `R/03_postprocess.R`;
+- the specification shared by stages 3 and 4, with every deviation logged:
+  `notes/04_analysis_plan.md` (version 1.9).
+
+The article is under subscription: its text, its supplement and the transcription of
+supplementary Tables S2 and S3 are not in the repository, and the checks that read those tables
+run only with a copy of the supplement. Environment pinned in `shell.nix` (R 4.4.3, glmmTMB
+1.1.10, CmdStan 2.36). Posterior draws are not in the repository; every summary table is.

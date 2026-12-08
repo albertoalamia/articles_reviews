@@ -1,0 +1,292 @@
+---
+title: "I tritoni in acqua scura reagiscono prima a un predatore? Una guida in parole semplici"
+description: "Che cosa ha misurato uno studio del 2026 su tritoni, acqua bruna e odore di un pesce predatore, che cosa abbiamo controllato, e che cosa i numeri mostrano e non mostrano. Accompagna la revisione tecnica."
+date: 2026-12-08
+author: Alberto Alamia
+categories: [ethology, primer, italiano]
+lang: it
+draft: true
+comments: false
+---
+
+```{r}
+#| label: setup
+#| message: false
+#| warning: false
+library(dplyr)
+library(knitr)
+source(here::here("lib/quality_table.R"))
+
+# Folders of the article
+article_dir <- here::here("AnimBehav_humic_acid_newt_predator_cues_Secondi_2026")
+tables_dir <- file.path(article_dir, "output", "tables")
+raw_dir <- file.path(article_dir, "data", "raw")
+
+# Reads one table written by the scripts of the article
+read_table <- function(file_name) {
+  read.csv(
+    file.path(tables_dir, file_name),
+    check.names = FALSE,
+    stringsAsFactors = FALSE
+  )
+}
+
+# Formats a number the Italian way (decimal comma), with a true minus sign
+format_number <- function(value, digits = 2) {
+  number_text <- formatC(
+    value,
+    format = "f",
+    digits = digits,
+    big.mark = ".",
+    decimal.mark = ","
+  )
+  sub("-", "−", number_text, fixed = TRUE)
+}
+
+# Formats an estimate with its range
+format_interval <- function(estimate, lower, upper, digits = 2) {
+  sprintf(
+    "%s (da %s a %s)",
+    format_number(estimate, digits),
+    format_number(lower, digits),
+    format_number(upper, digits)
+  )
+}
+
+# Numbers transcribed from the paper
+paper_numbers <- read.csv(
+  file.path(raw_dir, "text_numbers.csv"),
+  check.names = FALSE,
+  stringsAsFactors = FALSE
+)
+
+# One number of the paper, by its name in the transcription
+paper_number <- function(quantity_wanted) {
+  paper_row <- paper_numbers %>%
+    filter(quantity == quantity_wanted)
+  stopifnot(nrow(paper_row) == 1)
+  paper_row$value
+}
+
+# Sequences: all, untracked, untracked with the fish smell
+missing_by_fish <- read_table("consistency_B_missing_by_fish.csv")
+missing_by_cell <- read_table("consistency_B_missing_by_cell.csv")
+sequences_total <- sum(missing_by_fish$sequences)
+untracked_total <- sum(missing_by_fish$not_tracked)
+untracked_with_cue <- missing_by_fish$not_tracked[missing_by_fish$fish == "Fish"]
+newts_per_group <- range(missing_by_cell$newts)
+
+# Hourly comparisons of fish against no fish: how many, how many expected by chance
+pairwise_tests <- read_table("consistency_F_pairwise_tests.csv")
+fish_tests <- pairwise_tests %>%
+  filter(grepl("^fish vs no fish", family))
+chance_expected <- fish_tests[["expected_false_positives_at_0.05"]]
+
+# Hours marked as different, by water colour
+hours_reduced <- read_table("consistency_G_hours_reduced.csv")
+hours_marked <- function(colour_wanted) {
+  hours_reduced$significant_slots[hours_reduced$within == colour_wanted]
+}
+marked_outside_dark <- hours_marked("clear") + hours_marked("medium")
+
+# The estimates of the re-analysis: the main analysis and the one without a prior
+comparison <- read_table("stage4_comparison.csv")
+source_main <- "stage 4 C"
+source_likelihood <- "stage 3 C"
+
+# One cell of the comparison table, as "estimate (lower to upper)"
+comparison_text <- function(symbol_wanted, colour_wanted, source_wanted) {
+  comparison_row <- comparison %>%
+    filter(
+      symbol == symbol_wanted,
+      colour == colour_wanted,
+      source == source_wanted
+    )
+  stopifnot(nrow(comparison_row) == 1)
+  format_interval(comparison_row$estimate, comparison_row$lower, comparison_row$upper)
+}
+
+# The dark-water ratio of the main analysis, as a percentage reduction
+dark_main <- comparison %>%
+  filter(symbol == "R", colour == "dark", source == source_main)
+stopifnot(nrow(dark_main) == 1)
+dark_reduction <- format_number(100 * (1 - dark_main$estimate), 0)
+```
+
+::: {.callout-note appearance="simple"}
+Questa pagina spiega, senza statistica, che cosa ha trovato la [revisione tecnica](review.qmd)
+dell'articolo di Secondi e colleghi (Animal Behaviour, 2026). Il riferimento è la revisione;
+questa pagina ne è una guida. Gli autori sono stati contattati, sono in corrispondenza con noi,
+e la loro risposta sarà pubblicata con la revisione. [English version](primer.qmd).
+:::
+
+## Che cosa ha fatto lo studio
+
+Molti stagni stanno diventando più bruni, perché vi arriva più materia vegetale disciolta
+(sostanze umiche). L'acqua bruna lascia passare meno luce, e gli animali che ci vivono vedono
+meno. Lo studio chiede se questo cambia il modo in cui una preda reagisce a un predatore di cui
+sente l'odore.
+
+`{r} paper_number("n_newts")` maschi di tritone punteggiato sono stati messi, uno alla volta e
+da soli, in una piccola vasca per `{r} paper_number("recording_span")` ore, a partire da metà
+pomeriggio. L'acqua era limpida, mediamente bruna o molto bruna, e vi era stata versata oppure
+no acqua presa da una vasca con un pesce persico (l'odore di un predatore). I gruppi sono
+quindi sei, di `{r} newts_per_group[1]` o `{r} newts_per_group[2]` tritoni ciascuno. Una
+telecamera ha ripreso ogni tritone per mezz'ora ogni ora, e un programma ha misurato quanta
+strada ha percorso nuotando.
+
+Gli autori riferiscono che i tritoni si muovevano meno quando sentivano l'odore del persico, e
+che questo accadeva prima, nel corso della giornata, in acqua scura che in acqua limpida. Il
+titolo e il riassunto dell'articolo affermano il secondo punto, e la discussione lo legge come
+un adattamento dei tritoni alle ore in cui il predatore caccia.
+
+## Che cosa abbiamo fatto
+
+Abbiamo letto l'articolo seguendo una lista di controllo fissa e abbiamo confrontato ogni suo
+numero con i dati, che gli autori hanno reso pubblici. Abbiamo rifatto la loro analisi su quei
+dati. Poi abbiamo analizzato gli stessi dati in un modo che dà la grandezza dell'effetto, con
+un intervallo intorno, e che tratta le ore come una successione. Lo abbiamo fatto con due
+approcci statistici, per vedere se concordano. Tutto questo è codice in un archivio pubblico.
+
+## Che cosa abbiamo trovato, area per area
+
+La lista di controllo guarda sei aree. La tabella conta i problemi registrati in ciascuna; la
+revisione tecnica li elenca tutti con le prove.
+
+```{r}
+#| label: tbl-quality-plain
+#| tbl-cap: "Problemi trovati, per area. Un problema è 'risolto dai numeri dell'articolo' quando per vederlo non servono ipotesi né altri dati; gli altri dipendono da un'ipotesi dichiarata o da informazioni che abbiamo chiesto agli autori. 'Serio' significa che tocca una conclusione dell'articolo."
+# Plain names of the protocol domains and of the ratings, in Italian
+plain_area <- c(
+  "Design" = "Come è stato impostato lo studio",
+  "Measurement" = "Che cosa è stato misurato, e come",
+  "Model adequacy" = "Come sono stati analizzati i dati",
+  "Internal consistency" = "Se i numeri sono coerenti tra loro",
+  "Reporting" = "Come è stato riferito",
+  "Inference" = "Che cosa si è concluso"
+)
+plain_rating <- c(
+  "conclusions at risk" = "mette a rischio le conclusioni",
+  "major concerns" = "seri",
+  "minor concerns" = "minori",
+  "no concern found" = "nessuno"
+)
+
+# The quality table of the review, in plain words
+quality_plain <- quality_table("P003") %>%
+  transmute(
+    Area = unname(plain_area[Domain]),
+    `Problemi trovati` = Critical + Major + Minor,
+    `Di cui seri` = Critical + Major,
+    `Risolti dai numeri dell'articolo` = Confirmed,
+    `La nostra lettura` = unname(plain_rating[Rating])
+  )
+kable(quality_plain, format = "pipe", align = "lrrrl")
+```
+
+## Che cosa regge
+
+I dati sono pubblici, ed è questo che ha reso possibile ogni controllo di questa pagina.
+L'analisi degli autori sulla distanza percorsa dà gli stessi risultati quando la si rifà su
+quei dati. E un risultato è chiaro in ogni analisi che abbiamo provato: in acqua scura, nelle
+prime otto ore, i tritoni che sentivano l'odore del persico hanno nuotato molto meno di quelli
+che non lo sentivano.
+
+## Cinque cose che un lettore dovrebbe sapere
+
+**1. "Prima" non è qualcosa che l'analisi dell'articolo misura.** L'analisi tratta le
+`{r} paper_number("recording_span")` ore come `{r} paper_number("recording_span")` etichette
+separate, come 22 luoghi senza rapporto tra loro. Non sa che la terza ora viene dopo la
+seconda. Quindi non contiene nessun numero che dica quando una risposta comincia o finisce.
+L'affermazione che la risposta è più precoce in acqua scura viene dal guardare quali ore
+portano un asterisco in una tabella.
+
+**2. Fuori dall'acqua scura gli asterischi sono pochi e sparsi.** L'articolo confronta i
+tritoni con e senza odore di pesce una volta per ora in ogni colore dell'acqua,
+`{r} fish_tests$tests` confronti in tutto, e segna un confronto quando supera la soglia
+abituale. Con quella soglia circa un confronto su venti viene segnato anche quando non succede
+nulla: circa `{r} format_number(chance_expected, 0)` su `{r} fish_tests$tests`. In acqua scura
+sono segnate `{r} hours_marked("dark")` ore, le prime sei di fila, e questo è un andamento
+reale. In acqua limpida ne sono segnate `{r} hours_marked("clear")`, non vicine tra loro; in
+acqua media `{r} hours_marked("medium")`. Queste `{r} marked_outside_dark` non sono lontane da
+quello che darebbe il solo caso. Ma "prima in acqua scura che in acqua limpida" richiede una
+risposta in acqua limpida con cui confrontare, e gli asterischi dell'acqua limpida sono troppo
+pochi per mostrarne una.
+
+**3. Ora del giorno e tempo trascorso da quando è stato aggiunto l'odore sono qui la stessa
+cosa.** Ogni prova è cominciata alle `{r} paper_number("test_start")`, con l'acqua del persico
+versata poco prima. Una risposta nelle prime ore potrebbe quindi essere legata all'ora del
+giorno, come la legge l'articolo, o semplicemente all'odore che è fresco e poi svanisce. Questi
+dati non possono distinguere le due cose. Prove cominciate a ore diverse potrebbero.
+
+**4. L'acqua scura differisce dalla limpida per più della luce.** Il colore bruno è stato
+ottenuto aggiungendo sostanze umiche. Attenuano la luce, ma sono anche sostanze chimiche
+nell'acqua, e possono agire anche sull'olfatto. Lo studio non ha un gruppo in cui la luce sia
+stata ridotta senza di esse, e quindi non può dire se i tritoni si sono comportati diversamente
+perché vedevano meno.
+
+**5. I gruppi sono piccoli e alcune registrazioni mancano in modo non uniforme.** Ogni gruppo
+ha `{r} newts_per_group[1]` o `{r} newts_per_group[2]` tritoni. Di
+`{r} format_number(sequences_total, 0)` registrazioni di mezz'ora, `{r} untracked_total` non
+sono utilizzabili, e `{r} untracked_with_cue` di queste sono di tritoni con l'odore di pesce.
+Se un tritone che non si muove è più difficile da seguire per il programma, le registrazioni
+mancanti non sono un campione casuale. Contarle tutte come "non si è mosso" non cambia le
+conclusioni qui sotto, ma il motivo per cui ciascuna è stata scartata non è nell'articolo.
+
+## Che cosa mostra la nostra rianalisi
+
+Abbiamo stimato una quantità per ogni colore dell'acqua: la strada percorsa dai tritoni con
+l'odore di pesce, divisa per quella percorsa dai tritoni senza, nelle prime otto ore. Un valore
+di 1 significa nessuna differenza; 0,5 significa metà della distanza. I numeri tra parentesi
+sono l'intervallo in cui siamo abbastanza fiduciosi che si trovi il valore vero.
+
+- **Acqua scura: una forte riduzione.** Il rapporto è
+  `{r} comparison_text("R", "dark", source_main)`: circa il `{r} dark_reduction` % di nuoto in
+  meno con l'odore di pesce. Tutto l'intervallo è sotto 1.
+- **Acqua limpida e media: i dati non possono dirlo.** I rapporti sono
+  `{r} comparison_text("R", "clear", source_main)` e
+  `{r} comparison_text("R", "medium", source_main)`. Entrambi gli intervalli comprendono 1, e
+  sono larghi: ammettono una forte riduzione e anche nessun effetto.
+- **L'effetto è più forte in acqua scura che in acqua limpida? Probabilmente, ma non è
+  stabilito.** Il rapporto dell'acqua scura diviso per quello dell'acqua limpida è
+  `{r} comparison_text("Q", "dark", source_likelihood)` in una delle nostre due analisi e
+  `{r} comparison_text("Q", "dark", source_main)` nell'altra. Il primo intervallo resta sotto
+  1; il secondo lo raggiunge appena. Le due differiscono perché la seconda parte da un'ipotesi
+  prudente, che effetti molto grandi siano improbabili, e con così pochi tritoni quell'ipotesi
+  pesa ancora sulla risposta.
+- **L'effetto svanisce prima in acqua scura che in acqua limpida?** È la cosa più vicina, nella
+  nostra analisi, al "prima" dell'articolo. Qui 0 significa lo stesso andamento nel tempo in
+  entrambe. Troviamo `{r} comparison_text("G", "dark", source_likelihood)` in un'analisi e
+  `{r} comparison_text("G", "dark", source_main)` nell'altra. La direzione concorda con
+  l'articolo; il secondo intervallo comprende 0. E anche una risposta netta descriverebbe il
+  tempo trascorso da quando è stato aggiunto l'odore tanto quanto l'ora del giorno (punto 3).
+- **In acqua limpida nulla mostra una risposta che arriva più tardi.** Il termine di confronto
+  di cui l'affermazione sui tempi ha bisogno non c'è.
+
+### I numeri fianco a fianco
+
+Gli stessi risultati in tabella. La revisione tecnica ha la versione completa, con la
+spiegazione di ogni quantità.
+
+| Domanda | Che cosa dà l'articolo | Il nostro numero | In parole semplici |
+|:--------|:--------|:--------|:--------------|
+| I tritoni in acqua scura si muovono meno con l'odore di pesce? | asterischi alle prime `{r} hours_marked("dark")` ore; nessuna grandezza | `{r} comparison_text("R", "dark", source_main)` | Sì: circa un quarto della distanza nelle prime otto ore |
+| E in acqua limpida? | asterischi a `{r} hours_marked("clear")` ore separate | `{r} comparison_text("R", "clear", source_main)` | Non si può dire: da una forte riduzione a un aumento |
+| E in acqua media? | asterischi a `{r} hours_marked("medium")` ore | `{r} comparison_text("R", "medium", source_main)` | Non si può dire nemmeno qui |
+| L'effetto è più forte in acqua scura che in acqua limpida? | un test che dice che i gruppi differiscono "in qualche modo", senza direzione né grandezza | `{r} comparison_text("Q", "dark", source_likelihood)` oppure `{r} comparison_text("Q", "dark", source_main)`, secondo l'analisi | Probabilmente; il secondo intervallo raggiunge 1, che vorrebbe dire nessuna differenza |
+| Svanisce prima in acqua scura? | la risposta è avvenuta "prima", dalla posizione degli asterischi | `{r} comparison_text("G", "dark", source_likelihood)` oppure `{r} comparison_text("G", "dark", source_main)`, secondo l'analisi | Forse; il secondo intervallo comprende 0, che vorrebbe dire lo stesso andamento |
+| Arriva più tardi in acqua limpida? | sottinteso | `{r} comparison_text("F", "clear", source_main)` | Nessun segno; l'intervallo comprende 0 |
+
+## Che cosa significa, e che cosa no
+
+Non significa che l'acqua bruna non abbia effetto sul modo in cui i tritoni reagiscono a un
+predatore. Nell'acqua più scura la reazione all'odore di un persico è forte, e questo risultato
+regge. Significa che l'affermazione principale dell'articolo, che la reazione arrivi prima in
+acqua più scura, e la sua spiegazione, che i tritoni anticipino le ore di caccia del predatore,
+non sono sostenute dall'analisi che l'articolo riporta. La nostra analisi lascia aperta la
+prima e non può affrontare la seconda. Uno studio con prove cominciate a ore diverse, con la
+luce attenuata senza sostanze umiche e con più animali per gruppo potrebbe decidere entrambe.
+
+Qui si criticano metodi e numeri, mai le persone. Gli autori hanno ricevuto l'avviso di questo
+commento e le nostre domande prima che la revisione fosse scritta, hanno risposto, riceveranno
+il testo completo prima della pubblicazione, e la loro risposta comparirà accanto ad esso.

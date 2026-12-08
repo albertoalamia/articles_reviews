@@ -1,0 +1,279 @@
+---
+title: "Do newts in dark water react earlier to a predator? A plain-language guide"
+description: "What a 2026 study on newts, brown water and the smell of a predatory fish measured, what we checked, and what the numbers do and do not show. Companion to the technical review."
+date: 2026-12-08
+author: Alberto Alamia
+categories: [ethology, primer]
+draft: true
+comments: false
+---
+
+```{r}
+#| label: setup
+#| message: false
+#| warning: false
+library(dplyr)
+library(knitr)
+source(here::here("lib/quality_table.R"))
+
+# Folders of the article
+article_dir <- here::here("AnimBehav_humic_acid_newt_predator_cues_Secondi_2026")
+tables_dir <- file.path(article_dir, "output", "tables")
+raw_dir <- file.path(article_dir, "data", "raw")
+
+# Reads one table written by the scripts of the article
+read_table <- function(file_name) {
+  read.csv(
+    file.path(tables_dir, file_name),
+    check.names = FALSE,
+    stringsAsFactors = FALSE
+  )
+}
+
+# Formats a number with a fixed count of decimals and a true minus sign
+format_number <- function(value, digits = 2) {
+  number_text <- formatC(value, format = "f", digits = digits, big.mark = ",")
+  sub("-", "−", number_text, fixed = TRUE)
+}
+
+# Formats an estimate with its range
+format_interval <- function(estimate, lower, upper, digits = 2) {
+  sprintf(
+    "%s (%s to %s)",
+    format_number(estimate, digits),
+    format_number(lower, digits),
+    format_number(upper, digits)
+  )
+}
+
+# Numbers transcribed from the paper
+paper_numbers <- read.csv(
+  file.path(raw_dir, "text_numbers.csv"),
+  check.names = FALSE,
+  stringsAsFactors = FALSE
+)
+
+# One number of the paper, by its name in the transcription
+paper_number <- function(quantity_wanted) {
+  paper_row <- paper_numbers %>%
+    filter(quantity == quantity_wanted)
+  stopifnot(nrow(paper_row) == 1)
+  paper_row$value
+}
+
+# Sequences: all, untracked, untracked with the fish smell
+missing_by_fish <- read_table("consistency_B_missing_by_fish.csv")
+missing_by_cell <- read_table("consistency_B_missing_by_cell.csv")
+sequences_total <- sum(missing_by_fish$sequences)
+untracked_total <- sum(missing_by_fish$not_tracked)
+untracked_with_cue <- missing_by_fish$not_tracked[missing_by_fish$fish == "Fish"]
+newts_per_group <- range(missing_by_cell$newts)
+
+# Hourly comparisons of fish against no fish: how many, how many expected by chance
+pairwise_tests <- read_table("consistency_F_pairwise_tests.csv")
+fish_tests <- pairwise_tests %>%
+  filter(grepl("^fish vs no fish", family))
+chance_expected <- fish_tests[["expected_false_positives_at_0.05"]]
+
+# Hours marked as different, by water colour
+hours_reduced <- read_table("consistency_G_hours_reduced.csv")
+hours_marked <- function(colour_wanted) {
+  hours_reduced$significant_slots[hours_reduced$within == colour_wanted]
+}
+marked_outside_dark <- hours_marked("clear") + hours_marked("medium")
+
+# The estimates of the re-analysis: the main analysis and the one without a prior
+comparison <- read_table("stage4_comparison.csv")
+source_main <- "stage 4 C"
+source_likelihood <- "stage 3 C"
+
+# One cell of the comparison table, as "estimate (lower to upper)"
+comparison_text <- function(symbol_wanted, colour_wanted, source_wanted) {
+  comparison_row <- comparison %>%
+    filter(
+      symbol == symbol_wanted,
+      colour == colour_wanted,
+      source == source_wanted
+    )
+  stopifnot(nrow(comparison_row) == 1)
+  format_interval(comparison_row$estimate, comparison_row$lower, comparison_row$upper)
+}
+
+# The dark-water ratio of the main analysis, as a percentage reduction
+dark_main <- comparison %>%
+  filter(symbol == "R", colour == "dark", source == source_main)
+stopifnot(nrow(dark_main) == 1)
+dark_reduction <- format_number(100 * (1 - dark_main$estimate), 0)
+```
+
+::: {.callout-note appearance="simple"}
+This page explains, without statistics, what the [technical review](review.qmd) of Secondi and
+colleagues (Animal Behaviour, 2026) found. The review is the reference; this page is a guide to
+it. The authors have been contacted, are in correspondence with us, and their reply will be
+published with the review. [Versione italiana](primer_it.qmd).
+:::
+
+## What the study did
+
+Many ponds are getting browner, because more dissolved plant matter (humic substances) washes
+into them. Brown water lets less light through, so animals that live in it see less. The study
+asks whether that changes how a prey animal reacts to a predator it can smell.
+
+`{r} paper_number("n_newts")` male smooth newts were each placed alone in a small tank for
+`{r} paper_number("recording_span")` hours, starting in mid-afternoon. The water was clear,
+medium brown or dark brown, and either had water from a tank holding a perch poured into it (the
+smell of a predator) or not. That makes six groups, of `{r} newts_per_group[1]` or
+`{r} newts_per_group[2]` newts each. A camera recorded each newt for half an hour every hour,
+and software measured how far it swam.
+
+The authors report that newts moved less when they could smell the perch, and that this
+happened earlier in the day in dark water than in clear water. The title and the abstract of
+the paper state the second point, and the discussion reads it as the newts adjusting to the
+hours when the predator hunts.
+
+## What we did
+
+We read the paper against a fixed checklist and compared every number in it with the data,
+which the authors have made public. We ran their analysis again on those data. Then we analysed
+the same data in a way that gives the size of the effect, with a range around it, and that
+treats the hours as a sequence. We did this with two statistical approaches, to see whether
+they agree. All of this is code in a public repository.
+
+## What we found, area by area
+
+The checklist looks at six areas. The table counts the problems recorded in each; the technical
+review lists every one of them with its evidence.
+
+```{r}
+#| label: tbl-quality-plain
+#| tbl-cap: "Problems found, by area. A problem is 'settled by the paper's own numbers' when no assumption and no extra data are needed to see it; the others depend on a stated assumption or on information we have asked the authors for. 'Serious' means it affects a conclusion of the paper."
+# Plain names of the protocol domains and of the ratings
+plain_area <- c(
+  "Design" = "How the study was set up",
+  "Measurement" = "What was measured, and how",
+  "Model adequacy" = "How the data were analysed",
+  "Internal consistency" = "Whether the numbers agree with each other",
+  "Reporting" = "How it was reported",
+  "Inference" = "What was concluded"
+)
+plain_rating <- c(
+  "conclusions at risk" = "puts the conclusions at risk",
+  "major concerns" = "serious",
+  "minor concerns" = "minor",
+  "no concern found" = "none found"
+)
+
+# The quality table of the review, in plain words
+quality_plain <- quality_table("P003") %>%
+  transmute(
+    Area = unname(plain_area[Domain]),
+    `Problems found` = Critical + Major + Minor,
+    `Of which serious` = Critical + Major,
+    `Settled by the paper's own numbers` = Confirmed,
+    `Our reading` = unname(plain_rating[Rating])
+  )
+kable(quality_plain, format = "pipe", align = "lrrrl")
+```
+
+## What holds up
+
+The data are public, which is what made every check on this page possible. The authors'
+analysis of the distance swum gives the same results when run again on those data. And one
+finding is clear in every analysis we tried: in dark water, during the first eight hours, newts
+that could smell the perch swam far less than newts that could not.
+
+## Five things a reader should know
+
+**1. "Earlier" is not something the paper's analysis measures.** The analysis treats the
+`{r} paper_number("recording_span")` hours as `{r} paper_number("recording_span")` separate
+labels, like 22 unrelated places. It does not know that the third hour comes after the second.
+So it contains no number that says when a response starts or ends. The statement that the
+response is earlier in dark water comes from looking at which hours carry an asterisk in a
+table.
+
+**2. Outside dark water the asterisks are few and scattered.** The paper compares newts with
+and without the fish smell once per hour in each water colour, `{r} fish_tests$tests`
+comparisons in all, and marks a comparison when it passes the usual threshold. With that
+threshold about one comparison in twenty is marked even when nothing is going on: about
+`{r} format_number(chance_expected, 0)` of `{r} fish_tests$tests`. In dark water
+`{r} hours_marked("dark")` hours are marked, the first six in a row, and that is a real
+pattern. In clear water `{r} hours_marked("clear")` are marked, and they are not next to each
+other; in medium water `{r} hours_marked("medium")`. Those `{r} marked_outside_dark` are not
+far from what chance alone would give. But "earlier in dark water than in clear water" needs a
+response in clear water to compare with, and the clear-water asterisks are too few to show one.
+
+**3. Hour of the day and time since the smell was added are the same thing here.** Every run
+started at `{r} paper_number("test_start")`, with the perch water poured in shortly before. So
+a response in the first hours could be tied to the time of day, as the paper reads it, or simply
+to the smell being fresh and then fading. These data cannot tell the two apart. Runs started at
+different hours could.
+
+**4. Dark water differs from clear water in more than light.** The brown colour was made by
+adding humic substances. They dim the light, but they are also chemicals in the water, and they
+may also act on smell. The study has no group in which light was reduced without them, so it
+cannot say whether the newts behaved differently because they saw less.
+
+**5. The groups are small and some recordings are missing unevenly.** Each group has
+`{r} newts_per_group[1]` or `{r} newts_per_group[2]` newts. Of `{r} format_number(sequences_total, 0)`
+half-hour recordings, `{r} untracked_total` could not be used, and
+`{r} untracked_with_cue` of those are from newts with the fish smell. If a newt that does not
+move is harder for the software to follow, the missing recordings are not a random sample.
+Counting them all as "did not move" does not change the conclusions below, but the reason each
+one was discarded is not in the paper.
+
+## What our re-analysis shows
+
+We estimated one quantity for each water colour: how far newts with the fish smell swam,
+divided by how far newts without it swam, over the first eight hours. A value of 1 means no
+difference; 0.5 means half the distance. The numbers in brackets are the range we are fairly
+confident the true value lies in.
+
+- **Dark water: a large reduction.** The ratio is `{r} comparison_text("R", "dark", source_main)`:
+  about `{r} dark_reduction` % less swimming with the fish smell. The whole range is below 1.
+- **Clear and medium water: the data cannot say.** The ratios are
+  `{r} comparison_text("R", "clear", source_main)` and
+  `{r} comparison_text("R", "medium", source_main)`. Both ranges include 1, and they are wide:
+  they allow a strong reduction and also no effect at all.
+- **Is the effect stronger in dark than in clear water? Probably, but it is not settled.** The
+  dark-water ratio divided by the clear-water ratio is
+  `{r} comparison_text("Q", "dark", source_likelihood)` in one of our two analyses and
+  `{r} comparison_text("Q", "dark", source_main)` in the other. The first range stays below 1;
+  the second just reaches it. The two differ because the second starts from a cautious
+  assumption that very large effects are unlikely, and with so few newts that assumption still
+  weighs on the answer.
+- **Does the effect fade sooner in dark water than in clear water?** This is the closest thing
+  in our analysis to the paper's "earlier". Here 0 means the same course over time in both. We
+  find `{r} comparison_text("G", "dark", source_likelihood)` in one analysis and
+  `{r} comparison_text("G", "dark", source_main)` in the other. The direction agrees with the
+  paper; the second range includes 0. And even a clear answer would describe time since the
+  smell was added as much as time of day (point 3).
+- **In clear water, nothing shows a response that comes later.** The reference that the claim
+  about timing needs is not there.
+
+### The numbers side by side
+
+The same results as a table. The technical review has the full version, with what each quantity
+is.
+
+| Question | What the paper gives | Our number | In plain words |
+|:--------|:--------|:--------|:--------------|
+| Do newts in dark water move less with the fish smell? | asterisks at the first `{r} hours_marked("dark")` hours; no size | `{r} comparison_text("R", "dark", source_main)` | Yes: about a quarter of the distance in the first eight hours |
+| And in clear water? | asterisks at `{r} hours_marked("clear")` separate hours | `{r} comparison_text("R", "clear", source_main)` | Cannot be told: anything from a strong reduction to an increase |
+| And in medium water? | asterisks at `{r} hours_marked("medium")` hours | `{r} comparison_text("R", "medium", source_main)` | Cannot be told either |
+| Is the effect stronger in dark than in clear water? | a test that says the groups differ "in some way", with no direction or size | `{r} comparison_text("Q", "dark", source_likelihood)` or `{r} comparison_text("Q", "dark", source_main)`, by analysis | Probably; the second range reaches 1, which would mean no difference |
+| Does it fade sooner in dark water? | "occurred earlier", from the position of the asterisks | `{r} comparison_text("G", "dark", source_likelihood)` or `{r} comparison_text("G", "dark", source_main)`, by analysis | Possibly; the second range includes 0, which would mean the same course |
+| Does it come later in clear water? | implied | `{r} comparison_text("F", "clear", source_main)` | No sign of it; the range includes 0 |
+
+## What this does and does not mean
+
+It does not mean that brown water has no effect on how newts react to a predator. In the
+darkest water the reaction to the smell of a perch is large, and that finding stands. It means
+that the paper's headline, that the reaction comes earlier in darker water, and its
+explanation, that newts anticipate the predator's hunting hours, are not supported by the
+analysis the paper reports. Our own analysis leaves the first open and cannot address the
+second. A study with runs started at different hours, light dimmed without humic substances,
+and more animals per group could settle both.
+
+Methods and numbers are criticised here, never people. The authors received notice of this
+commentary and our questions before the review was written, have answered, will receive the
+full text before it is published, and their reply will appear alongside it.

@@ -101,11 +101,62 @@ No estimate of any effect in the article; slot-wise contrasts with SE in supplem
   `R/01_functions.R` holds T1 and T2, sourced by `01_prepare_data.R` and by `03_postprocess.R`.
 - `output/figures`, `output/tables` — small artefacts only.
 - `correspondence/` — what was sent to the authors and what came back, dated.
-- `review.qmd` — the public review. `draft: true` until authors have been contacted. Since
-  2026-11-29 it holds the stage 2 section ("Reproducing the authors' analysis"); the other
-  sections are still the template's.
+- `review.qmd` — the public review, complete since 2026-12-08 (protocol sections, stage 2,
+  re-analysis, the models written out, H3 table); HTML only, no PDF block yet. `draft: true`
+  until the right of reply is satisfied.
+- `primer.qmd`, `primer_it.qmd` — the plain-language companion, English and Italian, same
+  tables as the review; HTML only, `draft: true`.
 
 ## STATUS
+
+### 2026-12-08 — Stage 5, write-up: review and the two primers drafted and rendered (HTML)
+- Done: `review.qmd` rewritten in full by Claude (about 2,060 lines): Summary and verdict,
+  quality table, the six protocol sections with the 23 registry concerns and their tags, the
+  stage 2 section (unchanged but for its helpers, moved to one setup chunk), Re-analysis
+  (estimands as displayed equations with "where" lists, the four steps, stage 3, stage 4, the
+  three conditions, the table of plan §6, prior sensitivity, scores, the two stage 4 figures,
+  limits), The models written out (the chunk `fig-model-dags-p003` untouched), What the
+  estimates mean (H3), What would settle the open points, Minor, Right of reply,
+  Reproducibility. `primer.qmd` and `primer_it.qmd`, new. Every number is read from
+  `output/tables/` or `data/raw/` by chunks; Claude ran every chunk and inline expression of the
+  three files in scratch (no error) and read each value against its sentence. Rendered by
+  Alberto on 2026-12-08 (review 17:03, primers 17:18; HTML); `render-check` followed on the
+  three: no missing value, no unevaluated code, no unresolved reference, the four model graphs
+  unchanged. One defect found by Alberto in the first render and corrected: inside a bullet, a
+  source line that began with an inline value printing "0" followed by a full stop was read as
+  a numbered list; four such line breaks moved. `tools/quote_audit.py`: 320 verbatim words
+  (limit 400). Registry status `reanalysis` → `draft`; no new concern, `registry/issues.csv`
+  unchanged (23 rows).
+- Decided (and why): Alberto read the review and raised nothing but the list defect, so the
+  following, proposed by Claude, stand until he says otherwise. (1) Verdict: "conclusions not
+  supported" for the timing claim and its reading as anticipation, "major concerns" overall;
+  the one positive statement is the large early reduction in dark water. (2) Tags of the three
+  re-analysis results: dark-water evening effect confirmed (it holds in every fit); clear and
+  medium not determined, confirmed; dark against clear in size and time course inferred (it
+  depends on the cue-term prior). (3) Open question (c): the text says the two stages do not
+  agree under the planned prior, shows the gap shrinking as the prior widens, and reports both
+  side by side. (4) E6 and the heteroscedasticity stay results of the re-analysis, no registry
+  rows. (5) New title and description; date left at 2026-11-25. (6) Right of reply: the
+  exchange in our own words; nothing from the call of 2026-12-03 is used, and Claude did not
+  open the call files. (7) Primers: both analyses (maximum likelihood, planned prior) are given
+  for Q and G in dark water, the prior described as a cautious assumption against very large
+  effects; the Italian primer drafted now at Alberto's request, not after the reply as for P001.
+- Open questions: the PDF of the review numbers its tables 1 to 6 and 8 to 13 (seen in a PDF
+  render of 08:37 made without a format block; cause not found); the three pages have no PDF
+  format block, needed to send the full text; Italian terms of the primer for Alberto to check
+  (tritone punteggiato, pesce persico, prova); the review does not link to the primers yet.
+  Carried over: the second data file and the seven requests; the 0.1 gap in Table 1; which copy
+  gives Table S3; R² of the ordered beta model; history before `daba5a5`; Table S1 and Figure
+  S2; in DAG panel C the edge from τ_z to π; a gamma model as stage 4 model (parked).
+- Dates in force: information requested from Secondi by **2027-01-15**, movable. No reply
+  window, no publication date.
+- Next step: the summary of the call (its own unit). Then, for publication: PDF format blocks
+  (from the P001 review and primer), links from the review to the primers, render to PDF,
+  `render-check` on the pages (table numbering first), full text sent to the authors. Done when
+  the PDFs are checked and the sent copy is filed.
+- Open the next conversation with:
+  `P003 correspondence: send summary of the call of 2026-12-03`; then
+  `P003 stage 5: render and publish`.
 
 <!-- Update at the end of every session. Newest entry first. -->
 
