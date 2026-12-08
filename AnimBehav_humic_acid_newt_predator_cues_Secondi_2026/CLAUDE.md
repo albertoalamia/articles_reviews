@@ -144,22 +144,25 @@ No estimate of any effect in the article; slot-wise contrasts with SE in supplem
 - Later the same day, after the commit of the drafts (`P003 stage 5` continued at Alberto's
   request): PDF format blocks added to the three pages (those of the P001 review and primers:
   XeLaTeX, A4, TeX Gyre Pagella, `fig-pos: H` and small longtables in the review). Rendered by
-  Alberto at 17:22: review 20 pages, primers 3 pages each; Claude read every page as a raster.
+  Alberto at 17:22 (review again at 17:26, 17:32 and 17:34: 21 pages; primers 3 pages each); Claude read every page as a raster.
   Three defects of the review's PDF corrected in the source: the table of the four steps had no
   caption and took number 7 in the PDF only (now captioned, `tbl-steps`, so HTML and PDF number
   the tables alike, 1 to 13); the headers of the conditions table and of the quality table ran
   into each other (new helpers: `padded_kable`, as `kb` in P001, for the first;
   `set_column_widths`, which writes the dashes of the pipe table, for the second, where
   padding was not enough).
+  Then the opening note of the review links to the two primers (as in P001).
 - Open questions: Italian terms of the primer for Alberto to check
-  (tritone punteggiato, pesce persico, prova); the review does not link to the primers yet.
+  (tritone punteggiato, pesce persico, prova). In the PDFs the links between the three pages
+  point to `primer.qmd`, `primer_it.qmd` and `review.qmd` as written and open nothing (in the
+  HTML they resolve); to settle before the PDFs go to the authors.
   Carried over: the second data file and the seven requests; the 0.1 gap in Table 1; which copy
   gives Table S3; R² of the ordered beta model; history before `daba5a5`; Table S1 and Figure
   S2; in DAG panel C the edge from τ_z to π; a gamma model as stage 4 model (parked).
 - Dates in force: information requested from Secondi by **2027-01-15**, movable. No reply
   window, no publication date.
-- Next step: the summary of the call (its own unit). Then, for publication: links from the
-  review to the primers, a last render, full text (the three PDFs) sent to the authors. Done
+- Next step: the summary of the call (its own unit). Then, for publication: the links
+  between the pages in the PDFs, a last render, full text (the three PDFs) sent to the authors. Done
   when the sent copy is filed.
 - Open the next conversation with:
   `P003 correspondence: send summary of the call of 2026-12-03`; then

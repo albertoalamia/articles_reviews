@@ -120,7 +120,8 @@ format_interval <- function(estimate, lower, upper, digits = 2) {
 Version: version of record. Protocol version `{r} params$protocol_version`, track
 `{r} params$track`. The authors were contacted on 2026-11-28 with notice of this commentary and
 a list of questions; the corresponding author replied on 2026-11-30 (see
-[Right of reply](#right-of-reply)).
+[Right of reply](#right-of-reply)). A [plain-language primer](primer.qmd) explains the findings
+without statistics ([versione italiana](primer_it.qmd)).
 :::
 
 ## Summary
