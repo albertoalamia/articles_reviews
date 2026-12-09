@@ -109,6 +109,41 @@ No estimate of any effect in the article; slot-wise contrasts with SE in supplem
 
 ## STATUS
 
+### 2026-12-09 — Correspondence: summary of the call and full text sent on 2026-12-08, recorded
+- Done: one message to Secondi (Cc Blanchet, Loehr, Arzel) went out on 2026-12-08 at 17:47 CET,
+  in the thread of his reply of 2026-12-02: `correspondence/2026-12-08_call_summary_and_full_text_SENT.md`
+  (local; the `Sent:` line of the send script is its last line). Attached: the summary of the
+  call of 2026-12-03, the R script of the supplement, the review (21 pages) and the English
+  primer (3 pages), the two PDFs being the renders of 2026-12-08 (17:34 and 17:22) from the
+  source at `e34d251`; copies and `SHA256SUMS` in `correspondence/attachments/` (local, new
+  `.gitignore` line), checksums verified on 2026-12-09. The conversation that prepared and
+  sent it closed without its record; written on 2026-12-09: the Log row in `contacts.md`, the
+  registry (`authors_contacted`; status `draft` → `authors-contacted`, as `registry/README.md`
+  has it once the draft is with the authors), this entry.
+- Decided (and why), by Alberto, by sending the letter as drafted: (1) the summary of the call
+  and the full text go together, since the text was nearly finished. (2) The text is sent
+  before the information requested, with a new promise: what arrives by 2027-01-15 (or later
+  on request) is worked into the review and the revised text is sent to the authors again
+  before publication. (3) No term for their response and no publication date, as promised on
+  2026-11-30; the letter asks roughly when he expects to respond. (4) The R script of the
+  supplement attached, an exception to `protocol/copyright.md` (class B supplement): the
+  authors' own file, to its authors only. (5) The Italian primer not attached.
+- Open questions: the PDFs went out as rendered on 2026-12-08, so the links between the review
+  and the primers open nothing in them and the review's first note offers an Italian version
+  the authors do not have; to settle before the revised text is sent, not before. The summary
+  of the call is not confirmed by Secondi: nothing from the call is used or quoted until he
+  confirms it in writing. The Log holds messages only, so the call of 2026-12-03 has no row
+  (proposal of 2026-11-30, open). Those of the entry below stand.
+- Dates in force: information from Secondi by **2027-01-15**, movable. No reply window, no
+  publication date; publication waits for their response to the full text, or for a date
+  agreed with them.
+- Next step: nothing until a message arrives or 2027-01-15. On a reply: fetch on every
+  `*_SENT.md` of the paper, then the table of what it changes. The links in the PDFs and the
+  Italian terms of the primer can be settled meanwhile in `P003 stage 5: links between the
+  pages in the PDFs`.
+- Open the next conversation with: `P003 correspondence: reply from Secondi`; at the date,
+  `P003 correspondence: window closed` (2027-01-15, for the information only).
+
 ### 2026-12-08 — Stage 5, write-up: review and the two primers drafted and rendered (HTML)
 - Done: `review.qmd` rewritten in full by Claude (about 2,060 lines): Summary and verdict,
   quality table, the six protocol sections with the 23 registry concerns and their tags, the
