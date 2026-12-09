@@ -1,0 +1,15 @@
+{
+  "batch": "B03",
+  "track": "systematic",
+  "field": "psychiatry",
+  "issn": "1471-244X",
+  "from": "2026-10-01",
+  "to": "2026-10-31",
+  "subfields": [],
+  "filter": "primary_location.source.issn:1471-244X,from_publication_date:2026-10-01,to_publication_date:2026-10-31,type:article",
+  "api": "https://api.openalex.org/works",
+  "retrieved": "2026-12-09T18:31+01:00",
+  "count_reported": 118,
+  "rows_saved": 118,
+  "rows_without_doi_dropped": 0
+}

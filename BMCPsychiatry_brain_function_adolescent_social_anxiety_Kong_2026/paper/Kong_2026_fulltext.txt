@@ -1,0 +1,953 @@
+BMC Psychiatry
+
+
+RESEARCH | Article in Press
+
+Regional brain functional abnormalities in adolescents
+with social anxiety disorder: a resting-state fMRI study
+Qian Kong · Yiyun Duan · Ying Niu · Dan Qiao · Weihai Huang · Liubinqing Yang ·
+Xiaohua Cao · Gaizhi Li
+
+Received: 21 July 2026 / Accepted: 23 October 2026
+© The Author(s) 2026
+
+Abstract
+Background Adolescence represents a critical developmental period characterized by the emergence of social
+anxiety disorder (SAD) and continued maturation of neural circuits underlying social cognition. Nevertheless,
+evidence from rs-fMRI studies examining regional brain function in adolescents with SAD remains limited, par-
+ticularly with respect to studies integrating amplitude of low-frequency fluctuation (ALFF) and regional homo-
+geneity (ReHo). This study aimed to investigate regional brain functional abnormalities in adolescents with SAD
+using ALFF and ReHo analyses of rs-fMRI data.
+Methods Fifty-five adolescents diagnosed with SAD and thirty-six healthy controls (HC) recruited from the com-
+munity were enrolled in the study. Clinical symptoms were assessed using the Social Anxiety Scale for Children
+(SASC), Screen for Child Anxiety Related Emotional Disorders (SCARED), and Social Avoidance and Distress
+Scale (SADS). Rs-fMRI data were acquired using a 3.0T Siemens scanner. Amplitude of Low-Frequency Fluc-
+tuation (ALFF) and Regional Homogeneity (ReHo) values were compared between the two groups. ALFF/ReHo
+values extracted from brain regions with statistically significant between-group differences were subsequently
+correlated with clinical scale scores. Receiver operating characteristic (ROC) curve analysis with calculation of
+the area under the curve (AUC) was further conducted to explore the discriminative value of these regional indi-
+ces in differentiating SAD from HC in the present sample, and a nested cross-validation was performed in which
+region selection was repeated within the training data of every fold.
+Results The SAD group exhibited significantly decreased ALFF in the right cerebellar lobule VI and increased
+ALFF in the left superior occipital gyrus, left middle occipital gyrus, and right superior parietal gyrus. Addi-
+tionally, ReHo was significantly increased in the bilateral middle occipital gyri (Gaussian random field [GRF]
+correction, voxel-level P < 0.001, cluster-level P < 0.05). ROC analysis showed that ReHo in the right mid-
+dle occipital gyrus (AUC = 0.854, 95% CI: 0.775–0.933, P < 0.001), ReHo in the left middle occipital gyrus
+(AUC = 0.813, 95% CI: 0.720–0.907, P < 0.001), and ALFF in the left middle occipital gyrus (AUC = 0.807, 95%
+CI: 0.711–0.903, P < 0.001) exhibited good discriminative performance in differentiating SAD from HC in the
+present sample. Moderate discriminative performance was observed for ALFF in the left superior occipital gyrus
+(AUC = 0.733, 95% CI: 0.630–0.835, P < 0.001), while ALFF in the right superior parietal gyrus showed rela-
+tively lower discriminatory performance (AUC = 0.673, 95% CI: 0.560–0.786, P = 0.006). In contrast, ALFF in
+
+This Article in Press is shared early to give you faster access to new research. It is citable and carries a permanent DOI.
+The final edited version will replace it automatically.
+
+Qian Kong, Yiyun Duan and Ying Niu Co-first authors.
+
+
+
+
+          BMC Psychiatry                                                             https://doi.org/10.1186/s12888-026-08817-0
+Article in Press                                                    https://doi.org/10.1186/s12888-026-08817-0
+
+the right cerebellar lobule VI was lower in the SAD group than in HC, and the corresponding AUC was below 0.5
+(AUC = 0.342, 95% CI: 0.228–0.455), indicating discrimination in the inverse direction rather than an absence
+of discriminative information. In a nested cross-validation with region selection repeated within the training data
+of each fold, discriminative performance was similar (AUC = 0.839), and the same six regions were selected in
+all 91 folds, indicating that region identification was highly reproducible; when age was added to the model, the
+AUC increased to 0.947. No significant correlations were observed between any of the functional brain metrics
+and scores on the SASC, SCARED, or SADS (all P > 0.05).
+Conclusions Adolescents with SAD exhibited increased amplitude of spontaneous low-frequency BOLD fluc-
+tuations (ALFF) in the left superior occipital gyrus, left middle occipital gyrus, and right superior parietal gyrus,
+as well as enhanced local synchronization (ReHo) in the bilateral middle occipital gyri. These findings suggest
+increased amplitude and local synchrony of spontaneous low-frequency BOLD fluctuations in occipital and pari-
+etal regions in adolescents with SAD. Although several regional measures showed moderate-to-good discrimina-
+tive performance, no single region and no combination of regions was sufficient for individual-level classifica-
+tion. Given the cross-sectional design, these findings should be interpreted as hypothesis-generating and warrant
+further validation in task-based and longitudinal studies.
+Clinical trial number Not applicable.
+
+Keywords Social anxiety disorder · Adolescent · Amplitude of low-frequency fluctuation · Regional
+homogeneity · Resting-state functional magnetic resonance imaging
+
+
+Introduction
+
+SAD is a prevalent psychiatric condition characterized by persistent, intense fear or anxiety about social or per-
+formance situations, rooted in a core fear of negative evaluation by others. SAD typically emerges during late
+childhood or early adolescence [1]. Epidemiological studies indicate that the prevalence of SAD among adoles-
+cents is approximately 8.3% [2]. Without timely and effective intervention, social anxiety symptoms often persist
+into adulthood [3], leading to impaired academic performance and social functioning and substantially increasing
+the risk of subsequent comorbidities, such as major depressive disorder [4, 5].
+   In recent years, research on SAD has progressively evolved from symptom-based assessment to investigations
+into underlying neurobiological mechanisms. Rs-fMRI studies have identified aberrant functional activity and
+connectivity in brain regions critically involved in emotion regulation, visual-spatial attention and social cogni-
+tion among individuals with SAD [6, 7]. Among the analytical approaches available, ALFF and ReHo are two
+complementary metrics for characterizing regional spontaneous brain activity [8]. ALFF quantifies the amplitude
+of spontaneous low-frequency (0.01–0.08 Hz) BOLD fluctuations, whereas ReHo assesses the local synchroni-
+zation of spontaneous neural activity among neighboring voxels. Importantly, the ALFF differ from fractional
+ALFF (fALFF), which expresses the low-frequency power as a fraction of the total power across the detectable
+frequency range. By normalizing low-frequency power to total power, fALFF can reduce the influence of non-
+specific signal components, but may be less sensitive to absolute differences in the amplitude of spontaneous
+brain activity [9]. In the present study, we focused on ALFF because it directly quantifies the amplitude of spon-
+taneous low-frequency BOLD oscillations and enables direct comparison with the existing adult SAD literature,
+in which ALFF has been widely used to characterize regional spontaneous brain activity (e.g., Qiu et al. [10]).
+Therefore, fALFF analyses were beyond the scope of this study. Notably, converging evidence from previous
+neuroimaging studies suggests that the visual-spatial attention system represents a consistent locus of functional
+alterations in SAD. Qiu et al. reported elevated ALFF in visual processing regions, including the bilateral middle
+occipital gyrus and right fusiform gyrus, and reduced ALFF in the insula [10]; in a recent comparison of adults
+with major depressive disorder (MDD) and SAD, He et al. reported that ALFF in the right superior frontal gyrus
+(SFG) was higher in patients with MDD than in patients with SAD or healthy controls, and that functional
+
+                                                                                                       BMC Psychiatry
+https://doi.org/10.1186/s12888-026-08817-0                                                           Article in Press
+
+connectivity between the right SFG and the right posterior supramarginal gyrus was negatively correlated with
+depressive symptom severity in patients with SAD [11]. Meta-analytic evidence indicates that SAD is associated
+with altered activation and functional connectivity in occipital, parietal, and fronto-parietal regions involved in
+attention to social and threat-related cues [12, 13]. Task-based studies have further linked greater anxiety severity
+to hyperactivation of the right inferior parietal lobule [14] and to altered threat-safety discrimination in limbic
+regions [15]. At the network level, trait anxiety in adolescence has been associated with reduced connectivity
+within the default mode network (DMN) [16]. Moreover, developmental studies have demonstrated substantial
+genetic and environmental influences on regional measures such as ReHo and fALFF, underscoring the rel-
+evance of these measures for characterizing individual differences in brain function during adolescence [17].
+Taken together, these findings suggest that alterations in visual-spatial attention circuitry, rather than dysfunction
+confined to a single region, may be a candidate neural correlate of SAD that warrants further investigation [12].
+However, most of this evidence has been derived from adults, and whether similar regional alterations are present
+in adolescents with SAD, whose neural circuits are still undergoing maturation, remains largely unknown. This
+knowledge gap is particularly important because SAD typically emerges during adolescence [1, 2], a develop-
+mental period characterized by continued maturation of the occipital-parietal-frontal circuits implicated in social
+cognition and attention. To address this gap, the present study aimed to (1) characterize regional abnormalities
+in spontaneous brain activity in adolescents with SAD using ALFF and ReHo analyses; (2) examine the associa-
+tions between these regional measures and the severity of social anxiety symptoms, as assessed by the SASC,
+SCARED, and SADS; and (3) explore their discriminative value in differentiating adolescents with SAD from
+healthy controls.
+   We hypothesized that (1) compared with healthy controls, adolescents with SAD would show altered ALFF
+and ReHo in brain regions implicated in visual-spatial attention and social cue processing, particularly in occipi-
+tal and parietal regions; (2) these regional measures would be associated with the severity of social anxiety
+symptoms; and (3) these measures would show discriminative value in differentiating adolescents with SAD
+from healthy controls. Beyond these hypothesis-driven expectations, the whole-brain analyses were exploratory
+in nature. The ROC analyses were conducted to characterize in-sample discrimination and were not intended to
+establish diagnostic accuracy.
+
+
+Methods
+
+Participants
+
+Social Anxiety Disorder Group: Adolescents diagnosed with SAD who attended the Outpatient Clinic of the
+Department of Psychiatry and Mental Health at the First Hospital of Shanxi Medical University between July
+2023 and April 2026. Inclusion criteria were as follows: (1) aged 12–18 years, (2) meeting the diagnostic criteria
+for Social Anxiety Disorder as specified in the Diagnostic and Statistical Manual of Mental Disorders, Fifth Edi-
+tion (DSM-5), (3) having completed at least primary education and possessing sufficient cognitive capacity to
+understand and complete study assessments, and (4) being right-handed. Exclusion criteria were as follows: (1)
+Current or prior diagnosis of any mental disorder other than SAD, per DSM-5 criteria, including schizophrenia
+and other psychotic disorders, bipolar disorder, neurodevelopmental disorders, and neurocognitive disorders, (2)
+the presence of a current severe physical illness, (3) any contraindication to MRI scanning (e.g., metal implants,
+claustrophobia) or any other condition deemed by the investigators to interfere with study participation. DSM-5
+diagnoses were established independently by two trained psychiatrists using the Structured Clinical Interview for
+DSM-5 Research Version (SCID-5-RV), and diagnostic information obtained from at least one parent or legal
+guardian was also incorporated into the diagnostic assessment. All the patients were medication-naive at the time
+of the MRI scan.
+
+
+BMC Psychiatry
+Article in Press                                                    https://doi.org/10.1186/s12888-026-08817-0
+
+   Healthy Control Group: The healthy control (HC) group was recruited via posters and flyers displayed in
+public venues (e.g., schools, community centers) in Taiyuan, Shanxi Province. Inclusion criteria were as follows:
+(1) age between 12 and 18 years; (2) no current or prior diagnosis of social anxiety disorder or any other psychi-
+atric disorder; (3) completion of at least primary education; (4) ability to provide written informed consent; (5)
+right-handedness. Exclusion criteria were as follows: (1) the presence of any current severe physical illness that
+may interfere with study participation or data acquisition. Healthy control participants and their guardians were
+interviewed by the same trained psychiatrists using the SCID-5-RV to confirm the absence of any current or past
+DSM-5 psychiatric disorder. None of the healthy controls was taking psychotropic medication at the time of the
+scan.
+   This study was approved by the Ethics Committee of the First Hospital of Shanxi Medical University (Approval
+No. KYLL-2023276), and written informed consent was obtained from all participants and their parents or legal
+guardians.
+
+Clinical assessments
+
+(1) General demographic information: age and sex of all the enrolled participants. (2) Social anxiety symp-
+toms: The severity of social anxiety symptoms in all participants was assessed using three validated scales: the
+Social Anxiety Scale for Children (SASC) [18, 19], the Screen for Child Anxiety-Related Emotional Disorders
+(SCARED) [20, 21], and the Social Avoidance and Distress Scale (SADS) [22, 23].
+
+Social Anxiety Scale for Children (SASC)
+
+The SASC comprises 10 items assessing two empirically derived dimensions: Fear of Negative Evaluation (6
+items) and Social Avoidance and Distress (4 items). Respondents rate each item on a 3-point Likert-type scale
+(0 = Never, 1 = Sometimes, 2 = Always). Total scores range from 0 to 20, with higher scores reflecting greater
+severity of social anxiety. A cutoff score of 8 was adopted, with a total score ≥ 8 indicating a possible diagnosis
+of social anxiety disorder. The scale demonstrates good internal consistency, as evidenced by a Cronbach’s alpha
+of 0.81 reported by Li et al. Construct validity has been well established, with SASC scores showing significant
+correlations with other measures of social phobia and internalizing symptoms (e.g., SCARED social phobia sub-
+scale and clinical diagnostic status) [18, 19].
+
+Screen for Child Anxiety-Related Emotional Disorders (SCARED)
+
+The SCARED-41 is a 41-item self-report questionnaire designed to assess five empirically derived anxiety
+dimensions: somatic/panic symptoms, generalized anxiety, separation anxiety, social phobia, and school phobia.
+Respondents rate each item on a 3-point scale (0 = Never, 1 = Sometimes, 2 = Often). Total scores range from 0
+to 82, with higher scores reflecting greater severity of anxiety symptoms. A cutoff score of 23 was adopted, with
+a total score ≥ 23 indicating the possible presence of an anxiety disorder. The scale demonstrates strong internal
+consistency, with Cronbach’s alpha of 0.89 for the total score reported by Su et al. (2008). Construct validity has
+been established, with SCARED scores showing moderate statistically significant correlations with scores on the
+internalizing subscale of the Child Behavior Checklist (r = 0.41) [20, 21, 24].
+
+Social Avoidance and Distress Scale (SADS)
+
+The SADS is a 28-item self-report measure assessing two interrelated dimensions: Social Avoidance (14 items)
+and Social Distress (14 items). Respondents rate each item on a 5-point scale (0 = Not at all characteristic, 1 =
+Slightly characteristic, 2 = Moderately characteristic, 3 = Very characteristic, 4 = Extremely characteristic). Total
+scores range from 0 to 112, with higher scores indicating greater severity of both social avoidance and social
+
+
+                                                                                                       BMC Psychiatry
+https://doi.org/10.1186/s12888-026-08817-0                                                         Article in Press
+
+distress in social situations. No empirically validated clinical cutoff score has been established; thus, scores are
+interpreted dimensionally, with higher values reflecting increased symptom severity. The scale demonstrates
+good reliability, with a Cronbach’s alpha of 0.94 reported by Watson and Friend (1969), and its validity has been
+established, with SADS scores shown to correlate with other social anxiety measures (e.g., SASC) [22, 23].
+
+Resting-State Functional Magnetic Resonance Imaging (rs-fMRI)
+
+Data acquisition
+
+Resting-state fMRI data were acquired from all participants using a Siemens Magnetom Trio Tim 3.0 T MRI
+scanner (Siemens, Germany) at the First Hospital of Shanxi Medical University. During data acquisition, par-
+ticipants were instructed to lie still with their eyes closed and refrain from intentional cognitive activity and
+body movement. High-resolution T1-weighted structural images were acquired using a 3D FLASH sequence
+with the following parameters: repetition time (TR) = 2300 ms, echo time (TE) = 2.95 ms, flip angle = 9°, field of
+view (FOV) = 240 * 225 mm, acquisition matrix = 240 mm * 256 mm, and slice thickness = 1 mm. Resting-state
+fMRI data were acquired using an echo-planar imaging (EPI) sequence with the following parameters: TR = 2000
+ms, TE = 30 ms, flip angle = 90°, FOV = 240 * 240 mm, matrix = 64 * 64, slice thickness = 3 mm, and slice spac-
+ing = 3.99 mm. A total of 212 volumes were collected per scan, corresponding to a total scan duration of 7 min 4 s.
+
+Data processing
+
+Preprocessing All rs-fMRI data were preprocessed using DPABI (version 7.0; Yan et al. [25]). The first 10
+volumes were discarded to allow magnetization equilibrium. Slice-timing correction was performed with refer-
+ence to the middle slice, and head-motion correction was performed by realigning each participant’s functional
+volumes to the first volume. Participants with maximum translation > 2.5 mm or maximum rotation > 2.5°were
+excluded from further analyses (16 patients and 8 healthy controls, leaving 55 patients and 36 healthy controls
+for analysis). T1-weighted images were co-registered to the mean functional image, segmented into gray matter,
+white matter, and cerebrospinal fluid, and spatially normalized to MNI space using DARTEL, with a resampled
+voxel size of 3 * 3 * 3 mm³. Linear detrending was applied, and nuisance covariates, including Friston-24 head-
+motion parameters and white-matter and cerebrospinal fluid signals were regressed out [26, 27]. No volume
+censoring (scrubbing) was performed.
+
+
+ALFF calculation After spatial smoothing of the normalized functional images with a 6 mm FWHM Gaussian
+kernel, the time series of each voxel was transformed into the frequency domain via the Fast Fourier Transform
+(FFT). ALFF was calculated as the mean square root of the power spectrum within the 0.01–0.08 Hz frequency
+band. To reduce inter-subject variability in global signal intensity, each voxel’s ALFF value was converted to a
+z-score within each participant by subtracting the whole-brain mean ALFF and dividing by the whole-brain stan-
+dard deviation prior to group-level statistical analyses.
+
+ReHo calculation Temporal band-pass filtering (0.01–0.08 Hz) was applied to the normalized functional images
+to attenuate low-frequency scanner drift and high-frequency physiological noise. Kendall’s coefficient of concor-
+dance (KCC) was then computed for each voxel based on its time series and those of its 26 neighboring voxels to
+quantify local functional synchronization. ReHo maps were computed on unsmoothed images to avoid artificial
+inflating estimates of local synchronization, and the resulting ReHo maps were subsequently spatially smoothed
+
+
+
+
+BMC Psychiatry
+Article in Press                                                     https://doi.org/10.1186/s12888-026-08817-0
+
+using a Gaussian kernel (FWHM = 6 mm) and converted to a z-score within each participant by subtracting the
+whole-brain mean ReHo and dividing by the whole-brain standard deviation before group-level comparisons.
+
+Statistical analysis
+
+Statistical analyses were performed using SPSS version 25.0 and DPABI version 7.0 software. All nested cross-
+validation and ΔAUC analyses were performed in Python 3.12 using scikit-learn version 1.9.1 [28] and SciPy
+version 1.18.1 [29]. Sex differences between the adolescent SAD and HC groups were assessed using the chi-
+square (χ²) test. Because mean FD was not normally distributed in either group (Shapiro-Wilk test, both P < 0.05),
+between-group differences in mean FD were assessed using the Mann–Whitney U test. Voxel-level between-
+group differences in ALFF and ReHo were assessed using analysis of covariance (ANCOVA), with age, sex, and
+mean FD included as covariates. Effect sizes were interpreted according to Cohen’s conventions for the t-tests (d
+< 0.3 = small, d = 0.3–0.5 = moderate, d > 0.5 = large) and Cramer’s V for the chi-square test (V = 0.10 small, V
+= 0.30 moderate, V = 0.50 large). Multiple comparison correction was performed using the Gaussian random field
+(GRF) method (voxel-level P < 0.001, cluster-level P < 0.05). Mean ALFF and ReHo values were extracted from
+the regions showing significant between-group differences. Within the SAD group (n = 55), partial correlation
+analyses controlling for age and sex were performed to examine associations between these regional measures
+and the clinical scale scores (SASC, SCARED, and SADS No correlation analyses were performed using the
+combined sample. To account for multiple testing, false discovery rate (FDR) correction was applied across the
+18 correlation tests (6 regional measures * 3 total scores of scales including SASC, SCARED and SADS).
+   For each regional metric, a univariate ROC curve analysis was performed to explore its discriminative value
+for differentiating adolescents with SAD from healthy controls in the present sample. Each regional metric was
+first analyzed separately using univariate ROC analysis. A multivariable logistic model combining all six regional
+measures was then fitted to examine whether combining regions improved discrimination. The regions inclued
+in these analyses were the clusters identified by the whole-brain voxel-wise comparison described above. These
+ROC analyses were descriptive and performed post hoc; they were not used for region selection. The AUC with
+95% CI, the optimal cutoff determined using Youden’s index [30] (i.e., the value maximizing sensitivity + speci-
+ficity − 1), sensitivity, and specificity were calculated. Because the regions were selected on the basis of signifi-
+cant between-group differences in the same sample, these analyses were exploratory, and the reported indices
+reflect in-sample discrimination rather than validated diagnostic accuracy. To account for multiple comparisons
+across the six ROC analyses, a Bonferroni-corrected significance level of P < 0.00833 (0.05/6) was applied. The
+threshold for statistical significance was set at a two-tailed P < 0.05.
+   To obtain an estimate of discriminative performance that was not optimistically biased by the sample-specific
+selection of regions, a nested cross-validation was performed. In this procedure, region-level selection, normal-
+ization, model fitting, and cut-off selection were repeated within the training data of each fold. For each held-out
+participant, the following steps used only the remaining participants: (1) a two-sample t test comparing SAD and
+HC was performed for each of the six candidate regions; (2) regions reaching P < 0.05 in the training subset were
+retainedselected; (3) the selectedretained regional values were standardized using the mean and standard devia-
+tion of the training set; (4) a logistic regression model was fitted on the training set; and (5) the model was applied
+to the held-out participant to obtain a predicted probability. The held-out participant therefore contributed to
+neither the region-level selection, the normalization, nor the model fitting. Nested leave-one-out cross-validation
+(91 folds) and repeated stratified 10-fold cross-validation (200 repetitions) were both performed, and the regions
+selected in each training fold were recorded. To assess whether the regional measures provided discriminative
+information beyond age, age was added as an additional predictor within the same nested procedure. Differences
+in AUC between the nested models were tested with a paired bootstrap (10,000 resamples) on the held-out pre-
+dictions, with paired DeLong tests [31] as a secondary check. Confidence intervals for the nested AUCs were
+obtained with the DeLong method. All nested cross-validation and ΔAUC analyses were implemented using
+
+
+
+                                                                                                         BMC Psychiatry
+https://doi.org/10.1186/s12888-026-08817-0                                                                                  Article in Press
+
+Table 1 Comparison of demographic and head movement between the SAD group and the HC group
+Item                                SAD group (n = 55)           HC group (n = 36)           Test statistic     p                Effect Size
+                                    Mean (SD)/Count (%)          Mean (SD)/Count (%)
+Sex (Female)                        40 (72.7%)                   29 (80.6%)                  χ² = 0.727b        0.394            V = 0.089
+Age (years)                         14.890 (1.802)               16.970 (1.028)              t = -6.286a        < 0.001          d = 1.330
+Mean head movement (mm)             0.060 (0.050–0.080)          0.060 (0.050–0.080)         U = 847c           0.238            r = 0.120
+Note. aIndependent-samples t-test, bχ² test, c Mann-Whitney U test. Values for mean head movement are median (Q1–Q3). t-test df = 89, χ² df = 1,
+mean head movement: U = 847, P = 0.238
+
+
+
+Table 2 Brain regions showing significant differences in ALFF and ReHo between the SAD and HC groups
+Measure               Brain region                    Voxels               Peak t-value           Peak MNI coordinates
+                                                                                                  X                Y               Z
+ALFF                 Cerebellum_6_R                  37                -4.1798                    15               -48             -33
+ALFF                 Occipital_Sup_L                 37                 5.6539                    -18              -84             27
+ALFF                 Occipital_Mid_L                 31                 5.0437                    -27              -66             21
+ALFF                 Parietal_Sup_R                  30                 4.6620                    30               -63             63
+ReHo                 Occipital_Mid_L                113                 5.1416                    -27              -66             24
+ReHo                 Occipital_Mid_R                 76                 6.7649                    30               -66             24
+Note. SAD, social anxiety disorder; HC, healthy control; ALFF, amplitude of low-frequency fluctuation; ReHo, regional homogeneity; MNI,
+Montreal Neurological Institute
+
+
+scikit-learn (version 1.9.1) [28] and SciPy (version 1.18.1) [29] in Python 3.12. The nested cross-validation
+design followed published recommendations for avoiding selection bias in small-sample classification [32, 33].
+
+
+Results
+
+Comparison of general demographic characteristics
+
+The SAD group (n = 55) and the HC group (n = 36) showed no significant differences in sex distribution (P > 0.05).
+Mean FD did not differ significantly between groups (median [IQR]: SAD 0.06 [0.05–0.08] mm vs. HC 0.06
+[0.05–0.08] mm; Mann–Whitney U = 847, P = 0.238). However, adolescents with SAD were significantly younger
+than those in the HC group (P < 0.001). Detailed demographic characteristics are summarized in Table 1.
+
+ALFF and ReHo results
+
+Compared with the HC group, the SAD group exhibited significantly decreased ALFF in the right cerebellar lob-
+ule VI and significantly increased ALFF in the left superior occipital gyrus, left middle occipital gyrus, and right
+superior parietal gyrus. Additionally, the SAD group showed significantly higher ReHo in the bilateral middle
+occipital gyri (GRF correction, voxel-level P < 0.001, cluster-level P < 0.05), as detailed in Table 2.
+   To investigate the associations between functional brain alterations and clinical symptom severity, partial cor-
+relation analyses were conducted between mean ALFF and ReHo metrics extracted from the six brain regions
+with significant between-group differences and the clinical scale scores (SASC, SCARED, and SADS) within
+the SAD group (n = 55), with age and sex included as covariates. No statistically significant correlations were
+observed between any of the ALFF/ReHo values and the clinical measures (all P > 0.05). After FDR correction
+for the 18 correlation tests (6 regions measures * 3 scales), all correlations remained non-significant (all corrected
+P > 0.05). Detailed correlation coefficients and P-values are summarized in Table 3.
+
+
+
+
+BMC Psychiatry
+Article in Press                                                                  https://doi.org/10.1186/s12888-026-08817-0
+
+Table 3 Correlations between ALFF/ReHo values in differential brain regions and clinical scale scores in the patient group
+(n = 55)
+Brain region                               SASC                                      SCARED                              SADS
+Cerebellum_6_R (ALFF)                      r = 0.110, p = 0.434                      r = 0.074, p = 0.599                r = 0.077, p = 0.586
+Occipital_Sup_L (ALFF)                     r = -0.012, p = 0.932                     r = 0.013, p = 0.927                r = -0.214, p = 0.124
+Occipital_Mid_L (ALFF)                     r = -0.182, p = 0.191                     r = -0.026, p = 0.853               r = -0.183, p = 0.191
+Parietal_Sup_R (ALFF)                      r = 0.060, p = 0.672                      r = 0.207, p = 0.138                r = -0.029, p = 0.835
+Occipital_Mid_L (ReHo)                     r = -0.125, p = 0.371                     r = 0.088, p = 0.532                r = -0.161, p = 0.250
+Occipital_Mid_R (ReHo)                     r = 0.023, p = 0.870                      r = 0.218, p = 0.117                r = -0.147, p = 0.293
+Note. None of the correlation coefficients were statistically significant (all P > 0.05). SASC: Social Anxiety Scale for Children; SCARED:
+Screen for Child Anxiety Related Emotional Disorders; SADS: Social Avoidance and Distress Scale
+
+
+  To visualize both the global distribution and precise anatomical localization of these differences, the signifi-
+cant clusters for ALFF and ReHo are displayed in multi-slice views, with statistical maps overlaid on a standard
+anatomical template (see Fig. 1 for ALFF; see Fig. 2 for ReHo).
+
+ROC analyses
+
+We first clarify the sequence of the analyse. The six regions entered here were not selected by a classifier. They
+were identified by the whole-brain voxel-wise comparison reported above, and the ROC analyses described below
+are a descriptive, post hoc assessment of how well the values of these regions separate the two groups in the pres-
+ent sample. ROC curve analyses revealed that ReHo in the right middle occipital gyrus (AUC = 0.854, P < 0.001),
+ReHo in the left middle occipital gyrus (AUC = 0.813, P < 0.001), and ALFF in the left middle occipital gyrus
+(AUC = 0.807, P < 0.001) showed good discriminative performance for differentiating the SAD group from the
+HC group in the present sample. Moderate discriminative performance was observed for ALFF in the left superior
+occipital gyrus (AUC = 0.733, P < 0.001). ALFF in the right superior parietal gyrus exhibited relatively weaker
+discriminative performance (AUC = 0.673, AUC-p = 0.002), whereas ALFF in the right cerebellar lobule VI was
+significantly below 0.5 (AUC = 0.342, AUC-p = 0.008), reflecting the lower ALFF values in the SAD group in
+this region (i.e., discrimination in the inverse direction). After Bonferroni correction (α = 0.05/6 = 0.00833), all six
+univariate AUCs remained significant (Table 5). Because the regions were selected based on significant between-
+group differences in the same sample, these ROC findings should be considered exploratory and interpreted as
+measures of in-sample discrimination rather than validated diagnostic accuracy. Detailed ROC results are sum-
+marized in Table 4 (AUC with 95% confidence intervals, between-group P values, optimal cut-offs, sensitivity
+and specificity) and Table 5 (AUC-p values and cross-validated performance), and illustrated in Fig. 3.
+   Single-region and combined discrimination. The discriminative performance of each region used on its own
+is shown in Table 5. In-sample AUCs ranged from 0.342 to 0.854, and leave-one-out AUCs from 0.625 to 0.843;
+
+
+
+Table 4 ROC analysis of             Brain region         AUC (95% CI)           P-value    Optimal cutoff    Sensitivity(%)   Specificity(%)
+ALFF and ReHo values for            Cerebellum_6_R       0.342 (0.228–0.455)    0.011      -0.701            10.9%            91.7%
+distinguishing SAD from             (ALFF)
+healthy controls                    Occipital_Sup_L      0.733 (0.630–0.835)    < 0.001    0.451             56.4%            80.6%
+                                    (ALFF)
+                                    Occipital_Mid_L      0.807 (0.711–0.903)    < 0.001    -0.660            89.1%            72.2%
+                                    (ALFF)
+                                    Parietal_Sup_R       0.673 (0.560–0.786)    0.006      1.710             56.4%            75%
+                                    (ALFF)
+                                    Occipital_Mid_L      0.813 (0.720–0.907)    < 0.001    -0.388            89.1%            69.4%
+                                    (ReHo)
+Note. P-values refer to between-
+group comparisons (Mann-Whit-       Occipital_Mid_R      0.854                  < 0.001    -0.240            78.2%            83.3%
+ney U test)                         (ReHo)               (0.775–0.933)
+
+
+                                                                                                                              BMC Psychiatry
+https://doi.org/10.1186/s12888-026-08817-0   Article in Press
+
+Fig. 3 ROC curves for ALFF/
+ReHo values in brain regions
+with significant group differ-
+ences. Each curve represents
+one regional measure. The
+diagonal reference line rep-
+resents chance-level perfor-
+mance (AUC = 0.5). ALFF,
+amplitude of low-frequency
+fluctuation; ReHo, regional
+homogeneity; AUC, area
+under the curve
+
+
+
+
+Fig. 1 Brain regions showing
+significant ALFF differences
+between adolescents with
+SAD and healthy controls.
+Statistical maps of ALFF
+differences are overlaid on
+standard brain templates
+(GRF correction, voxel-
+level P < 0.001, cluster-level
+P < 0.05). Blue clusters repre-
+sent regions with significantly
+decreased ALFF in the SAD
+group (e.g., Cerebellum_6_R),
+whereas red clusters represent
+regions with significantly
+increased ALFF (e.g., Occipi-
+tal_Sup_L, Occipital_Mid_L,
+Parietal_Sup_R). The color
+bar indicates t-values. (A)
+Cerebellum_6_R; (B) Occipi-
+tal_Sup_L; (C) Occipital_
+Mid_L; (D) Parietal_Sup_R.
+Each panel shows coronal,
+sagittal and axial views.
+Images are displayed in neuro-
+logical convention (left side of
+image = left side of brain)
+
+
+
+
+BMC Psychiatry
+Article in Press                                                                   https://doi.org/10.1186/s12888-026-08817-0
+
+Table 5 Fixed-feature ROC analyses of individual regional ALFF and ReHo measures for discriminating SAD from HC
+Region                        AUC        AUC-p        LOOCV AUC           Age-only            Age plus ROI        LOOCV increment over age
+                                                                          LOOCV AUC           LOOCV AUC
+Cerebellum_6_R (ALFF)            0.342       0.008       0.625            0.789               0.848               0.060
+Occipital_Sup_L (ALFF)           0.733       < 0.001     0.711            0.789               0.873               0.084
+Occipital_Mid_L (ALFF)           0.807       < 0.001     0.789            0.789               0.878               0.089
+Parietal_Sup_R (ALFF)            0.673       0.002       0.636            0.789               0.873               0.084
+Occipital_Mid_L (ReHo)           0.813       < 0.001     0.793            0.789               0.872               0.083
+Occipital_Mid_R (ReHo)           0.854       < 0.001     0.843            0.789               0.908               0.119
+Note. AUC = area under the curve; AUC-p values test whether each AUC differs from 0.5, using the asymptotic method of Hanley & McNeil;
+LOOCV = leave-one-out cross-validation; Age-only LOOCV AUC = LOOCV AUC using age as the sole predictor; Age plus ROI LOOCV
+AUC = LOOCV AUC using age and the regional measure as predictors; LOOCV increment over age = increase in LOOCV AUC when the
+regional measure was added to age. The LOOCV columns are based on the fixed feature set and are not nested. All regional measures are
+standardized (z-scored) values. Values below 0.001 are reported as < 0.001. Multiple testing was addressed using Bonferroni correction
+(α = 0.05/6 = 0.00833); all uncorrected AUC-p values in Table 5 were below the corrected α. Table 4 reports between-group comparison p values
+(Mann-Whitney U test), whereas the AUC-p values in Table 5 are based on a different method. The two tests use different variance approxima-
+tions and therefore yield slightly different p values. For Cerebellum_6_R (ALFF), the Mann-Whitney p value is 0.011 and the AUC-p value is
+0.008; the latter remains below the corrected threshold. This region showed an inverse-direction effect (AUC = 0.342), and the discrepancy does
+not affect the interpretation of the results
+
+
+the strongest single region was ReHo in the right middle occipital gyrus (LOOCV AUC = 0.843). The six-region
+model and models restricted to the two or three top-ranked regions performed similarly (AUC = 0.839, 0.824
+and 0.836, respectively; Table 6). Therefore, the group separation was carried largely by a single region, and the
+remaining regions added little discriminative information in the present sample.
+   Nested cross-validation. To obtain an estimate that is not optimistically biased by the sample-specific selection
+of regions, the region-level selection, normalization, model fitting and cut-off selection were repeated within the
+training data of every fold. Nested leave-one-out cross-validation produced estimates very close to those obtained
+with a fixed region set: the best single region reached an AUC of 0.843 (sensitivity 76.4%, specificity 83.3%),
+the six-region model 0.839 (sensitivity 70.9%, specificity 77.8%), and the six-region model including age 0.947
+
+
+
+
+Fig. 2 Brain regions showing significant ReHo differences between adolescents with SAD and healthy controls. Statistical
+maps of ReHo differences are overlaid on the standard brain template (GRF correction, voxel-level P < 0.001, cluster-level
+P < 0.05). Red clusters denote regions with significantly increased ReHo (including Occipital_Mid_L, Occipital_Mid_R).
+The color bar indicates t-values. (A) Occipital_Mid_L; (B) Occipital_Mid_R. Each panel shows coronal, sagittal and axial
+views. Images are displayed in neurological convention (left side of image = left side of brain)
+
+                                                                                                                              BMC Psychiatry
+https://doi.org/10.1186/s12888-026-08817-0                                                                                   Article in Press
+
+Table 6 Nested performance of the single-region and multi-region models
+Model (nested region selection)                  AUC                 Sensitivity (%)                 Specificity (%)               Accuracy (%)
+Best single region                               0.843               76.4                            83.3                          79.1
+(in-fold top-1)
+Top-2 regions                                    0.824               63.6                            72.2                          67.0
+(in-fold ranking)
+Top-3 regions                                    0.836               63.6                            77.8                          69.2
+(in-fold ranking)
+Six regions                                      0.839               70.9                            77.8                          73.6
+(in-fold P < 0.05)
+Six regions plus age                             0.947               90.9                            80.6                          86.8
+Note. Best single region denotes the region with the smallest in-fold P value; Top-2 and Top-3 denote the two or three regions with the smallest
+in-fold P values, respectively; Six regions denotes all regions with P < 0.05 in the training fold. All models were fitted within the same nested
+procedure, and operating points were determined by the Youden index in the training fold. AUC 95% CIs were obtained with the DeLong
+method: 0.756–0.922 for the six-region model and 0.906–0.988 for the six-region plus age model. Model comparisons used a paired bootstrap
+(10,000 resamples) on the held-out predictions, with DeLong tests giving the same conclusions. The six-region model did not differ from the
+best single region (ΔAUC = -0.004, 95% CI: -0.06 to + 0.05, P = 0.87). Values are from nested leave-one-out cross-validation (91 folds); repeated
+stratified 10-fold cross-validation (200 repetitions) yielded AUCs of 0.833 (2.5th-97.5th percentile: 0.806–0.855) and 0.939 (2.5th-97.5th percen-
+tile: 0.912–0.955) for the models without and with age, respectively
+
+
+(sensitivity 90.9%, specificity 80.6%). Combining regions did not improve discrimination (six regions minus
+best single region: ΔAUC = -0.004, 95% CI -0.06 to + 0.05, P = 0.87). Age alone yielded a cross-validated AUC
+of 0.789, and adding the regional measures provided incremental information beyond age (six regions plus age
+minus age alone: ΔAUC = + 0.158, 95% CI + 0.07 to + 0.25, P < 0.0001). Repeated nested 10-fold cross-validation
+(200 repetitions) gave similar estimates (0.833, 2.5th-97.5th percentile: 0.806–0.855; and 0.939, 2.5th-97.5th
+percentile: 0.912–0.955, respectively). Detailed results are presented in Table 6.
+   Stability of region identification. Because the regions were re-identified within every training fold, their repro-
+ducibility could be quantified directly. At the threshold used in the original analyses (P < 0.05), all six regions
+were selected in every one of the 91 folds, and the region with the smallest in-fold P value was the right middle
+occipital gyrus ReHo in all folds. The result was robust to a stricter threshold: at P < 0.01, five of the six regions
+were selected in 91/91 folds, and at P < 0.001, four regions were selected in 91/91 folds. Taken together, region
+identification was highly reproducible across folds.
+   Sensitivity analysis with respect to age. Because the age distributions of the two groups showed only partial
+overlap, conventional age matching or stratification would have substantially reduced the available sample size
+and statistical power. We therefore performed the analysis in the age-overlap subsample restricted to partici-
+pants aged 16–18 years (SAD n = 17; HC n = 32), in which the groups no longer differed in age (16.77 ± 0.90 vs.
+17.13 ± 0.71 years; t = -1.54, P = 0.130). All six regional differences retained their original direction and remained
+
+
+Table 7 Age-overlap analysis: group differences in ALFF and ReHo measures in the age-overlapping subsample (16–18
+years)
+Region                                 SAD group (n = 17) Mean (SD)           HC group (n = 32) Mean (SD)              t                p
+Cerebellum_6_R (ALFF)                  -0.884 (0.091)                         -0.821 (0.095)                           -2.253           0.029
+Occipital_Sup_L (ALFF)                 0.497 (0.281)                          0.160 (0.359)                            3.363            0.002
+Occipital_Mid_L (ALFF)                 -0.526 (0.121)                         -0.678 (0.126)                           4.081            < 0.001
+Parietal_Sup_R (ALFF)                  2.240 (0.949)                          1.316 (0.925)                            3.298            0.002
+Occipital_Mid_L (ReHo)                 -0.172 (0.237)                         -0.415 (0.218)                           3.597            < 0.001
+Occipital_Mid_R (ReHo)                 -0.117 (0.212)                         -0.397 (0.220)                           4.306            < 0.001
+Note. This age-overlap analysis was restricted to participants within the overlapping age range of 16–18 years (SAD: 16.77 ± 0.90 years; HC:
+17.13 ± 0.71 years; P = 0.130), resulting in a subsample of 17 SAD and 32 HC participants. Values are mean (SD). All regional measures are stan-
+dardized (z-scored) values. The six regions were identified in the full sample (n = 91); this subsample analysis therefore serves as a sensitivity
+analysis rather than an independent validation, and the P values should be interpreted with caution given the small subsample size. Abbrevia-
+tions: ALFF, amplitude of low-frequency fluctuation; ReHo, regional homogeneity; SAD, social anxiety disorder; HC, healthy control; SD,
+standard deviation. Values below 0.001 are reported as < 0.001
+
+
+BMC Psychiatry
+Article in Press                                                                  https://doi.org/10.1186/s12888-026-08817-0
+
+Table 8 Head motion sensitivity analysis: group differences in ALFF and ReHo measures after excluding participants with
+mean FD > 0.1 mm
+Region                               SAD group (n = 53) Mean (SD)           HC group (n = 35) Mean (SD)             t               p
+Cerebellum_6_R (ALFF)                -0.873 (0.122)                         -0.803 (0.094)                          -2.908          0.005
+Occipital_Sup_L (ALFF)               0.498 (0.387)                          0.158 (0.362)                           4.144           < 0.001
+Occipital_Mid_L (ALFF)               -0.524 (0.142)                         -0.682 (0.122)                          5.389           < 0.001
+Parietal_Sup_R (ALFF)                1.876 (1.102)                          1.254 (0.927)                           2.756           0.007
+Occipital_Mid_L (ReHo)               -0.168 (0.215)                         -0.417 (0.209)                          5.380           < 0.001
+Occipital_Mid_R (ReHo)               -0.069 (0.256)                         -0.389 (0.212)                          6.109           < 0.001
+Note. This sensitivity analysis was performed after excluding participants with mean framewise displacement (FD) > 0.1 mm (2 SAD patients
+and 1 HC participant), resulting in a final sample of 53 SAD and 35 HC participants. All regional measures are standardized (z-scored) values.
+Values are mean (SD). Abbreviations: ALFF, amplitude of low-frequency fluctuation; ReHo, regional homogeneity; SAD, social anxiety disor-
+der; HC, healthy control; SD, standard deviation. Values below 0.001 are reported as < 0.001
+
+
+statistically significant in this subsample, including decreased ALFF in the right cerebellar lobule VI in SAD
+(t = -2.25, P = 0.029) and increased ALFF/ReHo in the SAD group in the left superior occipital gyrus (t = 3.36,
+P = 0.002), left middle occipital gyrus (ALFF: t = 4.08, P < 0.001; ReHo: t = 3.60, P < 0.001), right middle occipital
+gyrus (ReHo: t = 4.31, P < 0.001), and right superior parietal gyrus (ALFF: t = 3.30, P = 0.002). Detailed results are
+presented in Table 7. However, it should be noted that the six regions were defined by a whole-brain comparison
+in the full sample of 91 participants, which includes the participants in this subsample. This subsample analysis
+therefore provides supportive rather than independent confirmatory evidence. The subsample was also small, and
+the finding in the right cerebellar lobule VI was the weakest (P = 0.029) and would not survive Bonferroni correc-
+tion across the six regions (α = 0.05/6 = 0.00833).
+   Age was not significantly correlated with any regional measures in the HC group (all P > 0.05). Within the SAD
+group, age was significantly correlated only with ALFF in the right superior parietal gyrus (r = 0.395, P = 0.003),
+whereas correlations with the remaining regions were non-significant. No significant group * age interaction was
+observed for any regional measure (all P > 0.05). Moreover, all regional group differences remained significant
+after adiusting for age as a covariate (all P < 0.01). Taken together, these findings provide supporting, though not
+definitive, evidence that the observed between-group differences were not attributable solely to the age difference
+between the SAD and HC groups, although the age-overlap subsample was small and the regions were defined in
+the full sample (see Limitations). Residual confounding by age or developmental stage cannot be fully excluded.
+   Because ALFF and, particularly, ReHo estimates can be influenced by head motion, motion-related sensitivity
+analyses were performed. Mean FD did not differ between groups (median [IQR]: SAD 0.06 [0.05–0.08] mm
+vs. HC 0.06 [0.05–0.08] mm; Mann–Whitney U = 847, P = 0.238) and was included as a covariate in all group-
+level analyses. In addition, the group comparisons were repeated after excluding participants whose mean FD
+exceeded 0.1 mm esulting in the exclusion of two participants with SAD and one healthy control and a final sam-
+ple of 53 patients with SAD and 35 healthy controls. All regional differences remained significant and in the same
+direction (Cerebellum_6_R ALFF: t = -2.908, P = 0.005; Occipital_Sup_L ALFF: t = 4.144, P < 0.001; Occipital_
+Mid_L ALFF: t = 5.389, P < 0.001; Parietal_Sup_R ALFF: t = 2.756, P = 0.007; Occipital_Mid_L ReHo: t = 5.380,
+P < 0.001; Occipital_Mid_R ReHo: t = 6.109, P < 0.001). These findings suggest that the observed regional dif-
+ferences were unlikely to be driven by residual differences in head motion. Detailed results are summarized in
+Table 8.
+
+
+Discussion
+
+This study used ALFF and ReHo as core neuroimaging metrics to characterize region-specific functional abnor-
+malities in adolescents with SAD. Exploratory ROC analyses were additionally performed to examine whether
+these regional metrics could discriminate SAD from HC in the present sample.
+
+
+                                                                                                                             BMC Psychiatry
+https://doi.org/10.1186/s12888-026-08817-0                                                           Article in Press
+
+Characteristics of regional brain pattern abnormalities in adolescents with SAD
+
+This study identified regionally specific functional abnormalities across multiple brain areas in adolescents with
+SAD, implicating altered function within the visual processing system and the dorsal attention network. Com-
+pared with healthy controls, adolescents with SAD showed significantly increased ALFF in the left superior
+occipital gyrus, left middle occipital gyrus, and right superior parietal gyrus. Additionally, significantly increased
+ReHo was observed in the bilateral middle occipital gyri. These findings indicate that functional alterations in
+adolescents with SAD are not localized to a single brain region but instead manifest as a distributed pattern
+involving multiple functional networks.
+   As key components of the visual association cortex, the left superior occipital gyrus and left middle occipital
+gyrus (with increased ALFF), along with the bilateral middle occipital gyri (with increased ReHo), participate in
+facial expression recognition and social cue processing. The elevated ALFF and ReHo in these regions indicate
+increased amplitude and local synchrony of spontaneous low-frequency BOLD fluctuations within the visual
+association cortex. These alterations may be associated with altered processing of socially relevant visual infor-
+mation in adolescents with SAD and could potentially reflect heightened sensitivity or attention to social cues.
+However, this interpretation remains hypothesis-generating and requires direct confirmation in future task-based
+studies. These findings are consistent with previous resting-state fMRI studies reporting significant alterations
+in regional functional connectivity of the superior occipital gyrus in adolescents with social phobia [34]. Altered
+ALFF in the superior occipital gyrus has also been observed in individuals with subclinical social anxiety, sug-
+gesting that this region may be involved in social anxiety-related processing [35].
+   The right superior parietal gyrus, which exhibited significantly elevated ALFF, is a core node of the dorsal
+attention network and is critically involved in spatial attention and sensory information integration. Increased
+spontaneous activity in this region may be related to the exaggerated allocation of spatial attention to potential
+threatening social cues in adolescents with SAD. However, because ALFF provides an indirect measure of spon-
+taneous BOLD signal characteristics rather than a direct measure of attentional processing, this interpretation
+remains speculative and warrants further investigation using task-based paradigms. These findings are consistent
+with previous studies linking trait anxiety to aberrant parietal function [16] and altered frontoparietal cortical
+thickness in adolescents with SAD [36].
+
+Exploratory discriminative value of regional brain metrics
+
+In-sample ROC analyses indicated moderate-to-good discriminative performance for several occipital and pari-
+etal regional measures in distinguishing adolescents with SAD from HC with AUCs ranging from 0.67 to 0.85.
+The exception was ALFF in the right cerebellar lobule VI, whose AUC was below 0.5 (0.342), reflecting the
+inverse direction of the group difference. We would emphasize how these analyses should be interpreted. First,
+they describe group-level separation within the present sample and do not constitute a classification or diagnos-
+tic procedure. Second, the best single region reached approximately 76% sensitivity and 83% specificity, and
+combining regions did not improve discrimination, so no single region, and no combination of regions, was
+sufficient for individual-level classification. Third, because the regions were selected on the basis of significant
+between-group differences in the same sample, the in-sample estimates may be subject to optimism. We therefore
+repeated the region-level steps, namely selection, normalization, model fitting and cut-off selection, within each
+training fold of a nested cross-validation. The nested estimate (AUC = 0.839) was numerically identical to the
+fixed-feature estimate, because the same regions were selected in every fold, indicating that selection-related did
+not materially inflate the discriminative estimate in the present dataset. Independent validation in larger, external
+samples is required before the clinical or screening utility of these measures can be established.
+   The increase in AUC after adding age is expected given the age difference between the groups, and indi-
+cates that age carries additional discriminative information; it does not by itself indicate that the regional mea-
+sures are proxies for age, because the regional measures provided a significant incremental gain beyond age
+
+BMC Psychiatry
+Article in Press                                                    https://doi.org/10.1186/s12888-026-08817-0
+
+(ΔAUC = + 0.158, 95% CI + 0.07 to + 0.25, P < 0.0001). It does, however, limit the interpretation of these mea-
+sures for clinical or screening purposes, since age alone yielded a substantial AUC (0.789) and is far easier to
+obtain than neuroimaging measures.
+
+Association between brain abnormalities and clinical symptoms in adolescents with SAD
+
+No significant linear associations were detected between the regional ALFF/ReHo values and the clinical scale
+scores in this sample (all P > 0.05). Given the modest sample size (n = 55), the study may have had limited
+statistical power to detect modest brain-symptom associations. Moreover, the possibility of nonlinear or state-
+dependent relationships cannot be excluded. Previous studies have suggested that the association between brain
+function metrics and anxiety symptoms in adolescents may be modulated by additional confounding factors [17].
+
+Limitations and future directions
+
+Several limitations of the present study should be acknowledged. First, the sample size was relatively small,
+which may have compromised statistical power. Second, although age was included as a covariate in all analy-
+ses, pubertal/developmental stage was not formally assessed, and residual developmental effects cannot be fully
+excluded. In addition, the age-overlap sensitivity analysis was performed in a reduced subsample (17 SAD and
+32 HC participants) using regions that had been selected in the full sample; it therefore cannot be regarded as
+an independent or definitive test of the contribution of age and should be viewed as supportive evidence only.
+Nevertheless, the regions themselves were identified by an ANCOVA that already included age as a covariate,
+all group differences remained significant after adjustment for age in the full sample, and no group * age interac-
+tion was observed. Third, this was a single-center study, with all participants recruited from a single geographic
+area, which may have introduced selection bias. Fourth, the ROC analyses were exploratory: the regions were
+selected on the basis of significant between-group differences in the same sample, the resulting in-sample esti-
+mates of discriminative performance may be subject to optimism. Region selection, normalization, model fitting
+and cut-off selection were nested within each training folds, and the resulting estimates were numerically identi-
+cal to the fixed-feature estimate. Independent validation in an external sample is therefore still required before
+these measures can be considered to have clinical utility. Finally, fALFF, a complementary fractional measure of
+low-frequency fluctuations, was not examined in the present study and should be considered in future work. Fur-
+ther large-scale, multi-center studies incorporating multimodal imaging approaches and long-term longitudinal
+follow-up are warranted to confirm and extend the current findings.
+
+
+Conclusions
+
+This study found regionally specific alterations in the amplitude (ALFF) and local synchronization (ReHo)
+of low-frequency BOLD fluctuations in adolescents with SAD compared with healthy controls. Specifically,
+increased ALFF was observed in the left superior occipital gyrus, left middle occipital gyrus, and right supe-
+rior parietal gyrus, decreased ALFF in the right cerebellar lobule VI, and increased ReHo in the bilateral mid-
+dle occipital gyri. Exploratory ROC analyses further revealed that ReHo in the right middle occipital gyrus
+(AUC = 0.854), ReHo in the left middle occipital gyrus (AUC = 0.813), and ALFF in the left middle occipital
+gyrus (AUC = 0.807) showed good discriminative performance for differentiating adolescents with SAD from HC
+in the present sample. Nested cross-validation confirmed that the discriminative estimates were not materially
+inflated by the sample-specific selection of regions, and that region identification was highly reproducible across
+folds; however, no single region, and no combination of regions, was sufficient for individual-level classification.
+Collectively, these findings indicate altered amplitude and local synchrony of spontaneous low-frequency BOLD
+fluctuations within occipital and parietal regions of the visual-spatial attention circuitry in adolescents with SAD.
+
+                                                                                                       BMC Psychiatry
+https://doi.org/10.1186/s12888-026-08817-0                                                                     Article in Press
+
+Given the exploratory nature of the ROC analyses and the cross-sectional design, these measures should not yet
+be considered diagnostic biomarkers, and independent external validation is required. Overall, this study provides
+cross-sectional evidence of altered regional brain function that may contribute to a better understanding of the
+brain functional characteristics of adolescent SAD.
+
+
+Abbreviations
+ALFF	Amplitude of low-frequency fluctuation
+ANCOVA	Analysis of covariance
+AUC	Area under the curve
+BOLD	Blood-oxygen-level-dependent
+CI	Confidence interval
+DPABI	Data Processing & Analysis for (Resting-State) Brain Imaging
+DSM-5	Diagnostic and Statistical Manual of Mental Disorders, Fifth Edition
+FD	Framewise displacement
+FDR	False discovery rate
+fALFF	Fractional ALFF
+FOV	Field of view
+FWHM	Full width at half maximum
+GRF	Gaussian random field
+HC	Healthy control
+IQR	Interquartile range
+LOOCV	Leave-one-out cross-validation
+MDD	Major depressive disorder
+MNI	Montreal Neurological Institute
+ReHo	Regional homogeneity
+ROC	Receiver operating characteristic
+rs-fMRI	resting-state functional magnetic resonance imaging
+SAD	Social anxiety disorder
+SADS	Social Avoidance and Distress Scale
+SASC	Social Anxiety Scale for Children
+SCARED	Screen for Child Anxiety Related Emotional Disorders
+SCID-5-RV	Structured Clinical Interview for DSM-5 Research Version
+SD	Standard deviation
+SPSS	Statistical Package for the Social Sciences
+
+Acknowledgements The authors sincerely thank all participating adolescents and their families for their valuable contribu-
+tions to this study, as well as the staff of the First Hospital of Shanxi Medical University for their strong support during data
+collection.
+
+Author contributions QK and YD wrote the original draft, performed formal analysis, and curated data. YN, LY, and WH
+conducted the investigation and curated MRI and clinical data. XC and DQ provided clinical resources. GL and WH re-
+viewed and edited the manuscript. GL conceptualized the study, acquired funding, administered the project, and supervised
+the work. All authors reviewed and approved the final manuscript.
+
+Funding This study was funded by the National Natural Science Foundation of China Project (82371551, 82001802), Out-
+standing Talents of Shanxi Province (SJYC2024454), Royal Society-International Exchanges 2024 Cost Share (NSFC)(IES/
+R2/242236), Research Project Supported by Shanxi Scholarship Council of China (2025 − 217), Scientific and Technological
+Innovation Programs of Higher Education Institutions in Shanxi (STIP) (2020L0205), Four “batches” innovation project
+of invigorating medical through science and technology of Shanxi Province (2023RC010), and the doctoral foundation of
+Shanxi Medical University (BS201706).
+
+
+BMC Psychiatry
+Article in Press                                                                          https://doi.org/10.1186/s12888-026-08817-0
+
+Data availability The raw fMRI and clinical data supporting the findings of this study are available from the corresponding
+author upon reasonable request. These data are not publicly available due to privacy and ethical restrictions.
+
+Declarations
+Ethics approval and consent to participate This study was approved by the Ethics Committee of the First Hospital of
+Shanxi Medical University (Approval No. KYLL-2023276). All research procedures were conducted in strict compliance
+with the ethical standards of the institutional ethics committee and with the 1964 Declaration of Helsinki and its subsequent
+amendments. Written informed consent was obtained from the parents or legal guardians of all adolescent participants, and
+written assent was also obtained from each adolescent prior to study enrollment.
+
+Consent for publication Not applicable.
+
+Competing interests The authors declare no competing interests.
+
+Open Access This article is licensed under a Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 Interna-
+tional License, which permits any non-commercial use, sharing, distribution and reproduction in any medium or format, as
+long as you give appropriate credit to the original author(s) and the source, provide a link to the Creative Commons licence,
+and indicate if you modified the licensed material. You do not have permission under this licence to share adapted material
+derived from this article or parts of it. The images or other third party material in this article are included in the article’s Cre-
+ative Commons licence, unless indicated otherwise in a credit line to the material. If material is not included in the article’s
+Creative Commons licence and your intended use is not permitted by statutory regulation or exceeds the permitted use, you
+will need to obtain permission directly from the copyright holder. To view a copy of this licence, visit ​h​t​t​p​:​/​/​c​r​e​a​t​i​v​e​c​o​m​m​o​
+n​s​.​o​r​g​/​l​i​c​e​n​s​e​s​/​b​y​-​n​c​-​n​d​/​4​.​0​/​​​.​​​
+
+
+
+References
+ 1. Paus T, Keshavan M, Giedd JN. Why do many psychiatric disorders emerge during adolescence? Nat Rev Neurosci.
+    2008;9:947–57. https://doi.org/10.1038/nrn2513.
+ 2. Salari N, Heidarian P, Hassanabadi M, Babajani F, Abdoli N, Aminian M, et al. Global Prevalence of Social Anxiety
+    Disorder in Children, Adolescents and Youth: A Systematic Review and Meta-analysis. J Prev. 2024;45:795–813. ​h​t​t​p​s​:​/​
+    /​d​o​i​.​o​r​g​/​1​0​.​1​0​0​7​/​s​1​0​9​3​5​-​0​2​4​-​0​0​7​8​9​-​9​​​.​​​​
+ 3. Carlton CN, Garcia KM, Honaker M, Richey JA, Ollendick TH. 5-year follow-up of adolescents with social anxiety
+    disorder: Current functioning during COVID-19. Psychiatry Res. 2023;322:115118. ​h​t​t​p​s​:​/​/​d​o​i​.​o​r​g​/​1​0​.​1​0​1​6​/​j​.​p​s​y​c​h​r​e​s​.​2​
+    0​2​3​.​1​1​5​1​1​8​​​.​ ​​​
+ 4. Steinert C, Hofmann M, Leichsenring F, Kruse J. What do we know today about the prospective long-term course of
+    social anxiety disorder? A systematic literature review. J Anxiety Disord. 2013;27:692–702. ​h​t​t​p​s​:​/​/​d​o​i​.​o​r​g​/​1​0​.​1​0​1​6​/​j​.​j​a​n​
+    x​d​i​s​.​2​0​1​3​.​0​8​.​0​0​2​​​.​​​
+ 5. Jystad I, Bjerkeset O, Haugan T, Sund ER, Vaag J. Sociodemographic Correlates and Mental Health Comorbidities in
+    Adolescents With Social Anxiety: The Young-HUNT3 Study, Norway. Front Psychol. 2021;12:663161. ​h​t​t​p​s​:​/​/​d​o​i​.​o​r​g​/​1​
+    0​.​3​3​8​9​/​f​p​s​y​g​.​2​0​2​1​.​6​6​3​1​6​1​​​.​​​
+ 6. Yoon H-J, Seo EH, Kim J-J, Choo IH. Neural Correlates of Self-referential Processing and Their Clinical Implications in
+    Social Anxiety Disorder. Clin Psychopharmacol Neurosci. 2019;17:12–24. https://doi.org/10.9758/cpn.2019.17.1.12.
+ 7. Zugman A, Jett L, Antonacci C, Winkler AM, Pine DS. A systematic review and meta-analysis of resting-state fMRI in
+    anxiety disorders: Need for data sharing to move the field forward. J Anxiety Disord. 2023;99:102773. ​h​t​t​p​s​:​/​/​d​o​i​.​o​r​g​/​1​
+    0​.​1​0​1​6​/​j​.​j​a​n​x​d​i​s​.​2​0​23​ ​.​1​0​2​7​7​3​​​.​​​​
+ 8. Amador-Tejada A, Sharma B, Danielli E, Noseworthy MD. Resting-State Functional MRI Analyses for Brain Activity
+    Characterization: A Narrative Review of Features and Methods. Eur J Neurosci. 2025;62:e70276. ​h​t​t​p​s​:​/​/​d​o​i​.​o​r​g​/​1​0​.​1​1​1​
+    1​/​e​j​n​.​7​0​2​7​6​​​.​​​​
+ 9. Zou Q-H, Zhu C-Z, Yang Y, Zuo X-N, Long X-Y, Cao Q-J, et al. An improved approach to detection of amplitude of
+    low-frequency fluctuation (ALFF) for resting-state fMRI: fractional ALFF. J Neurosci Methods. 2008;172:137–41. ​h​t​t​p​
+    s​:​/​/​d​o​i​.​o​r​g​/​1​0​.​1​0​1​6​/​j​.​j​n​e​u​m​e​t​h​.​2​0​0​8​.​0​4​.​0​1​2​​​.​​​​
+10. Qiu C, Feng Y, Meng Y, Liao W, Huang X, Lui S, et al. Analysis of Altered Baseline Brain Activity in Drug-Naive
+    Adult Patients with Social Anxiety Disorder Using Resting-State Functional MRI. Psychiatry Investig. 2015;12:372–80.
+    https://doi.org/10.4306/pi.2015.12.3.372.
+
+
+
+                                                                                                                                          BMC Psychiatry
+https://doi.org/10.1186/s12888-026-08817-0                                                                                                    Article in Press
+
+11. He J, Kurita K, Yoshida T, Matsumoto K, Shimizu E, Hirano Y. Comparisons of the amplitude of low-frequency fluctuation
+    and functional connectivity in major depressive disorder and social anxiety disorder: A resting-state fMRI study. J Affect
+    Disord. 2024;362:425–36. https://doi.org/10.1016/j.jad.2024.07.020.
+12. Yu X, Ruan Y, Zhang Y, Wang J, Liu Y, Zhang J, et al. Cognitive Neural Mechanism of Social Anxiety Disorder: A Meta-
+    Analysis Based on fMRI Studies. Int J Environ Res Public Health. 2021;18:5556. https://doi.org/10.3390/ijerph18115556.
+13. Brühl AB, Delsignore A, Komossa K, Weidt S. Neuroimaging in social anxiety disorder—a meta-analytic review
+    resulting in a new neurofunctional model. Neurosci Biobehav Rev. 2014;47:260–80. ​h​t​t​p​s​:​/​/​d​o​i​.​o​r​g​/​1​0​.​1​0​1​6​/​j​.​n​e​u​b​i​o​r​e​v​
+    .​2​0​1​4​.​0​8​.​0​0​3​​​.​​​
+14. Díaz DE, Russman Block SR, Becker HC, Phan KL, Monk CS, Fitzgerald KD. Neural Substrates of Emotion Processing
+    and Cognitive Control Over Emotion in Youth Anxiety: An RDoC-Informed Study Across the Clinical to Nonclinical
+    Continuum of Severity. J Am Acad Child Adolesc Psychiatry. 2025;64:488–98. https://doi.org/10.1016/j.jaac.2024.06.010.
+15. Hur J, Tillman RM, Kim HC, Didier P, Anderson AS, Islam S et al. Adolescent social anxiety is associated with diminished
+    discrimination of anticipated threat and safety in the bed nucleus of the stria terminalis. 2024. ​h​t​t​p​s​:​/​/​d​o​i​.​o​r​g​/​1​0​.​1​1​0​1​/​2​0​2​
+    3​.​1​0​.​3​0​.​5​6​4​7​0​1​​​.​​​
+16. Baggio T, Grecucci A, Crivello F, Joliot M, Tzourio C. Resting state connectivity patterns associated with trait anxiety in
+    adolescence. Sci Rep. 2025;15:9711. https://doi.org/10.1038/s41598-025-94790-9.
+17. Strike LT, McMahon KL, Medland SE, de Zubicaray GI. Genetic and environmental contributions to ReHo and fALFF
+    in early adolescence vary across brain regions. Cereb Cortex. 2025;35:bhaf143. https://doi.org/10.1093/cercor/bhaf143.
+18. La Greca AM, Dandes SK, Wick P, Shaw K, Stone WL. Development of the Social Anxiety Scale for Children: Reliability
+    and Concurrent Validity. J Clin Child Psychol. 1988;17:84–91. https://doi.org/10.1207/s15374424jccp1701_11.
+19. Li F, Su LY, Jin Y, National Collaborative Group for Children’s Anxiety Scale. Norm of the screen for child social anxiety
+    related emotional disorders in Chinese urban children. Chin J Child Health Care. 2006;14:335–7.
+20. Birmaher B, Khetarpal S, Brent D, et al. The Screen for Child Anxiety Related Emotional Disorders (SCARED): scale
+    construction and psychometric characteristics. J Am Acad Child Adolesc Psychiatry. 1997;36(4):545–53. ​h​t​t​p​s​:​/​/​d​o​i​.​o​r​g​
+    /​1​0​.​1​0​9​7​/​0​0​0​0​4​5​8​3​-1​ ​9​9​7​0​4​0​0​0​-​0​0​0​1​8​​​​.​​​​
+21. Wang K, Su LY, Zhu Y. Norms of the screen for child anxiety-related emotional disorders in Chinese urban children. Chin
+    J Clin Psychol. 2002;10:270–2. https://doi.org/10.16128/j.cnki.1005-3611.2002.04.009.
+22. Watson D, Friend R. Measurement of social-evaluative anxiety. J Consult Clin Psychol. 1969;33:448–57. ​h​t​t​p​s​:​/​/​d​o​i​.​o​r​g​
+    /​1​0​.​1​0​3​7​/​h​0​0​2​7​8​0​6​​​.​​​​
+23. Peng CZ, Fan XL, Li LC. The validity and reliability of social avoidance and distress scale in Chinese students. Chin J
+    Clin Psychol. 2003;11:279–81. https://doi.org/10.16128/j.cnki.1005-3611.2003.04.012.
+24. Su L, Wang K, Fan F, Su Y, Gao X. Reliability and validity of the screen for child anxiety related emotional disorders
+    (SCARED) in Chinese children. J Anxiety Disord. 2008;22:612–21. https://doi.org/10.1016/j.janxdis.2007.05.011.
+25. Yan C-G, Wang X-D, Zuo X-N, Zang Y-F. Data Processing & Analysis for (Resting-State). Brain Imaging Neuroinformatics.
+    2016;14:339–51. https://doi.org/10.1007/s12021-016-9299-4.
+26. Power JD, Barnes KA, Snyder AZ, Schlaggar BL, Petersen SE. Spurious but systematic correlations in functional
+    connectivity MRI networks arise from subject motion. NeuroImage. 2012;59:2142–54. ​h​t​t​p​s​:​/​/​d​o​i​.​o​r​g​/​1​0​.​1​0​1​6​/​j​.​n​e​u​r​o​i​
+    m​a​g​e​.​2​0​1​1​.​1​0​.​0​1​8​​​​.​​​
+27. Yan C-G, Cheung B, Kelly C, Colcombe S, Craddock RC, Di Martino A, et al. A comprehensive assessment of regional
+    variation in the impact of head micromovements on functional connectomics. NeuroImage. 2013;76:183–201. ​h​t​t​p​s​:​/​/​d​o​
+    i​.​o​r​g​/​1​0​.​1​0​1​6​/​j​.​n​e​u​r​o​i​m​a​g​e​.​2​0​1​3​.​0​3​.​0​0​4​​​.​​​​
+28. Pedregosa F, Varoquaux G, Gramfort A, Michel V, Thirion B, Grisel O, et al. Scikit-learn: Machine Learning in Python.
+    J Mach Learn Res. 2011;12:2825–30. https://doi.org/10.48550/arXiv.1201.0490.
+29. Virtanen P, Gommers R, Oliphant TE, Haberland M, Reddy T, Cournapeau D, et al. SciPy 1.0: fundamental algorithms
+    for scientific computing in Python. Nat Methods. 2020;17:261–72. https://doi.org/10.1038/s41592-019-0686-2.
+30. Youden WJ. Index for rating diagnostic tests. Cancer. 1950;3(1):32–5. https://doi.org/10.1002/1097-0142.
+    (1950)3:1%3C32::aid-cncr2820030106%3E3.0.co;2-3.
+31. DeLong ER, DeLong DM, Clarke-Pearson DL. Comparing the Areas under Two or More Correlated Receiver Operating
+    Characteristic Curves: A Nonparametric Approach. Biometrics. 1988;44:837–45. https://doi.org/10.2307/2531595.
+32. Varma S, Simon R. Bias in error estimation when using cross-validation for model selection. BMC Bioinformatics.
+    2006;7:91. https://doi.org/10.1186/1471-2105-7-91.
+33. Varoquaux G, Raamana PR, Engemann DA, Hoyos-Idrobo A, Schwartz Y, Thirion B. Assessing and tuning brain
+    decoders: Cross-validation, caveats, and guidelines. NeuroImage. 2017;145:166–79. ​h​t​t​p​s​:​/​/​d​o​i​.​o​r​g​/​1​0​.​1​0​1​6​/​j​.​n​e​u​r​o​i​m​
+    a​g​e​.​2​0​1​6​.​1​0​.​0​3​8​​​.​ ​​​
+34. Kim B, Niu X, Zhang F. Functional connectivity strength and topology differences in social phobia adolescents with and
+    without ADHD comorbidity. Neuropsychologia. 2023;178:108418. ​h​t​t​p​s​:​/​/​d​o​i​.​o​r​g​/​1​0​.​1​0​1​6​/​j​.​n​e​u​r​o​p​s​y​c​h​o​l​o​g​i​a​.​2​0​2​2​.​1​0​
+    8​4​1​8​​​.​​​
+
+
+
+
+BMC Psychiatry
+Article in Press                                                                              https://doi.org/10.1186/s12888-026-08817-0
+
+35. Huang F, Ren S, Huang Y, Chen Y, Wang M, Chang X, et al. Dysfunction of the superior occipital gyrus in individuals
+    with subclinical social anxiety and its mediating effect on gray matter structure. Psychiatry Research: Neuroimaging.
+    2026;357:112140. https://doi.org/10.1016/j.pscychresns.2026.112140.
+36. Lee D, Jung Y-H, Kim S, Lee YI, Ku J, Yoon U, et al. Alterations in cortical thickness of frontoparietal regions in patients
+    with social anxiety disorder. Psychiatry Res Neuroimaging. 2024;340:111804. ​h​t​t​p​s​:​/​/​d​o​i​.​o​r​g​/​1​0​.​1​0​1​6​/​j​.​p​s​c​y​c​h​r​e​s​n​s​.​2​0​2​
+    4​.​1​1​1​8​0​4​​​.​ ​​​
+
+Publisher’s note        Springer Nature remains neutral with regard to jurisdictional claims in published maps and institutional
+affiliations.
+
+
+
+Authors and Affiliations
+
+Qian Kong1 · Yiyun Duan1 · Ying Niu1 · Dan Qiao1 · Weihai Huang1 · Liubinqing Yang1 ·
+Xiaohua Cao1,2 · Gaizhi Li1,2
+
+    Gaizhi Li
+    13190608531@163.com
+1
+    Shanxi Medical University, Taiyuan, China
+2
+    Department of Psychiatry, First Hospital of Shanxi Medical University, No. 85 Jiefang Nan Road, Taiyuan
+    030001, China
+
+
+
+
+                                                                                                                                               BMC Psychiatry
+
