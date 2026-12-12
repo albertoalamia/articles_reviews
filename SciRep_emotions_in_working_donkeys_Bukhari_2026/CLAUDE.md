@@ -313,7 +313,7 @@ See `_template/CLAUDE.md` for the folder convention. Specific to this paper:
   editorial office, checklist I3).
 - Open the next conversation with: `P001 stage 5: PubPeer comment and letter to the editor, after Alberto's reading`
 
-### 2026-12-12 (evening) — Stage 5: PubPeer comment posted; letter to the editor ready to send
+### 2026-12-12 (evening) — Stage 5: PubPeer comment posted; letter to the editorial office sent
 - Done: Alberto read the drafts and had Claude's recommendations applied. The numbers of the
   three drafts, copied by hand in the afternoon, were checked by Claude against `output/tables/`
   (`consistency_deltas.csv`, `consistency_contrasts.csv`, `consistency_contrasts_ordering.csv`,
@@ -331,21 +331,29 @@ See `_template/CLAUDE.md` for the folder convention. Specific to this paper:
   the letter says openly that the review and the comment are public). The correspondence with
   the authors is offered to the editor and sent only if asked for at submission.
   `notes/06_matters_arising.md` stays local (untracked) until the editor answers.
-- Checklist I3: blog (2026-12-12), PubPeer (2026-12-12, pending moderation); letter to the
-  editor and Matters Arising: not yet sent.
-- Open questions: (1) the letter still lacks the link to the review, the signature block, the
-  line on Alberto's role in donkey-assisted therapy (also in the Matters Arising), and
-  `scirep_editorial` in `correspondence/addresses.local`; (2) the journal's AI policy (text pasted by Alberto the same evening; risk-graded,
-  the use here is "amber": permitted with oversight and disclosure): a declaration is drafted
-  in `notes/06_matters_arising.md`, for Alberto to confirm clause by clause, and one sentence
-  on it is in the letter (inserted at Alberto's request); (3) the version of record is not filed in `paper/`, 115 of 185 wording
-  differences are unread, and the review's opening note does not mention it; the same
-  re-render could add a line with the PubPeer link; (4) whether PubPeer's moderation accepts
+- Checklist I3: blog (2026-12-12); PubPeer (2026-12-12, pending moderation); letter to the
+  editorial office (sent 2026-12-12 19:40 CET, Log row in `contacts.md`,
+  `correspondence/2026-12-12_letter_to_editor_SENT.md`, local); Matters Arising: announced in
+  the letter, not yet submitted.
+- The letter, as sent: completed with the link to the review, the PubPeer URL ("in moderation
+  at the time of writing"), the signature block and one sentence on the AI assistant. A first
+  send stopped on the missing address key. Alberto then pasted the journal's Matters Arising
+  page: errors in the record go by email to the editorial office, a Matters Arising goes
+  through the online submission service with no enquiry first, and the correspondence with the
+  authors "should accompany the submission as an attachment". The letter therefore announces
+  the submission instead of asking whether it would be considered. Both routes are followed
+  (decided by Alberto on Claude's recommendation: a correction does not touch the conclusion
+  on valence, and a Matters Arising alone leaves the errors waiting for peer review).
+- Open questions: (1) the Matters Arising before submission: Alberto's full reading; the AI
+  declaration confirmed clause by clause; the line on his role in the competing interests; a
+  file in the format the portal accepts; the correspondence compiled as one attachment, which
+  hands the authors' two messages to the journal (his decision; the earlier "only if asked"
+  no longer fits the policy); (2) the version of record is not filed in `paper/`, 115 of 185
+  wording differences are unread, and the review's opening note does not mention it; the same
+  re-render could add a line with the PubPeer link; (3) whether PubPeer's moderation accepts
   the comment as posted.
 - Dates in force: none.
-- Next step: Alberto completes the letter and sends it with the mail script (dry run first,
-  skill `correspondence` §"message to send"); then the Log row in `contacts.md` (recipient:
-  editorial office) and I3 updated. Done when the Log has the row and the STATUS says so.
-- Open the next conversation with: `P001 correspondence: letter to the editor sent` (or
-  `P001 correspondence: reply from <name>`; `P001 stage 5: version of record` for point 3).
-
+- Next step: the Matters Arising submission, in a conversation of its own, or the editor's
+  reply if it comes first. Done when the submission is recorded in the Log and in I3.
+- Open the next conversation with: `P001 stage 5: Matters Arising, submission` (or
+  `P001 correspondence: reply from the editorial office`; `P001 stage 5: version of record`).
