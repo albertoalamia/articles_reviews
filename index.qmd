@@ -75,6 +75,64 @@ More on the programme and its author is on the [About](about.qmd) page.
 
 ## Reviews
 
+Each review has a plain-language guide, written for readers without statistics.
+
+```{r}
+#| label: tbl-reviews
+#| echo: false
+#| message: false
+#| results: asis
+
+# Published papers, newest first, from the registry
+registry_papers <- read.csv(
+  here::here("registry/papers.csv"),
+  stringsAsFactors = FALSE
+)
+published_papers <- registry_papers[registry_papers$status == "published", , drop = FALSE]
+newest_first <- order(published_papers$date_review_published, decreasing = TRUE)
+published_papers <- published_papers[newest_first, , drop = FALSE]
+
+# Link to one page of an article folder; empty when the page is missing or still a draft
+page_link <- function(article_dir, page_name, link_text = NULL) {
+  source_file <- here::here(article_dir, paste0(page_name, ".qmd"))
+  if (!file.exists(source_file)) {
+    return("")
+  }
+  front_matter <- rmarkdown::yaml_front_matter(source_file)
+  if (isTRUE(front_matter$draft)) {
+    return("")
+  }
+  if (is.null(link_text)) {
+    link_text <- front_matter$title
+  }
+  sprintf("[%s](%s/%s.html)", link_text, article_dir, page_name)
+}
+
+# One row of the table: the paper, its technical review, its guides, the date
+review_row <- function(row_number) {
+  paper <- published_papers[row_number, ]
+  guide_links <- c(
+    page_link(paper$dir, "primer", "English"),
+    page_link(paper$dir, "primer_it", "Italiano")
+  )
+  guide_links <- guide_links[guide_links != ""]
+  data.frame(
+    Paper = sprintf("%s et al. %s, *%s*", paper$first_author, paper$year, paper$journal),
+    `Technical review` = page_link(paper$dir, "review"),
+    `Plain-language guide` = paste(guide_links, collapse = " · "),
+    Published = paper$date_review_published,
+    check.names = FALSE,
+    stringsAsFactors = FALSE
+  )
+}
+
+if (nrow(published_papers) > 0) {
+  review_rows <- lapply(seq_len(nrow(published_papers)), review_row)
+  reviews_table <- do.call(rbind, review_rows)
+  print(knitr::kable(reviews_table, format = "pipe", align = "llll"))
+}
+```
+
 ::: {#reviews}
 :::
 
