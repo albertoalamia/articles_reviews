@@ -1,10 +1,10 @@
 ---
 title: "Can you read a donkey's mood from its blinks? A plain-language guide"
 description: "What a 2026 study on donkey emotions measured, what we checked, and what the numbers do and do not show. Companion to the technical review."
-date: 2026-11-19
+date: 2026-12-12
 author: Alberto Alamia
 categories: [ethology, primer]
-draft: true
+draft: false
 format:
   html: default
   pdf:
@@ -51,7 +51,8 @@ A   <- function(contrast, quantity, w = "estimate") e5[[w]][e5$model == "sbr_nb2
 ::: {.callout-note appearance="simple"}
 This page explains, without statistics, what the [technical review](review.qmd) of Bukhari and
 colleagues (Scientific Reports, 2026) found. The review is the reference; this page is a guide to it.
-The authors have been contacted and their reply will be published with the review.
+The authors received the full text on 19 November 2026; no reply had arrived by 12 December 2026,
+and a reply that arrives later will be published with the review.
 [Versione italiana](primer_it.qmd).
 :::
 
@@ -199,5 +200,6 @@ be able to resolve with their data. The group-level finding about blinking stand
 numbers and on our re-analysis.
 
 Methods and numbers are criticised here, never people. The authors received a data request and notice
-of this commentary before anything was written, will receive the full text before it is published, and
-their reply will appear alongside it.
+of this commentary before anything was written, and the full text on 19 November 2026, before
+publication. No reply to it had arrived by 12 December 2026; a reply that arrives later will appear
+alongside it.

@@ -246,3 +246,36 @@ See `_template/CLAUDE.md` for the folder convention. Specific to this paper:
   fits" with `lib/model_dag.R`; the two causal graphs are no longer drawn, their chunks keep
   computing the adjustment set, the paths and the d-connection quoted in the text.
 - Next step: render; Italian primer after the authors' reply.
+
+### 2026-12-12 — Correspondence: window closed; stage 5: published
+- Done: the date given to the authors with the full text (publication on or after 2026-12-11,
+  `correspondence/2026-11-19_full_text_SENT.md`) has passed. Alberto ran the fetch on the three
+  `*_SENT.md` files and looked at the spam folder on 2026-12-12 (before 17:58 CET): no message,
+  no data. No second notice sent. `review.qmd`: Right of reply closed (no reply to the full text
+  by 2026-12-12; a later reply published in full with its date; the additions made after the
+  sending listed), opening note updated, `date: 2026-12-12`, `draft: false`. `primer.qmd` and
+  `primer_it.qmd`: the two sentences on the authors' reply, the date, `draft: false`. Registry:
+  status `published`, `date_review_published` 2026-12-12, `verdict` `conclusions not supported`.
+  Root `README.md` row.
+- Decided (and why): the four points below were proposed by Claude and applied as recommended;
+  Alberto reads them in the render before the push. (1) Verdict as in the text since 2026-11-20:
+  "conclusions not supported" for the valence claims on HRV and eye temperature, "major
+  concerns" for the study as a whole; the registry takes the first, the stronger of the two,
+  with 6 critical issues among the 33 of P001. (2) The text changed after the authors read it
+  (quality table, "The models, written out", "What the estimates mean", a section of the
+  primer, the Italian primer): said in Right of reply, with the commit of the version sent
+  (`5044f8f`). Checked on `git diff 5044f8f HEAD`: in `review.qmd` the only lines removed are
+  the protocol version, one line of Right of reply and the TODO; `primer.qmd` has additions
+  only; the P001 rows of `registry/issues.csv` and the folders `output/`, `data/`, `R/`, `stan/`
+  are unchanged. (3) The sentence quoted from the corresponding author's message of 2026-11-09
+  is now in our own words: the exchange with authors is private (2026-12-02) and only a reply
+  to the full text is published. (4) The date of the three pages is the publication date.
+- Open questions: the Log of `correspondence/contacts.md` still quotes that message (proposal of
+  2026-12-02, point 2, open). The version of record and the reviewer reports of the paper, if
+  published since, are not looked at. If data arrive: stages 2 to 4 rerun on them and an
+  addendum, dated.
+- Dates in force: none.
+- Next step: nothing, unless a message arrives.
+- Open the next conversation with: `P001 correspondence: reply from <name>` (an addendum to the
+  published review).
+

@@ -1,11 +1,11 @@
 ---
 title: "Si può leggere l'umore di un asino da come sbatte le palpebre? Una guida in parole semplici"
 description: "Che cosa ha misurato uno studio del 2026 sulle emozioni degli asini, che cosa abbiamo controllato, e che cosa i numeri mostrano e non mostrano. Accompagna la revisione tecnica."
-date: 2026-11-25
+date: 2026-12-12
 author: Alberto Alamia
 categories: [ethology, primer, italiano]
 lang: it
-draft: true
+draft: false
 format:
   html: default
   pdf:
@@ -55,8 +55,9 @@ A   <- function(contrast, quantity, w = "estimate") e5[[w]][e5$model == "sbr_nb2
 ::: {.callout-note appearance="simple"}
 Questa pagina spiega, senza statistica, che cosa ha trovato la [revisione tecnica](review.qmd)
 dell'articolo di Bukhari e colleghi (Scientific Reports, 2026). Il riferimento è la revisione;
-questa pagina ne è una guida. Gli autori sono stati contattati e la loro risposta sarà pubblicata
-con la revisione. [English version](primer.qmd).
+questa pagina ne è una guida. Gli autori hanno ricevuto il testo completo il 19 novembre 2026; al
+12 dicembre 2026 non era arrivata alcuna risposta, e una risposta successiva sarà pubblicata con la
+revisione. [English version](primer.qmd).
 :::
 
 ## Che cosa ha fatto lo studio
@@ -220,5 +221,5 @@ chiarire con i loro dati. Il risultato di gruppo sugli ammiccamenti regge, sia s
 sia nella nostra rianalisi.
 
 Gli autori hanno ricevuto una richiesta dei dati e l'avviso di questo commento prima che fosse
-scritto, ricevono il testo completo prima della pubblicazione, e la loro risposta comparirà accanto
-ad esso.
+scritto, e il testo completo il 19 novembre 2026, prima della pubblicazione. Al 12 dicembre 2026 non
+era arrivata alcuna risposta; una risposta successiva comparirà accanto ad esso.

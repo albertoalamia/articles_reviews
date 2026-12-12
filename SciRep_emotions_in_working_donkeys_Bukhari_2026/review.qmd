@@ -1,10 +1,10 @@
 ---
 title: "Three physiological measures of emotion in working donkeys: what the reported numbers do and do not support"
 description: "Bukhari et al. (Sci Rep 2026) propose blink rate, eye temperature and heart-rate variability as markers of emotional valence in donkeys. The change scores are reported without sign, the two exact p-values do not match the summaries, the Discussion reverses one result, and the comparison the valence claims need was never run. A re-analysis on data reconstructed from the paper shows what the design can and cannot say."
-date: 2026-11-19
+date: 2026-12-12
 author: Alberto Alamia
 categories: [ethology, crossover, internal consistency, re-analysis]
-draft: true
+draft: false
 format:
   html: default
   pdf:
@@ -121,8 +121,8 @@ e12 <- sbs |> filter(estimand %in% c("E1", "E2"), rho_dd == 0)
 **Paper reviewed.** Bukhari S.S.U.H., McElligott A.G., Steagall P.V., Parkes R.S.V. (2026). *Heart rate variability, eye temperature, and spontaneous blink rates as measures of emotions in working donkeys*. Scientific Reports. [10.1038/s41598-026-62753-3](https://doi.org/10.1038/s41598-026-62753-3) [@bukhari2026].
 Version: accepted manuscript ("Article in Press", unedited). Protocol version `{r} params$protocol_version`,
 track `{r} params$track`. Authors contacted on 2026-10-25 with a data request and notice of this
-commentary; a co-author replied on 2026-10-26 and the corresponding author on 2026-11-09 (data under
-review by the authors). See [Right of reply](#right-of-reply). A [plain-language primer](primer.qmd)
+commentary; full text sent to them on 2026-11-19; no reply to it had been received by 2026-12-12.
+See [Right of reply](#right-of-reply). A [plain-language primer](primer.qmd)
 accompanies this review.
 :::
 
@@ -1030,16 +1030,24 @@ unrelated 1998 journal DOI.
 
 Data request and notice of this commentary sent to both corresponding authors, with the co-authors in
 copy, on 2026-10-25. A co-author replied on 2026-10-26 and deferred to the corresponding authors on the
-data. The corresponding author replied on 2026-11-09: the request had been filtered to spam; "We will
-discuss and review the data, and get back to you as soon as possible." Acknowledged the same day, with
+data. The corresponding author replied on 2026-11-09: the request had been filtered to spam, and the
+authors would discuss and review the data and then write back. Acknowledged the same day, with
 the offer that per-animal values received by the end of November 2026 would replace the reconstruction,
 more time on request, and the confirmation that the full text would be sent before publication. The
 full text, this review and the primer as PDF files with a summary of the five main points, was sent to
 all four authors on 2026-11-19, with publication proposed on or after 2026-12-11, the authors' reply to
 be published in full alongside, and more time on request.
 
-<!-- TODO before publication: reply received on YYYY-MM-DD and reproduced here with permission /
-summarised; changes made to the review in response; or no reply by the proposed date. -->
+No reply to the full text, and no data, had been received by 2026-12-12 (mail checked on that day).
+The review is published as announced. A reply that arrives later will be published here in full, with
+its date.
+
+Between the sending and the publication the review gained a table of issues by protocol domain (in the
+[Summary](#summary)) and two sections, [The models, written out](#the-models-written-out) and
+[What the estimates mean](#what-the-estimates-mean); the primer gained the section "What we found, area
+by area", and an Italian version of the primer was added. These additions add no concern and change no
+number and no verdict of the text the authors received, which is the version of this page at commit
+`5044f8f` of the public repository.
 
 ## Reproducibility
 
