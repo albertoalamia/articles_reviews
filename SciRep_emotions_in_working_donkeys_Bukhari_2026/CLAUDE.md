@@ -279,3 +279,73 @@ See `_template/CLAUDE.md` for the folder convention. Specific to this paper:
 - Open the next conversation with: `P001 correspondence: reply from <name>` (an addendum to the
   published review).
 
+### 2026-12-12 (later) — Stage 5: PubPeer comment and letter to the editor drafted
+- Done: three drafts by Claude, none posted, submitted or sent, none yet read by Alberto.
+  `notes/05_pubpeer_comment.md` (four confirmed points and one inference labelled as such, link
+  to the review). `notes/06_matters_arising.md` (Scientific Reports format, read on the
+  journal's policy page on 2026-12-12: main text ideally within 1,200 words, an abstract
+  paragraph, one or two small tables or figures, up to 15 references; the draft has one table
+  and two references). `correspondence/2026-12-12_letter_to_editor_DRAFT.md` (local: the errors
+  in the record and the enquiry about a Matters Arising, with the contact with the authors).
+  Numbers copied by hand from the rendered review of 2026-12-12 (Tables 3 and 5, "Text against
+  results", and the 7.8 of the re-analysis), not produced by chunks.
+- Found on the way: the version of record is out (Sci Rep 16, 34181; typeset PDF of 12 pages,
+  modified 2026-10-26, the day after the accepted manuscript was downloaded). Claude downloaded
+  it to the scratchpad and compared the body text with `paper/Bukhari_2026_fulltext.txt`: the
+  numbers are the same but for spacing, minus signs and reference marks; Table 2, the two exact
+  p-values and every sentence the drafts quote are unchanged. Of 185 differences in wording the
+  first 70 were read (all typesetting), the rest not. Crossref lists no correction or update.
+  The published review says it reviewed the accepted manuscript, which is true.
+- Decided (and why): nothing yet.
+- Open questions, for Alberto: (1) file the version of record in `paper/` and say in the
+  review's opening note that it was compared, with the date; (2) the review's opening note
+  links the English primer only, the Italian one is reached from the English one, and the home
+  page lists reviews only: Alberto asked that the primers be published too, and both are live
+  since 2026-12-12; (3) the Matters Arising draft in `notes/` becomes public when committed:
+  commit it, or keep it local until submitted; (4) the four decisions in the notes of the
+  letter (PubPeer clause, competing interests, the correspondence as an attachment, the order
+  of the two); (5) PubPeer's rules, to read in the browser (the site refuses scripts); (6) the
+  journal's AI policy and the declaration it asks for; (7) the link to the review and the
+  signature block are missing from the letter draft, for Alberto to add.
+- Dates in force: none.
+- Next step: Alberto reads the three drafts and answers the points above; then the corrections,
+  the posting and the sending, each recorded (registry `pubpeer_url`, Log row with the
+  editorial office, checklist I3).
+- Open the next conversation with: `P001 stage 5: PubPeer comment and letter to the editor, after Alberto's reading`
+
+### 2026-12-12 (evening) — Stage 5: PubPeer comment posted; letter to the editor ready to send
+- Done: Alberto read the drafts and had Claude's recommendations applied. The numbers of the
+  three drafts, copied by hand in the afternoon, were checked by Claude against `output/tables/`
+  (`consistency_deltas.csv`, `consistency_contrasts.csv`, `consistency_contrasts_ordering.csv`,
+  `contrasts_exact.csv`): all agree. Corrections: the four p < 0.001 are three in the text and
+  one on the bracket of Figure 2C only (PubPeer, Matters Arising); "within each outcome" became
+  "for blink rate and for RMSSD" (Matters Arising, letter); the clause that eating "by itself
+  changes" the measures was cut (Matters Arising); competing interests drafted (no financial
+  interest; donkey-assisted therapy and the authorship of the public review disclosed); the
+  PubPeer clause of the letter kept. The PubPeer comment was posted by Alberto, signed, on
+  2026-12-12 and is pending moderation:
+  https://pubpeer.com/publications/EF1A166CA29ABC1181A9F787F418D7 (registry `pubpeer_url`).
+  A row in `protocol/proposals.md` parks the primers on the home page.
+- Decided (and why): PubPeer first, then the letter to the editorial office (only the journal
+  can correct the record, and its announcements page asks for contact before a Matters Arising;
+  the letter says openly that the review and the comment are public). The correspondence with
+  the authors is offered to the editor and sent only if asked for at submission.
+  `notes/06_matters_arising.md` stays local (untracked) until the editor answers.
+- Checklist I3: blog (2026-12-12), PubPeer (2026-12-12, pending moderation); letter to the
+  editor and Matters Arising: not yet sent.
+- Open questions: (1) the letter still lacks the link to the review, the signature block, the
+  line on Alberto's role in donkey-assisted therapy (also in the Matters Arising), and
+  `scirep_editorial` in `correspondence/addresses.local`; (2) the journal's AI policy (text pasted by Alberto the same evening; risk-graded,
+  the use here is "amber": permitted with oversight and disclosure): a declaration is drafted
+  in `notes/06_matters_arising.md`, for Alberto to confirm clause by clause, and one sentence
+  on it is in the letter (inserted at Alberto's request); (3) the version of record is not filed in `paper/`, 115 of 185 wording
+  differences are unread, and the review's opening note does not mention it; the same
+  re-render could add a line with the PubPeer link; (4) whether PubPeer's moderation accepts
+  the comment as posted.
+- Dates in force: none.
+- Next step: Alberto completes the letter and sends it with the mail script (dry run first,
+  skill `correspondence` §"message to send"); then the Log row in `contacts.md` (recipient:
+  editorial office) and I3 updated. Done when the Log has the row and the STATUS says so.
+- Open the next conversation with: `P001 correspondence: letter to the editor sent` (or
+  `P001 correspondence: reply from <name>`; `P001 stage 5: version of record` for point 3).
+
