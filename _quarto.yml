@@ -37,6 +37,8 @@ website:
         text: Protocol
       - href: reproduce.qmd
         text: Reproduce
+      - href: ai.qmd
+        text: Use of AI
       - href: about.qmd
         text: About
     right:

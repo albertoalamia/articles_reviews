@@ -1,0 +1,47 @@
+---
+title: "Use of AI"
+subtitle: "What an AI assistant does in these reviews, what I do, and how anyone can check both"
+comments: false
+---
+
+These reviews are written with the help of an AI assistant: Claude Code, by Anthropic. I state
+it here, once, for every review on the site.
+
+## Why
+
+I am a solo reviewer. One review means reading a paper line by line, transcribing every number
+it reports, recomputing its statistics, rebuilding data from its tables and figures, fitting the
+models again by two methods, and writing all of it up. Without an AI assistant this work would
+not be feasible for one person, next to clinical practice.
+
+I see this as an opportunity, and not only for me. Independent review of published research has
+so far needed a group, a grant or an institution. With AI, a person with limited resources can
+do it too.
+
+## What the AI does and what I do
+
+| Step | The AI assistant | I |
+|---|---|---|
+| Choice of the papers | Runs the sampling rule of the [protocol](protocol.qmd#selection) | Wrote the rule; choose the papers of the selected track |
+| Reading the paper | Takes notes, section by section; transcribes the reported numbers, with a log of where each comes from | Read the paper; check the notes and the numbers against it |
+| Checks and analyses | Drafts the code and the analysis plan | Decide the plan; read every script and run it myself |
+| Concerns | Proposes them, each with an evidence tag | Decide which enter the review and with what tag |
+| Text of the review | Drafts it | Revise it; decide the verdict |
+| Letters to the authors | Drafts them | Revise and send them |
+
+Every judgment in a review is mine, and so is the responsibility for what is published.
+
+## Why you do not have to trust either of us
+
+An AI assistant makes mistakes, and so do I. I review its work carefully, but careful review by
+one person is not a guarantee.
+
+The guarantee is that everything is open. Every number in a review comes from code in the public
+[repository](https://github.com/albertoalamia/articles_reviews), with the data it runs on and the
+log of each step. Anyone can run it again and check what is published:
+[Reproduce a review](reproduce.qmd) gives the steps. The authors of each paper are contacted
+before publication and can reply.
+
+If you find an error, open an
+[issue](https://github.com/albertoalamia/articles_reviews/issues). Errors are corrected in place
+and logged.

@@ -36,6 +36,11 @@ three weeks of the request, the review is published, as the request itself state
 
 Corrections to my own errors are made in place and logged.
 
+## Use of AI
+
+The reviews are written with the help of an AI assistant. [Use of AI](ai.qmd) says what it does,
+what I do, and how both can be checked.
+
 ## Contact and suggestions
 
 Suggest a paper or point out an error by opening an
