@@ -170,7 +170,9 @@ after its outputs are shown identical, byte for byte, to the old ones, and the o
 - A review is published by setting `draft: false` and pushing to `main`. While `draft: true`,
   `draft-mode: gone` keeps it out of listings, search and sitemap; its URL serves a blank page
   (verified 2026-10-25), so no draft text is ever public.
-- Until the DNS record exists the site is served at https://albertoalamia.github.io/articles_reviews/.
+- The custom domain is live since 2026-12-04 (DNS record `reviews CNAME albertoalamia.github.io.`
+  on dnsitalia; custom domain saved in the repository's Pages settings, HTTPS enforced). The
+  first address, https://albertoalamia.github.io/articles_reviews/, redirects to it.
 - The CI renders PDFs with TinyTeX, which has no babel language but English: the workflow step
   "Italian for LaTeX" installs `babel-italian` and `hyphen-italian` (2026-11-29). A PDF in
   another language needs its packages added there; a clean local render does not show the gap.

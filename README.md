@@ -20,13 +20,18 @@ list of papers and flagged issues.
 Steps only you can do, in order. Everything else is in the repo.
 
 1. **GitHub repository** `albertoalamia/articles_reviews` created and `main` pushed (done 2026-10-25).
-2. **GitHub Pages** enabled (Source: GitHub Actions, done 2026-10-25). Site at
-   https://albertoalamia.github.io/articles_reviews/ until DNS is set. The stale `CNAME` file in
-   `albertoalamia.github.io` (pointing at telepsichiatria.org) was removed the same day.
-3. **Custom domain**: Settings → Pages → Custom domain: `reviews.telepsichiatria.org`, tick
-   *Enforce HTTPS* once the certificate is issued (can take up to an hour after DNS resolves).
-4. **DNS (dnsitalia / your provider)**: add a CNAME record
-   `reviews  CNAME  albertoalamia.github.io.`  (TTL default).
+2. **GitHub Pages** enabled (Source: GitHub Actions, done 2026-10-25). The stale `CNAME` file in
+   `albertoalamia.github.io` (pointing at telepsichiatria.org) was removed the same day. The
+   first address, https://albertoalamia.github.io/articles_reviews/, now redirects to the custom
+   domain.
+3. **Custom domain** (done 2026-12-04): Settings → Pages → Custom domain:
+   `reviews.telepsichiatria.org`, HTTPS enforced. The site answered at the new address only
+   after a new run of the *Publish site* workflow (Actions → Publish site → Run workflow),
+   started after the domain was saved.
+4. **DNS** (done 2026-12-04, by the administrator of the zone, on dnsitalia): CNAME record
+   `reviews  CNAME  albertoalamia.github.io.` The panel appends the zone to the name, so the
+   name is `reviews` alone; the value is the bare host with its final dot, without the path
+   `/articles_reviews`. Check: `dig +short reviews.telepsichiatria.org CNAME`.
 5. **Comments**: Settings → General → Features → tick *Discussions*. Create a Discussions category
    named `Reviews` (type: Announcements, so only you and giscus can open threads). Install the
    giscus app on the repository at https://github.com/apps/giscus. Then visit https://giscus.app,
