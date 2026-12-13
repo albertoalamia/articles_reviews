@@ -1,0 +1,308 @@
+---
+title: "Reproduce a review"
+subtitle: "How to run the checks and the re-analyses again on your own computer"
+comments: false
+toc: true
+---
+
+Every number in a review comes from code in the public
+[repository](https://github.com/albertoalamia/articles_reviews). This page says how to run that
+code again. It has three levels, from the quickest to the most complete:
+
+| Level | What you do | What you need | Time |
+|---|---|---|---|
+| 1. Read | Open the tables and logs a review is built from | A browser | Minutes |
+| 2. Recompute the checks | Run the consistency checks on the numbers transcribed from the paper | Nix | Minutes, after the first setup |
+| 3. Run the whole re-analysis | Rebuild the data, fit the frequentist models, sample the Bayesian models | Nix, several GB of disk | Hours |
+
+The general steps come first. A worked example follows, with the exact commands for the first
+published review.
+
+## What is in the repository
+
+Each paper has one folder, named `<Journal>_<short title>_<FirstAuthor>_<Year>`. Inside it:
+
+| Path | Content |
+|---|---|
+| `data/raw/` | Every number transcribed from the paper, as CSV files. `EXTRACTION_LOG.md` says where each one comes from (page, table, figure). |
+| `data/derived/` | Data rebuilt from the paper (points read off figures, simulated datasets), each with its own log. |
+| `R/` | The scripts. The header of each one states its inputs, its outputs and the command that runs it. |
+| `stan/` | The Bayesian models, as standalone Stan programs. |
+| `run_model.sh` | Compiles and samples one Stan model with CmdStan. |
+| `notes/04_analysis_plan.md` | The specification of the re-analysis, written before the models were fitted, with every later deviation logged. |
+| `output/tables/`, `output/figures/` | The results the review reads. They are committed, so level 1 needs nothing else. |
+| `review.qmd` | The review itself. Its section *Reproducibility* lists which script produces which part. |
+
+Three things are not in the repository, and a reproduction does not need them to be:
+
+- **Posterior draws.** They are too large (several GB per paper). Level 3 produces them again;
+  every summary table computed from them is committed.
+- **Papers under subscription.** Their PDF and full copies of their tables are not redistributed,
+  for copyright. The numbers transcribed from them are in `data/raw/`. Open-access papers are in
+  the folder `paper/`.
+- **Data received from authors without a public licence.** They are not redistributed. Ask the
+  authors for them, as the review did.
+
+## Level 1: read the tables
+
+Open the paper's folder on GitHub and go to `output/tables/`. The file
+`consistency_summary.csv` has one row per check: what was recomputed, the reported value, the
+recomputed value, and the verdict. The other files hold the detail of each block of checks and
+the results of the re-analysis. GitHub shows CSV files as tables.
+
+## Level 2 and 3: set up the environment
+
+The environment is pinned with [Nix](https://nixos.org/download/): the same versions of R, its
+packages, CmdStan, Quarto and Python on every machine. The repository was developed on Linux
+(x86-64), and the steps below are for Linux. On Windows or macOS, start from the section
+[Windows and macOS](#windows-and-macos) below.
+
+1. Install Nix, following the instructions at <https://nixos.org/download/>.
+
+2. Clone the repository and enter it:
+
+   ```bash
+   git clone https://github.com/albertoalamia/articles_reviews.git
+   cd articles_reviews
+   ```
+
+3. For level 3 only, choose a folder for the posterior draws, outside the repository, on a disk
+   with enough free space. Do this before entering the shell:
+
+   ```bash
+   mkdir -p "$HOME/fits"
+   export FITS_DIR="$HOME/fits"
+   ```
+
+4. Enter the environment:
+
+   ```bash
+   nix-shell
+   ```
+
+   The first entry downloads the whole environment, which takes time and several GB of disk.
+   Later entries are immediate. The shell prints the versions of R and CmdStan and the value of
+   `FITS_DIR`. If `FITS_DIR` was not set, it prints a warning about a missing folder; this does
+   not matter for level 2.
+
+5. Check that the shared functions work:
+
+   ```bash
+   Rscript lib/tests/run_tests.R
+   ```
+
+Every command below is run inside this shell, from the root of the repository.
+
+## Windows and macOS {#windows-and-macos}
+
+The environment runs on Linux. Windows and macOS can both run Linux, so the same pinned
+environment can be reached on either. The two routes below have not been tested by the author:
+if one fails, please open an
+[issue](https://github.com/albertoalamia/articles_reviews/issues).
+
+### Windows: WSL2
+
+WSL2 is the Linux system that Windows 10 and 11 provide. It is Linux on x86-64, the same
+platform the repository was developed on.
+
+1. Open PowerShell as administrator and run:
+
+   ```powershell
+   wsl --install
+   ```
+
+   Restart the computer when asked. This installs Ubuntu.
+
+2. Open the Ubuntu terminal from the Start menu.
+
+3. Follow the five steps of the section above inside that terminal, starting with the
+   installation of Nix; <https://nixos.org/download/> has a section for WSL2.
+
+Clone the repository inside the Linux home folder (`~`), not under `/mnt/c`: the Windows disk is
+much slower from inside WSL2. The same holds for the folder of the posterior draws.
+
+### macOS, or Windows without WSL2: Docker
+
+[Docker Desktop](https://www.docker.com/products/docker-desktop/) runs a small Linux system in
+which Nix is already installed.
+
+1. Install Docker Desktop and start it. For level 3, give it enough disk in its settings: the
+   environment and the posterior draws of one paper together take well over 10 GB.
+
+2. Clone the repository with git, in a terminal (macOS) or in PowerShell (Windows):
+
+   ```bash
+   git clone https://github.com/albertoalamia/articles_reviews.git
+   cd articles_reviews
+   ```
+
+3. Start a container on the repository and enter the environment:
+
+   ```bash
+   docker run -it --name articles_reviews \
+     -v "$PWD":/work -w /work \
+     -v articles_reviews_fits:/fits -e FITS_DIR=/fits \
+     nixos/nix nix-shell
+   ```
+
+   In PowerShell, write the command on one line, without the backslashes. The repository is
+   seen inside the container as `/work`; the posterior draws go to a Docker volume, seen as
+   `/fits`. The first entry downloads the whole environment.
+
+4. Inside the container, tell git that the folder is yours, so that `git status` and `git diff`
+   work:
+
+   ```bash
+   git config --global --add safe.directory /work
+   ```
+
+5. Run the commands of this page as they are written. To leave, type `exit`. To come back
+   later without downloading the environment again:
+
+   ```bash
+   docker start -ai articles_reviews
+   ```
+
+On a Mac with an Apple processor the container is Linux on ARM, not on x86-64. The versions of
+the software are the same, but the processor is not: expect the differences described under
+[What "the same result" means](#same-result), possibly in the frequentist tables too.
+
+## Level 2: recompute the checks
+
+The consistency checks recompute what can be recomputed from the numbers the paper reports:
+test statistics from means and standard deviations, p-values from test statistics, totals from
+their parts. They need no model and no data from the authors.
+
+```bash
+Rscript <paper folder>/R/02_consistency_checks.R
+```
+
+The script reads `data/raw/` and writes `output/tables/consistency_*.csv` again. To see whether
+your results differ from the published ones:
+
+```bash
+git status --short <paper folder>/output
+git diff --stat <paper folder>/output
+```
+
+No output means the files came out identical to the committed ones.
+
+## Level 3: run the whole re-analysis
+
+The re-analysis of a paper has up to three parts, run in this order:
+
+1. **The authors' analysis, repeated.** On their data if they shared them, otherwise on data
+   rebuilt from the tables and figures of the paper.
+2. **A frequentist alternative**, fitted in R.
+3. **A Bayesian analysis** with the same model, written in Stan and sampled with CmdStan. One
+   run is:
+
+   ```bash
+   ./<paper folder>/run_model.sh <model>
+   ```
+
+   The draws go to `$FITS_DIR/<paper folder>/<model>/`, with the sampler's log and the output of
+   CmdStan's `diagnose`. R then reads the draws and writes the summary tables:
+
+   ```bash
+   Rscript <paper folder>/R/03_postprocess.R
+   ```
+
+The scripts and their order differ from paper to paper. The exact commands of a paper, with
+expected run times and the check that follows each step, are in section 8 of its
+`notes/04_analysis_plan.md`, and in the header of each script.
+
+To render the review from the tables:
+
+```bash
+quarto render <paper folder>/review.qmd --to html
+```
+
+The page is written to `_site/<paper folder>/review.html`.
+
+## Worked example: the review of Bukhari et al. 2026
+
+The review
+[Three physiological measures of emotion in working donkeys](SciRep_emotions_in_working_donkeys_Bukhari_2026/review.qmd)
+is in the folder `SciRep_emotions_in_working_donkeys_Bukhari_2026`. The paper is open access and
+its PDF is in `paper/`. The authors' data were not available, so the re-analysis runs on data
+rebuilt from the paper's tables and figures. The run times below are those measured on the
+author's machine, with 10 cores.
+
+Set a short name for the folder first:
+
+```bash
+P001=SciRep_emotions_in_working_donkeys_Bukhari_2026
+```
+
+### The checks (level 2)
+
+```bash
+Rscript $P001/R/02_consistency_checks.R
+```
+
+### The authors' analysis, on rebuilt data
+
+The points of Figures 3 and 4 were read off the images of the paper. The two commands that do
+this, with all their options, are in `data/derived/DIGITISATION_LOG.md`; their results are
+committed, so this step can be skipped. The scripts that follow rebuild the dataset, compare it
+with the paper's Table 2, and fit the paper's models again:
+
+```bash
+Rscript $P001/R/04_reconcile_digitised.R
+Rscript $P001/R/05_gof_authors_models.R
+Rscript $P001/R/06_condition_contrasts.R        # about 2 to 4 minutes
+```
+
+### The frequentist alternative
+
+```bash
+Rscript $P001/R/01_prepare_data.R                          # about 1 to 2 minutes
+Rscript $P001/R/02_fit_frequentist.R --example             # seconds
+Rscript $P001/R/02_fit_frequentist.R --ensemble            # about 10 to 20 minutes
+Rscript $P001/R/02_fit_frequentist.R --e4 --bootstrap      # about 5 minutes
+```
+
+The first script writes the simulated datasets and the data files for Stan. The seed of every
+dataset is recorded in `data/derived/stage3/seeds.csv`. The option `--cores N` sets the number of
+cores; the default is all but two.
+
+### The Bayesian analysis
+
+```bash
+./$P001/run_all.sh --dry-run        # lists the 660 runs without starting them
+./$P001/run_all.sh                  # 660 runs, 6.9 GB in $FITS_DIR, 63 minutes
+Rscript $P001/R/03_postprocess.R --collect     # sampler diagnostics of every run
+Rscript $P001/R/03_postprocess.R               # pooled results, checks, comparison; about 10 minutes
+Rscript $P001/R/03_postprocess.R --e5          # about 1 minute
+```
+
+`run_all.sh` can be interrupted: started again, it skips the runs already finished. One run on
+its own, on the example dataset:
+
+```bash
+./$P001/run_model.sh sbr_nb2
+```
+
+The prior predictive runs and the check of the Stan models against the frequentist fits on one
+dataset are steps S5 and S6 of the plan (`notes/04_analysis_plan.md`, section 8).
+
+### The review page
+
+```bash
+quarto render $P001/review.qmd --to html
+```
+
+## What "the same result" means {#same-result}
+
+- **Checks and frequentist fits.** The seeds are fixed and the software is pinned, so the tables
+  are expected to come out identical. `git diff` shows any difference.
+- **Bayesian runs.** The seeds are fixed too, but a sampler can give slightly different draws on
+  different hardware. Expect posterior summaries that agree within Monte Carlo error, not to the
+  last digit.
+- **Figures.** A PNG file can differ in its bytes without differing in what it shows.
+
+## If something does not reproduce
+
+Open an [issue](https://github.com/albertoalamia/articles_reviews/issues) with the command, its
+output and the file that differs. An error in a review is corrected in place and logged.

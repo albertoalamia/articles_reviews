@@ -29,7 +29,11 @@ written in Stan, with models and data in the repository.
 
 ## Right of reply
 
-Authors receive the review before it is posted and their response is published alongside it.
+The corresponding authors are contacted before anything is posted: they are asked for their data
+and told that a methodological commentary will be published. Authors who engage receive the full
+review before publication, and their reply is published with it. If no reply arrives within
+three weeks of the request, the review is published, as the request itself states.
+
 Corrections to my own errors are made in place and logged.
 
 ## Contact and suggestions

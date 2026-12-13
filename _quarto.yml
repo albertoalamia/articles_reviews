@@ -35,6 +35,8 @@ website:
         text: Reviews
       - href: protocol.qmd
         text: Protocol
+      - href: reproduce.qmd
+        text: Reproduce
       - href: about.qmd
         text: About
     right:
