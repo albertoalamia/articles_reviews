@@ -75,7 +75,8 @@ More on the programme and its author is on the [About](about.qmd) page.
 
 ## Reviews
 
-Each review has a plain-language guide, written for readers without statistics.
+Each review has a plain-language guide, written for readers without statistics. Where a comment
+on the paper has been posted on PubPeer, the table links to it.
 
 ```{r}
 #| label: tbl-reviews
@@ -108,7 +109,15 @@ page_link <- function(article_dir, page_name, link_text = NULL) {
   sprintf("[%s](%s/%s.html)", link_text, article_dir, page_name)
 }
 
-# One row of the table: the paper, its technical review, its guides, the date
+# Link to the PubPeer page of a paper; empty when the registry has no address
+pubpeer_link <- function(pubpeer_url) {
+  if (is.na(pubpeer_url) || pubpeer_url == "") {
+    return("")
+  }
+  sprintf("[Comment](%s)", pubpeer_url)
+}
+
+# One row of the table: the paper, its technical review, its guides, its PubPeer comment, the date
 review_row <- function(row_number) {
   paper <- published_papers[row_number, ]
   guide_links <- c(
@@ -120,6 +129,7 @@ review_row <- function(row_number) {
     Paper = sprintf("%s et al. %s, *%s*", paper$first_author, paper$year, paper$journal),
     `Technical review` = page_link(paper$dir, "review"),
     `Plain-language guide` = paste(guide_links, collapse = " · "),
+    PubPeer = pubpeer_link(paper$pubpeer_url),
     Published = paper$date_review_published,
     check.names = FALSE,
     stringsAsFactors = FALSE
@@ -129,7 +139,7 @@ review_row <- function(row_number) {
 if (nrow(published_papers) > 0) {
   review_rows <- lapply(seq_len(nrow(published_papers)), review_row)
   reviews_table <- do.call(rbind, review_rows)
-  print(knitr::kable(reviews_table, format = "pipe", align = "llll"))
+  print(knitr::kable(reviews_table, format = "pipe", align = "lllll"))
 }
 ```
 
