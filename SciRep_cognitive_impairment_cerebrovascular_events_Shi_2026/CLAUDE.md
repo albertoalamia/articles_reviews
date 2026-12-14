@@ -494,3 +494,22 @@ form and handling of death as a competing event not stated.
   registry `pubpeer_url`, `quarto render index.qmd` (the home page table reads the registry),
   checklist I3, title line of the notes file.
 - Open the next conversation with: `P002 stage 5: PubPeer comment, after Alberto's reading`
+
+### 2026-12-14 (night, later) — Stage 5: PubPeer comment posted; link on the home page
+- Done: Alberto posted the comment on PubPeer on 2026-12-14:
+  https://pubpeer.com/publications/140B7054C367E3A4E9AA1058AACE1B. He put the address in
+  `registry/papers.csv` (`pubpeer_url`) and ran `quarto render index.qmd` (20:01 CET). Checked by
+  Claude: the registry has 18 fields in every row; the frozen home page changed in one line and
+  its "Reviews" table now has a Comment link in both rows (Shi, Bukhari); `_site/index.html`
+  carries the address. `notes/05_pubpeer_comment.md`: title line, address, note.
+- Decided (and why): the link goes on the home page at once, as for P001, without waiting for
+  PubPeer's moderation.
+- Checklist I3: the site (2026-12-14); PubPeer (2026-12-14; moderation outcome not recorded).
+- Open questions, for Alberto: (1) whether the comment was posted word for word as in
+  `notes/05_pubpeer_comment.md` (five points, two tables) or with changes: if changed, the file
+  takes the posted text; (2) moderation outcome, to record when known; (3) a letter to the
+  editorial office or a Matters Arising, or PubPeer only; (4) the review page itself does not
+  link the PubPeer comment (P001: same question, open).
+- Next step: none in force. A reply from the authors, on PubPeer or by email, opens a
+  correspondence conversation.
+- Open the next conversation with: `P002 correspondence: reply received` (if one arrives)
