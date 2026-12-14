@@ -471,3 +471,26 @@ form and handling of death as a competing event not stated.
   correspondence conversation and is published as a dated addendum.
 - Open the next conversation with: `P002 correspondence: reply received` (only if one arrives);
   for PubPeer, `P002 stage 5: PubPeer comment`.
+
+### 2026-12-14 (night) — Stage 5: live; PubPeer comment drafted
+- Done: `5a06245` pushed by Alberto after his own reading of the local site. The GitHub Action
+  ended in success at 19:42 CET; at 19:50 the three P002 pages and the home page on
+  reviews.telepsichiatria.org had the same sizes in bytes as the local `_site/` files
+  (397,371; 85,826; 89,563; 72,413), the home page lists Shi et al. 2026 and the review carries
+  the Right of reply sentence. `notes/05_pubpeer_comment.md` drafted by Claude in the same
+  conversation, at Alberto's request (by `CONVERSATIONS.md` rule 2 it was a new conversation):
+  five points (Figure 2 against Table 2; follow-up dates against the median follow-up; numbers
+  at risk against the deaths; the manual-worker row and the size of Model 2; screening), two
+  tables, link to the review, the data request and the missing reply. Numbers read from
+  `data/raw/` and `output/tables/` and copied by hand; quotations checked against the full text.
+  Crossref on 2026-12-14: still Article in Press, no correction.
+- Decided (and why): nothing yet; the draft is not read by Alberto and not posted.
+- Open questions, for Alberto: (1) point 3 is tagged `needs-data` in the concerns (the
+  arithmetic is the paper's, the explanation is unknown): keep it, or post four points; (2) a
+  letter to the editorial office or a Matters Arising, as for P001, or PubPeer only; (3) the
+  draft becomes public in the repository when committed and pushed: commit it now, or after the
+  posting, as P001's was.
+- Next step: Alberto reads `notes/05_pubpeer_comment.md`; corrections; he posts it, signed; then
+  registry `pubpeer_url`, `quarto render index.qmd` (the home page table reads the registry),
+  checklist I3, title line of the notes file.
+- Open the next conversation with: `P002 stage 5: PubPeer comment, after Alberto's reading`
