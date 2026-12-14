@@ -374,12 +374,13 @@ See `_template/CLAUDE.md` for the folder convention. Specific to this paper:
   (submitted 2026-12-14).
 - Decided (and why): the correspondence with the authors goes to the journal as an attachment,
   as its policy asks (Alberto; this replaces "only if asked" of 2026-12-12).
-- Open questions: (1) the confirmation message of the portal is not filed; (2) whether the three files in `attachments/` are exactly those uploaded (the
-  folder changed on 2026-12-14 at 19:02; Claude did not see the upload); a `SHA256SUMS` there
-  would fix them; (3) `notes/06_matters_arising.md` is still untracked and its header still
-  says "not submitted": commit it, or keep it local while the journal considers the text
-  (Alberto); (4) PubPeer moderation; (5) the version of record is not filed in `paper/` and
-  115 of 185 wording differences are unread.
+- Open questions: (1) the confirmation message of the portal is not filed; (2) PubPeer
+  moderation; (3) the version of record is not filed in `paper/` and 115 of 185 wording
+  differences are unread.
+- Confirmed by Alberto on 2026-12-14: the three files in `attachments/` are exactly those
+  uploaded; their hashes are in `attachments/SHA256SUMS` (local). `notes/06_matters_arising.md`
+  stays local while the journal considers the text (his decision): a line in `.gitignore`, and
+  its header now says it was submitted.
 - Dates in force: none set by us; the journal gives no time for its answer.
 - Next step: wait for the journal. On a message from it: fetch, file, Log row, decision.
 - Open the next conversation with: `P001 correspondence: message from Scientific Reports` (or
