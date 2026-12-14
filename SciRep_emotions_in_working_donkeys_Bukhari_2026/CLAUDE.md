@@ -357,3 +357,31 @@ See `_template/CLAUDE.md` for the folder convention. Specific to this paper:
   reply if it comes first. Done when the submission is recorded in the Log and in I3.
 - Open the next conversation with: `P001 stage 5: Matters Arising, submission` (or
   `P001 correspondence: reply from the editorial office`; `P001 stage 5: version of record`).
+
+### 2026-12-14 — Stage 5: Matters Arising submitted
+- Entry written by Claude on 2026-12-14 from Alberto's message ("just submitted Matters Arising
+  article through the official web interface") and from the files; what the portal showed is
+  not in a file and is not here.
+- Done: on 2026-12-13 the manuscript was prepared for the portal (`notes/06_matters_arising.md`,
+  notes at its foot: author line, competing interests, AI declaration, the journal's checklist
+  for initial submissions, no article processing charge for a Matters Arising) and three files
+  were made in `correspondence/attachments/` (local): `2026-12-13_matters_arising.docx`,
+  `2026-12-13_cover_letter.docx`, `Correspondence_with_the_Scientific_Reports_authors.pdf`.
+  On 2026-12-14 Alberto submitted through the journal's online service. Log row in
+  `contacts.md`.
+- Checklist I3: blog (2026-12-12); PubPeer (2026-12-12; moderation outcome not recorded);
+  letter to the editorial office (sent 2026-12-12, no reply recorded); Matters Arising
+  (submitted 2026-12-14).
+- Decided (and why): the correspondence with the authors goes to the journal as an attachment,
+  as its policy asks (Alberto; this replaces "only if asked" of 2026-12-12).
+- Open questions: (1) the manuscript number and the confirmation message of the portal are not
+  recorded; (2) whether the three files in `attachments/` are exactly those uploaded (the
+  folder changed on 2026-12-14 at 19:02; Claude did not see the upload); a `SHA256SUMS` there
+  would fix them; (3) `notes/06_matters_arising.md` is still untracked and its header still
+  says "not submitted": commit it, or keep it local while the journal considers the text
+  (Alberto); (4) PubPeer moderation; (5) the version of record is not filed in `paper/` and
+  115 of 185 wording differences are unread.
+- Dates in force: none set by us; the journal gives no time for its answer.
+- Next step: wait for the journal. On a message from it: fetch, file, Log row, decision.
+- Open the next conversation with: `P001 correspondence: message from Scientific Reports` (or
+  `P001 stage 5: version of record`).
