@@ -424,3 +424,23 @@ form and handling of death as a competing event not stated.
   argument, which shows the result under three priors.
 - Open: right of reply (a reply, or 2026-12-11).
 - Next step: Alberto renders `review.qmd`; render-check; commit.
+
+### 2026-12-14 — Correspondence: window closed, no reply
+- Done: the reply window closed on 2026-12-11 (data request sent 2026-11-20 23:19 CET, plus 21
+  days; the only message sent, `correspondence/2026-11-20_data_request_SENT.md`). Check by Alberto
+  on 2026-12-14 at 19:24 CET: the fetch script run on that file filed zero messages; spam folder
+  empty. No reply had been received by 2026-12-14. The authors have not engaged. No file other
+  than this one changed: the Log holds messages only, the registry row stands (`authors_contacted`
+  2026-11-20 data request; `reply_received` empty; status `draft`). `tools/quote_audit.py`: 1,120
+  verbatim words, class A (CC BY-NC-ND 4.0), no ceiling.
+- Decided (and why): no second notice and no reminder: the request states that the commentary is
+  published without further notice after three weeks. The second route named in `contacts.md`
+  (Tiantan epidemiology office) was not used. Publication proceeds on the reported numbers.
+- Open questions: none on correspondence. A reply that arrives after publication is published as
+  a dated addendum, in a new correspondence conversation.
+- Next step: stage 5. In `review.qmd`, replace the TODO of the Right of reply section (line 957)
+  with "No reply had been received by 2026-12-14." and the "reply: pending" of the opening callout
+  (line 17); set `draft: false` in `review.qmd`, `primer.qmd` and `primer_it.qmd`; Alberto runs
+  `quarto render`; render-check; registry status `published` with `date_review_published`;
+  README index. Done when the three pages are live on reviews.telepsichiatria.org.
+- Open the next conversation with: `P002 stage 5: right of reply and publication`
