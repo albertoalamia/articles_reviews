@@ -444,3 +444,30 @@ form and handling of death as a competing event not stated.
   `quarto render`; render-check; registry status `published` with `date_review_published`;
   README index. Done when the three pages are live on reviews.telepsichiatria.org.
 - Open the next conversation with: `P002 stage 5: right of reply and publication`
+
+### 2026-12-14 (evening) — Stage 5: right of reply filled, publication prepared
+- Done: `review.qmd`: `draft: false`, `date: 2026-12-14`, opening callout ("no reply had been
+  received by 2026-12-14"), Right of reply section (no reply; published on the reported numbers; a
+  later reply is published there with its date). `primer.qmd` and `primer_it.qmd`: `draft: false`,
+  `date: 2026-12-14`, callout sentence on the missing reply. Registry: status `published`,
+  `date_review_published` 2026-12-14. README index row. Rendered by Alberto (`quarto render`, then
+  `quarto render index.qmd`); render checked by Claude: the three pages are full pages, the frozen
+  results changed only in the edited lines, no computed number moved, no stray file; the home page
+  lists Shi 2026 in both tables (programme row: 0 critical, 13 major, 6 minor; 14 confirmed,
+  4 inferred, 1 needs-data; 19 issues, as in `registry/issues.csv`).
+- Decided (and why): the registry was set to `published` before the render, not after as the
+  previous entry said: the home page tables are built from the registry. The front-matter date
+  of the three pages is the publication date, as for P001. `index.qmd` was rendered by name: with
+  `freeze: auto` the full render reused its frozen results of 2026-12-13, because its own source
+  had not changed, and the two tables showed P001 only.
+- Checklist I: I1 data request and notice by email on 2026-11-20; I2 no reply; I3 the site only,
+  so far.
+- Open questions: whether a PubPeer comment is posted for P002 (Alberto; `pubpeer_url` is empty).
+  Parked in `protocol/proposals.md`: the render-check skill does not say that `index.qmd` must be
+  rendered by name when the registry changes. The P002 pages are HTML only; the links between
+  pages in PDF (proposal of 2026-12-12) do not concern them.
+- Next step: Alberto commits and pushes; done when the GitHub Action is green and the three pages
+  and the home page row are live on reviews.telepsichiatria.org. A reply from the authors opens a
+  correspondence conversation and is published as a dated addendum.
+- Open the next conversation with: `P002 correspondence: reply received` (only if one arrives);
+  for PubPeer, `P002 stage 5: PubPeer comment`.

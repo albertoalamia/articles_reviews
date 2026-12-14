@@ -1,10 +1,10 @@
 ---
 title: "Does a low score on a memory test predict a stroke? A plain-language guide"
 description: "What a 2026 cohort study on cognitive impairment and stroke measured, what we checked, and what the numbers do and do not show. Companion to the technical review."
-date: 2026-11-25
+date: 2026-12-14
 author: Alberto Alamia
 categories: [psychiatry, cohort, primer]
-draft: true
+draft: false
 comments: false
 execute:
   echo: false
@@ -50,7 +50,8 @@ HRA <- "HR at given age and sex"
 ::: {.callout-note appearance="simple"}
 This page explains, without statistics, what the [technical review](review.qmd) of Shi and
 colleagues (Scientific Reports, 2026) found. The review is the reference; this page is a guide to it.
-The authors were contacted on 2026-11-20; a reply, if one arrives, is published with the review.
+The authors were contacted on 2026-11-20; no reply had arrived by 2026-12-14, and a reply that
+arrives later will be published with the review.
 [Versione italiana](primer_it.qmd).
 :::
 

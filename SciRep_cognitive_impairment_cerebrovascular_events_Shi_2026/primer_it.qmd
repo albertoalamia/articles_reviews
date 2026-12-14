@@ -1,11 +1,11 @@
 ---
 title: "Un punteggio basso a un test di memoria predice l'ictus? Una guida in parole semplici"
 description: "Che cosa ha misurato uno studio di coorte del 2026 su deterioramento cognitivo e ictus, che cosa abbiamo controllato, e che cosa i numeri mostrano e non mostrano. Accompagna la revisione tecnica."
-date: 2026-11-25
+date: 2026-12-14
 author: Alberto Alamia
 categories: [psychiatry, cohort, primer, italiano]
 lang: it
-draft: true
+draft: false
 comments: false
 execute:
   echo: false
@@ -51,8 +51,8 @@ HRA <- "HR at given age and sex"
 ::: {.callout-note appearance="simple"}
 Questa pagina spiega, senza statistica, che cosa ha trovato la [revisione tecnica](review.qmd)
 dell'articolo di Shi e colleghi (Scientific Reports, 2026). Il riferimento è la revisione; questa
-pagina ne è una guida. Gli autori sono stati contattati il 20 novembre 2026; la loro risposta, se
-arriva, è pubblicata con la revisione. [English version](primer.qmd).
+pagina ne è una guida. Gli autori sono stati contattati il 20 novembre 2026; al 14 dicembre 2026
+non era arrivata alcuna risposta, e una risposta successiva sarà pubblicata con la revisione. [English version](primer.qmd).
 :::
 
 ## Che cosa ha fatto lo studio
