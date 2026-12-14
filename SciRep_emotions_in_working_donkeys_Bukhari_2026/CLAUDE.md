@@ -367,15 +367,14 @@ See `_template/CLAUDE.md` for the folder convention. Specific to this paper:
   for initial submissions, no article processing charge for a Matters Arising) and three files
   were made in `correspondence/attachments/` (local): `2026-12-13_matters_arising.docx`,
   `2026-12-13_cover_letter.docx`, `Correspondence_with_the_Scientific_Reports_authors.pdf`.
-  On 2026-12-14 Alberto submitted through the journal's online service. Log row in
-  `contacts.md`.
+  On 2026-12-14 Alberto submitted through the journal's online service: manuscript number
+  SREP-26-00958 (given by him the same day). Log row in `contacts.md`.
 - Checklist I3: blog (2026-12-12); PubPeer (2026-12-12; moderation outcome not recorded);
   letter to the editorial office (sent 2026-12-12, no reply recorded); Matters Arising
   (submitted 2026-12-14).
 - Decided (and why): the correspondence with the authors goes to the journal as an attachment,
   as its policy asks (Alberto; this replaces "only if asked" of 2026-12-12).
-- Open questions: (1) the manuscript number and the confirmation message of the portal are not
-  recorded; (2) whether the three files in `attachments/` are exactly those uploaded (the
+- Open questions: (1) the confirmation message of the portal is not filed; (2) whether the three files in `attachments/` are exactly those uploaded (the
   folder changed on 2026-12-14 at 19:02; Claude did not see the upload); a `SHA256SUMS` there
   would fix them; (3) `notes/06_matters_arising.md` is still untracked and its header still
   says "not submitted": commit it, or keep it local while the journal considers the text
