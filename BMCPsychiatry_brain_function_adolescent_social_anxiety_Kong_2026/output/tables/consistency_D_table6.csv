@@ -1,0 +1,6 @@
+model,selection,auc,sensitivity_pct,specificity_pct,accuracy_pct,true_positives,sensitivity_possible,true_negatives,specificity_possible,accuracy_recomputed,accuracy_consistent
+Best single region,in-fold top-1,0.843,76.4,83.3,79.1,42,TRUE,30,TRUE,79.12087912087912,TRUE
+Top-2 regions,in-fold ranking,0.824,63.6,72.2,67,35,TRUE,26,TRUE,67.03296703296704,TRUE
+Top-3 regions,in-fold ranking,0.836,63.6,77.8,69.2,35,TRUE,28,TRUE,69.23076923076923,TRUE
+Six regions,in-fold P < 0.05,0.839,70.9,77.8,73.6,39,TRUE,28,TRUE,73.62637362637362,TRUE
+Six regions plus age,NA,0.947,90.9,80.6,86.8,50,TRUE,29,TRUE,86.81318681318682,TRUE

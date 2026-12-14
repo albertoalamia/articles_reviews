@@ -1,0 +1,7 @@
+region,measure,auc,auc_p_reported,auc_p_type,loocv_auc,age_only_loocv_auc,age_plus_roi_loocv_auc,loocv_increment_over_age,increment_recomputed,consistent,auc_direction_free,loocv_minus_in_sample
+Cerebellum_6_R,ALFF,0.342,0.008,exact,0.625,0.789,0.848,0.06,0.05899999999999994,TRUE,0.6579999999999999,-0.03299999999999992
+Occipital_Sup_L,ALFF,0.733,0.001,less_than,0.711,0.789,0.873,0.084,0.08399999999999996,TRUE,0.733,-0.02200000000000002
+Occipital_Mid_L,ALFF,0.807,0.001,less_than,0.789,0.789,0.878,0.089,0.08899999999999997,TRUE,0.807,-0.018000000000000016
+Parietal_Sup_R,ALFF,0.673,0.002,exact,0.636,0.789,0.873,0.084,0.08399999999999996,TRUE,0.673,-0.03700000000000003
+Occipital_Mid_L,ReHo,0.813,0.001,less_than,0.793,0.789,0.872,0.083,0.08299999999999996,TRUE,0.813,-0.019999999999999907
+Occipital_Mid_R,ReHo,0.854,0.001,less_than,0.843,0.789,0.908,0.119,0.119,TRUE,0.854,-0.01100000000000001

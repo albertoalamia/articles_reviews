@@ -1,0 +1,5 @@
+group,n,mean_age,possible_whole_years
+"SAD, all",55,14.89,TRUE
+"HC, all",36,16.97,TRUE
+"SAD, 16-18",17,16.77,FALSE
+"HC, 16-18",32,17.13,TRUE

@@ -1,0 +1,4 @@
+item,sad_n,hc_n,sad_value,sad_spread,hc_value,hc_spread,summary_type,test,statistic,df,p_reported,p_type,effect_label,effect_size
+Sex (Female),55,36,40,72.7,29,80.6,count (percent),chi-square,0.727,1,0.394,exact,V,0.089
+Age (years),55,36,14.890,1.802,16.970,1.028,mean (SD),independent-samples t,-6.286,89,0.001,less_than,d,1.330
+Mean head movement (mm),55,36,0.060,0.050-0.080,0.060,0.050-0.080,median (Q1-Q3),Mann-Whitney U,847,,0.238,exact,r,0.120

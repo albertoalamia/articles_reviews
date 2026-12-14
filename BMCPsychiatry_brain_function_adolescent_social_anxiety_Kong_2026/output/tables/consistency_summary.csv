@@ -1,0 +1,33 @@
+block,check,result,detail
+A,"Sex: percentages, chi-square, P and V from the counts",consistent,"chi-square = 0.727, P = 0.394, V = 0.089 recomputed; 0.727, 0.394, 0.089 reported"
+A,"Age: t from the means, SDs and n",consistent,Student t(89) = -6.281 recomputed (|t| from 6.232 to 6.331 with rounding); -6.286 reported; Welch t(87.6) = -6.996; SD ratio 1.75
+A,Age: Cohen's d,consistent,"d = 1.330 reported; 1.347 from the pooled SD; 1.333 as 2t / sqrt(df), a formula for equal group sizes"
+A,Head movement: P and r from U,consistent,"z = -1.161, P = 0.246, r = 0.122 without tie correction; P = 0.238, r = 0.120 reported; U / (n1 n2) = 0.428"
+B,"Table 3: P from r, n = 55, two covariates",consistent,18 of 18 P values reproduce from r with df = 51; widest 95% interval from -0.46 to 0.46
+B,Age with parietal ALFF within the patients: P from r,consistent,"r = 0.395, df = 53: P = 0.0028 recomputed; 0.003 reported"
+B,Table 3: smallest correlation detectable with 80% power,note,"df = 51: |r| of 0.38 or more for 80% power at two-sided 0.05, one test, no correction"
+C,Table 4: sensitivity and specificity as whole counts,consistent,6 of 6 sensitivities are a count out of 55; 6 of 6 specificities a count out of 36
+C,Table 4: P from the AUC and the group sizes,consistent,6 of 6 reproduce as the Mann-Whitney test of the AUC (SE 0.0622 under the null)
+C,Table 5: AUC-p from the AUC and the group sizes,consistent,6 of 6 reproduce with the Hanley-McNeil SE
+C,Bonferroni over six AUCs: two P values for one null hypothesis,note,"level 0.00833: 5 of 6 below it by the Mann-Whitney P (Table 4), 6 of 6 by the Hanley-McNeil P (Table 5); cerebellum 0.0111 and 0.0081 (0.0079 to 0.0083 over the rounding of the AUC)"
+C,Table 4: Youden index at the printed cut-offs,note,"cerebellum: sensitivity 10.9%, specificity 91.7%, Youden index 0.026; the other five from 0.314 to 0.615"
+D,Table 5: increment over age,consistent,6 of 6 increments equal the difference of the two columns to within 0.001; leave-one-out AUC minus in-sample AUC from -0.037 to -0.011
+D,Table 6: accuracy from sensitivity and specificity,consistent,5 of 5 rows: sensitivity and specificity are whole counts and give the printed accuracy
+D,Differences of AUC in the text against Table 6,consistent,six minus best -0.004 (reported -0.004); six plus age minus age alone 0.158 (reported 0.158); best single region minus age alone 0.054
+E,"Table 7: t and P from the means, SDs and n",consistent,"6 of 6 t and 6 of 6 P reproduce as unadjusted Student t tests, df = 47"
+E,"Table 8: t and P from the means, SDs and n",consistent,"6 of 6 t and 6 of 6 P reproduce as unadjusted Student t tests, df = 86"
+E,Group differences: age-overlap subsample against the 88,note,difference at 16-18 years over difference in the 88: from 0.88 to 1.49; standardised differences in the 88 from 0.60 to 1.34 in absolute value
+E,Table 4 AUCs against the means and SDs of Table 8,consistent,Table 4 AUC minus the AUC implied by the Table 8 means and SDs under normality: from -0.006 to 0.022
+F,Age in the 16-18 subsample: t and P,consistent,"t(47) = -1.538, P = 0.131 recomputed; t = -1.54, P = 0.130 reported"
+F,Patients: age of Table 1 against the 16-18 subsample,consistent,the 38 patients outside the subsample need mean 14.05 and SD 1.43; possible for ages from 12 to under 16
+F,Controls: age of Table 1 against the 16-18 subsample,inconsistent,"the 4 controls outside the subsample need mean 15.69 and SD 2.16; if all are under 16 their SD is at most 0.62 and the SD of the 36 at most 0.831, against 1.028 printed"
+F,GRIM on the mean ages (two decimals),note,"possible as means of whole years: SAD, all yes; HC, all yes; SAD, 16-18 no; HC, 16-18 yes; applies only if age was recorded in whole years, which the paper does not say"
+F,Overlap of the two age distributions,note,"38 of 55 patients and 4 of 36 controls are outside the 16-18 subsample; that split alone gives sensitivity 69.1%, specificity 88.9%, accuracy 76.9% (best single region, nested: 79.1%)"
+G,Scan duration from volumes and TR,consistent,212 volumes x 2 s = 424 s; 7 min 4 s = 424 s
+G,Exclusions for head motion by group,note,"excluded for head motion: 16 of 71 patients (22.5%), 8 of 44 controls (18.2%), 24 of 115 in all (20.9%); chi-square P = 0.58"
+G,Table 2: peak t against the voxel threshold,consistent,df = 86: |t| above 3.41 (two-sided) or 3.19 (one-sided) for voxel P < 0.001; peak |t| from 4.18 to 6.76; clusters of 30 to 113 voxels of 27 mm3
+H,Number of tests and corrections,note,"76 tests outside the 2 voxel-wise maps: 6 on descriptives, 70 on the cluster values; 24 under a stated correction (18 FDR, 6 Bonferroni); 40 compare the groups on clusters selected for differing between the groups"
+H,One Bonferroni level over all countable tests,note,0.05 / 76 = 0.00066. Below it: Table 3 0 of 18; Table 4 4 of 6; Table 5 4 of 6; Table 7 2 of 6; Table 8 4 of 6 (the last four on selected clusters)
+I,Age: shape and variance behind the t test of Table 1,note,"controls: mean 16.97, 1.0 SD below the upper limit of 18 years, 32 of 36 aged 16 or more; SD ratio 1.75 with unequal n; Student t -6.28, Welch t -7.00"
+I,Sex: expected counts of the chi-square test,note,smallest expected count 8.7 (above 5: the chi-square approximation holds)
+I,Tables 7 and 8: equal variances behind the t tests,note,SD ratios from 1.03 to 1.30; |t| Student minus |t| Welch from -0.26 to 0.09

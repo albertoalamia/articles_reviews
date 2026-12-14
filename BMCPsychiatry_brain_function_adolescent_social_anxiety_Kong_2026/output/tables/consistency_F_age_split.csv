@@ -1,0 +1,8 @@
+quantity,value
+patients outside the 16-18 subsample,38
+controls outside the 16-18 subsample,4
+percent of patients outside,69.0909090909091
+percent of controls outside,11.11111111111111
+rule 'outside the subsample = patient': sensitivity (%),69.0909090909091
+rule 'outside the subsample = patient': specificity (%),88.88888888888889
+rule 'outside the subsample = patient': accuracy (%),76.92307692307692

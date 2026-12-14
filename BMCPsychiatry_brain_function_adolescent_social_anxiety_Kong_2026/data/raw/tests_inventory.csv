@@ -1,0 +1,19 @@
+family,location,fulltext_line,kind,n_tests,object,on_selected_clusters,correction_reported,p_reporting
+Shapiro-Wilk on mean FD by group,Methods,270,test,2,descriptive,no,none,both P < 0.05
+Sex by group (chi-square),Table 1,318,test,1,descriptive,no,none,exact
+Age by group (t test),Table 1,319,test,1,descriptive,no,none,< 0.001
+Mean FD by group (Mann-Whitney),Table 1,320,test,1,descriptive,no,none,exact
+Voxel-wise ANCOVA of ALFF,Table 2,272,map,1,primary,no,GRF within the map,threshold
+Voxel-wise ANCOVA of ReHo,Table 2,272,map,1,primary,no,GRF within the map,threshold
+Partial correlations with the scale totals,Table 3,372,test,18,secondary,no,FDR over 18,exact
+Cluster values by group (Mann-Whitney),Table 4,412,test,6,secondary,yes,none,exact or < 0.001
+AUC against 0.5 (Hanley-McNeil),Table 5,481,test,6,secondary,yes,Bonferroni over 6,exact or < 0.001
+Difference of nested AUCs (paired bootstrap),Results; Table 6 note,546,test,2,secondary,yes,none,0.87 and < 0.0001
+Difference of nested AUCs (DeLong),Table 6 note,539,test,2,secondary,yes,none,"""the same conclusions"""
+Age by group in the 16-18 subsample (t test),Results,561,test,1,descriptive,no,none,exact
+Cluster values by group in the 16-18 subsample (t tests),Table 7,564,test,6,sensitivity,yes,none,exact or < 0.001
+Age with cluster values in the controls (correlations),Results,608,test,6,sensitivity,no,none,all P > 0.05
+Age with cluster values in the patients (correlations),Results,609,test,6,sensitivity,no,none,one exact; the rest non-significant
+Group by age interaction on cluster values,Results,610,test,6,sensitivity,yes,none,all P > 0.05
+Group difference adjusted for age on cluster values,Results,611,test,6,sensitivity,yes,none,all P < 0.01
+Cluster values by group after excluding mean FD > 0.1 mm (t tests),Table 8,584,test,6,sensitivity,yes,none,exact or < 0.001

@@ -81,6 +81,40 @@ and without age as a predictor; AUC differences by paired bootstrap and DeLong t
 
 <!-- Update at the end of every session. Newest entry first. -->
 
+### 2026-12-14 — Stage 1: reading, checks and concerns done; data request drafted, not sent
+- Entry written by Claude on 2026-12-14 from the files in the working tree, on Alberto's
+  request: the work was done on 2026-12-12 and 2026-12-13 in a conversation that closed without
+  a STATUS entry and without a commit. What is not in a file is not here.
+- Done: `notes/01_reading_notes.md` and `notes/02_methods_inventory.md` (protocol 0.4, A–H).
+  Transcription in `data/raw/`: the eight tables, `text_numbers.csv`, `tests_inventory.csv`,
+  three figure rasters with hashes (`EXTRACTION_LOG.md`; table pages read against the rendered
+  pages). `R/02_consistency_checks.R`, blocks A to I, run by Alberto on 2026-12-13: 32 checks
+  in `output/tables/consistency_summary.csv`, 19 consistent, 12 notes, 1 inconsistent (the age
+  of the controls in Table 1 against the 16–18 subsample, C3). `notes/03_concerns.md`: C1 to
+  C15, revised after Alberto's reading; 15 rows in `registry/issues.csv` (5 major, 10 minor;
+  12 confirmed, 2 inferred, 1 needs-data). `correspondence/contacts.md` (one corresponding
+  author, Li, one printed address, key `li`); `addresses.local` and
+  `correspondence/2026-12-13_data_request_DRAFT.md` (local). A row in `protocol/proposals.md`
+  (Student t from summaries and the half-way case of `grim_consistent` in `lib/consistency.R`).
+  Registry status `reading` → `inventory`; README row.
+- Decided (and why): the Article in Press is the version reviewed: no version of record on the
+  publisher's page on 2026-12-13 (Alberto, in a browser). C4 and C5 raised to `major`
+  (Alberto). C11 kept as a request for clarification, tag `needs-data`. Provisional verdict
+  H1 `major concerns`, written in the inventory only: the `verdict` column of the registry
+  stays empty until Alberto decides.
+- Open questions: (1) the letter is not read and not sent; its point on the SADS rests on
+  secondary sources (C13): keep or drop after reading Watson and Friend (1969); (2) a second
+  address for Li or Cao, if the webmail one bounces, has not been looked for; (3) severity and
+  codes of C1 to C15 are proposals except C4 and C5; (4) `review.qmd` is still the scaffold:
+  no `render-check` has been run on it with the 15 issue rows in the registry.
+- Dates in force: none; the three-week window starts when the letter is sent (send date + 21
+  days, to be written in the letter's clock paragraph, in the Log and here).
+- Next step: Alberto reads the draft, then dry run and send with `tools/send_email.py`
+  (command in the notes at the foot of the draft); Log row in `contacts.md` with the deadline;
+  `authors_contacted` and status `authors-contacted` in `registry/papers.csv`. Done when the
+  letter is sent and logged.
+- Open the next conversation with: `P004 correspondence: data request, read and send`
+
 ### 2026-12-09 — Stage 1: batch B03 draw and scaffold
 - Done: batch B03 of the `systematic` track. Journal drawn by Alberto with
   `tools/journal_draw.py` (psychiatry, seed 20261209: BMC Psychiatry); frame of 118 articles of

@@ -1,0 +1,6 @@
+family,selected,n_tests,n_below_0.05,n_below_global_level,global_level
+Table 3,FALSE,18,0,0,6.578947368421052e-4
+Table 4,TRUE,6,6,4,6.578947368421052e-4
+Table 5,TRUE,6,6,4,6.578947368421052e-4
+Table 7,TRUE,6,6,2,6.578947368421052e-4
+Table 8,TRUE,6,6,4,6.578947368421052e-4

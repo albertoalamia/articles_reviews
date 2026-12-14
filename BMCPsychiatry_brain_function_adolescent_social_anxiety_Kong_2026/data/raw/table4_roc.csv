@@ -1,0 +1,7 @@
+region,measure,auc,ci_low,ci_high,p_reported,p_type,cutoff,sensitivity_pct,specificity_pct
+Cerebellum_6_R,ALFF,0.342,0.228,0.455,0.011,exact,-0.701,10.9,91.7
+Occipital_Sup_L,ALFF,0.733,0.630,0.835,0.001,less_than,0.451,56.4,80.6
+Occipital_Mid_L,ALFF,0.807,0.711,0.903,0.001,less_than,-0.660,89.1,72.2
+Parietal_Sup_R,ALFF,0.673,0.560,0.786,0.006,exact,1.710,56.4,75
+Occipital_Mid_L,ReHo,0.813,0.720,0.907,0.001,less_than,-0.388,89.1,69.4
+Occipital_Mid_R,ReHo,0.854,0.775,0.933,0.001,less_than,-0.240,78.2,83.3

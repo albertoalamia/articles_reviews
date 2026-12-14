@@ -1,0 +1,7 @@
+measure,region,voxels,peak_t,mni_x,mni_y,mni_z
+ALFF,Cerebellum_6_R,37,-4.1798,15,-48,-33
+ALFF,Occipital_Sup_L,37,5.6539,-18,-84,27
+ALFF,Occipital_Mid_L,31,5.0437,-27,-66,21
+ALFF,Parietal_Sup_R,30,4.6620,30,-63,63
+ReHo,Occipital_Mid_L,113,5.1416,-27,-66,24
+ReHo,Occipital_Mid_R,76,6.7649,30,-66,24

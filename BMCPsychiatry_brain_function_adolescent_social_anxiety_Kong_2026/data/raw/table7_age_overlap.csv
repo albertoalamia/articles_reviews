@@ -1,0 +1,7 @@
+region,measure,sad_n,hc_n,sad_mean,sad_sd,hc_mean,hc_sd,t_reported,p_reported,p_type
+Cerebellum_6_R,ALFF,17,32,-0.884,0.091,-0.821,0.095,-2.253,0.029,exact
+Occipital_Sup_L,ALFF,17,32,0.497,0.281,0.160,0.359,3.363,0.002,exact
+Occipital_Mid_L,ALFF,17,32,-0.526,0.121,-0.678,0.126,4.081,0.001,less_than
+Parietal_Sup_R,ALFF,17,32,2.240,0.949,1.316,0.925,3.298,0.002,exact
+Occipital_Mid_L,ReHo,17,32,-0.172,0.237,-0.415,0.218,3.597,0.001,less_than
+Occipital_Mid_R,ReHo,17,32,-0.117,0.212,-0.397,0.220,4.306,0.001,less_than

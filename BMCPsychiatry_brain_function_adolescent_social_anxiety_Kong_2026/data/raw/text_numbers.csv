@@ -1,0 +1,61 @@
+quantity,value,unit,location,fulltext_line,note
+n_sad,55,participants,Abstract; Methods; Table 1,21,analysed
+n_hc,36,participants,Abstract; Methods; Table 1,21,analysed
+excluded_motion_sad,16,participants,Methods (Preprocessing),235,maximum translation > 2.5 mm or rotation > 2.5 degrees
+excluded_motion_hc,8,participants,Methods (Preprocessing),235,
+age_min_inclusion,12,years,Methods (Participants),140,both groups
+age_max_inclusion,18,years,Methods (Participants),140,both groups
+volumes,212,volumes,Methods (Data acquisition),227,
+tr_ms,2000,ms,Methods (Data acquisition),225,
+scan_duration_s,424,s,Methods (Data acquisition),227,"printed as ""7 min 4 s"""
+volumes_discarded,10,volumes,Methods (Preprocessing),231,
+n_covariates_ancova,3,covariates,Methods (Statistical analysis),272,"age, sex, mean FD"
+voxel_p_threshold,0.001,P,Methods (Statistical analysis),276,GRF voxel level
+cluster_p_threshold,0.05,P,Methods (Statistical analysis),276,GRF cluster level
+n_partial_covariates,2,covariates,Methods (Statistical analysis),277,age and sex; within the SAD group
+n_correlation_tests,18,tests,Methods (Statistical analysis),281,6 regions x 3 scale totals; FDR
+bonferroni_alpha,0.00833,P,Methods; Results; Table 5 note,292,0.05 / 6
+n_loocv_folds,91,folds,Methods (Statistical analysis),303,
+n_cv_repetitions,200,repetitions,Methods (Statistical analysis),303,stratified 10-fold
+n_bootstrap,10000,resamples,Methods (Statistical analysis),306,paired bootstrap of the AUC difference
+auc_p_parietal_text,0.002,P,Results (ROC analyses),399,Table 5 column; the Abstract prints 0.006 (Table 4 column)
+auc_p_cerebellum_text,0.008,P,Results (ROC analyses),400,Table 5 column; Table 4 prints 0.011
+p_parietal_abstract,0.006,P,Abstract,40,
+nested_auc_six,0.839,AUC,Abstract; Results; Table 6,56,nested leave-one-out
+nested_auc_six_ci_low,0.756,AUC,Table 6 note,538,DeLong
+nested_auc_six_ci_high,0.922,AUC,Table 6 note,538,DeLong
+nested_auc_six_age,0.947,AUC,Abstract; Results; Table 6,58,
+nested_auc_six_age_ci_low,0.906,AUC,Table 6 note,538,DeLong
+nested_auc_six_age_ci_high,0.988,AUC,Table 6 note,538,DeLong
+age_only_cv_auc,0.789,AUC,Results; Table 5,546,
+delta_auc_six_minus_best,-0.004,AUC,Results; Table 6 note,546,"95% CI -0.06 to +0.05, P = 0.87"
+delta_auc_six_minus_best_ci_low,-0.06,AUC,Results; Table 6 note,546,
+delta_auc_six_minus_best_ci_high,0.05,AUC,Results; Table 6 note,546,
+delta_auc_six_minus_best_p,0.87,P,Results; Table 6 note,546,
+delta_auc_age_increment,0.158,AUC,Results; Discussion,548,"six regions plus age minus age alone; 95% CI +0.07 to +0.25, P < 0.0001"
+delta_auc_age_increment_ci_low,0.07,AUC,Results; Discussion,548,
+delta_auc_age_increment_ci_high,0.25,AUC,Results; Discussion,548,
+repeated_cv_auc_six,0.833,AUC,Results; Table 6 note,549,2.5th-97.5th percentile 0.806-0.855
+repeated_cv_auc_six_age,0.939,AUC,Results; Table 6 note,549,2.5th-97.5th percentile 0.912-0.955
+folds_all_six_selected_p05,91,folds,Results (Stability),553,of 91
+regions_selected_all_folds_p01,5,regions,Results (Stability),554,of 6
+regions_selected_all_folds_p001,4,regions,Results (Stability),555,of 6
+overlap_age_low,16,years,Results (Sensitivity analysis with respect to age),560,
+overlap_age_high,18,years,Results (Sensitivity analysis with respect to age),560,
+overlap_n_sad,17,participants,Results; Table 7,560,
+overlap_n_hc,32,participants,Results; Table 7,560,
+overlap_age_mean_sad,16.77,years,Results; Table 7 note,560,
+overlap_age_sd_sad,0.90,years,Results; Table 7 note,560,
+overlap_age_mean_hc,17.13,years,Results; Table 7 note,561,
+overlap_age_sd_hc,0.71,years,Results; Table 7 note,561,
+overlap_age_t,-1.54,t,Results,561,
+overlap_age_p,0.130,P,Results; Table 7 note,561,
+age_parietal_r_sad,0.395,r,Results,609,age with ALFF of Parietal_Sup_R within the SAD group
+age_parietal_p_sad,0.003,P,Results,609,
+motion_fd_cutoff,0.1,mm,Results; Table 8 note,620,mean FD above this excluded in the sensitivity analysis
+motion_excluded_sad,2,participants,Results; Table 8 note,620,
+motion_excluded_hc,1,participants,Results; Table 8 note,620,
+motion_n_sad,53,participants,Results; Table 8,621,
+motion_n_hc,35,participants,Results; Table 8,621,
+discussion_best_sensitivity_pct,76,percent,Discussion,675,"""approximately"""
+discussion_best_specificity_pct,83,percent,Discussion,675,"""approximately"""
