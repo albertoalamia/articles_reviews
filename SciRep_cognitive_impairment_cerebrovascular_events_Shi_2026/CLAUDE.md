@@ -579,11 +579,26 @@ form and handling of death as a competing event not stated.
 - `review.qmd` rendered by Alberto (16:09 CET) and checked by Claude: compared with the page
   published on 2026-12-14, only the edited paragraph, the Corrections section and the setup code
   differ.
-- Next step: Alberto commits and pushes; done when the correction is on the live page. Then he copies the `scirep_editorial` line from P001's `addresses.local` into this
-  folder's, replaces `{signature}` in `correspondence/2026-12-14_letter_to_editor_DRAFT.md` (cuts
-  "in moderation" if the comment is public) and sends it with `tools/send_email.py`, dry run
-  first. Then `{letter_date}`, `{submission_date}` and `{signature}` in the cover letter; the two
-  `.docx` files and the correspondence attachment (two messages), as for P001; the submission.
-  Done when both are in the Log of `contacts.md` and in I3. A reply from Han comes first: it
-  opens `P002 correspondence: reply from Han`, and the contact paragraphs are rewritten.
-- Open the next conversation with: `P002 stage 5: letter to the editor sent, Matters Arising submission`
+- Next step: done the same day, see the next entry.
+
+### 2026-12-15 (16:14) — Stage 5: correction live; letter sent to the editorial office
+- Done: `d5ccfde` pushed by Alberto; at 16:14 CET the live review carries the Corrections section
+  and has the size of the local file (402,974 bytes). Alberto sent the letter to the editorial
+  office at 16:14 CET: `correspondence/2026-12-15_letter_to_editor_SENT.md` (local; drafted as
+  `2026-12-14_letter_to_editor_DRAFT.md`, renamed to the day it went out). Log row in
+  `contacts.md`. Cover letter: date of the letter and signature filled in.
+- Decided (and why): nothing new.
+- Checklist I3: the site (2026-12-14, corrected 2026-12-15); PubPeer (2026-12-14, in moderation on
+  2026-12-15); letter to the editorial office (sent 2026-12-15); Matters Arising: not submitted.
+- Open questions: PubPeer moderation, to record when known. No date is set by us or by the
+  journal; the letter says "in the coming days" for the submission.
+- Next step: Alberto reads `notes/06_matters_arising.md` and
+  `correspondence/2026-12-14_cover_letter_matters_arising_DRAFT.md` for the last time. Claude
+  gives the commands for three files in `correspondence/attachments/` (local), as for P001: the
+  manuscript and the cover letter in `.docx`, and the correspondence with the authors (the
+  messages of 2026-11-20 and 2026-12-15) as one PDF. `{submission_date}` in the cover letter and
+  `{author_email}` in the manuscript are filled in then; "in moderation" is cut if the comment is
+  public. Alberto submits online. Done when the manuscript number is in the Log and in I3. A reply
+  from Han or from the editorial office comes first: it opens a correspondence conversation, and
+  the contact paragraph of the cover letter (and of the manuscript, for Han) is rewritten.
+- Open the next conversation with: `P002 stage 5: Matters Arising, submission`
