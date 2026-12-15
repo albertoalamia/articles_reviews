@@ -602,3 +602,35 @@ form and handling of death as a competing event not stated.
   from Han or from the editorial office comes first: it opens a correspondence conversation, and
   the contact paragraph of the cover letter (and of the manuscript, for Han) is rewritten.
 - Open the next conversation with: `P002 stage 5: Matters Arising, submission`
+
+### 2026-12-15 (evening) — Stage 5: Matters Arising ready, submission from 2026-12-29
+- Done: the manuscript's numbers checked by Claude against `data/raw/` and `output/tables/`, its
+  quotations against the full text. Two additions to `notes/06_matters_arising.md` approved by
+  Alberto: the specificities of "age 65 or over" and of MMSE < 24 (84 % and 95 %), and the notice
+  of 2026-12-15 in the contact sentence. Main text 1,131 words, count updated in the cover letter.
+  `correspondence/attachments/build_submission.sh` written by Claude (local): it makes the two
+  `.docx`, the PDF of the two messages to Han and `SHA256SUMS`, and fills in the date and the
+  address. Tried with a dummy address in the scratchpad only; the real files are not built.
+  Journal's policy page read again: format and absence of a charge as recorded for P001. Crossref:
+  no volume, no article number, no correction.
+- Decided (and why): submission from 2026-12-29 (Alberto). The policy asks that the comments
+  ideally reach the authors first and gives no response after two weeks as its example of a failed
+  contact; Han has had the review since 2026-12-15.
+- Checklist I3: unchanged; Matters Arising not submitted.
+- Open questions, for Alberto: (1) the comparison of the age rule with the test is incomplete in
+  the published pages. The rule flags 17 % of the calibrated population, the test 5 %
+  (`stage3_e3_screening.csv`), and its predictive value is slightly lower (6.6 % against 7.5 %).
+  `primer.qmd` ("A birthday does better than the test") and `primer_it.qmd` ("La data di nascita
+  fa meglio del test") give the sensitivities only. `review.qmd` has all three measures in Table
+  12, but the text under it gives the sensitivities only, and its last sentence says "on the
+  published numbers" of a result that comes from the reconstruction. Proposed: a dated correction
+  before 2026-12-29, because the manuscript cites the review. (2) PubPeer moderation (the site
+  refuses scripts: Alberto looks in the browser).
+- Next step: first the correction of (1), if Alberto agrees. Then, on or after 2026-12-29:
+  `tools/fetch_email.py --dry-run` on the threads of the notice and of the letter to the editor;
+  if there is no reply, `AUTHOR_EMAIL=<address> build_submission.sh YYYY-MM-DD` in the nix shell,
+  the two `.docx` opened and read, "in moderation" cut from the cover letter if the comment is
+  public (before the build), submission online by Alberto. Done when the manuscript number is in
+  the Log and in I3. A reply comes first: correspondence conversation, contact paragraphs rewritten.
+- Open the next conversation with: `P002 stage 5: correction of the age rule comparison`; from
+  2026-12-29, `P002 stage 5: Matters Arising, submission`
