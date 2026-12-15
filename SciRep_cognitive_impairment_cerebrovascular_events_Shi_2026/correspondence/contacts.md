@@ -30,3 +30,4 @@ Notes
 | Date | Direction | To/From | Channel | Summary | File |
 |------|-----------|---------|---------|---------|------|
 | 2026-11-20 | sent | Han (corresponding) | email | Data request: per-participant MMSE, dates, covariates with visit, events with dates and source, SAS programs and the Fig. 2 dataset, excluded participants; notice of a methodological commentary; three-week window (2026-12-11) | 2026-11-20_data_request_SENT.md |
+| 2026-12-15 | sent | Han (corresponding) | email | Notice: review published on 2026-12-14 after no reply, with its link and that of the PubPeer comment (in moderation); a letter to the editorial office and a Matters Arising announced for the coming days; six points in summary; the items that would settle them; corrections of factual errors and publication of any reply in full, with its date, promised. No date set. Sent 15:53 CET | 2026-12-15_notice_to_authors_SENT.md (local) |

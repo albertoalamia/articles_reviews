@@ -2,8 +2,7 @@
 
 https://pubpeer.com/publications/140B7054C367E3A4E9AA1058AACE1B
 
-The text between the two rules is the draft of 2026-12-14 as Claude wrote it; whether it was
-posted word for word is to be confirmed by Alberto (STATUS, open question).
+The text between the two rules was posted word for word (confirmed by Alberto, 2026-12-15).
 
 Paper: Shi Z., Wang A., Meng X., Tian X., Sun Y., Li J., Zhang X., Han X. (2026). Baseline
 cognitive impairment predicts cerebrovascular events in stroke-free chinese adults. *Scientific

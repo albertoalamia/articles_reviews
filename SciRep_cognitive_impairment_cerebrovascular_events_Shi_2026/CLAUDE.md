@@ -542,3 +542,48 @@ form and handling of death as a competing event not stated.
   letter sent with `tools/send_email.py` (dry run first), the `.docx` files and the attachment
   as for P001 (2026-12-13), the submission; each recorded in the Log of `contacts.md` and in I3.
 - Open the next conversation with: `P002 stage 5: letter to the editor and Matters Arising, after Alberto's reading`
+
+### 2026-12-15 — Stage 5: drafts corrected; notice sent to the corresponding author
+- Done: the three drafts checked by Claude against `data/raw/`, `output/tables/` and the published
+  review. `notes/06_matters_arising.md`, Age paragraph rewritten (main text 1,113 words); letter to
+  the editorial office, points 2 and 3; cover letter, contact with the authors. Alberto sent
+  `correspondence/2026-12-15_notice_to_authors_SENT.md` to Han at 15:53 CET (links to the review
+  and to PubPeer, letter and Matters Arising announced, six points); Log row in `contacts.md`,
+  registry `authors_contacted`. The date of the notice is in the letter and in the cover letter.
+  The letter to the editorial office is not sent; the Matters Arising is not submitted. Crossref
+  on 2026-12-15: no volume, no article number, no correction.
+- Decided (and why): the Age paragraph stays, corrected (Alberto): the first draft compared 2.47
+  (stage 3, age effect fixed) with 1.68 (stage 4, with priors) as if only the age effect differed;
+  it now gives 1.84 (0.98-3.27) and 1.68 (0.85-3.30), both in Table 10 of the review, names
+  education as absent from the reconstruction, and no longer says that the association "holds for
+  one value" of the age effect. In the letter, point 3 (deaths after year 4, `needs-data`) asks
+  for an explanation and is not listed as an error; point 2 says that the 2010-2011 origin would
+  allow the median. The authors are told before the editor (Alberto). The sentence of the data
+  request on the full text before publication applied to a reply, and none came (Alberto). The
+  offer to send the Matters Arising text was cut from the notice (Alberto). No competing interest
+  to add; the AI declaration is true of this review (Alberto). The notice was handled in this
+  conversation at his request (`CONVERSATIONS.md` has a unit of its own for it).
+- Checklist I3: the site (2026-12-14); PubPeer (2026-12-14; in moderation on 2026-12-15; Alberto
+  added Han's address to the post, as PubPeer asks); letter to the editorial office and Matters
+  Arising: drafted, not sent.
+- Promised in writing to Han: factual errors corrected; a reply published in full, with its date,
+  on the page of the review.
+- Later the same day: `review.qmd`, text under Table 10: the stage 3 value (1.84, 0.98-3.27) is
+  now given before the stage 4 one, with a dated entry in a new section, Corrections (Alberto's
+  decision); in the same paragraph "near 1.5 per decade" becomes "clearly below a doubling per
+  decade", because at a fixed 1.75 the interval still excludes 1. No estimate or verdict changes.
+  The primers compare the three priors with each other and stay as they are. PubPeer comment posted word for word as in
+  `notes/05_pubpeer_comment.md` (Alberto). Journal policy: taken as for P001, same journal
+  (Alberto); as there, the corresponding author now has the review.
+- Open questions: PubPeer moderation, to record when known.
+- `review.qmd` rendered by Alberto (16:09 CET) and checked by Claude: compared with the page
+  published on 2026-12-14, only the edited paragraph, the Corrections section and the setup code
+  differ.
+- Next step: Alberto commits and pushes; done when the correction is on the live page. Then he copies the `scirep_editorial` line from P001's `addresses.local` into this
+  folder's, replaces `{signature}` in `correspondence/2026-12-14_letter_to_editor_DRAFT.md` (cuts
+  "in moderation" if the comment is public) and sends it with `tools/send_email.py`, dry run
+  first. Then `{letter_date}`, `{submission_date}` and `{signature}` in the cover letter; the two
+  `.docx` files and the correspondence attachment (two messages), as for P001; the submission.
+  Done when both are in the Log of `contacts.md` and in I3. A reply from Han comes first: it
+  opens `P002 correspondence: reply from Han`, and the contact paragraphs are rewritten.
+- Open the next conversation with: `P002 stage 5: letter to the editor sent, Matters Arising submission`

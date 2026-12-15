@@ -38,6 +38,10 @@ tl   <- rd("output/tables/stage3_e1_tail.csv") |> filter(scenario == "uniform")
 chk  <- rd("output/tables/stage3_checks.csv")
 scr  <- rd("output/tables/stage3_e3_screening.csv")
 sbs  <- rd("output/tables/stage4_side_by_side.csv")
+# stage 3 hazard ratio for ischaemic stroke with the age effect fixed at 1.75 per decade (age ceiling 90)
+e2_at_1_75 <- rd("output/tables/stage3_e2_profile.csv") |>
+  filter(outcome == "ischemic stroke", main, theta_age == 1.75)
+stopifnot(nrow(e2_at_1_75) == 1)
 conv <- rd("output/tables/stage4_convergence.csv")
 ppc  <- rd("output/tables/stage4_ppc.csv")
 pp   <- rd("output/tables/stage4_prior_predictive.csv") |> filter(quantity %in% c("events per cell", "events per group"))
@@ -609,11 +613,13 @@ The paper's Model 1 gives `{r} f(R4("isch_P2", HRA)$paper)` (ischaemic stroke),
 `{r} f(R4("any_P2", HRA)$paper)` (any stroke) and `{r} f(R4("death_P2", HRA)$paper)` (death) without
 reporting the age coefficient that produces them. On the calibrated population those values require
 that a decade of age multiplies the hazard by about `{r} th3(R4("isch_P1", HRA))` for the stroke
-outcomes. If the multiplier is 2, the ischaemic-stroke hazard ratio is `{r} iv(R4("isch_P2", HRA))`, and
-for any stroke `{r} iv(R4("any_P2", HRA))`; both intervals include 1. With the age effect left
-unknown between 1 and 3 (P3) the ischaemic-stroke ratio is `{r} iv(R4("isch_P3", HRA))`. The paper's
-numbers support "independently forecasted" only for a reader who accepts an age effect near 1.5 per
-decade in this cohort; the paper does not report it. Moving the age ceiling to 80 or 100 years gives
+outcomes. With the multiplier fixed at 2 (stage 3) the ischaemic-stroke hazard ratio is
+`{r} iv(R4("isch_P2", HRA), "stage3")`, the value to set against the paper's
+`{r} f(R4("isch_P2", HRA)$paper)`. With a prior centred at 2 (P2, stage 4) it is
+`{r} iv(R4("isch_P2", HRA))`, and for any stroke `{r} iv(R4("any_P2", HRA))`; all three intervals
+include 1. With the age effect left unknown between 1 and 3 (P3) the ischaemic-stroke ratio is `{r} iv(R4("isch_P3", HRA))`. The paper's
+numbers support "independently forecasted" only for a reader who accepts an age effect clearly below
+a doubling per decade in this cohort; the paper does not report it. Moving the age ceiling to 80 or 100 years gives
 `{r} f(R4("isch_P2_amax80", HRA)$stage4_median)` and `{r} f(R4("isch_P2_amax100", HRA)$stage4_median)`
 under P2. For death the paper's Model 1 corresponds to a larger age effect, so P1 is not "what
 Model 1 implies" for that outcome and the death row under P1 is shown for completeness only.
@@ -956,6 +962,18 @@ three-week window (to 2026-12-11) after which publication proceeds, as the reque
 
 No reply had been received by 2026-12-14. The review is published on the numbers the paper reports.
 A reply that arrives later will be published here, with its date.
+
+## Corrections
+
+- 2026-12-15, [E2](#e2-the-hazard-ratio-at-equal-age-and-sex-depends-on-the-age-effect): the text
+  under the table compared the paper's `{r} f(R4("isch_P2", HRA)$paper)` with the stage 4 value for an
+  age effect of about 2, `{r} f(R4("isch_P2", HRA)$stage4_median)`, which also reflects the priors. The
+  stage 3 value, `{r} f(R4("isch_P2", HRA)$stage3)`, is the like-for-like comparison and is now given
+  first. It was already in the table. The same paragraph said that the paper's numbers support
+  "independently forecasted" only with an age effect "near 1.5 per decade"; this was too narrow, since
+  with the effect fixed at 1.75 the stage 3 interval still excludes 1
+  (`{r} f(e2_at_1_75$hr_ci)` [`{r} f(e2_at_1_75$hr_prof_lo)`, `{r} f(e2_at_1_75$hr_prof_hi)`]), and it
+  now says "clearly below a doubling per decade". No estimate and no verdict changes.
 
 ## Reproducibility
 
