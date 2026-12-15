@@ -64,6 +64,7 @@ token.json
 **/correspondence/attachments/
 # Manuscript under consideration at a journal: local until the journal decides (Alberto, 2026-12-14).
 /SciRep_emotions_in_working_donkeys_Bukhari_2026/notes/06_matters_arising.md
+/SciRep_cognitive_impairment_cerebrovascular_events_Shi_2026/notes/06_matters_arising.md
 
 # Raw .eml copies of received mail (optional, tools/fetch_email.py --save-eml): headers and addresses stay local
 **/correspondence/eml/

@@ -513,3 +513,32 @@ form and handling of death as a competing event not stated.
 - Next step: none in force. A reply from the authors, on PubPeer or by email, opens a
   correspondence conversation.
 - Open the next conversation with: `P002 correspondence: reply received` (if one arrives)
+
+### 2026-12-14 (late night) — Stage 5: letter to the editorial office and Matters Arising drafted
+- Done: `37d2513` pushed by Alberto; at 22:10 CET the live home page carried the PubPeer link
+  for P002 and had the size of the local file (72,498 bytes). Alberto decided that a letter to
+  the editorial office and a Matters Arising follow, as for P001. Three drafts by Claude, none
+  read by Alberto, none sent or submitted, all local: `notes/06_matters_arising.md` (main text
+  1,062 words, abstract 152, one table, three references; five points: screening, the curves of
+  Figure 2, numbers at risk and dates, the sample of Model 2, age), a line in `.gitignore` for
+  it as for P001's; `correspondence/2026-12-14_letter_to_editor_DRAFT.md` (four points on the
+  record, the submission announced); `correspondence/2026-12-14_cover_letter_matters_arising_DRAFT.md`.
+  Numbers copied by hand from `data/raw/`, `output/tables/` and the review as published;
+  the journal's policy page was not read again (format as recorded for P001 on 2026-12-12).
+- Decided (and why): both routes, as for P001 (Alberto). The drafts were written in the
+  conversation of the publication at his request (`CONVERSATIONS.md` rule 2 would open another).
+- Checklist I3: the site (2026-12-14); PubPeer (2026-12-14; moderation outcome not recorded);
+  letter to the editorial office and Matters Arising: drafted, not sent.
+- Open questions, for Alberto: (1) the Age paragraph of the manuscript is `inferred` and rests
+  on the reconstruction: keep it, or submit the four points checkable from the article alone;
+  (2) the deaths after year 4 are `needs-data` as to their explanation; (3) the authors have
+  not seen the full review: read on the journal's page whether a Matters Arising expects that,
+  and if so send the corresponding author the links first (a correspondence unit, with a Log
+  row); (4) competing interests: only the public review is named; (5) order and timing of
+  letter and submission; the sentence on the article being still in press; (6) the signature
+  block and the editorial address key (`scirep_editorial` is in P001's `addresses.local` only);
+  (7) whether the PubPeer comment was posted word for word as in `notes/05_pubpeer_comment.md`.
+- Next step: Alberto reads the three drafts and answers the points above; then corrections, the
+  letter sent with `tools/send_email.py` (dry run first), the `.docx` files and the attachment
+  as for P001 (2026-12-13), the submission; each recorded in the Log of `contacts.md` and in I3.
+- Open the next conversation with: `P002 stage 5: letter to the editor and Matters Arising, after Alberto's reading`
