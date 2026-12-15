@@ -37,6 +37,13 @@ CE   <- function(o, g, w, sc = "early", tm = 4.2) ce[[w]][ce$outcome == o & ce$g
 tl   <- rd("output/tables/stage3_e1_tail.csv") |> filter(scenario == "uniform")
 chk  <- rd("output/tables/stage3_checks.csv")
 scr  <- rd("output/tables/stage3_e3_screening.csv")
+# share of the calibrated population that a rule flags (the same for every outcome and age effect)
+flagged_share <- function(rule_name) {
+  share <- scr$estimate[scr$source == "model, calibrated population" & scr$metric == "flagged" &
+                          scr$rule == rule_name]
+  stopifnot(length(unique(share)) == 1)
+  unique(share)
+}
 sbs  <- rd("output/tables/stage4_side_by_side.csv")
 # stage 3 hazard ratio for ischaemic stroke with the age effect fixed at 1.75 per decade (age ceiling 90)
 e2_at_1_75 <- rd("output/tables/stage3_e2_profile.csv") |>
@@ -76,6 +83,11 @@ TX  <- function(q) as.numeric(tx$value[tx$quantity == q])
 cB  <- rd("output/tables/consistency_B_table1_pvalues.csv")
 cD  <- rd("output/tables/consistency_D_table2_hr.csv")
 cE  <- rd("output/tables/consistency_E_fig2_at_risk.csv")
+# least number of events after year 4 that the numbers at risk allow, and all events, both groups together
+late_deaths      <- sum(cE$min_events_after_y4[cE$outcome == "all-cause mortality"])
+all_deaths       <- sum(cE$events_total[cE$outcome == "all-cause mortality"])
+late_isch_stroke <- sum(cE$min_events_after_y4[cE$outcome == "ischemic stroke"])
+all_isch_stroke  <- sum(cE$events_total[cE$outcome == "ischemic stroke"])
 cEc <- rd("output/tables/consistency_E_fig2_ci_curves.csv")
 cF  <- rd("output/tables/consistency_F_timeline.csv")
 cG  <- rd("output/tables/consistency_G_screening_epv.csv")
@@ -91,7 +103,7 @@ GRP <- c(NCI = "MMSE ≥ 24", CI = "MMSE < 24")
 **Verdict: major concerns.** The recommendation that "cognitive screening could be valuable" is
 **not supported** by the reported counts.
 The Kaplan–Meier figure cannot have been drawn from the data behind Table 2, and its own numbers at
-risk place most events in the last ten weeks of follow-up. The follow-up dates do not allow the
+risk place most deaths in the last ten weeks of follow-up. The follow-up dates do not allow the
 median follow-up reported, so the time origin is unknown. The headline model adjusts for a variable
 missing in about 29 % of the sample without saying so. The adjusted hazard ratio of about 2.5 rests
 on 15 events in the exposed group and on an age effect the paper does not report; with an age
@@ -658,14 +670,23 @@ people who went on to an ischaemic stroke: a sensitivity of
 from the paper's own counts. In the calibrated population under P2 the rule "age ≥ 65" flags
 `{r} f(100 * R4("isch_P2", "sensitivity", rule = "age >= 65")$stage4_median, 0)` % of future cases, and adding
 MMSE < 24 to it brings that to `{r} f(100 * R4("isch_P2", "sensitivity", rule = "MMSE < 24 or age >= 65")$stage4_median, 0)` %.
-The c-index of age and sex is `{r} f(R4("isch_P2", "c_age_sex")$stage4_median)` and MMSE status adds
+It finds more cases because it flags more people: `{r} f(100 * flagged_share("age >= 65"), 0)` % of the
+population against `{r} f(100 * flagged_share("MMSE < 24"), 0)` % for MMSE < 24. Its specificity is lower
+(`{r} f(100 * R4("isch_P2", "specificity", rule = "age >= 65")$stage4_median, 0)` % against
+`{r} f(100 * R4("isch_P2", "specificity", rule = "MMSE < 24")$stage4_median, 0)` %), and of 100 people flagged
+about as many are future cases (`{r} iv(R4("isch_P2", "ppv", rule = "age >= 65"), d = 1, k = 100)` against
+`{r} iv(R4("isch_P2", "ppv", rule = "MMSE < 24"), d = 1, k = 100)`). Its sensitivity also depends on the age
+effect: under P1 it is `{r} f(100 * R4("isch_P1", "sensitivity", rule = "age >= 65")$stage4_median, 0)` %, with
+`{r} f(100 * R4("isch_P1", "ppv", rule = "age >= 65")$stage4_median, 1)` future cases per 100 flagged. The table
+therefore does not show that one rule is better than the other. The c-index does not depend on a
+threshold: that of age and sex is `{r} f(R4("isch_P2", "c_age_sex")$stage4_median)` and MMSE status adds
 `{r} f(R4("isch_P2", "c_gain")$stage4_median, 3)`. Under P2 an MMSE below 24 carries the hazard of being
 `{r} f(R4("isch_P2", "age-equivalent, years")$stage4_median, 0)` years older, with an interval from
 `{r} f(R4("isch_P2", "age-equivalent, years")$stage4_lo, 0)` to `{r} f(R4("isch_P2", "age-equivalent, years")$stage4_hi, 0)`
 years. Under P3 the upper limits of the age-equivalent are not interpretable: the quantity divides
 by the log of the age effect, which P3 allows to be close to zero. The paper's sentence that
 "cognitive screening could be valuable for identifying stroke-free adults who are at a greater risk"
-has no estimate behind it; on the published numbers the date of birth identifies more of them.
+has no estimate behind it; in the reconstructed population MMSE status adds little to age and sex.
 :::
 
 ## The models, written out
@@ -929,7 +950,7 @@ are 15 of 192 against 66 of 3,683 events.
 | Adjusted hazard ratio, ischaemic stroke | Model 1 `{r} f(T2("ischemic stroke", "CI", "hr_m1"))` [`{r} f(T2("ischemic stroke", "CI", "hr_m1_lo"))`, `{r} f(T2("ischemic stroke", "CI", "hr_m1_hi"))`]; Model 2 `{r} f(T2("ischemic stroke", "CI", "hr_m2"))` [`{r} f(T2("ischemic stroke", "CI", "hr_m2_lo"))`, `{r} f(T2("ischemic stroke", "CI", "hr_m2_hi"))`]; "a 2.32 to 2.55 times higher risk" | A ratio of rates, not of risks, between people with the same covariate values, for an age coefficient the paper does not report | `{r} iv(R4("isch_P1", HRA))` if a decade of age multiplies the hazard by about 1.55; `{r} iv(R4("isch_P2", HRA))` if by about 2; `{r} iv(R4("isch_P3", HRA))` if unknown between 1 and 3 | The rate ratio between two people of the same age and sex who differ in MMSE status, for the age effect stated. The reader chooses the age effect they find credible; the conclusion "independent predictor" holds for the first only |
 | Risk of a first ischaemic stroke | Figure 2: "cumulative incidence" rising to `{r} f(CE("ischemic stroke", "CI", "fig2_final_value"), 2)` (MMSE < 24) and `{r} f(CE("ischemic stroke", "NCI", "fig2_final_value"), 2)`; Table 2: `{r} T2("ischemic stroke", "CI", "pct")` % and `{r} T2("ischemic stroke", "NCI", "pct")` % | The curves are inconsistent with the table; the table gives crude proportions | `{r} iv(R4("isch_early_split", "F", "ischemic stroke", group = "CI", time = 4.2), d = 1, k = 100)` against `{r} iv(R4("isch_early_split", "F", "ischemic stroke", group = "NCI", time = 4.2), d = 1, k = 100)` per 100 by 4.2 years; difference `{r} iv(R4("isch_early_split", "RD", "ischemic stroke", time = 4.2), d = 1, k = 100)` | Of 100 people in each group, how many have a first ischaemic stroke before dying of something else; the difference is the absolute excess, unadjusted for age |
 | Constancy of the hazard ratio | proportional hazards "met (P > 0.05)" | A test with 15 exposed events, reported without statistic | event rate of the last 0.2 years `{r} iv(R4("isch_split", "tail ratio", "ischemic stroke", group = "CI"), d = 0)` times the rate before (MMSE < 24), `{r} iv(R4("isch_split", "tail ratio", "ischemic stroke", group = "NCI"), d = 0)` times (MMSE ≥ 24) | 1 means events spread evenly over follow-up; values of this size mean the dates implied by the numbers at risk pile up at the end of the axis |
-| Value of the MMSE as a screen | "cognitive screening could be valuable", no estimate | — | sensitivity `{r} f(100 * scr$estimate[scr$outcome == "ischemic stroke" & scr$source == "observed, Table 2 counts" & scr$metric == "sensitivity"], 0)` % (paper's counts); "age ≥ 65" `{r} iv(R4("isch_P2", "sensitivity", rule = "age >= 65"), d = 0, k = 100)` %; c-index gain over age and sex `{r} iv(R4("isch_P2", "c_gain"), d = 3)`; age-equivalent `{r} iv(R4("isch_P2", "age-equivalent, years"), d = 0)` years (P2) | Of 100 people who will have an ischaemic stroke, how many each rule flags; how much the ranking of people by risk improves when MMSE status is added to age and sex; how many years of age carry the same hazard as a low score |
+| Value of the MMSE as a screen | "cognitive screening could be valuable", no estimate | — | sensitivity `{r} f(100 * scr$estimate[scr$outcome == "ischemic stroke" & scr$source == "observed, Table 2 counts" & scr$metric == "sensitivity"], 0)` % (paper's counts), flagging `{r} f(100 * flagged_share("MMSE < 24"), 0)` % of people; "age ≥ 65" `{r} iv(R4("isch_P2", "sensitivity", rule = "age >= 65"), d = 0, k = 100)` %, flagging `{r} f(100 * flagged_share("age >= 65"), 0)` %; c-index gain over age and sex `{r} iv(R4("isch_P2", "c_gain"), d = 3)`; age-equivalent `{r} iv(R4("isch_P2", "age-equivalent, years"), d = 0)` years (P2) | Of 100 people who will have an ischaemic stroke, how many each rule flags; how much the ranking of people by risk improves when MMSE status is added to age and sex; how many years of age carry the same hazard as a low score |
 
 ## What would settle the open points
 
@@ -974,6 +995,19 @@ A reply that arrives later will be published here, with its date.
   with the effect fixed at 1.75 the stage 3 interval still excludes 1
   (`{r} f(e2_at_1_75$hr_ci)` [`{r} f(e2_at_1_75$hr_prof_lo)`, `{r} f(e2_at_1_75$hr_prof_hi)`]), and it
   now says "clearly below a doubling per decade". No estimate and no verdict changes.
+- 2026-12-16, [E3](#e3-what-a-positive-screen-adds-to-knowing-the-age): the text under the second
+  table said that the rule "age ≥ 65" finds more future cases than MMSE < 24 without saying that it
+  flags more people (`{r} f(100 * flagged_share("age >= 65"), 0)` % against
+  `{r} f(100 * flagged_share("MMSE < 24"), 0)` %). The specificity and the predictive value were in the
+  table; the text now gives them, with the share flagged, which is also added to the table of "What
+  the estimates mean". Its last sentence attributed the comparison to "the published numbers"; it comes
+  from the reconstruction. The plain-language guides ([English](primer.qmd),
+  [Italian](primer_it.qmd)) said that a birthday "does better than the test"; they now give both sides.
+  No estimate and no verdict changes.
+- 2026-12-16, [Summary](#summary): the verdict said that the numbers at risk of Figure 2 place "most
+  events" in the last ten weeks of follow-up. They show this for deaths (at least `{r} late_deaths` of
+  `{r} all_deaths` after year 4) but not for ischaemic strokes (at least `{r} late_isch_stroke` of
+  `{r} all_isch_stroke`). It now says "most deaths". The verdict, major concerns, does not change.
 
 ## Reproducibility
 

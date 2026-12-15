@@ -634,3 +634,29 @@ form and handling of death as a competing event not stated.
   the Log and in I3. A reply comes first: correspondence conversation, contact paragraphs rewritten.
 - Open the next conversation with: `P002 stage 5: correction of the age rule comparison`; from
   2026-12-29, `P002 stage 5: Matters Arising, submission`
+
+### 2026-12-16 — Stage 5: age rule comparison and one verdict sentence corrected
+- Done: `review.qmd`, text under Table 12 (E3): the rule "age ≥ 65" finds more future strokes than
+  MMSE < 24 because it flags more people (17 % against 5 %); specificity (84 % against 95 %) and
+  predictive value (6.6 [4.3, 9.4] against 7.5 [4.3, 11.8] per 100 flagged) now in the text, with the
+  value under P1 (39 % instead of 53 %); the last sentence no longer attributes the comparison to
+  "the published numbers". Share flagged added to the table of "What the estimates mean".
+  `primer.qmd` and `primer_it.qmd`: the point "A birthday does better than the test" rewritten with
+  both sides, table row completed, dated note at the foot. Summary: "place most events in the last
+  ten weeks" becomes "most deaths". Two entries of 2026-12-16 in Corrections. Edited on the evening
+  of 2026-12-15, dated to the day of publication. Rendered by Claude at Alberto's request (23:46
+  CET); text compared with the live pages: only the edited passages, the setup code and the embedded
+  source differ. No estimate changes; registry unchanged.
+- Decided (and why): the table does not show that one rule is better than the other, and the pages
+  say so; what speaks against the test is the small gain over age and sex (c-index +0.002, on the
+  reconstruction) and the 66 of 81 strokes it misses (the paper's counts). "Most deaths" (Alberto):
+  the numbers at risk force at least 50 of 86 deaths after year 4 but only 4 of 81 ischaemic strokes,
+  and the uniform reconstruction puts 37 of 81 strokes there. The manuscript, the notice to Han, the
+  letter to the editor and the PubPeer comment speak of deaths only on this point and do not change.
+- Checklist I3: the site (2026-12-14, corrected 2026-12-15 and 2026-12-16); the rest unchanged.
+- Open questions: PubPeer moderation, to record when known.
+- Next step: Alberto looks at the local pages, commits and pushes; done when the GitHub Action is
+  green and the three live pages carry the corrections. Then, on or after 2026-12-29, the
+  submission, as written in the entry of 2026-12-15 (evening).
+- Open the next conversation with: `P002 stage 5: Matters Arising, submission` (from 2026-12-29);
+  a reply first opens `P002 correspondence: reply received`

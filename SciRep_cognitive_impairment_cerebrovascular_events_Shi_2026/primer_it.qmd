@@ -46,6 +46,15 @@ R4  <- function(run, quantity, outcome = NULL, group = NULL, time = NULL, period
 pl  <- function(r, d = 1, k = 1) sprintf("%s (da %s a %s)", f(k * r$stage4_median, d), f(k * r$stage4_lo, d), f(k * r$stage4_hi, d))
 md  <- function(r, d = 1, k = 1) f(k * r$stage4_median, d)
 HRA <- "HR at given age and sex"
+# screening rules on the rebuilt population (R/06_fit_frequentist.R)
+scr <- rd("output/tables/stage3_e3_screening.csv")
+# share of the calibrated population that a rule flags (the same for every outcome and age effect)
+flagged_share <- function(rule_name) {
+  share <- scr$estimate[scr$source == "model, calibrated population" & scr$metric == "flagged" &
+                          scr$rule == rule_name]
+  stopifnot(length(unique(share)) == 1)
+  unique(share)
+}
 ```
 
 ::: {.callout-note appearance="simple"}
@@ -184,10 +193,15 @@ trovi il valore vero.
   frequenza per circa una volta e mezzo; `{r} pl(R4("isch_P2", HRA))` volte se la raddoppiano; e
   `{r} pl(R4("isch_P3", HRA))` volte se ammettiamo di non saperlo. Il valore 1 significa nessuna
   differenza. Solo il primo intervallo lo esclude.
-- **La data di nascita fa meglio del test.** Nella nostra popolazione ricostruita la regola "65 anni
-  o più" individua circa `{r} md(R4("isch_P2", "sensitivity", rule = "age >= 65"), 0, 100)` persone su 100 che
-  avranno un ictus; il punteggio basso al test ne individua `{r} f(100 * cG$sensitivity[cG$outcome == "ischemic stroke"], 0)`. Aggiungere il test a età e
-  sesso cambia appena la capacità di ordinare le persone per rischio.
+- **La sola età trova più ictus futuri del test, ma segnalando più persone.** Nella nostra popolazione
+  ricostruita, se dieci anni di età raddoppiano la frequenza, la regola "65 anni o più" individua circa `{r} md(R4("isch_P2", "sensitivity", rule = "age >= 65"), 0, 100)` persone su 100 che
+  avranno un ictus; il punteggio basso al test ne individua `{r} f(100 * cG$sensitivity[cG$outcome == "ischemic stroke"], 0)`. La regola
+  dell'età però segnala `{r} f(100 * flagged_share("age >= 65"), 0)` persone su 100, il
+  test `{r} f(100 * flagged_share("MMSE < 24"), 0)`. Su 100 persone segnalate, quelle che avranno un ictus sono più o
+  meno altrettante: `{r} md(R4("isch_P2", "ppv", rule = "age >= 65"), 0, 100)` con la regola dell'età,
+  `{r} md(R4("isch_P2", "ppv", rule = "MMSE < 24"), 0, 100)` con il test. Questo quindi non dimostra che una
+  regola sia migliore dell'altra. A sfavore del test c'è che, nella stessa popolazione
+  ricostruita, aggiungerlo a età e sesso cambia appena la capacità di ordinare le persone per rischio.
 - **Un punteggio basso vale qualche anno di età, forse nessuno.** Nell'ipotesi del raddoppio, un
   punteggio basso comporta lo stesso aumento della frequenza di ictus che avere circa
   `{r} md(R4("isch_P2", "age-equivalent, years"), 0)` anni in più, con un intervallo da
@@ -206,7 +220,7 @@ ogni quantità.
 | Lo stesso, a parità di età e sesso | `{r} f(T2("ischemic stroke", "CI", "hr_m1"))` volte (da `{r} f(T2("ischemic stroke", "CI", "hr_m1_lo"))` a `{r} f(T2("ischemic stroke", "CI", "hr_m1_hi"))`), corretto anche per la scolarità | `{r} pl(R4("isch_P1", HRA))` se l'età conta moderatamente; `{r} pl(R4("isch_P2", HRA))` se raddoppia la frequenza ogni dieci anni | Tra nessuna differenza e tre o quattro volte; il valore dell'articolo è un punto di questo intervallo |
 | Persone su 100 con un primo ictus ischemico in quattro anni | `{r} f(T2("ischemic stroke", "CI", "pct"), 1)` e `{r} f(T2("ischemic stroke", "NCI", "pct"), 1)` nella tabella; nella figura una curva che arriva al massimo dell'asse | `{r} pl(R4("isch_early_split", "F", "ischemic stroke", group = "CI", time = 4.2), 1, 100)` e `{r} pl(R4("isch_early_split", "F", "ischemic stroke", group = "NCI", time = 4.2), 1, 100)` | Circa sette su cento contro due, vicino alla tabella; la figura è in disaccordo con entrambe |
 | Ictus futuri individuati dal test | non riportato; screening raccomandato | `{r} T2("ischemic stroke", "CI", "events")` su `{r} T2("ischemic stroke", "overall", "events")`, cioè `{r} f(100 * cG$sensitivity[cG$outcome == "ischemic stroke"], 0)` su 100 | Più di quattro ictus futuri su cinque sfuggono |
-| Ictus futuri individuati da "65 anni o più" | non considerato | circa `{r} md(R4("isch_P2", "sensitivity", rule = "age >= 65"), 0, 100)` su 100 | La sola età ne trova più del test |
+| Ictus futuri individuati da "65 anni o più" | non considerato | circa `{r} md(R4("isch_P2", "sensitivity", rule = "age >= 65"), 0, 100)` su 100 | La sola età ne trova più del test, ma segnala `{r} f(100 * flagged_share("age >= 65"), 0)` persone su 100 invece di `{r} f(100 * flagged_share("MMSE < 24"), 0)` |
 
 ## Che cosa significa, e che cosa no
 
@@ -224,3 +238,7 @@ le tabelle, in modi che gli autori dovrebbero poter chiarire con i loro dati.
 Gli autori hanno ricevuto una richiesta dei dati e l'avviso di questo commento prima di ogni
 pubblicazione. Se condividono i dati, lo stesso codice gira su quelli e questa pagina viene
 aggiornata.
+
+*Corretto il 16 dicembre 2026: questa pagina diceva che la data di nascita "fa meglio del test", senza dire
+che la regola dell'età segnala più persone. Si vedano le [correzioni](review.qmd#corrections) nella
+revisione.*

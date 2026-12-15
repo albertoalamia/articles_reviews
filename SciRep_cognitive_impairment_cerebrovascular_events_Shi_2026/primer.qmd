@@ -45,6 +45,15 @@ R4  <- function(run, quantity, outcome = NULL, group = NULL, time = NULL, period
 pl  <- function(r, d = 1, k = 1) sprintf("%s (from %s to %s)", f(k * r$stage4_median, d), f(k * r$stage4_lo, d), f(k * r$stage4_hi, d))
 md  <- function(r, d = 1, k = 1) f(k * r$stage4_median, d)
 HRA <- "HR at given age and sex"
+# screening rules on the rebuilt population (R/06_fit_frequentist.R)
+scr <- rd("output/tables/stage3_e3_screening.csv")
+# share of the calibrated population that a rule flags (the same for every outcome and age effect)
+flagged_share <- function(rule_name) {
+  share <- scr$estimate[scr$source == "model, calibrated population" & scr$metric == "flagged" &
+                          scr$rule == rule_name]
+  stopifnot(length(unique(share)) == 1)
+  unique(share)
+}
 ```
 
 ::: {.callout-note appearance="simple"}
@@ -178,10 +187,15 @@ lies in.
   one and a half; `{r} pl(R4("isch_P2", HRA))` times if they double it; and
   `{r} pl(R4("isch_P3", HRA))` times if we admit we do not know. A value of 1 means no difference.
   Only the first range excludes it.
-- **A birthday does better than the test.** In our rebuilt population the rule "aged 65 or older"
-  picks out about `{r} md(R4("isch_P2", "sensitivity", rule = "age >= 65"), 0, 100)` of every 100 people who
-  will have a stroke; the low test score picks out `{r} f(100 * cG$sensitivity[cG$outcome == "ischemic stroke"], 0)`. Adding the test to age and sex barely
-  changes how well people can be ranked by their risk.
+- **Age alone finds more future strokes than the test, by flagging more people.** In our rebuilt
+  population, if ten years of age double the rate, the rule "aged 65 or older" picks out about `{r} md(R4("isch_P2", "sensitivity", rule = "age >= 65"), 0, 100)` of every 100 people who
+  will have a stroke; the low test score picks out `{r} f(100 * cG$sensitivity[cG$outcome == "ischemic stroke"], 0)`. But the
+  age rule flags `{r} f(100 * flagged_share("age >= 65"), 0)` people in every 100, and the
+  test flags `{r} f(100 * flagged_share("MMSE < 24"), 0)`. Of 100 people flagged, about as many go on to have a stroke:
+  `{r} md(R4("isch_P2", "ppv", rule = "age >= 65"), 0, 100)` with the age rule,
+  `{r} md(R4("isch_P2", "ppv", rule = "MMSE < 24"), 0, 100)` with the test. So this does not show that one rule
+  is better than the other. What speaks against the test is that, in the same
+  rebuilt population, adding it to age and sex barely changes how well people can be ranked by their risk.
 - **A low score is worth a few years of age, perhaps none.** Under the doubling assumption, a
   low score carries the same extra stroke rate as being about
   `{r} md(R4("isch_P2", "age-equivalent, years"), 0)` years older, with a range from
@@ -199,7 +213,7 @@ with its range. The technical review has the full version, with what each quanti
 | The same, at equal age and sex | `{r} f(T2("ischemic stroke", "CI", "hr_m1"))` times (from `{r} f(T2("ischemic stroke", "CI", "hr_m1_lo"))` to `{r} f(T2("ischemic stroke", "CI", "hr_m1_hi"))`), also corrected for schooling | `{r} pl(R4("isch_P1", HRA))` if age matters moderately; `{r} pl(R4("isch_P2", HRA))` if it doubles the rate each decade | Somewhere between no difference and three to four times; the paper's figure is one point in that range |
 | People per 100 with a first ischaemic stroke in four years | `{r} f(T2("ischemic stroke", "CI", "pct"), 1)` and `{r} f(T2("ischemic stroke", "NCI", "pct"), 1)` in the table; a curve reaching the top of the axis in the figure | `{r} pl(R4("isch_early_split", "F", "ischemic stroke", group = "CI", time = 4.2), 1, 100)` and `{r} pl(R4("isch_early_split", "F", "ischemic stroke", group = "NCI", time = 4.2), 1, 100)` | About seven in a hundred against two, close to the table; the figure disagrees with both |
 | Future strokes picked out by the test | not reported; screening recommended | `{r} T2("ischemic stroke", "CI", "events")` of `{r} T2("ischemic stroke", "overall", "events")`, or `{r} f(100 * cG$sensitivity[cG$outcome == "ischemic stroke"], 0)` in 100 | More than four in five future strokes are missed |
-| Future strokes picked out by "aged 65 or older" | not considered | about `{r} md(R4("isch_P2", "sensitivity", rule = "age >= 65"), 0, 100)` in 100 | Age alone finds more of them than the test |
+| Future strokes picked out by "aged 65 or older" | not considered | about `{r} md(R4("isch_P2", "sensitivity", rule = "age >= 65"), 0, 100)` in 100 | Age alone finds more of them than the test, but flags `{r} f(100 * flagged_share("age >= 65"), 0)` people in 100 instead of `{r} f(100 * flagged_share("MMSE < 24"), 0)` |
 
 ## What this does and does not mean
 
@@ -216,3 +230,6 @@ resolve with their data.
 The authors received a data request and
 notice of this commentary before anything was published. If they share their data, the same code
 runs on them and this page is updated.
+
+*Corrected on 2026-12-16: this page said that a birthday "does better than the test", without saying
+that the age rule flags more people. See the [corrections](review.qmd#corrections) in the review.*
