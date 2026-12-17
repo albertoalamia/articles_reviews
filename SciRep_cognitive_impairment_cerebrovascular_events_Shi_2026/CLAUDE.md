@@ -660,3 +660,18 @@ form and handling of death as a competing event not stated.
   submission, as written in the entry of 2026-12-15 (evening).
 - Open the next conversation with: `P002 stage 5: Matters Arising, submission` (from 2026-12-29);
   a reply first opens `P002 correspondence: reply received`
+
+### 2026-12-17 — Correspondence: PubPeer comment resubmitted with four images
+- Done: a PubPeer moderator asked for the figure and tables discussed to be included in the
+  comment. Claude cropped Figure 2, Tables 1 and 2 (PDF) and Table S1 (supplement) at 300 dpi and
+  placed them in the text under points 1 and 4, with credit lines
+  (`correspondence/attachments/pubpeer/`, local). Alberto resubmitted the same day, text unchanged.
+  `notes/05_pubpeer_comment.md` and the Log of `contacts.md` updated.
+- Decided (and why): whole, unmodified crops with attribution, because the paper is CC BY-NC-ND
+  4.0; each image once, at the first point that needs it.
+- Checklist I3: PubPeer (2026-12-14, resubmitted 2026-12-17, in moderation); the rest unchanged.
+- Open questions: the outcome of the moderation, to record when known.
+- Next step: unchanged, the submission on or after 2026-12-29 as written in the entry of 2026-12-15
+  (evening); "in moderation" is cut from the cover letter before the build if the comment is public.
+- Open the next conversation with: `P002 stage 5: Matters Arising, submission` (from 2026-12-29);
+  a reply first opens `P002 correspondence: reply received`
