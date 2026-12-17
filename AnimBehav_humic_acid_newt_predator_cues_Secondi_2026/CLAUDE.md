@@ -109,6 +109,59 @@ No estimate of any effect in the article; slot-wise contrasts with SE in supplem
 
 ## STATUS
 
+### 2026-12-17 — Correspondence: Secondi answers the questions and sends the second data file
+- Done: two replies and one older message filed (local), two letters sent by Alberto to Secondi
+  alone (2026-12-16, 19:00; 2026-12-17, 23:37). `correspondence/`: `2026-12-03_reply_secondi_RECEIVED.md`
+  (logistics of the call, found at this fetch), `2026-12-16_reply_secondi_RECEIVED.md`,
+  `2026-12-16_answer_SENT.md`, `2026-12-17_reply_secondi_RECEIVED.md`,
+  `2026-12-17_acknowledgement_SENT.md`. Log rows in `contacts.md`, registry
+  (`authors_contacted`, `reply_received`; status unchanged). Three files in `data/raw/authors/`
+  (local, new `.gitignore` lines), hashed in `RECEIVED_LOG.md`: his answers written into our
+  letter of 2026-11-28 (Word), the contrasts of time spent moving (two sheets, 66 and 132 rows,
+  only the structure looked at), and `2026-12-17_VideotrackingData-reprise-time_moving.xlsx`,
+  the second file the script reads.
+- The data file against the Zenodo copy (Claude, scratch, counts and values only, no model): same
+  1,166 sequences; time moving missing in 39 and 0 in 71 (Zenodo 110 and none); distance missing
+  in 39 and 0 in 71 (Zenodo 38 and 72); feeder missing in 39 (36); every value present in both is
+  identical. One distance differs: newt s11, sequence 5 (19:30, clear water, cue), 0 on Zenodo,
+  missing here. So the 39 discards of the text are this file's.
+- What he answered, by concern (nothing changed in the notes, the registry of issues or the
+  review: that is for the stages). Time moving: recoded after the Zenodo deposit, between two
+  submissions; his counts in words (72 missing, 34 zeros) are not those of either file.
+  Table S3: a mistake, acknowledged. Multiple comparisons: a correction was intended, and he
+  doubts that the code applied it. Unit: millimetres do not fit, he agrees; cm stays. 75.209 is
+  the statistic he holds right. 22 sequences; 5.19 days; every run from 15:30. EthoVision:
+  minimal distance moved 1.5 cm, maximum 3 cm; he thinks these are what defines moving, no
+  velocity threshold given. Light not measured in the water of the arenas. Body size not
+  measured, as far as he remembers. Lost sequences: tracking failure, cause unknown. Perch: two;
+  he was not there and will ask Blanchet which fish and water served on which day.
+- Decided (and why), by Alberto, by sending the letters: (1) to Secondi alone, as his own two
+  messages were. (2) His files are not shared until the corrected dataset is on Zenodo, which he
+  says he will do; the review then cites that version. (3) The question on the perch goes last
+  and names the concern, as the least important. New promise: the review states that treatments
+  were mixed over the test days (checked on the Zenodo file: cue and no cue on every day).
+- Open questions: (a) **inferred, to test at stage 2**: Table S3 is the distance model on the
+  second file, since the one changed distance is in the cell (clear, cue, 1900) of the three
+  contrasts by which S3 differs from S2; the same file may give 75.209 and 62.697 in Table 1.
+  (b) Stages 3 and 4 used the Zenodo distances: with one zero now missing, whether the 104 runs
+  are repeated or a check on that row is enough is Alberto's decision, after stage 2. (c) The
+  perch, from Blanchet through him. (d) The summary of the call is still not confirmed in
+  writing; the facts he has now written himself can be used. (e) He has read the primer and not
+  yet the review: the replies filed here are not the response to be published. (f) The letter
+  of 2026-12-08 went out with an unfilled marker in the signature (`protocol/proposals.md`).
+  Those of the entry of 2026-12-09 on the PDF links stand.
+- Dates in force: **2027-01-15**, movable, for the information still due (the perch only). No
+  term for the response, no publication date.
+- Next step: stage 2 on the second file. Claude extends `R/01_prepare_data.R` and
+  `R/04_reproduce_authors.R` to read it and to compare: the three-way statistics with Table 1
+  (75.209, 62.697), the distance contrasts with Table S3, the time-moving contrasts with the
+  spreadsheet he sent; Alberto runs them. The file is local, so the committed code must run
+  without it until it is on Zenodo. Done when each of the three comparisons has a row in
+  `output/tables/` and `notes/05_reproduction_log.md`. Then the concerns, the registry of issues
+  and the review in their own step.
+- Open the next conversation with: `P003 stage 2: reproduce on the authors' data`; if he writes
+  first, `P003 correspondence: reply from Secondi`.
+
 ### 2026-12-09 — Correspondence: summary of the call and full text sent on 2026-12-08, recorded
 - Done: one message to Secondi (Cc Blanchet, Loehr, Arzel) went out on 2026-12-08 at 17:47 CET,
   in the thread of his reply of 2026-12-02: `correspondence/2026-12-08_call_summary_and_full_text_SENT.md`
