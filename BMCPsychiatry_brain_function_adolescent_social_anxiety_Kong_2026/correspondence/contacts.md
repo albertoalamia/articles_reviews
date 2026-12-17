@@ -35,8 +35,9 @@ Notes
   excluded for motion (C6); whether a protocol predates the analysis (C9).
 
 Dates in force (skill `correspondence` §2; the latest date promised in writing binds)
-- First message: not sent yet; reply window to the send date + 21 days.
-- Publication on or after: the day after the window closes.
+- First message: sent 2026-12-17; reply window to 2027-01-07 (21 days), the date written in the
+  letter.
+- Publication on or after: 2027-01-08, if no reply arrives.
 
 ## Log
 
@@ -45,3 +46,4 @@ the file: `tools/fetch_email.py` appends to it.
 
 | Date | Direction | To/From | Channel | Summary | File |
 |------|-----------|---------|---------|---------|------|
+| 2026-12-17 | sent | Li (corresponding); no Cc | email | Data request and notice of a methodological commentary (sent 23:27 CET). Asked for: one record per participant for the 91 (group, age, sex, mean FD, the six cluster values, scale scores); whole-brain mean and SD of ALFF and ReHo, and the mask; the individual maps, or the unthresholded group maps with cluster masks and GRF settings; the cross-validation code and DPABI settings; the 24 participants excluded for head motion and the number assessed. Five points raised: age of the controls in Table 1 against the 16–18 subsample; whether the voxel-wise comparison was repeated in each training fold; mean FD as covariate against the t values of Tables 7 and 8; form and scoring of the SADS; no descriptive statistics of the three scales. Promises: the full text before publication and the response published with it; the full analysis shared with the authors before anyone else. Reply window to 2027-01-07; after it, or if the data cannot be shared, the commentary proceeds on the reported numbers without further notice. | 2026-12-17_data_request_SENT.md (local) |

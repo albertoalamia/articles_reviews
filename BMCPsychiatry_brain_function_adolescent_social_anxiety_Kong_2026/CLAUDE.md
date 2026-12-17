@@ -81,6 +81,28 @@ and without age as a predictor; AUC differences by paired bootstrap and DeLong t
 
 <!-- Update at the end of every session. Newest entry first. -->
 
+### 2026-12-17 — Stage 1 closed: data request sent; reply window to 2027-01-07
+- Done: the data request and notice of commentary sent by Alberto to Li on 2026-12-17 at 23:27
+  CET (`correspondence/2026-12-17_data_request_SENT.md`, local; Gmail id in its last line). Log
+  row and dates in `correspondence/contacts.md`; registry status `inventory` →
+  `authors-contacted`, `authors_contacted` filled; README row. No analysis was run or changed.
+- Decided (and why): the point on the SADS stays in the letter (Alberto). It asks which form and
+  scoring were used and asserts no error; it still rests on secondary sources, so C13 keeps the
+  tag `inferred`.
+- Open questions: (1) a bounce from the webmail address has not been checked for; if one comes, a
+  second address for Li or Cao is looked for and the window restarts from the resend; (2) Watson
+  and Friend (1969) not read (C13); (3) severity and codes of C1 to C15 are proposals except C4
+  and C5; (4) `review.qmd` is still the scaffold, not rendered with the 15 issue rows.
+- Dates in force: reply window closes 2027-01-07, the date written in the letter; without a
+  reply, publication from 2027-01-08.
+- Next step: stage 2 on the reported numbers, without waiting for the data: which of the
+  authors' analyses can be refitted from the tables, what must be reconstructed (log in
+  `data/derived/`) and what cannot be reproduced without the individual data; `R/01_prepare_data.R`
+  is still the template's. Done when the reproduction log and its tables are committed. A reply
+  or a bounce comes first, in its own conversation: `P004 correspondence: reply from <name>`;
+  on 2027-01-08 without a reply: `P004 correspondence: window closed`.
+- Open the next conversation with: `P004 stage 2: reproduce the authors' analysis`
+
 ### 2026-12-14 — Stage 1: reading, checks and concerns done; data request drafted, not sent
 - Entry written by Claude on 2026-12-14 from the files in the working tree, on Alberto's
   request: the work was done on 2026-12-12 and 2026-12-13 in a conversation that closed without
