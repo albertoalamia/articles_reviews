@@ -146,10 +146,12 @@ and without age as a predictor; AUC differences by paired bootstrap and DeLong t
   the two entries is Claude's draft, for Alberto to read.
 - Open questions: (1) to (4) of 2026-12-17 stand; (5) whether the review cites block E under
   C1 and the three standard errors under C7; (6) scikit-learn 1.9.1's default penalty not
-  checked (nothing depends on it); (7) the wording of the revised C2 and C15 and the tags
-  inside the new paragraph of C2 are Claude's proposals; (8) Rochon, Gondan & Kieser (2012)
-  and Miller & Chapman (2001) are cited from memory: to be verified before the review cites
-  them; (9) `review.qmd` not rendered with the 33 checks; (10) the item response model asked
+  checked (nothing depends on it); (7) the wording of the revised C2 and C15 was read and
+  accepted by Alberto on 2026-12-18; the tags inside the new paragraph of C2 remain Claude's
+  proposals; (8) Rochon, Gondan & Kieser (2012) and Miller & Chapman (2001): authors, title,
+  journal, volume and pages confirmed on 2026-12-18 against the Crossref records (DOIs
+  10.1186/1471-2288-12-81 and 10.1037/0021-843X.110.1.40); what each paper says is still
+  Claude's recollection, to be read against the sources before the review cites them; (9) `review.qmd` not rendered with the 33 checks; (10) the item response model asked
   for in the correspondence entry above has to enter the plan.
 - Dates in force: reply window closes 2027-01-07; without a reply, publication from 2027-01-08.
 - Next step: `notes/04_analysis_plan.md` (still the template's), written before any fit: the
