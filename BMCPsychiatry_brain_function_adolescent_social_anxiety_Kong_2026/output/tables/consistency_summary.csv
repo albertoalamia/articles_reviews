@@ -30,4 +30,5 @@ H,Number of tests and corrections,note,"76 tests outside the 2 voxel-wise maps: 
 H,One Bonferroni level over all countable tests,note,0.05 / 76 = 0.00066. Below it: Table 3 0 of 18; Table 4 4 of 6; Table 5 4 of 6; Table 7 2 of 6; Table 8 4 of 6 (the last four on selected clusters)
 I,Age: shape and variance behind the t test of Table 1,note,"controls: mean 16.97, 1.0 SD below the upper limit of 18 years, 32 of 36 aged 16 or more; SD ratio 1.75 with unequal n; Student t -6.28, Welch t -7.00"
 I,Sex: expected counts of the chi-square test,note,smallest expected count 8.7 (above 5: the chi-square approximation holds)
+I,Head movement: size of the difference behind U,note,"U / (n1 n2) = 0.428 (95% interval 0.306 to 0.549); in the other direction 0.572 (0.451 to 0.694); 0.5 is no difference, and the direction of U is not printed"
 I,Tables 7 and 8: equal variances behind the t tests,note,SD ratios from 1.03 to 1.30; |t| Student minus |t| Welch from -0.26 to 0.09

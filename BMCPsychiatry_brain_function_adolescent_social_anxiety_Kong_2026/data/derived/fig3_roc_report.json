@@ -1,0 +1,118 @@
+{
+  "image": "data/raw/figures/fig3_roc_p9.png",
+  "lattice": {
+    "controls": 36,
+    "patients": 55
+  },
+  "calibration": {
+    "x_gridlines_px": [
+      272.5,
+      441.5,
+      611.0,
+      780.0
+    ],
+    "y_gridlines_px": [
+      206.0,
+      375.5,
+      544.5,
+      714.0
+    ],
+    "x_at_0": 103.24999999999982,
+    "x_at_1": 949.2499999999999,
+    "y_at_0": 883.2499999999998,
+    "y_at_1": 36.749999999999545,
+    "max_residual_px": 0.15000000000031832
+  },
+  "inked_edges": {
+    "horizontal": 169,
+    "vertical": 267,
+    "with_share_between_0.1_and_0.9": 7
+  },
+  "candidates": {
+    "Cerebellum_6_R (ALFF)": {
+      "paths_on_ink_with_auc": 1,
+      "and_reported_corner": 1,
+      "and_interval": 1,
+      "and_own_colour": 1,
+      "own_colour_rule_used": true,
+      "steps_with_own_colour_seen": 36,
+      "steps_of_solution_in_own_colour": 36,
+      "solution": {
+        "auc": 0.34192,
+        "ci_low": 0.22839,
+        "ci_high": 0.45545
+      }
+    },
+    "Occipital_Sup_L (ALFF)": {
+      "paths_on_ink_with_auc": 233,
+      "and_reported_corner": 33,
+      "and_interval": 6,
+      "and_own_colour": 1,
+      "own_colour_rule_used": true,
+      "steps_with_own_colour_seen": 27,
+      "steps_of_solution_in_own_colour": 27,
+      "solution": {
+        "auc": 0.73283,
+        "ci_low": 0.63019,
+        "ci_high": 0.83547
+      }
+    },
+    "Occipital_Mid_L (ALFF)": {
+      "paths_on_ink_with_auc": 22022,
+      "and_reported_corner": 4904,
+      "and_interval": 741,
+      "and_own_colour": 0,
+      "own_colour_rule_used": false,
+      "steps_with_own_colour_seen": 18,
+      "steps_of_solution_in_own_colour": 11,
+      "solution": {
+        "auc": 0.80707,
+        "ci_low": 0.7108,
+        "ci_high": 0.90334
+      }
+    },
+    "Parietal_Sup_R (ALFF)": {
+      "paths_on_ink_with_auc": 23,
+      "and_reported_corner": 23,
+      "and_interval": 5,
+      "and_own_colour": 1,
+      "own_colour_rule_used": true,
+      "steps_with_own_colour_seen": 29,
+      "steps_of_solution_in_own_colour": 29,
+      "solution": {
+        "auc": 0.67273,
+        "ci_low": 0.55981,
+        "ci_high": 0.78564
+      }
+    },
+    "Occipital_Mid_L (ReHo)": {
+      "paths_on_ink_with_auc": 16460,
+      "and_reported_corner": 9045,
+      "and_interval": 425,
+      "and_own_colour": 1,
+      "own_colour_rule_used": true,
+      "steps_with_own_colour_seen": 25,
+      "steps_of_solution_in_own_colour": 25,
+      "solution": {
+        "auc": 0.81313,
+        "ci_low": 0.71971,
+        "ci_high": 0.90655
+      }
+    },
+    "Occipital_Mid_R (ReHo)": {
+      "paths_on_ink_with_auc": 164,
+      "and_reported_corner": 164,
+      "and_interval": 12,
+      "and_own_colour": 1,
+      "own_colour_rule_used": true,
+      "steps_with_own_colour_seen": 28,
+      "steps_of_solution_in_own_colour": 28,
+      "solution": {
+        "auc": 0.85404,
+        "ci_low": 0.77478,
+        "ci_high": 0.9333
+      }
+    }
+  },
+  "sets_of_six_paths_covering_all_ink": 1
+}

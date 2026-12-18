@@ -1,0 +1,7 @@
+region,measure,value_above_cut,value_below_cut,cutoff_printed,cutoff_rebuilt,difference,difference_in_sd
+Cerebellum_6_R,ALFF,-0.6951,-0.701901,-0.701,-0.6985,0.0024995,0.0231435
+Occipital_Mid_L,ALFF,-0.647867,-0.652456,-0.66,-0.650162,0.0098385,0.0745341
+Occipital_Mid_L,ReHo,-0.364429,-0.371946,-0.388,-0.368188,0.0198125,0.0934552
+Occipital_Mid_R,ReHo,-0.229178,-0.23741,-0.24,-0.233294,0.006706,0.0286581
+Occipital_Sup_L,ALFF,0.45321,0.44145,0.451,0.44733,-0.00367,-0.00979973
+Parietal_Sup_R,ALFF,1.78535,1.75513,1.71,1.77024,0.060242,0.059381

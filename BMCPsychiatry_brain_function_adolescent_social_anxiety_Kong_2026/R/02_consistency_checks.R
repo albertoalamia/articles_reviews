@@ -1136,6 +1136,37 @@ sex_expected_detail <- sprintf(
 )
 add_check("I", "Sex: expected counts of the chi-square test", "note", sex_expected_detail)
 
+# Head movement: what U says on the size of the difference. U / (n1 n2) is the share of the
+# patient-control pairs in which one group has the larger mean FD; the paper does not say which
+# group U was computed for, so the share is given with its complement. Interval with the
+# Hanley-McNeil standard error at the observed share.
+motion_share <- motion_check$auc_equivalent
+motion_share_se <- hanley_mcneil_se(motion_share, n_sad, n_hc)
+motion_size <- tibble(
+  share_of_pairs = motion_share,
+  se_hanley_mcneil = motion_share_se,
+  lower_95 = motion_share - qnorm(0.975) * motion_share_se,
+  upper_95 = motion_share + qnorm(0.975) * motion_share_se,
+  complement = 1 - share_of_pairs,
+  complement_lower_95 = 1 - upper_95,
+  complement_upper_95 = 1 - lower_95
+)
+write_table(motion_size, "consistency_I_head_movement_size.csv")
+
+motion_size_detail <- sprintf(
+  paste0(
+    "U / (n1 n2) = %.3f (95%% interval %.3f to %.3f); in the other direction %.3f (%.3f to ",
+    "%.3f); 0.5 is no difference, and the direction of U is not printed"
+  ),
+  motion_size$share_of_pairs,
+  motion_size$lower_95,
+  motion_size$upper_95,
+  motion_size$complement,
+  motion_size$complement_lower_95,
+  motion_size$complement_upper_95
+)
+add_check("I", "Head movement: size of the difference behind U", "note", motion_size_detail)
+
 # Tables 7 and 8: ratio of the two SDs, and Student against Welch.
 variance_check <- bind_rows(
   table7_check %>%

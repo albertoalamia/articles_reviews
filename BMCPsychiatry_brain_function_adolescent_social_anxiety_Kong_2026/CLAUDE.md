@@ -65,6 +65,8 @@ and without age as a predictor; AUC differences by paired bootstrap and DeLong t
   mirrored as rows in `registry/issues.csv`.
 - `notes/04_analysis_plan.md` — the shared specification for stages 3 (frequentist) and 4
   (Bayesian): estimands, family, structure, contrasts, priors; written before fitting.
+- `notes/05_reproduction_log.md` — stage 2: which of the authors' analyses can be run again,
+  what reproduces; `tools/digitise_roc.py` rebuilds the ROC curves of Fig. 3 for it.
 - `correspondence/` — every message sent (`tools/send_email.py`) and received
   (`tools/fetch_email.py`), kept local (gitignored), plus `contacts.md` with the log table,
   which is committed (skill `correspondence`).
@@ -103,6 +105,62 @@ and without age as a predictor; AUC differences by paired bootstrap and DeLong t
   check and the commit).
 - Open the next conversation with: `P004 stage 2: check Alberto's run and close`; a reply or a
   bounce first, `P004 correspondence: reply from <name>`.
+- Note added by the stage 2 conversation, 2026-12-18: stage 2 closed the same day; the two
+  lines above are superseded by the "Next step" of the entry below (`P004 stage 3: analysis
+  plan`).
+
+### 2026-12-18 — Stage 2 closed: what can be run again without the data agrees with the paper
+- Runs: Alberto ran the four scripts on 2026-12-18 in the nix shell (the digitiser,
+  `R/01_prepare_data.R`, `R/04_reproduce_authors.R`, `R/02_consistency_checks.R`). The four
+  files in `data/derived/`, the eight `reproduction_*.csv` and the consistency tables are
+  identical, byte for byte, to Claude's scratch runs, from which the two logs were written.
+- Done: `tools/digitise_roc.py` (article-local): the six ROC staircases of Fig. 3 as paths on
+  the 36 × 55 lattice, constrained by the AUC, the 95% interval and the operating point of
+  Table 4, by each curve's own colour and by the rule that every inked edge belongs to a curve;
+  one solution, so the order of the 91 participants by group is known for each region.
+  `R/01_prepare_data.R` (template replaced): two assumed spacings of values for that order.
+  `R/04_reproduce_authors.R`, blocks A to E. `data/derived/DERIVATION_LOG.md`,
+  `notes/05_reproduction_log.md` (which analyses can be run, which cannot, what reproduces).
+  Results: Table 4 reproduced (6 AUCs, 6 intervals, 6 operating points; P and AUC-p);
+  leave-one-out AUCs of Table 5 within 0.012; first row of Table 6 reproduced (0.843; 42 of 55,
+  30 of 36); regions selected in all 91 folds at the three thresholds 6, 5, 4 as printed. Not
+  runnable without the data: the voxel-wise analysis, every model with two or more regions or
+  with age, the correlations. A row in `protocol/proposals.md` (the digitiser as a shared tool;
+  a template for the reproduction log).
+- Decided (and why), by Claude, for Alberto to confirm: the digitiser stays in the article
+  folder (a shared tool is a repository change); the values are built from Table 8 (88
+  participants), no table giving the 91; the overlay of the rebuilt curves on the figure is not
+  kept (licence without adaptations); stage 2 changes no concern and no tag: block E
+  illustrates C1.
+- Revision of C2 and C15 in the same conversation (Alberto's second reading of the concerns,
+  his decision to draft it here and commit it with stage 2): the item on the voxel-wise ANCOVA
+  moved from C15 (minor) to C2 (major), with the point that equal slopes were tested only on
+  the six selected clusters; the item on head motion rewritten: the Mann-Whitney test chosen
+  by a Shapiro-Wilk pretest, on a scale other than the one on which FD enters the model, and a
+  result that does not show equal motion ("adequate as a test" withdrawn). One check added to
+  block I of `R/02_consistency_checks.R` (33 checks; new table
+  `consistency_I_head_movement_size.csv`). After Alberto's run: 19 consistent, 13 notes, 1
+  inconsistent; the 20 earlier tables unchanged but the summary, which has one more row. Changed: `notes/03_concerns.md`,
+  `notes/02_methods_inventory.md` (D3), rows DES-CONF and MOD-ASSUMP of `registry/issues.csv`.
+  Counts unchanged: 5 major, 10 minor; 12 confirmed, 2 inferred, 1 needs-data. The wording of
+  the two entries is Claude's draft, for Alberto to read.
+- Open questions: (1) to (4) of 2026-12-17 stand; (5) whether the review cites block E under
+  C1 and the three standard errors under C7; (6) scikit-learn 1.9.1's default penalty not
+  checked (nothing depends on it); (7) the wording of the revised C2 and C15 and the tags
+  inside the new paragraph of C2 are Claude's proposals; (8) Rochon, Gondan & Kieser (2012)
+  and Miller & Chapman (2001) are cited from memory: to be verified before the review cites
+  them; (9) `review.qmd` not rendered with the 33 checks; (10) the item response model asked
+  for in the correspondence entry above has to enter the plan.
+- Dates in force: reply window closes 2027-01-07; without a reply, publication from 2027-01-08.
+- Next step: `notes/04_analysis_plan.md` (still the template's), written before any fit: the
+  contrast of C2 (group differences by age, age as a smooth term, the estimate at ages where
+  both groups have data) and what replaces it if no individual data arrive, when only the
+  order of the participants by region is known (`data/derived/region_values_reconstructed.csv`).
+  It waits for the data or for the window to close. Done when the plan is committed and
+  rendered to HTML in the scratchpad.
+- Open the next conversation with: `P004 stage 3: analysis plan`; a reply or a bounce first,
+  `P004 correspondence: reply from <name>`; on 2027-01-08 without a reply,
+  `P004 correspondence: window closed`.
 
 ### 2026-12-17 — Stage 1 closed: data request sent; reply window to 2027-01-07
 - Done: the data request and notice of commentary sent by Alberto to Li on 2026-12-17 at 23:27

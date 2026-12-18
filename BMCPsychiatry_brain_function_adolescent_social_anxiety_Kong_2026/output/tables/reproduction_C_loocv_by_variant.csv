@@ -1,0 +1,5 @@
+spacing,ridge,smallest_difference,largest_difference,largest_absolute
+value_mixture,0,-5.75758e-4,0.0114747,0.0114747
+value_mixture,1,-7.07071e-5,0.0109697,0.0109697
+value_normal_score,0,-0.00108081,0.0119798,0.0119798
+value_normal_score,1,7.57576e-4,0.0114747,0.0114747

@@ -1,0 +1,7 @@
+region,measure,auc_printed,ci_low_printed,ci_high_printed,p_printed,p_type,sensitivity_printed,specificity_printed,auc,ci_low,ci_high,p_mann_whitney,p_auc,youden_index,corners_at_maximum,sensitivity_pct,specificity_pct,participants_above_cut,p_auc_printed,p_auc_type,auc_same,interval_same,corner_same,p_same,p_auc_same
+Cerebellum_6_R,ALFF,0.342,0.228,0.455,0.011,exact,10.9,91.7,0.341919,0.228386,0.455453,0.0110714,0.00808639,0.0257576,1,10.9091,91.6667,9,0.008,exact,TRUE,TRUE,TRUE,TRUE,TRUE
+Occipital_Sup_L,ALFF,0.733,0.63,0.835,0.001,less_than,56.4,80.6,0.732828,0.630189,0.835468,1.82804e-4,7.10738e-6,0.369192,1,56.3636,80.5556,38,0.001,less_than,TRUE,TRUE,TRUE,TRUE,TRUE
+Occipital_Mid_L,ALFF,0.807,0.711,0.903,0.001,less_than,89.1,72.2,0.807071,0.710805,0.903337,8.02416e-7,6.18063e-12,0.613131,1,89.0909,72.2222,59,0.001,less_than,TRUE,TRUE,TRUE,TRUE,TRUE
+Parietal_Sup_R,ALFF,0.673,0.56,0.786,0.006,exact,56.4,75,0.672727,0.559811,0.785644,0.00550639,0.00211091,0.313636,1,56.3636,75,40,0.002,exact,TRUE,TRUE,TRUE,TRUE,TRUE
+Occipital_Mid_L,ReHo,0.813,0.72,0.907,0.001,less_than,89.1,69.4,0.813131,0.719711,0.906552,4.84944e-7,1.07375e-12,0.585354,1,89.0909,69.4444,60,0.001,less_than,TRUE,TRUE,TRUE,TRUE,TRUE
+Occipital_Mid_R,ReHo,0.854,0.775,0.933,0.001,less_than,78.2,83.3,0.85404,0.774779,0.933302,1.27333e-8,8.392809999999999e-20,0.615152,1,78.1818,83.3333,49,0.001,less_than,TRUE,TRUE,TRUE,TRUE,TRUE

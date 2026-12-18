@@ -10,7 +10,13 @@ C4 and C5 to `major` (his decision); C7 widened to all the tests of the paper an
 questions on the corrections and on the adequacy of the tests; blocks H and I of the script, run
 by Alberto the same day: 32 checks, 19 consistent, 12 notes, 1 inconsistent, the 20 output files
 identical to the scratch run); C11 kept as a request for clarification, tag lowered to `needs-data`; C13 checked
-on secondary sources. Line numbers (ll.) refer to `paper/Kong_2026_fulltext.txt`. Severity and
+on secondary sources. Revised on 2026-12-18 after Alberto's second reading of C15: the item on
+the voxel-wise ANCOVA moved from C15 to C2 (already `major`), with the point on where the equal
+slopes were tested; the item on head motion rewritten ("adequate" withdrawn; one check added to
+block I, run by Alberto the same day: 33 checks, 19 consistent, 13 notes, 1 inconsistent; the
+21 files written by the run identical to the scratch run, the 20 earlier ones unchanged but the
+summary, which has one more row). No severity and no evidence
+tag changed. Line numbers (ll.) refer to `paper/Kong_2026_fulltext.txt`. Severity and
 code are proposals. Points Claude is unsure of are marked "Unsure:".
 
 Order: the two that bear on the conclusions first, then by domain.
@@ -44,7 +50,7 @@ Order: the two that bear on the conclusions first, then by domain.
 
 ### C2. The groups differ in age by 1.3 SD, with little overlap below 16 years
 - Code: DES-CONF — Severity: major — Evidence: confirmed
-- Location: Table 1; Results ll. 557–615, Table 7; Limitations ll. 706–713
+- Location: Methods ll. 271–273; Table 1; Results ll. 557–615, Table 7; Limitations ll. 706–713
 - What: mean age 14.89 (SD 1.80) in the 55 patients and 16.97 (SD 1.03) in the 36 controls, a
   difference of 2.08 years. The age-overlap subsample (16–18 years) holds 17 patients and 32
   controls: 38 of 55 patients (69%) and 4 of 36 controls (11%) are outside it. Age alone
@@ -55,6 +61,23 @@ Order: the two that bear on the conclusions first, then by domain.
   ALFF and ReHo change linearly with age from 12 to 18. Pubertal stage was not measured. The
   group-by-age interaction and the age-adjusted differences are reported as "all P > 0.05" and
   "all P < 0.01", without estimates.
+- What the adjustment assumes (moved here from C15 on 2026-12-18): the six clusters, and with
+  them every later analysis, come from a voxel-wise ANCOVA "with age, sex, and mean FD included
+  as covariates". No check of that model is reported. Four conditions matter here.
+  (1) Equal slopes of age in the two groups. The group-by-age interaction was tested only on
+  the mean values of the six clusters, which were selected for a group difference under a model
+  that has no interaction term: voxels where the slopes differ were not candidates, and a test
+  made after that selection says nothing on the map. confirmed (from the Methods).
+  (2) Linearity in age from 12 to 18 years. Not examined; no plot of a cluster value against
+  age is shown. needs-data.
+  (3) Overlap of the covariate. With 38 of 55 patients and 4 of 36 controls outside 16–18
+  years, the adjusted difference below 16 is an extrapolation of the controls' line. confirmed.
+  (4) What the adjusted difference estimates. When two groups that were not randomised differ
+  on a covariate for reasons tied to group membership, the term in the model does not give the
+  difference "at equal age": it removes from the group contrast whatever the group shares with
+  age (Miller & Chapman, J Abnorm Psychol 2001;110:40–48). Here the groups are 1.3 SD apart.
+  Residual distributions and leverage (mean FD is skewed, as the authors' own Shapiro-Wilk
+  tests say, and enters as a linear term): needs-data.
 - Why it matters: between 12 and 18 years the cortex and the white matter under it are still
   maturing, so a contrast between 15-year-old patients and 17-year-old controls can reflect
   development. The paper addresses this (covariate, Table 7, limitations) and concludes that the
@@ -292,15 +315,25 @@ Order: the two that bear on the conclusions first, then by domain.
     range and 32 of 36 are aged 16 or more, so their distribution is bounded and probably
     skewed. Welch gives −7.00 against −6.28: no consequence here. What the question needed is
     the two age distributions, which are not shown.
-  - Head motion: Mann-Whitney after a Shapiro-Wilk test on each group. Adequate as a test; the
-    medians and quartiles are identical to the second decimal in the two groups.
+  - Head motion: the test was chosen by a test. "Because mean FD was not normally distributed
+    in either group (Shapiro-Wilk test, both P < 0.05)", the groups are compared with the
+    Mann-Whitney U test. Four remarks (revised 2026-12-18; "adequate as a test" withdrawn).
+    (1) A comparison chosen on the P of a normality test is a two-stage procedure, whose error
+    rates are not those of either test taken alone (Rochon, Gondan & Kieser, BMC Med Res
+    Methodol 2012;12:81); with 55 and 36 the choice did not need it. (2) The Mann-Whitney test
+    is not a test of medians or means unless the two distributions differ by a shift only,
+    which is not examined: it tests whether a patient's value exceeds a control's with
+    probability 0.5. (3) Mean FD enters the ANCOVA as a linear covariate, so what matters there
+    is the difference of the means and the relation of FD with ALFF and ReHo; a rank test bears
+    on neither. (4) The result does not show equal motion. The medians and quartiles are
+    identical to the second decimal, but U = 847 of 1,980 pairs is a share of 0.428 (95%
+    interval 0.306 to 0.549), or 0.572 (0.451 to 0.694) in the other direction; the paper does
+    not say for which group U was computed (block I). Nothing in the conclusions turns on
+    P = 0.238: the remark is on the procedure and on the reading.
   - Sex: chi-square, smallest expected count 8.7. Adequate.
-  - Voxel-wise ANCOVA: no check is reported of its three assumptions that matter here. (1)
-    Equal slopes of age in the two groups: tested only on the six selected clusters. (2)
-    Linearity in age between 12 and 18. (3) Overlap of the covariate: with 38 of 55 patients and
-    4 of 36 controls outside 16–18, the adjusted difference is in part an extrapolation (C2).
-    When groups differ on a covariate for reasons tied to group membership, a covariate in the
-    model does not make them comparable on it. Residual distributions: needs-data.
+  - Voxel-wise ANCOVA: its assumptions (equal slopes, linearity in age, overlap of the
+    covariate, what the adjusted difference estimates) are in C2 since 2026-12-18: they bear on
+    the main result and are not minor.
   - Cluster inference by Gaussian random field theory: its validity depends on the smoothness
     estimate, the mask and on one- or two-tailed thresholds, none reported (C4). needs-data.
   - Tables 7 and 8: Student t tests on cluster means; SD ratios from 1.03 to 1.30, Welch within

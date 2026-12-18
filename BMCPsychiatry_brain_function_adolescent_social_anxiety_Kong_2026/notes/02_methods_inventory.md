@@ -81,8 +81,10 @@ raises a concern points to its entry in `notes/03_concerns.md` (C1–C15).
 - D2 Distributional family: normal errors for z-scored ALFF and ReHo; not checked, plausible.
   Logistic regression for group membership.
 - D3 Assumption checks: Shapiro-Wilk on mean FD by group (raw data, for a two-group comparison:
-  the right object there). None reported for the voxel-wise model (equal slopes, linearity in
-  age, overlap of the covariate, residuals). Age compared by Student t with SDs of 1.80 and 1.03
+  the right object there), used to choose the Mann-Whitney test: a choice by pretest, on a
+  scale other than the one on which FD enters the model (C15, revised 2026-12-18). None
+  reported for the voxel-wise model (equal slopes, linearity in age, overlap of the covariate,
+  residuals; → C2 since 2026-12-18). Age compared by Student t with SDs of 1.80 and 1.03
   (Welch t = −7.00 against −6.28: immaterial). Tests on descriptives read as evidence of
   comparability. → C15
 - D4 Interactions: group by age "not significant" for every cluster mean, "all P > 0.05", no

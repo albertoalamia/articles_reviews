@@ -1,0 +1,13 @@
+region,measure,spacing,smallest_abs_t,largest_abs_t,largest_p,folds_below_05,folds_below_01,folds_below_001,t_all,p_all
+Cerebellum_6_R,ALFF,value_mixture,2.27853,2.80583,0.025116,91,13,0,-2.53584,0.0129627
+Cerebellum_6_R,ALFF,value_normal_score,2.22973,2.7744,0.0283103,91,10,0,-2.49768,0.0143391
+Occipital_Mid_L,ALFF,value_mixture,5.26831,5.9493,9.68003e-7,91,91,91,5.48549,3.82753e-7
+Occipital_Mid_L,ALFF,value_normal_score,5.28162,5.99878,9.16109e-7,91,91,91,5.49828,3.62609e-7
+Occipital_Mid_L,ReHo,value_mixture,5.65582,6.28533,1.89784e-7,91,91,91,5.86755,7.44078e-8
+Occipital_Mid_L,ReHo,value_normal_score,5.62958,6.25627,2.12253e-7,91,91,91,5.84127,8.33994e-8
+Occipital_Mid_R,ReHo,value_mixture,6.60392,7.36403,2.93307e-9,91,91,91,6.8116,1.09896e-9
+Occipital_Mid_R,ReHo,value_normal_score,6.62756,7.37251,2.63623e-9,91,91,91,6.83567,9.84475e-10
+Occipital_Sup_L,ALFF,value_mixture,4.05082,4.55158,1.09683e-4,91,91,91,4.28443,4.62239e-5
+Occipital_Sup_L,ALFF,value_normal_score,4.05637,4.56206,1.07513e-4,91,91,91,4.29155,4.50127e-5
+Parietal_Sup_R,ALFF,value_mixture,2.9024,3.49112,0.00467898,91,91,2,3.15145,0.0022138
+Parietal_Sup_R,ALFF,value_normal_score,2.92006,3.50595,0.0044442,91,91,2,3.17435,0.00206283

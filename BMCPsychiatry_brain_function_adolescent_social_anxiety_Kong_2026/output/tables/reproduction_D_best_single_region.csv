@@ -1,0 +1,5 @@
+spacing,ridge,auc,sensitivity_pct,specificity_pct,accuracy_pct,auc_printed,sensitivity_printed,specificity_printed,accuracy_printed
+value_mixture,0,0.842424,76.3636,83.3333,79.1209,0.843,76.4,83.3,79.1
+value_mixture,1,0.842929,76.3636,83.3333,79.1209,0.843,76.4,83.3,79.1
+value_normal_score,0,0.841919,76.3636,83.3333,79.1209,0.843,76.4,83.3,79.1
+value_normal_score,1,0.844444,76.3636,83.3333,79.1209,0.843,76.4,83.3,79.1
