@@ -1,15 +1,6 @@
 ---
 title: "After Peer Review"
 subtitle: "Methodological appraisal of published research in psychiatry and ethology"
-listing:
-  id: reviews
-  contents:
-    - "*/review.qmd"
-  sort: "date desc"
-  type: default
-  fields: [date, title, description, categories, reading-time]
-  categories: true
-  feed: true
 page-layout: full
 title-block-banner: false
 comments: false
@@ -143,8 +134,7 @@ if (nrow(published_papers) > 0) {
 }
 ```
 
-::: {#reviews}
-:::
+[All reviews](reviews.qmd) lists them with a summary of each, by category, and has the RSS feed.
 
 ## Across reviews
 

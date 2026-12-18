@@ -1,0 +1,23 @@
+---
+title: "All reviews"
+subtitle: "Every published review, newest first, with its summary"
+listing:
+  id: reviews
+  contents:
+    - "*/review.qmd"
+  sort: "date desc"
+  type: default
+  fields: [date, title, description, categories, reading-time]
+  categories: true
+  feed: true
+page-layout: full
+title-block-banner: false
+comments: false
+---
+
+Each entry gives the title of a review and a summary of what it finds. Click a category on the
+right to see only the reviews that carry it. The [home page](index.qmd) has the same reviews as a
+table, with the plain-language guides and the PubPeer comments.
+
+::: {#reviews}
+:::
