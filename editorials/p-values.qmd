@@ -4,7 +4,7 @@ description: "A p-value answers one narrow question. Read as a verdict on whethe
 date: 2026-12-18
 author: Alberto Alamia
 categories: [statistics, p-values, estimation]
-draft: true
+draft: false
 ---
 
 ```{r}
