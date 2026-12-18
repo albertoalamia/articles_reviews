@@ -23,7 +23,12 @@ suggested by colleagues, to comment).
 CLAUDE.md, README.md          this file; index of reviews + Alberto's setup checklist
 CONVERSATIONS.md              how work is cut into conversations: units, opening lines, closing checklist
 shell.nix, .envrc             pinned nix environment (R, Quarto, CmdStan, TeX). Always work inside it.
-_quarto.yml, index.qmd, about.qmd, protocol.qmd, theme.scss, CNAME   the website
+_quarto.yml, theme.scss, CNAME   the website: configuration (navigation bar), style, custom domain
+index.qmd                     home page: what a review contains, table of published reviews (review, guides, PubPeer link, from the registry), table across reviews; has R chunks, render it by name
+reviews.qmd                   "All reviews": the list with summaries and categories, and the RSS feed (reviews.xml)
+protocol.qmd, about.qmd       the checklist and selection rule (included from protocol/); the author, the tracks, right of reply
+reproduce.qmd                 how to run a review again: three levels, nix setup, Windows and macOS routes (not tested), worked example P001
+ai.qmd                        "Use of AI": what Claude Code does, what Alberto does
 protocol/                     checklist.md (versioned), taxonomy.csv (issue codes), selection.md, copyright.md (what may be copied, quoted, committed), proposals.md (parked changes)
 registry/                     papers.csv (one row per paper), issues.csv (one row per issue)
 lib/consistency.R, lib/quality_table.R, lib/model_dag.R   shared R functions: recomputation checks; quality and programme tables from the registry; DAGs of the Bayesian models; tests in lib/tests/
