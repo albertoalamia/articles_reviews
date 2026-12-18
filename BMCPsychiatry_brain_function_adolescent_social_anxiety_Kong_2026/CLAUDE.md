@@ -99,12 +99,12 @@ and without age as a predictor; AUC differences by paired bootstrap and DeLong t
   the frequentist counterpart of the same structure; (2) with 91 participants (55 and 36) and
   10, 41 and 28 items, how far the item parameters rest on the priors is a point for the prior
   sensitivity of that plan; (3) chapter and sections of Levy & Mislevy to be cited from
-  Alberto's copy when the plan is written; (4) no bounce check recorded yet for either message.
+  Alberto's copy when the plan is written; (4) closed: no bounce for
+  either message, inbox and spam folder looked at by Alberto on 2026-12-18 at about 23:10 CET.
 - Dates in force: reply window closes 2027-01-07; without a reply, publication from 2027-01-08.
-- Next step: unchanged, the stage 2 entry below (Alberto's run of the three scripts, then the
-  check and the commit).
-- Open the next conversation with: `P004 stage 2: check Alberto's run and close`; a reply or a
-  bounce first, `P004 correspondence: reply from <name>`.
+- Next step: that of the stage 2 entry below, closed later on the same day.
+- Open the next conversation with: the line of the stage 2 entry below; a reply first,
+  `P004 correspondence: reply from <name>`.
 - Note added by the stage 2 conversation, 2026-12-18: stage 2 closed the same day; the two
   lines above are superseded by the "Next step" of the entry below (`P004 stage 3: analysis
   plan`).

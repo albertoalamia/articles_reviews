@@ -26,7 +26,8 @@ Notes
 - Nothing is public. The letter asks first for the participant-level table of the 91 (group,
   age, sex, mean FD, the six cluster values, the scale scores), which is small and bears on C2,
   C3, C4, C5 and C15; then for the maps and the code (C1, C8, C11).
-- Only Li's address is printed. If the message bounces or stays unanswered, a second route is an
+- Only Li's address is printed. No bounce for the messages of 2026-12-17 and 2026-12-18 (inbox
+  and spam folder, Alberto, 2026-12-18). If a message bounces or stays unanswered, a second route is an
   institutional address of Li or Cao from another publication (to be looked for; not done).
 - Facts to ask if the authors engage: whether the clusters were redefined within each fold (C1);
   the rule and the age distribution behind the 16–18 subsample (C3); the form and scoring of the
