@@ -1,11 +1,11 @@
-# PubPeer comment — posted on 2026-12-14, resubmitted with images on 2026-12-17, signed
+# PubPeer comment — posted on 2026-12-14, resubmitted with images on 2026-12-17, accepted on 2026-12-18, signed
 
 https://pubpeer.com/publications/140B7054C367E3A4E9AA1058AACE1B
 
 The text between the two rules was posted word for word (confirmed by Alberto, 2026-12-15).
 A moderator then asked for the figure and tables discussed to be included in the comment;
 resubmitted by Alberto on 2026-12-17 with the text unchanged and four images added (see "Images"
-in the notes). Moderation outcome not known on 2026-12-17.
+in the notes). Accepted by the moderators on 2026-12-18 (Alberto).
 
 Paper: Shi Z., Wang A., Meng X., Tian X., Sun Y., Li J., Zhang X., Han X. (2026). Baseline
 cognitive impairment predicts cerebrovascular events in stroke-free chinese adults. *Scientific

@@ -675,3 +675,17 @@ form and handling of death as a competing event not stated.
   (evening); "in moderation" is cut from the cover letter before the build if the comment is public.
 - Open the next conversation with: `P002 stage 5: Matters Arising, submission` (from 2026-12-29);
   a reply first opens `P002 correspondence: reply received`
+
+### 2026-12-18 — Correspondence: PubPeer comment accepted
+- Done: the comment resubmitted on 2026-12-17 with four images was accepted by the moderators
+  (Alberto, 2026-12-18). Recorded in `notes/05_pubpeer_comment.md` and in the Log of `contacts.md`.
+  A row in `protocol/proposals.md`: images of the figures and tables discussed, prepared with the
+  first draft of every PubPeer comment.
+- Decided (and why): nothing new.
+- Checklist I3: PubPeer (2026-12-14, accepted 2026-12-18); the rest unchanged.
+- Open questions: none on PubPeer. The cover letter of the Matters Arising still says "in
+  moderation" of the comment (local draft): to cut before the build.
+- Next step: unchanged, the submission on or after 2026-12-29 as written in the entry of 2026-12-15
+  (evening).
+- Open the next conversation with: `P002 stage 5: Matters Arising, submission` (from 2026-12-29);
+  a reply first opens `P002 correspondence: reply received`
