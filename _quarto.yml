@@ -6,6 +6,7 @@ project:
     - "*/review.qmd"
     - "*/primer.qmd"
     - "*/primer_it.qmd"
+    - "editorials/*.qmd"
     - "!_template/"
   resources:
     - CNAME
@@ -33,6 +34,8 @@ website:
     left:
       - href: index.qmd
         text: Reviews
+      - href: editorials.qmd
+        text: Editorials
       - href: protocol.qmd
         text: Protocol
       - href: reproduce.qmd

@@ -26,6 +26,7 @@ shell.nix, .envrc             pinned nix environment (R, Quarto, CmdStan, TeX). 
 _quarto.yml, theme.scss, CNAME   the website: configuration (navigation bar), style, custom domain
 index.qmd                     home page: what a review contains, table of published reviews (review, guides, PubPeer link, from the registry), table across reviews; has R chunks, render it by name
 reviews.qmd                   "All reviews": the list with summaries and categories, and the RSS feed (reviews.xml)
+editorials.qmd, editorials/   "Editorials": the list, with its own feed (editorials.xml), and one .qmd per editorial (general questions of method; numbers from R chunks, so each has a freeze folder; draft: true until Alberto publishes)
 protocol.qmd, about.qmd       the checklist and selection rule (included from protocol/); the author, the tracks, right of reply
 reproduce.qmd                 how to run a review again: three levels, nix setup, Windows and macOS routes (not tested), worked example P001
 ai.qmd                        "Use of AI": what Claude Code does, what Alberto does

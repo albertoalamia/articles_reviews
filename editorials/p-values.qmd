@@ -1,0 +1,286 @@
+---
+title: "What a p-value cannot tell you"
+description: "A p-value answers one narrow question. Read as a verdict on whether an effect exists, how large it is or whether it matters, it misleads. Five worked examples show how, and what to report in its place: an estimate, its interval, and the model behind both."
+date: 2026-12-18
+author: Alberto Alamia
+categories: [statistics, p-values, estimation]
+draft: true
+---
+
+```{r}
+#| label: setup
+#| include: false
+
+# Two-sided p-value and 95 % interval of a difference between two groups of equal size,
+# from the difference of the means and the common standard deviation (two-sample t-test)
+two_group_summary <- function(difference, common_sd, n_per_group) {
+  standard_error <- common_sd * sqrt(2 / n_per_group)
+  degrees_of_freedom <- 2 * n_per_group - 2
+  t_statistic <- difference / standard_error
+  p_value <- 2 * pt(-abs(t_statistic), degrees_of_freedom)
+  half_width <- qt(0.975, degrees_of_freedom) * standard_error
+  data.frame(
+    difference = difference,
+    n_per_group = n_per_group,
+    standard_error = standard_error,
+    p_value = p_value,
+    lower = difference - half_width,
+    upper = difference + half_width
+  )
+}
+
+# Two-sided p-value of an estimate with a known standard error (normal approximation)
+p_from_estimate <- function(estimate, standard_error) {
+  2 * pnorm(-abs(estimate / standard_error))
+}
+
+# A p-value as it is usually printed
+format_p <- function(p_value) {
+  ifelse(p_value < 0.001, "< 0.001", sprintf("%.3f", p_value))
+}
+```
+
+**In short.** A p-value answers one narrow question: how surprising the data would be if there
+were no effect at all and every other assumption of the analysis held. It does not say whether
+an effect exists, how large it is, or whether it matters. Much published research reads it as
+all three. The reviews on this site report estimates with their intervals and describe the
+model behind them. This editorial explains why.
+
+None of this is new. Statisticians have said it for decades [@gardner1986; @greenland2016], and
+the American Statistical Association said it formally in 2016 [@wasserstein2016]. The practice
+has changed little.
+
+## What a p-value is
+
+For a test of a null hypothesis, the two-sided p-value is
+
+$$
+p = \Pr\left(\,|T| \ge |t_{\text{obs}}| \;\middle|\; H_0,\, M\right)
+$$
+
+where
+
+- $p$ is the p-value, a probability between 0 and 1;
+- $T$ is the test statistic (for example a difference of means divided by its standard error),
+  seen as a random quantity: the value it would take in a new study run in the same way;
+- $t_{\text{obs}}$ is the value of that statistic in the study at hand;
+- $H_0$ is the null hypothesis, usually that the effect is exactly zero;
+- $M$ is every other assumption of the analysis: the distribution of the data, the independence
+  of the observations, and that this test was the one planned, not one chosen after seeing the
+  results.
+
+Reads as: if the effect were exactly zero and all the assumptions in $M$ were true, a statistic
+at least as far from zero as the one observed would occur in a share $p$ of studies.
+
+Three things follow from the definition.
+
+- The p-value is computed *assuming* the null hypothesis. It cannot also be the probability
+  that the null hypothesis is true.
+- It is not "the probability that the result is due to chance".
+- A small p-value says that the data fit poorly with $H_0$ *and* $M$ together. It does not say
+  which of the two is at fault. A model that ignores the pairing of the observations, or the
+  order of time, can produce small p-values on its own.
+
+@greenland2016 list twenty-five such misreadings.
+
+## Five ways it misleads
+
+### 1. The same effect, three verdicts
+
+```{r}
+#| label: same-effect
+
+# One difference between two groups, observed in studies of three sizes
+study_sizes <- c(10, 30, 100)
+same_effect_rows <- lapply(
+  study_sizes,
+  two_group_summary,
+  difference = 5,
+  common_sd = 10
+)
+same_effect <- do.call(rbind, same_effect_rows)
+
+# The table as printed
+same_effect_table <- data.frame(
+  `Subjects per group` = same_effect$n_per_group,
+  `Difference` = sprintf("%.0f", same_effect$difference),
+  `95 % interval` = sprintf("%.1f to %.1f", same_effect$lower, same_effect$upper),
+  `p` = format_p(same_effect$p_value),
+  check.names = FALSE
+)
+```
+
+Three studies compare two groups on a scale whose standard deviation is 10 points. Each
+observes the same difference: 5 points.
+
+```{r}
+#| label: tbl-same-effect
+#| echo: false
+#| tbl-cap: "The same observed difference (5 points, standard deviation 10) in studies of three sizes: two-sample t-test."
+knitr::kable(same_effect_table, align = "rrrr")
+```
+
+The observed effect is identical. The first study would be reported as "no significant
+difference", the third as "highly significant". A p-value mixes the size of an effect with the
+size of the study, and from the p-value alone the two cannot be told apart.
+
+### 2. "Not significant" is not "no effect"
+
+```{r}
+#| label: small-study
+#| include: false
+
+# The smallest study of the table above
+small_study <- same_effect[same_effect$n_per_group == 10, ]
+```
+
+Take the first study again. Its interval runs from `r sprintf("%.1f", small_study$lower)` to
+`r sprintf("%.1f", small_study$upper)` points. The data are compatible with no difference, and
+also with a difference of 14 points, which on this scale is large. The study has not shown
+that the groups are equal. It has shown that it is too small to tell. Yet "p > 0.05" is
+routinely written up as "there was no difference". Absence of evidence is not evidence of
+absence [@altman1995].
+
+### 3. Significant, and too small to matter
+
+```{r}
+#| label: large-study
+#| include: false
+
+# A very small difference in a very large study
+large_study <- two_group_summary(
+  difference = 0.5,
+  common_sd = 10,
+  n_per_group = 5000
+)
+```
+
+Now a study with 5000 subjects per group observes a difference of half a point on the same
+scale. The p-value is `r format_p(large_study$p_value)`; the interval runs from
+`r sprintf("%.2f", large_study$lower)` to `r sprintf("%.2f", large_study$upper)` points. The
+result is "significant". Whether a difference of at most
+`r sprintf("%.1f", large_study$upper)` points on a scale with a standard deviation of 10 matters
+to a patient or to an animal is a question the p-value does not touch. Only the estimate, read
+on its scale, can answer it.
+
+### 4. One result significant, the other not: no evidence that they differ
+
+```{r}
+#| label: two-estimates
+#| include: false
+
+# Two estimates with the same standard error, and their difference
+first_estimate <- 25
+second_estimate <- 10
+common_standard_error <- 10
+p_first <- p_from_estimate(first_estimate, common_standard_error)
+p_second <- p_from_estimate(second_estimate, common_standard_error)
+difference_of_estimates <- first_estimate - second_estimate
+standard_error_of_difference <- sqrt(2) * common_standard_error
+p_difference <- p_from_estimate(difference_of_estimates, standard_error_of_difference)
+```
+
+A treatment is tested in two groups, or at two times, or on two outcomes. In the first the
+estimate is 25 with a standard error of 10 (p = `r format_p(p_first)`). In the second it is 10
+with the same standard error (p = `r format_p(p_second)`). The tempting conclusion is that the
+treatment works in the first and not in the second.
+
+The comparison that conclusion needs is the difference between the two estimates:
+`r difference_of_estimates`, with a standard error of
+`r sprintf("%.1f", standard_error_of_difference)` (p = `r format_p(p_difference)`). The data do
+not show that the two effects differ. The example is from @gelman2006. In a survey of
+neuroscience articles, about half of those that could make this error made it
+[@nieuwenhuis2011]. The remedy is to estimate the difference itself, in one model, with its
+interval.
+
+### 5. Significance as a filter
+
+```{r}
+#| label: filter
+
+# A small true effect, studied many times with a small sample
+set.seed(20261218)
+true_difference <- 2
+filter_standard_error <- 10 * sqrt(2 / 20)
+number_of_studies <- 100000
+simulated_estimates <- rnorm(
+  number_of_studies,
+  mean = true_difference,
+  sd = filter_standard_error
+)
+is_significant <- abs(simulated_estimates / filter_standard_error) > qnorm(0.975)
+
+# What the significant studies report
+share_significant <- mean(is_significant)
+mean_significant_size <- mean(abs(simulated_estimates[is_significant]))
+exaggeration <- mean_significant_size / true_difference
+share_wrong_sign <- mean(simulated_estimates[is_significant] < 0)
+```
+
+Suppose the true difference is 2 points on the same scale, and it is studied with 20 subjects
+per group. The simulation below repeats that study `r format(number_of_studies, big.mark = ",")`
+times (each estimate is drawn around the true value with its standard error,
+`r sprintf("%.2f", filter_standard_error)` points).
+
+- `r sprintf("%.0f", 100 * share_significant)` % of the studies reach p < 0.05.
+- Among those, the average size of the estimate is `r sprintf("%.1f", mean_significant_size)`
+  points: `r sprintf("%.1f", exaggeration)` times the true difference.
+- `r sprintf("%.0f", 100 * share_wrong_sign)` % of them have the wrong sign.
+
+A small study can reach significance only by overestimating, because a correct estimate of 2
+points would never pass the threshold. If only significant results are written up, or believed,
+the literature on a small effect is made of exaggerations [@gelman2014]. The same filter
+operates inside a single paper when many outcomes, subgroups or time points are tested and the
+significant ones are discussed.
+
+```{r}
+#| label: many-tests
+#| include: false
+
+# Chance of at least one p < 0.05 among independent tests when no effect exists
+number_of_tests <- 20
+chance_of_one_or_more <- 1 - 0.95^number_of_tests
+```
+
+With `r number_of_tests` independent tests and no true effect anywhere, the chance of at least
+one p < 0.05 is `r sprintf("%.0f", 100 * chance_of_one_or_more)` %.
+
+## What to report instead
+
+**The estimate, on a scale with a unit.** A difference of 5 points, a ratio of 1.3, 12 more
+events per 1000 persons per year. This is the quantity a reader can judge: is it large, is it
+plausible, would it change a decision?
+
+**Its interval.** The interval shows the range of true values the data are compatible with,
+given the model [@amrhein2019]. Both ends should be read. An interval from 0.3 to 9.7 points
+does not say "there is an effect of 5". It says the effect could be negligible or large, and
+the study cannot tell which.
+
+**The model, described and checked.** An estimate and its interval are only as good as the
+model that produced them. Repeated measures on the same subject, counts, skewed outcomes,
+measurements ordered in time: each needs a model that represents it. A model that does not will
+give intervals that are too narrow, and p-values that are too small, however carefully they are
+then interpreted. This is why the reviews here give most of their space to the model: what it
+assumes, whether the data contradict it, and what a better one estimates.
+
+A Bayesian analysis answers the question a p-value is often mistaken for: given the data, the
+model and stated priors, how probable is it that the effect is above zero, or above a size that
+matters? The answer depends on the priors, which is why they are stated and varied.
+
+None of this bans the p-value. Next to an estimate, an interval and a checked model it is one
+more summary, and a harmless one. The harm is in reporting it alone, and in sorting results
+into "significant" and "not significant" [@amrhein2019].
+
+## What this means for the reviews
+
+Each review on this site asks of a paper, among other things: is every effect reported with an
+estimate and an interval, or only with a p-value? Is a comparison between two results actually
+tested, or read off two separate p-values? How many tests were run, and how were the ones
+discussed chosen? Does the model represent the design? The items are in the
+[protocol](../protocol.qmd). When a re-analysis is possible, it reports estimates with intervals
+from two methods, frequentist and Bayesian, side by side.
+
+The code that produces every number on this page is shown above each result, and the page can
+be run again as described in [Reproduce a review](../reproduce.qmd).
+
+## References
