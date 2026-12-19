@@ -385,3 +385,16 @@ See `_template/CLAUDE.md` for the folder convention. Specific to this paper:
 - Next step: wait for the journal. On a message from it: fetch, file, Log row, decision.
 - Open the next conversation with: `P001 correspondence: message from Scientific Reports` (or
   `P001 stage 5: version of record`).
+
+### 2026-12-19 — Correspondence: PubPeer comment online
+- Done: Alberto reported on 2026-12-19 that the comment posted on 2026-12-12 passed the
+  moderation and is online (address in the registry, `pubpeer_url`). The day it was accepted
+  is not recorded. Log row in `contacts.md`; point 3 of the row of 2026-12-18 in
+  `protocol/proposals.md` closed.
+- Checklist I3: PubPeer (2026-12-12, online by 2026-12-19); the rest as in the entry of
+  2026-12-14.
+- Open questions: those of 2026-12-14 without the moderation: the confirmation message of the
+  portal is not filed; the version of record is not filed in `paper/` and 115 of 185 wording
+  differences are unread.
+- Dates in force: none.
+- Next step and opening line: unchanged from the entry of 2026-12-14.
