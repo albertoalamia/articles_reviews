@@ -19,7 +19,10 @@ Run through every item; say which ones did not apply.
    For a `repo:` unit the entry goes into the root `CLAUDE.md` layout or `protocol/checklist.md`
    Changes, as appropriate, and `protocol/proposals.md` is updated.
 2. **Registry.** `registry/papers.csv`: status, protocol_version, authors_contacted,
-   reply_received, verdict, date_review_published as they stand now. `registry/issues.csv` agrees
+   reply_received, verdict, date_review_published, first_contact, date_in_force as they stand
+   now (`date_in_force` equals the date of the STATUS line "Dates in force", or is empty).
+   Then `python3 tools/readme_table.py` rewrites the Reviews table of the root `README.md`
+   (`--check` only tells whether it is up to date). `registry/issues.csv` agrees
    with `notes/03_concerns.md` (same count, same severities and tags).
 3. **Plan and logs.** Any departure from `notes/04_analysis_plan.md` has a row in its §7;
    reconstruction or data changes have a line in the data log; a new concern has its four places

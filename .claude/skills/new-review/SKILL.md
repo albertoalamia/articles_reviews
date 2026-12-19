@@ -43,7 +43,9 @@ paper, runs scripts, sends mail, commits.
    (`#   `) are replaced when the script is written at its stage.
 2. `registry/papers.csv`: next `P0xx`; columns id, dir, track, source, doi, journal, year,
    first_author, field, version_reviewed, protocol_version, status, date_added,
-   date_review_published, verdict, authors_contacted, reply_received, pubpeer_url. Status
+   date_review_published, verdict, authors_contacted, reply_received, pubpeer_url, short_title
+   (the subject in a few words, lower case), first_contact and date_in_force (both empty until
+   the letter is sent; then the send date and the date written in the letter). Status
    vocabulary in use: `reading` → `inventory` → `authors-contacted` → `reanalysis` →
    `published` (only `published` reaches the site index through `lib/quality_table.R`).
 3. `<dir>/CLAUDE.md`: fill the Paper block (citation, DOI, version reviewed, track and source,
@@ -143,6 +145,6 @@ write those commands for Alberto, do not run them.
 ## 6. End of the session
 
 STATUS entry in `<dir>/CLAUDE.md` (done / decided and why / open questions / next step / open the
-next conversation with), registry status, the row of the paper in the Reviews table of the root
-`README.md`, for a class B paper `python3 tools/quote_audit.py <dir>`
+next conversation with), registry status, the Reviews table of the root `README.md` rewritten from the
+registry (`python3 tools/readme_table.py`), for a class B paper `python3 tools/quote_audit.py <dir>`
 passing, and the commit command (skill `session-end`).

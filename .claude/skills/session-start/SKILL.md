@@ -29,8 +29,10 @@ which one you took it to be.
 - Stage 4 or any run: `ls "$FITS_DIR"` (archive disk mounted).
 - `git status --short`: a dirty tree at the start means the previous conversation did not close
   cleanly; list what is there and ask whether it belongs to this unit before touching it.
-- Deadlines: from `registry/papers.csv`, `authors_contacted` plus 21 days and any publication
-  date named in a STATUS; print the ones within the next two weeks, with today's date.
+- Deadlines: `python3 tools/deadlines.py` (read-only; registry columns `first_contact` and
+  `date_in_force`). Say every line marked `PAST` or `SOON`, with today's date; a `PAST` date of
+  another paper is said too, and its unit is opened by Alberto, not handled here. The inbox is
+  not checked by this: the fetch is Alberto's.
 - Last publish run: `tools/publish_status.sh` (read-only); a failed run is said at once.
 - A class B paper (`protocol/copyright.md` §2.3; its paths are in `protocol/local_zone.txt`):
   the session reads the text under the six conditions. Say them in one line at the start:

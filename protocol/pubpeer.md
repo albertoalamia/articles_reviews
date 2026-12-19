@@ -14,11 +14,17 @@ keeps, paper by paper, what the moderators asked for, so that the next comment a
    (authors, year, journal, DOI, licence). The crops go to
    `<article>/correspondence/attachments/pubpeer/` (local, gitignored). A comment without them
    was sent back once (P002, below).
-3. **Class of the paper** (`copyright.md`). Class A (open licence): figures and tables may be
-   shown unmodified with attribution. Class B (subscription): `copyright.md` §3 says figures are
-   not reproduced; what a comment on a class B paper includes when a moderator asks for the
-   figure is **not decided yet** (Alberto, before the first comment on a class B paper; P003
-   is the first candidate).
+3. **Class of the paper** (`copyright.md`): a comment shares only what we are allowed to
+   share (Alberto, 2026-12-19). Class A (open licence): figures and tables may be shown
+   unmodified with attribution, under the terms of the licence. Class B (subscription): no
+   crop of a figure or table of the paper, in the comment or sent to a moderator. The comment
+   names the figure or table by its number and page with the DOI, quotes the sentence it
+   criticises (short, attributed), and shows our own tables and figures built from the
+   transcribed numbers, which are facts (`copyright.md` §3). If a moderator asks for the
+   image, the answer is that the paper is under a subscription licence and the figure cannot
+   be reproduced, with the exact pointer; the request and its outcome go in the table below.
+   An image is added only with a written permission of the publisher, filed in
+   `correspondence/`.
 4. Alberto posts it, signed. Claude records: `pubpeer_url` in `registry/papers.csv`, a Log row
    in `contacts.md` (channel `PubPeer`), checklist I3 in the STATUS.
 5. A message from a moderator is a correspondence event: Log row, a row in the table below,

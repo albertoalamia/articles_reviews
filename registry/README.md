@@ -5,6 +5,12 @@ Three flat tables, hand-edited, read by the site index and by any later cross-pa
 - `papers.csv` — one row per paper. `track` is `systematic` or `selected` (see
   `protocol/selection.md`). `status` moves through `reading` → `inventory` → `reanalysis` →
   `draft` → `authors-contacted` → `published`. `verdict` uses the protocol H scale.
+  `short_title` is the subject in a few words, lower case (the Reviews table of the root
+  `README.md` is written from it by `tools/readme_table.py`). `first_contact` is the date of
+  the first message to the authors; `date_in_force` is the latest date promised in writing
+  that still binds (a reply window, information due, a publication date), empty when none:
+  `tools/deadlines.py` reads both, and without a date in force counts 21 days from the first
+  contact. Dates are `YYYY-MM-DD`.
 - `issues.csv` — one row per flagged issue. `issue_code` from `protocol/taxonomy.csv`;
   `severity` in `critical | major | minor`; `evidence` in `confirmed | inferred | needs-data`;
   `location` is where in the paper (e.g. `Table 2`, `Fig 2C`, `Discussion para 3`).

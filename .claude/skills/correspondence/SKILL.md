@@ -78,6 +78,10 @@ Write down, from the files and not from memory, each with the file it comes from
    date they give. The Log stays the last table of the file.
 5. `registry/papers.csv`, column `reply_received`: append `YYYY-MM-DD <Surname> (<gist in two or
    three words>)`, entries joined by `; `. The status does not change for a reply alone.
+   Column `date_in_force`: whenever a date is promised, moved or met, it holds the latest date
+   that binds, or nothing (`first_contact` is written once, at the first message sent);
+   `python3 tools/deadlines.py` then shows it, and `python3 tools/readme_table.py` rewrites
+   the table of the root `README.md`.
 
 ## 4. Read the message with Alberto
 
@@ -168,7 +172,7 @@ each time (first use: P003, call of 2026-12-03).
    (three weeks, as a date) unless Alberto writes otherwise; if he has written "all the time
    you need" (P003), there is no date until one is agreed in writing: propose one in the next
    message ("I plan to publish on or after ...; tell me if you need longer") and record it in
-   the STATUS under "Dates in force".
+   the STATUS under "Dates in force" and in the registry column `date_in_force`.
 
 ## 7. The window closes without a reply
 

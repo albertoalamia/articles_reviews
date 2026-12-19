@@ -25,14 +25,61 @@ t_welch_from_summary <- function(m1, sd1, n1, m2, sd2, n2) {
   data.frame(t = t, df = df, se = se, p_two_sided = 2 * stats::pt(-abs(t), df))
 }
 
+#' Two-sample Student t (pooled variance) from two group summaries: the test behind a reported
+#' t with df = n1 + n2 - 2.
+#' @return data.frame with t, df, se, pooled_sd, p_two_sided
+t_student_from_summary <- function(m1, sd1, n1, m2, sd2, n2) {
+  df <- n1 + n2 - 2
+  pooled_sd <- sqrt(((n1 - 1) * sd1^2 + (n2 - 1) * sd2^2) / df)
+  se <- pooled_sd * sqrt(1 / n1 + 1 / n2)
+  t <- (m1 - m2) / se
+  data.frame(
+    t = t,
+    df = df,
+    se = se,
+    pooled_sd = pooled_sd,
+    p_two_sided = 2 * stats::pt(-abs(t), df)
+  )
+}
+
+#' Smallest and largest |t| (Student, pooled variance) compatible with means and SDs printed to
+#' `decimals` places: each true value lies within half a unit of the last decimal. A reported t
+#' outside this range cannot come from the printed summaries by rounding alone.
+#' @return data.frame with t_abs_low, t_abs_high
+t_student_range <- function(m1, sd1, n1, m2, sd2, n2, decimals) {
+  half_unit <- 0.5 * 10^(-decimals)
+  difference <- abs(m1 - m2)
+  smallest <- t_student_from_summary(
+    m1 = pmax(difference - 2 * half_unit, 0),
+    sd1 = sd1 + half_unit,
+    n1 = n1,
+    m2 = 0,
+    sd2 = sd2 + half_unit,
+    n2 = n2
+  )
+  largest <- t_student_from_summary(
+    m1 = difference + 2 * half_unit,
+    sd1 = sd1 - half_unit,
+    n1 = n1,
+    m2 = 0,
+    sd2 = sd2 - half_unit,
+    n2 = n2
+  )
+  data.frame(t_abs_low = smallest$t, t_abs_high = largest$t)
+}
+
 #' GRIM test (Brown & Heathers 2017): is a reported mean of integer-valued data possible for n?
+#' A mean that falls exactly on a rounding half counts as possible (548 / 32 = 17.125 against a
+#' printed 17.13): the paper may have rounded half up or half to even, and a false
+#' "inconsistent" is the costly error (decided 2026-12-19; before, the half was rejected).
 #' @param mean reported mean; @param n sample size; @param decimals decimals the mean is reported to
 #' @param items number of items averaged (1 for a single integer variable)
-#' @return TRUE if some integer sum reproduces the mean at the reported precision
+#' @return TRUE if some integer sum gives a mean within half a unit of the last printed decimal
 grim_consistent <- function(mean, n, decimals = 2, items = 1) {
-  N <- n * items
-  candidates <- round(mean * N) + c(-1, 0, 1)
-  any(abs(round(candidates / N, decimals) - round(mean, decimals)) < 10^(-decimals) / 2)
+  total_count <- n * items
+  candidate_sums <- round(mean * total_count) + c(-1, 0, 1)
+  distance <- abs(candidate_sums / total_count - mean)
+  any(distance <= 0.5 * 10^(-decimals) + 1e-9)
 }
 
 #' Check reported change scores against the condition means they should derive from.
