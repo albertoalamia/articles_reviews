@@ -66,7 +66,7 @@ and without age as a predictor; AUC differences by paired bootstrap and DeLong t
 - `notes/04_analysis_plan.md` — the shared specification for stages 3 (frequentist) and 4
   (Bayesian): estimands, family, structure, contrasts, priors; written before fitting.
 - `notes/05_reproduction_log.md` — stage 2: which of the authors' analyses can be run again,
-  what reproduces; `tools/digitise_roc.py` rebuilds the ROC curves of Fig. 3 for it.
+  what reproduces; the repository's `tools/digitise_roc.py`, with the settings in `data/raw/figures/fig3_roc_p9.json`, rebuilds the ROC curves of Fig. 3 for it (article-local until 2026-12-19).
 - `correspondence/` — every message sent (`tools/send_email.py`) and received
   (`tools/fetch_email.py`), kept local (gitignored), plus `contacts.md` with the log table,
   which is committed (skill `correspondence`).

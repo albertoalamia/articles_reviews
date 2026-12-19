@@ -1,0 +1,17 @@
+# Local zone — paths of class B papers that never leave this machine (protocol/copyright.md §2.4, §2.5)
+#
+# One path per line, relative to the repository root; a path ending in "/" is a folder with
+# everything in it. Lines starting with "#" are comments. Kept in step with the class B blocks
+# of the root .gitignore: a path listed here must be ignored by git (check:
+# `grep -v '^#' protocol/local_zone.txt | grep . | xargs -d '\n' git check-ignore -v`).
+# Read by the assistant under copyright.md §2.3; the day the tripwire of §2.3 fires, a hook
+# refuses every tool call that names one of these paths.
+
+# P003 Secondi 2026, Animal Behaviour (Elsevier, class B), since 2026-11-25
+AnimBehav_humic_acid_newt_predator_cues_Secondi_2026/paper/Secondi_2026_AnimBehav_123735.pdf
+AnimBehav_humic_acid_newt_predator_cues_Secondi_2026/paper/Secondi_2026_fulltext.txt
+AnimBehav_humic_acid_newt_predator_cues_Secondi_2026/paper/1-s2.0-S0003347226002733-mmc1.zip
+AnimBehav_humic_acid_newt_predator_cues_Secondi_2026/paper/ANBEH-D-26-00085_SuppMat/
+AnimBehav_humic_acid_newt_predator_cues_Secondi_2026/paper/figures/
+AnimBehav_humic_acid_newt_predator_cues_Secondi_2026/notes/01_reading_notes.md
+AnimBehav_humic_acid_newt_predator_cues_Secondi_2026/data/raw/tableS2_S3_contrasts.csv

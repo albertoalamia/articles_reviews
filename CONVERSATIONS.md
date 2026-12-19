@@ -16,7 +16,7 @@ Each line below is one conversation. Open it from the repository root, inside th
 | paper, stage 3 | `P00x stage 3: plan` then `P00x stage 3: fit` | plan v1.0 committed; stage 3 tables and checks committed |
 | paper, stage 4 | `P00x stage 4: programs and prior predictive` then `P00x stage 4: runs and post-processing` | programs compile and prior predictive checked; side-by-side table committed |
 | paper, stage 5 | `P00x stage 5: write-up` then `P00x stage 5: render and publish` | review and primer drafted; `draft: false` pushed, registry `published` |
-| paper, correspondence | `P00x correspondence: reply from <name>`, `P00x correspondence: send <what>`, `P00x correspondence: window closed` (skill `correspondence`) | message filed, log row, decision recorded, reply drafted for Alberto to send |
+| paper, correspondence | `P00x correspondence: reply from <name>`, `P00x correspondence: send <what>`, `P00x correspondence: window closed`, `P00x correspondence: call with <name>`, `P00x correspondence: message from <journal or PubPeer>` (skill `correspondence`) | message filed, log row, decision recorded, reply drafted for Alberto to send |
 | repository | `repo: <topic>` (protocol version, selection rule, templates, lib, skills, site) | the change is committed and the protocol Changes section or `protocol/proposals.md` updated |
 
 Split a unit further when a step needs a run by Alberto that takes time to review (as S1–S5 of a
@@ -60,7 +60,7 @@ the first is committed before the second starts.
 | protocol, templates, shared code, skills, selection rule, these rules | `protocol/`, `_template/`, `lib/`, `.claude/skills/`, root | yes |
 | parked proposals for the protocol or the templates | `protocol/proposals.md` | yes |
 | authors' addresses | `<article>/correspondence/addresses.local` | no (gitignored) |
-| messages exchanged with authors: `*_RECEIVED.md`, `*_SENT.md`, `*_DRAFT.md` | `<article>/correspondence/` | no (gitignored, 2026-12-02; no copy in git, so they need their own backup) |
+| messages exchanged with authors: `*_RECEIVED.md`, `*_SENT.md`, `*_DRAFT.md` | `<article>/correspondence/` | no (gitignored, 2026-12-02; no copy in git: `tools/backup_local.sh` writes an encrypted archive of all local-only files to the archive disk) |
 | closed-access PDFs and full texts | `<article>/paper/` with `paper/README.md` naming them | no (per paper; CC-licensed papers may be committed) |
 | draws | `$FITS_DIR/<article>/` on the archive disk | no |
 | rendered site | `_site/` | no; `_freeze/` yes |

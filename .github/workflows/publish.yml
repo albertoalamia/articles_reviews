@@ -1,6 +1,8 @@
 # Render the Quarto site and publish it to GitHub Pages (served at reviews.telepsichiatria.org).
 # Rendering uses the committed _freeze/ results, so no R or CmdStan is installed here.
 # TinyTeX is installed because each review also renders to PDF (format: pdf in its front matter).
+# Action versions raised on 2026-12-19 (checkout v7, upload-pages-artifact v5, deploy-pages v5: Node.js 24;
+# the v4 line ran on Node.js 20, deprecated). After a push, tools/publish_status.sh shows the last run.
 name: Publish site
 
 on:
@@ -21,7 +23,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: quarto-dev/quarto-actions/setup@v2
         with:
           version: 1.7.30   # same version as in shell.nix (nixpkgs 25.05)
@@ -39,7 +41,7 @@ jobs:
           "$TLMGR" install babel-italian hyphen-italian
       - name: Render site
         run: quarto render
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
 
@@ -51,4 +53,4 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

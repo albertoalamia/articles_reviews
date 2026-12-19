@@ -12,7 +12,7 @@
 #          data/raw/table4_roc.csv, table5_fixed_feature.csv, table6_nested.csv, text_numbers.csv
 # Outputs: output/tables/reproduction_*.csv (one file per block) and
 #          output/tables/reproduction_summary.csv (one row per item)
-# Run    : from the nix shell, after tools/digitise_roc.py and R/01_prepare_data.R:
+# Run    : from the nix shell, after tools/digitise_roc.py (repository) and R/01_prepare_data.R:
 #          Rscript BMCPsychiatry_brain_function_adolescent_social_anxiety_Kong_2026/R/04_reproduce_authors.R
 
 library(dplyr)

@@ -20,20 +20,27 @@ What it writes, for every message not already filed (dedup by Gmail id):
 
     <article>/correspondence/<YYYY-MM-DD>_reply_<sender>_RECEIVED.md
         header block (From, To, Cc, Date, Subject, Gmail-id, Thread-id, Attachments), a rule,
-        the plain-text body as received, a rule, a "Retrieved:" line.  -> committed to git
+        the plain-text body as received, a rule, a "Retrieved:" line.
+        -> local: *_RECEIVED.md is gitignored since 2026-12-02 (the exchange is private)
     <article>/data/raw/authors/<YYYY-MM-DD>_<original filename>
         every attachment, unchanged, plus a row in data/raw/authors/RECEIVED_LOG.md with its
-        sha256 and the Gmail id it came from.                            -> committed to git
+        sha256 and the Gmail id it came from.
+        -> the log is committed; a file is committed only if it carries a public licence
+           (protocol/copyright.md, class C), otherwise the article's .gitignore block keeps it local
     <article>/correspondence/eml/<Gmail id>.eml      only with --save-eml  -> gitignored
     a row appended to <article>/correspondence/contacts.md (the Log table must be the last
-    table in that file), unless --no-log.
+    table in that file), unless --no-log.                               -> committed to git
 
 Messages sent from SENDER are skipped unless --include-own is given.
 
-The repository is public, so email addresses are not written to the committed files: in the
-header block, in the body (signatures, quoted headers) and in the logs every address is
-replaced by "[address]"; names are kept. --keep-addresses writes them as received. The raw
-message with its addresses can be kept locally with --save-eml (gitignored).
+The filed message is local, but it is quoted, attached and backed up, so personal data are
+masked when it is written: in the header block, in the body (signatures, quoted headers) and
+in the logs every email address is replaced by "[address]" and every telephone number by
+"[telephone]" (since 2026-12-19); names are kept. A telephone number is a run of 8 to 15
+digits that starts with "+" or "00", or that follows a word such as Tel, Phone, Mobile, Cell
+or Fax on the same line; dates, DOIs and other numbers are left alone. --keep-addresses
+writes addresses and numbers as received. The raw message can be kept locally with
+--save-eml (gitignored).
 
 Credentials: the same OAuth client secret and token as tools/send_email.py, in
 $GMAIL_CREDENTIALS_DIR (default ~/.config/gmail_sender/). Reading needs the gmail.readonly
@@ -167,9 +174,22 @@ def sender_slug(from_header: str) -> str:
 EMAIL_RE = re.compile(r"[A-Za-z0-9._%+\-]+@[A-Za-z0-9\-]+(?:\.[A-Za-z0-9\-]+)+")
 
 
+# A telephone number in international form: "+" or "00", then 8 to 15 digits with separators.
+PHONE_INTERNATIONAL_RE = re.compile(r"(?<![\w/.])(?:\+|00)\d(?:[ \t().\-/]{0,2}\d){7,14}(?!\d)")
+# A telephone number announced by a label on the same line (Tel, Phone, Mobile, Cell, Fax, T, M).
+PHONE_LABELLED_RE = re.compile(
+    r"(?i)(\b(?:tel(?:ephone|efono)?|phone|mob(?:ile)?|cell(?:ulare)?|fax|ph)\b\.?[ \t]*:?[ \t]*|"
+    r"(?:^|(?<=[\s|]))[TMF][ \t]*[:.][ \t]*)"
+    r"(\(?\+?\d(?:[ \t().\-/]{0,2}\d){7,14})(?!\d)")
+
+
 def redact(s: str) -> str:
-    """Replace every email address (and message id of the same shape) with a placeholder."""
-    return EMAIL_RE.sub("[address]", s)
+    """Replace every email address (and message id of the same shape) and every telephone
+    number with a placeholder."""
+    s = EMAIL_RE.sub("[address]", s)
+    s = PHONE_INTERNATIONAL_RE.sub("[telephone]", s)
+    s = PHONE_LABELLED_RE.sub(lambda m: m.group(1) + "[telephone]", s)
+    return s
 
 
 def already_filed(corr_dir: Path, gmail_id: str) -> bool:
@@ -233,7 +253,8 @@ def file_message(service, msg, article: Path, dry_run: bool, save_eml: bool, no_
     lines += ["", "---", "", body.rstrip("\n"), "", "---", "",
               f"Retrieved: {dt.datetime.now().astimezone().isoformat(timespec='minutes')} "
               f"by tools/fetch_email.py, verbatim, not edited"
-              + ("." if keep_addresses else "; email addresses replaced by [address].")]
+              + ("." if keep_addresses else
+                 "; email addresses replaced by [address], telephone numbers by [telephone].")]
     md_text = "\n".join(lines) + "\n"
     who = name or addr
     if not keep_addresses:
@@ -302,7 +323,7 @@ def main():
     ap.add_argument("--include-own", action="store_true", help=f"also file messages sent from {SENDER}")
     ap.add_argument("--save-eml", action="store_true", help="also keep the raw .eml under correspondence/eml/ (gitignored)")
     ap.add_argument("--no-log", action="store_true", help="do not append a row to correspondence/contacts.md")
-    ap.add_argument("--keep-addresses", action="store_true", help="write email addresses as received (default: replaced by [address])")
+    ap.add_argument("--keep-addresses", action="store_true", help="write email addresses and telephone numbers as received (default: replaced by [address], [telephone])")
     ap.add_argument("--dry-run", action="store_true", help="list what would be filed and exit")
     ap.add_argument("--max", type=int, default=50, help="max messages for --query (default 50)")
     args = ap.parse_args()

@@ -5,8 +5,14 @@ Usage (from the repo root; no network, standard library only):
 
     python3 tools/quote_audit.py <article_dir> [--n 7] [--limit 400] [--all]
 
-Sources: every *.txt in <article_dir>/paper/ (the full text extracted with pdftotext, plus any
-supplement text) — local files, never committed. Targets: the files of the article folder that git
+Sources: every *.txt in <article_dir>/paper/ (the full text extracted with pdftotext -layout,
+plus any supplement text) and, since 2026-12-19, every *.pdf there read again in reading order
+(pdftotext without -layout, in memory, nothing written) — local files, never committed. The
+second reading is needed for a paper set in two columns: -layout keeps the columns side by
+side, so a sentence that runs over a line end is interrupted by the other column and a
+quotation of it was not counted (P003: 320 words with the layout text alone, 483 with both).
+Ligatures (ﬁ, ﬂ) are written out and a hyphen at a line end joins the word, in sources and
+targets alike. Targets: the files of the article folder that git
 tracks (notes/*.md, review.qmd, primer*.qmd, correspondence/*.md, data/raw/*.md), i.e. what the
 public repository shows; --all adds untracked files too.
 
@@ -21,8 +27,10 @@ Runs made only of numbers and units (a transcribed table row) are listed separat
 import argparse
 import pathlib
 import re
+import shutil
 import subprocess
 import sys
+import unicodedata
 
 WORD = re.compile(r"[A-Za-z0-9][A-Za-z0-9'’\-\.]*")
 
@@ -34,6 +42,29 @@ def tokens(text):
         if w:
             out.append((w, m.start()))
     return out
+
+
+def repaired(text):
+    """Ligatures written out (NFKC) and a word hyphenated at a line end joined."""
+    text = unicodedata.normalize("NFKC", text)
+    return re.sub(r"(\w)-\n\s*(\w)", r"\1\2", text)
+
+
+def source_texts(article):
+    """The local texts of the paper: (name, text) for each *.txt under paper/ and for each
+    *.pdf there read in reading order. Stops when there is no *.txt."""
+    paper_dir = pathlib.Path(article) / "paper"
+    text_files = sorted(set(paper_dir.glob("**/*.txt")))
+    if not text_files:
+        sys.exit(f"no *.txt under {paper_dir}: extract the full text first (pdftotext -layout)")
+    texts = [(str(path), repaired(path.read_text(errors="ignore"))) for path in text_files]
+    pdf_files = sorted(set(paper_dir.glob("**/*.pdf")))
+    if pdf_files and not shutil.which("pdftotext"):
+        sys.exit("pdftotext not found: run inside the nix shell (the PDFs are read in reading order)")
+    for path in pdf_files:
+        flow = subprocess.run(["pdftotext", str(path), "-"], capture_output=True, text=True, check=True).stdout
+        texts.append((f"{path} (reading order)", repaired(flow)))
+    return texts
 
 
 def shingles(words, n):
@@ -52,14 +83,14 @@ def main():
     ap.add_argument("--all", action="store_true", help="scan untracked files too")
     a = ap.parse_args()
     art = pathlib.Path(a.article)
-    sources = sorted((art / "paper").glob("*.txt")) + sorted((art / "paper").glob("**/*.txt"))
-    sources = sorted(set(sources))
-    if not sources:
-        sys.exit(f"no *.txt under {art / 'paper'}: extract the full text first (pdftotext -layout)")
+    texts = source_texts(art)
+    sources = [name for name, _ in texts]
     src_words = []
-    for s in sources:
-        src_words += [w for w, _ in tokens(s.read_text(errors="ignore"))]
-    sh = shingles(src_words, a.n)
+    sh = set()
+    for _, source_text in texts:
+        words_of_source = [w for w, _ in tokens(source_text)]
+        src_words += words_of_source
+        sh |= shingles(words_of_source, a.n)
 
     if a.all:
         targets = [p for p in art.rglob("*") if p.suffix in (".md", ".qmd") and "paper" not in p.parts]
@@ -69,7 +100,7 @@ def main():
     total = 0
     print(f"sources: {', '.join(str(s) for s in sources)}  ({len(src_words)} words); min run {a.n} words\n")
     for t in sorted(targets):
-        text = t.read_text(errors="ignore")
+        text = unicodedata.normalize("NFKC", t.read_text(errors="ignore"))
         toks = tokens(text)
         words = [w for w, _ in toks]
         hit = [False] * len(words)

@@ -1,0 +1,92 @@
+{
+  "_comment": "Settings of tools/digitise_roc.py for Fig. 3 of Kong et al. 2026 (P004): ROC curves of 55 patients (SAD) and 36 controls (HC), an SPSS chart. Pixel windows and hue windows were read from the native raster; the green curve has no own-colour rule because yellow drawn over teal reads as green.",
+  "article_dir": "../../..",
+  "image": "data/raw/figures/fig3_roc_p9.png",
+  "table": "data/raw/table4_roc.csv",
+  "output_dir": "data/derived",
+  "output_prefix": "fig3_roc",
+  "output_env": "P004_DERIVED",
+  "n_negatives": 36,
+  "n_positives": 55,
+  "label_negative": "HC",
+  "label_positive": "SAD",
+  "grid_values": [
+    0.2,
+    0.4,
+    0.6,
+    0.8
+  ],
+  "search_rows": [
+    55,
+    860
+  ],
+  "search_columns": [
+    125,
+    930
+  ],
+  "saturation_ink": 0.2,
+  "edge_inset": 5,
+  "half_width": 2,
+  "ink_horizontal": 0.5,
+  "ink_vertical": 0.3,
+  "saturation_hue": 0.22,
+  "hue_half_length": 6,
+  "hue_min_pixels": 15,
+  "curves": [
+    {
+      "region": "Cerebellum_6_R",
+      "measure": "ALFF",
+      "hue_window": [
+        195,
+        230
+      ],
+      "colour": "blue"
+    },
+    {
+      "region": "Occipital_Sup_L",
+      "measure": "ALFF",
+      "hue_window": [
+        332,
+        356
+      ],
+      "colour": "red"
+    },
+    {
+      "region": "Occipital_Mid_L",
+      "measure": "ALFF",
+      "hue_window": [
+        95,
+        145
+      ],
+      "colour": "green",
+      "own_colour_rule": false
+    },
+    {
+      "region": "Parietal_Sup_R",
+      "measure": "ALFF",
+      "hue_window": [
+        5,
+        32
+      ],
+      "colour": "orange"
+    },
+    {
+      "region": "Occipital_Mid_L",
+      "measure": "ReHo",
+      "hue_window": [
+        45,
+        70
+      ],
+      "colour": "yellow"
+    },
+    {
+      "region": "Occipital_Mid_R",
+      "measure": "ReHo",
+      "hue_window": [
+        158,
+        185
+      ],
+      "colour": "teal"
+    }
+  ]
+}

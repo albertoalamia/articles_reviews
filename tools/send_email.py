@@ -32,6 +32,17 @@ The keys are replaced when the message is built; the file on disk keeps the keys
 it is renamed to *_SENT.md. A literal address in a header still works. An unknown key stops
 the script before anything is sent.
 
+In the body, {sender_email} is replaced by the sender's address when the message is built (a
+signature can carry it without the address being written in the file). Any other placeholder
+left in the body stops the script, in the dry run too, before anything is sent: a marker
+between "@@" pairs, a {key} in braces, an angle-bracket note that starts with capitals
+("<DD Month YYYY: ...>"), a date pattern YYYY-MM-DD, or a square-bracket note addressed to
+Alberto ("[...: Alberto adds it]"). Added 2026-12-19, after a letter went out with a marker in
+its signature.
+
+The drafts and the sent files are private: *_DRAFT.md and *_SENT.md under correspondence/ are
+gitignored (2026-12-02) and are never committed; the committed record is the Log in contacts.md.
+
 The body is reflowed before sending: lines that were hard-wrapped by the editor (a line of 60+
 characters followed by more text) are joined into one paragraph line, so the recipient's client
 wraps them. Blank-line paragraph breaks, list items, quotes, URLs on their own line, fenced
@@ -115,6 +126,31 @@ def parse_draft(path: Path):
             if "@" not in headers[key]:
                 sys.exit(f"{path}: no address in the {key.capitalize()} line after resolving keys")
     return headers, body
+
+
+# Placeholders that must not reach a recipient: (pattern, what it is)
+PLACEHOLDER_PATTERNS = (
+    (re.compile(r"@@"), 'marker between "@@" pairs'),
+    (re.compile(r"\{[A-Za-z_][A-Za-z0-9_]*\}"), "key in braces"),
+    (re.compile(r"<[A-Z]{2,}[^<>\n]*>?"), "angle-bracket note"),
+    (re.compile(r"YYYY-MM-DD"), "date pattern"),
+    (re.compile(r"\[[^\[\]\n]*Alberto adds[^\[\]\n]*\]"), "note addressed to Alberto"),
+)
+
+
+def fill_sender(body: str) -> str:
+    """Replace {sender_email} in the body with the sender's address."""
+    return body.replace("{sender_email}", SENDER)
+
+
+def unfilled_placeholders(body: str) -> list:
+    """Return one line per placeholder left in the body: line number, kind, the text found."""
+    found = []
+    for number, line in enumerate(body.splitlines(), start=1):
+        for pattern, kind in PLACEHOLDER_PATTERNS:
+            for match in pattern.finditer(line):
+                found.append(f"  body line {number}: {kind}: {match.group(0)[:60]}")
+    return found
 
 
 WRAP_MIN = 60   # a line at least this long followed by text is treated as hard-wrapped prose
@@ -213,6 +249,10 @@ def main():
     args = ap.parse_args()
 
     headers, body = parse_draft(args.draft)
+    body = fill_sender(body)
+    left = unfilled_placeholders(body)
+    if left:
+        sys.exit(f"{args.draft}: unfilled placeholder(s) in the body, nothing sent:\n" + "\n".join(left))
     if not args.no_reflow:
         body = reflow(body)
     msg = build_message(headers, body, args.attach)

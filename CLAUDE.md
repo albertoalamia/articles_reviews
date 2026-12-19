@@ -30,11 +30,11 @@ editorials.qmd, editorials/   "Editorials": the list, with its own feed (editori
 protocol.qmd, about.qmd       the checklist and selection rule (included from protocol/); the author, the tracks, right of reply
 reproduce.qmd                 how to run a review again: three levels, nix setup, Windows and macOS routes (not tested), worked example P001
 ai.qmd                        "Use of AI": what Claude Code does, what Alberto does
-protocol/                     checklist.md (versioned), taxonomy.csv (issue codes), selection.md, copyright.md (what may be copied, quoted, committed), proposals.md (parked changes)
+protocol/                     checklist.md (versioned), taxonomy.csv (issue codes), selection.md, copyright.md (what may be copied, quoted, committed; how a subscription paper is read), local_zone.txt (paths of subscription papers that stay local), pubpeer.md (how a comment is prepared; what moderators asked), proposals.md (parked changes)
 registry/                     papers.csv (one row per paper), issues.csv (one row per issue)
 lib/consistency.R, lib/quality_table.R, lib/model_dag.R   shared R functions: recomputation checks; quality and programme tables from the registry; DAGs of the Bayesian models; tests in lib/tests/
 _template/                    skeleton copied for each new article
-tools/                        send_email.py, fetch_email.py (Gmail, credentials outside the repo), sample_frame.py (systematic batches), digitise_scatter.py, stan_to_dag.R (model-graph skeleton from a Stan file), quote_audit.py (verbatim words of a paper in the committed files)
+tools/                        send_email.py, fetch_email.py (Gmail, credentials outside the repo), journal_draw.py and sample_frame.py (systematic batches), digitise_scatter.py (points of a scatter plot), digitise_roc.py (ROC curves of a figure as the order of the participants; settings file per figure), stan_to_dag.R (model-graph skeleton from a Stan file), quote_audit.py (verbatim words of a paper in the committed files), quote_check.py (each quotation verbatim, with its page), publish_status.sh (last push and last site build), backup_local.sh (encrypted copy of the local-only files), pdf-divs.lua (PDF rendering of tagged divs and of links between pages)
 .claude/skills/               procedures Claude follows: session-start, session-end (every conversation), dagify (H4e model graphs), render-check (after quarto render, before a commit), new-review (stage 1 scaffolding, data request), correspondence (a reply, a message to send, a window that closes)
 <Journal>_<shorttitle>_<FirstAuthor>_<Year>/   one folder per paper (see _template/CLAUDE.md)
 .github/workflows/publish.yml renders the site from _freeze/ and deploys to GitHub Pages
@@ -114,14 +114,20 @@ only short passages are ever quoted.
   itself states. Record every message, sent and received, in `correspondence/` (send with
   `tools/send_email.py`, fetch with `tools/fetch_email.py`). The messages themselves stay local
   (gitignored, 2026-12-02): the email exchange with authors is private. The Log in `contacts.md`
-  is committed, in our own words. Only a reply to the full text is published, with the review,
+  is committed, in our own words, with short verbatim quotations only when not sensitive; the
+  local messages are backed up, encrypted, with `tools/backup_local.sh`. A call with an author
+  follows the skill `correspondence` §6b. Only a reply to the full text is published, with the review,
   as the letters promise.
 - **Copyright and access.** `protocol/copyright.md`: a paper is classed at the scaffold (open
   licence, subscription, data licence); a subscription paper's PDF, full text, supplements and
   rasters stay local and are never shared; quotations are for criticism only, attributed, and a
   subscription paper's verbatim text in the committed files stays under 400 words
-  (`tools/quote_audit.py` before every commit); numbers are transcribed as facts, tables are not
-  copied whole; the programme stays non-commercial.
+  (`tools/quote_audit.py` before every commit; `tools/quote_check.py` for the page of each
+  quotation); numbers are transcribed as facts, tables are not copied whole; the programme
+  stays non-commercial. A subscription paper is read with the assistant under the six
+  conditions of `copyright.md` §2.3 (v1.1, 2026-12-19): model training off and checked, the
+  text to no other tool or service, no rating of the session, the assumption stated on the
+  protocol page; its local paths are listed in `protocol/local_zone.txt`.
 - **Separate judgment.** Claude drafts, recomputes, and proposes; Alberto decides what goes in
   the final review. Flag anything Claude is unsure of rather than smoothing it over.
 - **Reproducibility.** Every number in a review comes from code in the article folder, run in
@@ -173,6 +179,10 @@ after its outputs are shown identical, byte for byte, to the old ones, and the o
 - Quarto website, `execute: freeze: auto`. Analyses run locally; `_freeze/` is committed; the
   GitHub Action renders without R or Stan and deploys to GitHub Pages, served at
   reviews.telepsichiatria.org via CNAME. Comments via giscus (GitHub Discussions on this repo).
+- With `freeze: auto` a full render executes a page again only when its own source changed:
+  after a change of the registry, `index.qmd` and the pages that read it are rendered by name
+  (skill `render-check` item 6). After every push, `tools/publish_status.sh` shows whether the
+  site was built from that commit.
 - A review is published by setting `draft: false` and pushing to `main`. While `draft: true`,
   `draft-mode: gone` keeps it out of listings, search and sitemap; its URL serves a blank page
   (verified 2026-10-25), so no draft text is ever public.

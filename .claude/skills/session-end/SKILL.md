@@ -31,20 +31,31 @@ Run through every item; say which ones did not apply.
    PDFs and full texts, `.tex`/`.log`, `_site/`, scratch scripts). Untracked `_freeze/` files from
    a render are committed with it. For a class B paper (`protocol/copyright.md`),
    `python3 tools/quote_audit.py <dir>` passes (under 400 verbatim words) before the commit.
+   When `registry/papers.csv` or `registry/issues.csv` changed for a published paper, the home
+   page is rendered by name (`quarto render index.qmd`, skill `render-check` item 6).
 6. **Commit command**, from the repo root, explicit paths, `-A` where deletions occur, title line
    plus bullets if useful, then the trailers:
    ```
    git add -A <paths...>
    git commit -m "<Paper or repo: what and where>
 
-   Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>
-   Claude-Session: <session URL from the system reminder>"
+   <the attribution lines of the session>"
    ```
+   The attribution lines are not fixed here: they are the ones the session's own system
+   reminder gives (a `Co-Authored-By:` line with the model of that session, and a
+   `Claude-Session:` line only when the reminder gives an address). Until 2026-12-19 this
+   template printed a fixed model name, which was out of date from the first new model.
    Alberto pushes. Nothing uncommitted is left behind on purpose.
-7. **Scratchpad.** Anything there that a later conversation needs (a readable render, a scratch
+7. **After the push.** Alberto runs `tools/publish_status.sh` (or Claude does, read-only): the
+   remote branch is at the local commit and the "Publish site" run for it has succeeded. A run
+   in progress is checked again; a failed run is opened and fixed in this conversation, since
+   the site otherwise stays at the previous commit without anyone noticing (20 failed runs in
+   three days, November 2026). Local-only files changed in the conversation (messages, address
+   files, received data): `tools/backup_local.sh` when Alberto wants a fresh encrypted copy.
+8. **Scratchpad.** Anything there that a later conversation needs (a readable render, a scratch
    result) is either moved into the repository or named in the STATUS as reproducible; the
    scratchpad may be cleared at any time.
-8. **Memory.** Save only what is durable and not in the repository: a preference, a tool pitfall,
+9. **Memory.** Save only what is durable and not in the repository: a preference, a tool pitfall,
    a local path. Paper content never goes to memory.
-9. **Last line to Alberto:** the opening line of the next conversation and the date of the nearest
+10. **Last line to Alberto:** the opening line of the next conversation and the date of the nearest
    deadline.

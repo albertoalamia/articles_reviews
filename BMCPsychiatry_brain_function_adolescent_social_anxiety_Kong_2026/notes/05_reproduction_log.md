@@ -15,7 +15,7 @@ without the individual data.
 
 | script | does | writes |
 |---|---|---|
-| `tools/digitise_roc.py` | the six ROC staircases of Fig. 3, as paths on the 36 × 55 lattice constrained by Table 4 | `data/derived/fig3_roc_*.csv`, `fig3_roc_report.json` |
+| `tools/digitise_roc.py` of the repository (settings: `data/raw/figures/fig3_roc_p9.json`; in this folder until 2026-12-19, outputs identical byte for byte) | the six ROC staircases of Fig. 3, as paths on the 36 × 55 lattice constrained by Table 4 | `data/derived/fig3_roc_*.csv`, `fig3_roc_report.json` |
 | `R/01_prepare_data.R` | values for the 91 ranks of each region under two assumed spacings | `data/derived/region_values_reconstructed.csv` |
 | `R/04_reproduce_authors.R` | blocks A to E below | `output/tables/reproduction_*.csv` |
 

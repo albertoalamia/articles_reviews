@@ -13,8 +13,8 @@ from `output/tables/reproduction_*.csv` and `checks_*.csv` (`notes/05_reproducti
   acceptance 3 Aug 2026, online 19 Oct 2026. Closed access (read through the University of
   Milano-Bicocca library; PDF not committed).
 - A3 Peer-review status: peer reviewed (MS. number A26-00085R, one revision); reports not public.
-- A4 Data and code availability: stated "The data set and R script are provided as Supplementary
-  Material. The data set is also available at https://doi.org/10.5281/zenodo.18200379." Found: the
+- A4 Data and code availability: stated: dataset and R script in the supplement, dataset also on
+  Zenodo (the statement is quoted in the Paper block of the article `CLAUDE.md`). Found: the
   Zenodo record is public, CC BY 4.0, one xlsx with 1,166 rows and a dictionary sheet (downloaded,
   md5 verified). The R script is only in the journal's supplement, behind the subscription;
   obtained 2026-11-27 with Tables S1–S3, Figures S1–S2 and a 24-column copy of the dataset (same
@@ -53,7 +53,7 @@ from `output/tables/reproduction_*.csv` and `checks_*.csv` (`notes/05_reproducti
 - B13 Temporal order (observational): n/a.
 
 ## C. Measurement
-- C1 Operationalisation: "activity" = total distance travelled and time spent moving in a 30-min
+- C1 Operationalisation: "activity" = two responses, the distance covered and the time in motion in a 30-min
   sequence, from the tracked body point; "distance to the feeder" as a third response. Activity
   reduction is read as antipredator behaviour; shelter use, said to be "uncommon", is not analysed.
 - C2 Reliability: none reported for the tracking (no manual check, no agreement between cameras,
@@ -138,8 +138,8 @@ from `output/tables/reproduction_*.csv` and `checks_*.csv` (`notes/05_reproducti
 - G1 Conclusions follow: that activity is lower with fish cues, most clearly in dark water in the
   first hours: supported by the raw data. That the response "occurred earlier" in dark water: read
   off the asterisks and not separable from time since exposure ("A claim about timing...").
-- G2 Discussion vs results: "perch cues were well detected in all water colour treatments"
-  against three isolated significant slots in clear water.
+- G2 Discussion vs results: the sentence on detection of the perch cues in every water colour
+  (quoted in `03_concerns.md`) against three isolated significant slots in clear water.
 - G3 Generalisation: males, one area, bare arena; title "newts"; limits stated by the authors.
 - G4 Causal language: the experiment supports causal statements about the two manipulations as
   delivered (cue water, humic acid); not about "visibility" or "the visual environment" as such.

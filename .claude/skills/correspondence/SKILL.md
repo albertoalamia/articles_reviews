@@ -23,6 +23,8 @@ addresses by key.
 | `P00x correspondence: reply from <name>` | a message arrived | 2, 3, 4, 5, 6, 8 |
 | `P00x correspondence: send <what>` | a message is due from our side (acknowledgement, answer, full text before publication) | 2, 6, 8 |
 | `P00x correspondence: window closed` | the date given to the authors has passed | 2, 7, 8 |
+| `P00x correspondence: call with <name>`, then `P00x correspondence: send summary of the call` | an author proposes to talk, or a talk would settle more than letters | 2, 6b, 8 |
+| `P00x correspondence: message from <journal or PubPeer>` | an editorial office or a moderator writes | 2, 3 (by hand if it is not an email), 5, 8; `protocol/pubpeer.md` for a moderator |
 
 Read first (skill `session-start`): `correspondence/contacts.md` (authors, notes, Log), the last
 filed message, the newest STATUS entry of `<dir>/CLAUDE.md`, the row of `registry/papers.csv`.
@@ -57,11 +59,14 @@ Write down, from the files and not from memory, each with the file it comes from
      sha256, Gmail id) in `data/raw/authors/RECEIVED_LOG.md`.
    - a row appended to the Log of `contacts.md`, whose Summary cell holds only the subject line.
 3. Checks before anything else is done:
-   - `grep -n '@' <RECEIVED file>`: no address survived the replacement by `[address]`.
-   - Personal data other than names in the body (telephone numbers, home addresses, a third
-     person's details, a confidentiality notice): list them for Alberto, who decides whether the
-     file is committed as it is. The file is not edited without his decision, and an edit is
-     stated in the `Retrieved:` line with its date.
+   - `grep -n '@' <RECEIVED file>`: no address survived the replacement by `[address]`. The
+     script also replaces telephone numbers by `[telephone]` (2026-12-19: a number in
+     international form, or after a word such as Tel, Phone, Mobile, Fax). A number written
+     without either is not caught: read the signature.
+   - Other personal data in the body (a home address, a third person's details): list them
+     for Alberto. The file is local, but it is what gets quoted, attached and backed up; it is
+     not edited without his decision, and an edit is stated in the `Retrieved:` line with its
+     date.
    - Attachments are the authors' data, class C of `protocol/copyright.md`: received on request
      or without a licence, they stay **local** (a `.gitignore` line for
      `/<dir>/data/raw/authors/*` except `RECEIVED_LOG.md`, added before the commit), hashed in
@@ -125,11 +130,45 @@ correspondence conversation: the decision is recorded and the work is handed to 
    python3 tools/send_email.py <dir>/correspondence/<file>_DRAFT.md --dry-run
    python3 tools/send_email.py <dir>/correspondence/<file>_DRAFT.md
    ```
+   The script stops, in the dry run too, when the body still holds a placeholder (a marker
+   between `@@` pairs, a `{key}`, `<DD Month YYYY ...>`, `YYYY-MM-DD`, `[...: Alberto adds it]`):
+   fill it and run again. `{sender_email}` in the body is the one exception: the script writes
+   the sender's address there, so a signature never needs the address typed in the file.
    The script renames the file to `_SENT.md` and appends the `Sent:` line; it does not touch the
    Log. Claude then adds the Log row (Date, `sent`, To with Cc, `email`, Summary with every date
    promised, File), appends to `authors_contacted` in the registry (`YYYY-MM-DD <what>`), and
    corrects the dates in the text and the file name if the message went out on another day.
    A draft not sent by the end of the conversation stays `_DRAFT.md` and is named in the STATUS.
+
+## 6b. A call with an author
+
+When it fits: an author proposes it, or the open points are many and factual (what was done,
+in which order, with which file) and a conversation would settle them faster than letters. It
+is never asked for as a condition, and never replaces the written record. Decided by Alberto
+each time (first use: P003, call of 2026-12-03).
+
+1. **Before.** The message that accepts or proposes the call says, in plain words: that the
+   call will be followed by a written summary sent to the author for correction; that only what
+   the author confirms in writing is used or quoted; that nothing is recorded. The date and
+   hour are absolute, with the time zone. Claude prepares a brief for Alberto,
+   `correspondence/YYYY-MM-DD_call_brief.md` (local, gitignored): the open points in order of
+   weight, each with the file and line of ours it bears on and the number at stake; what is
+   not to be discussed (anything about intent).
+2. **After.** Alberto dictates or writes what was said. Claude drafts
+   `correspondence/YYYY-MM-DD_call_summary_DRAFT.md` in the format of the send script: each
+   point as "you said that ...", in neutral words, with what remains open and what each side
+   will do, by which date. It is sent under §6. The Log gets two rows: the call (Direction
+   `call`, Channel `call`, a one-line summary in our own words, File: the summary), and the
+   summary sent.
+3. **Use.** Until the author confirms or corrects the summary in writing, nothing from the
+   call enters a concern, the review or a letter as the author's statement; it can guide what
+   is checked. A written answer of the author on the same facts is used as any message.
+4. **Publication date once the authors engage.** The three-week clock of the first letter no
+   longer decides alone. The letter that sends the full text gives a date for their response
+   (three weeks, as a date) unless Alberto writes otherwise; if he has written "all the time
+   you need" (P003), there is no date until one is agreed in writing: propose one in the next
+   message ("I plan to publish on or after ...; tell me if you need longer") and record it in
+   the STATUS under "Dates in force".
 
 ## 7. The window closes without a reply
 
@@ -160,5 +199,10 @@ Skill `session-end`, with these particulars:
 - `git status --short`: `contacts.md`, `RECEIVED_LOG.md`, the article `CLAUDE.md` and the registry
   are in the commit; the `_RECEIVED.md`, `_SENT.md` and `_DRAFT.md` files, `addresses.local`,
   `eml/`, and data received without a public licence are not (gitignored). The Log row of a
-  received message is written in our own words, without verbatim quotation, since it is public.
+  received message is written in our own words; a short verbatim quotation is allowed when it
+  is not sensitive (a fact, a date, a commitment about data), never a personal remark, a
+  telephone number or anything the author would not expect to see in public (Alberto,
+  2026-12-19).
+- The messages have no copy in git: `tools/backup_local.sh` (Alberto runs it; gpg asks for a
+  passphrase) writes an encrypted archive of all local-only files to the archive disk.
 - Last line to Alberto: the next opening line and the nearest date.

@@ -27,11 +27,12 @@ Article-specific context for Claude Code. Repo-wide rules are in the root `CLAUD
   is public (CC BY 4.0) and is in `data/raw/authors/`, committed. The supplement (R script,
   Tables S1–S3, Figures S1–S2, a 24-column copy of the dataset) is in
   `paper/ANBEH-D-26-00085_SuppMat/` since 2026-11-27, not committed.
-- What the paper claims (two sentences, in the authors' terms): "Predation risk strongly attenuated activity";
-  the reduction with fish cues "occurred earlier in the dark water group than in the control group",
-  so "the interaction between predation risk and water colour was time dependent". "Newts may
-  anticipate the shift in the activity of the predator, whose peak activity is expected to occur
-  earlier in darker water too."
+- What the paper claims (two sentences; paraphrased since 2026-12-19, the authors' own sentences
+  are quoted where they are discussed, in `notes/03_concerns.md` and `review.qmd`): fish cues
+  reduced the newts' activity, and the reduction came earlier in dark water than in the control
+  water, which the authors read as an interaction of predation risk and water colour that
+  depends on time. They propose that newts anticipate the predator, whose activity peak would
+  also come earlier in darker water.
 
 ## Design in one paragraph
 
@@ -108,6 +109,29 @@ No estimate of any effect in the article; slot-wise contrasts with SE in supplem
   tables as the review; HTML and PDF, `draft: true`.
 
 ## STATUS
+
+### 2026-12-19 — Repository unit: copyright rule applied again; no change to the review
+- Entry written in a `repo:` conversation (the proposals of `protocol/proposals.md`, with
+  Alberto), because it changed three files of this folder.
+- Done: `tools/quote_audit.py` now also reads the PDF in reading order. The paper is set in two
+  columns, and the layout text alone missed the sentences that run over a line end: the count
+  for this folder was 320 words and is 483 by the corrected audit, above the 400 of
+  `copyright.md` §3. Brought to 377 by paraphrasing passages repeated outside the criticism:
+  the "What the paper claims" line of the Paper block above, the data availability statement in
+  `correspondence/contacts.md` and in `notes/02_methods_inventory.md` (A4; C1 and G2 reworded).
+  `review.qmd`, the primers and `notes/03_concerns.md` are untouched. `copyright.md` is v1.1
+  (reading with the assistant, six conditions); the local paths of this paper are in
+  `protocol/local_zone.txt`.
+- Decided (and why): the cuts were made in working files, not in the criticism, because a
+  quotation there is discussed and one here only repeats.
+- Open questions: (1) the margin under 400 is 23 words: a new quotation in the review or the
+  concerns replaces another; (2) `python3 tools/quote_check.py <dir>` lists the quotations with
+  their page and those not found in the paper: to be read before publication (stage 5);
+  (3) the history before 2026-11-28 still holds the reading notes and the whole Tables S2–S3
+  (Alberto's decision, `proposals.md`); (4) the date on which model training was last checked
+  off is 2026-11-28 (`copyright.md` §2.3, condition 1): to be checked again and written on
+  the "Access and licence" line.
+- Dates in force, next step and opening line: unchanged from the entry of 2026-12-17 below.
 
 ### 2026-12-17 — Correspondence: Secondi answers the questions and sends the second data file
 - Done: two replies and one older message filed (local), two letters sent by Alberto to Secondi

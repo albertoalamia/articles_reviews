@@ -45,6 +45,8 @@ let
     emmeans
     glmmTMB         # count / Gamma GLMMs for stage 3
     DHARMa          # simulation-based quantile residuals for the GLMMs
+    MuMIn           # r.squaredGLMM, as called by the authors' script of P003 (stage 2 reproduction)
+    performance     # R2 and checks for models MuMIn does not cover (ordered beta, glmmTMB families)
     # causal diagrams and adjustment sets (protocol H4)
     dagitty
     ggdag
@@ -57,7 +59,7 @@ let
   # Python for tools/: Gmail API scripts (credentials live outside the repo) and the figure digitiser.
   myPython = pkgs.python3.withPackages (p: [
     p.google-api-python-client p.google-auth-oauthlib p.google-auth-httplib2   # tools/send_email.py, fetch_email.py
-    p.pillow p.numpy p.scipy                                                   # tools/digitise_scatter.py
+    p.pillow p.numpy p.scipy                                                   # tools/digitise_scatter.py, digitise_roc.py
   ]);
 
   myR = pkgs.rWrapper.override { packages = rlibs; };

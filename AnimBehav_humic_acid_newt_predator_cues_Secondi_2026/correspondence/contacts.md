@@ -14,8 +14,8 @@ folder, gitignored, and drafts refer to them by key (`To: {secondi}`).
 | Co-author (funding, resources) | Céline Arzel | not in the article; key `arzel`, entered by Alberto | Dept. of Biology, University of Turku; OMPO, Paris |
 
 Notes
-- Data availability statement: "The data set and R script are provided as Supplementary
-  Material. The data set is also available at https://doi.org/10.5281/zenodo.18200379."
+- Data availability statement: dataset and R script in the supplement, dataset also on Zenodo
+  (record 18200379); the exact words are in the Paper block of the article `CLAUDE.md`.
 - The data are already public (CC BY 4.0), so the letter is not a request for the dataset: it
   gives notice of the commentary, asks for the R script and for a few facts the paper does not
   state, and sets the three-week window.

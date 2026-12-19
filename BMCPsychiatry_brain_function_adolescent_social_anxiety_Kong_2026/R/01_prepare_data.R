@@ -6,7 +6,7 @@
 # assumption: two spacings are written, so that every later result can be shown under both.
 # Nothing is modelled here. A participant cannot be followed from one region to another: each
 # region has its own order, and the figure does not link them.
-# Input : data/derived/fig3_roc_sequences.csv (tools/digitise_roc.py)
+# Input : data/derived/fig3_roc_sequences.csv (tools/digitise_roc.py of the repository)
 #         data/raw/table8_motion.csv (group means and SDs of the six regional values, n = 88)
 # Output: data/derived/region_values_reconstructed.csv (see data/derived/DERIVATION_LOG.md)
 #         No JSON for CmdStan yet: stage 4 adds it once the plan is written.

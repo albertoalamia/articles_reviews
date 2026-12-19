@@ -13,7 +13,7 @@ from the paper by code and is our reconstruction, not the authors' data.
 Run, in this order, from the nix shell (Python 3.12 with Pillow 11.2 and NumPy 2.2; R 4.4.3):
 
 ```
-python3 BMCPsychiatry_brain_function_adolescent_social_anxiety_Kong_2026/tools/digitise_roc.py
+python3 tools/digitise_roc.py BMCPsychiatry_brain_function_adolescent_social_anxiety_Kong_2026/data/raw/figures/fig3_roc_p9.json
 Rscript BMCPsychiatry_brain_function_adolescent_social_anxiety_Kong_2026/R/01_prepare_data.R
 Rscript BMCPsychiatry_brain_function_adolescent_social_anxiety_Kong_2026/R/04_reproduce_authors.R
 ```

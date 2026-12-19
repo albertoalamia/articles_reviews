@@ -14,3 +14,25 @@ used to count recurring problems across papers.
 ## Selection {#selection}
 
 {{< include protocol/selection.md >}}
+
+## Copyright and access {#copyright}
+
+Open-access papers are kept in the repository with the attribution their licence requires.
+A paper published under subscription is obtained through a library, from its authors or by
+purchase; its PDF, its full text and its supplements stay on the reviewer's machine and are
+never shared. What is published of it is criticism: the sentences that are discussed, each
+attributed, under 400 words in all; the numbers it reports, which are facts; and new analyses.
+Its figures are not reproduced.
+
+Such a paper is read with the same AI assistant as the others ([Use of AI](ai.qmd)). The
+publisher's website terms forbid using its content with an AI tool unless a licence or a
+subscription agreement allows it, and its standard terms for subscribed products allow a tool
+in a closed hosted environment, for the individual use of an authorised user, that trains no
+model and passes the content to no one. The assistant is used on a personal plan with model
+training switched off, by one authorised user, for a non-commercial appraisal; this is taken to
+meet the substance of that description. It is an assumption, stated here openly: the text of
+the institution's contract has not been read, and neither the library nor the publisher has
+been asked. If either says otherwise, the papers of that publisher are read without the
+assistant from that day. In force since 2026-11-28; written here on 2026-12-19. The full rule,
+with its sources, is in
+[`protocol/copyright.md`](https://github.com/albertoalamia/articles_reviews/blob/main/protocol/copyright.md).

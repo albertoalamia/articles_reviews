@@ -63,14 +63,21 @@ paper, runs scripts, sends mail, commits.
   class B, add to the root `.gitignore` the block
   `/<dir>/paper/*`, `!/<dir>/paper/.gitkeep`, `!/<dir>/paper/README.md`, `/<dir>/notes/01_reading_notes.md`
   **before** anything is saved there, and log the access route (library and date, purchase, the
-  authors) in `data/raw/EXTRACTION_LOG.md`.
+  authors) in `data/raw/EXTRACTION_LOG.md`. Also for class B (`copyright.md` §2.3 and §5):
+  the same paths go into `protocol/local_zone.txt`; Alberto checks that model training is off
+  in the account's privacy settings and the date is written on the "Access and licence" line;
+  for the first paper of a publisher its terms on AI tools are read and a row is added to the
+  table of §2.3 before the text is opened.
 - Alberto saves the PDF and supplements into `<dir>/paper/` (read-only). Claude extracts
   `paper/<First>_<Year>_fulltext.txt` with `pdftotext -layout` and records sha256 of each file
   in `data/raw/EXTRACTION_LOG.md` together with the version (preprint, accepted manuscript,
   version of record) and the access date. Class B files are never sent to anyone and never
   leave the folder.
-- Figures that carry numbers: native rasters into `data/raw/figures/` with hashes;
-  `tools/digitise_scatter.py` for points.
+- Figures that carry numbers: native rasters into `data/raw/figures/` with hashes (for a
+  class B paper they stay in `paper/figures/`, local); `tools/digitise_scatter.py` for points.
+  An ROC figure is worth saving even when the table prints the AUC: with the group sizes it
+  gives back the order of the participants by group (`tools/digitise_roc.py`, settings in a
+  JSON file beside the raster; first use P004, Fig. 3).
 
 ## 4. Stage 1 proper (separate conversation if long)
 
@@ -117,6 +124,9 @@ severity, evidence, location, note; quote the paper in `note`, notes with commas
    Look at the two existing `*_data_request_SENT.md` files for tone and length.
 3. Alberto sends it. He runs the send script himself (give him the command in a code block:
    `python3 tools/send_email.py <dir>/correspondence/<file>_DRAFT.md`, `--dry-run` first).
+   The script stops when the body still holds a placeholder (the date of the clock paragraph
+   written as `<DD Month YYYY ...>`, a `{key}`, a marker between `@@` pairs): the dry run shows
+   which line. `{sender_email}` in a signature is filled by the script.
    The script renames the file to `_SENT.md` and appends the `Sent:` line. Claude then adds
    the Log row in `contacts.md` with the reply deadline (send date + 21 days), fills
    `authors_contacted` in the registry, sets status `authors-contacted`, and writes the deadline
@@ -133,5 +143,6 @@ write those commands for Alberto, do not run them.
 ## 6. End of the session
 
 STATUS entry in `<dir>/CLAUDE.md` (done / decided and why / open questions / next step / open the
-next conversation with), registry status, for a class B paper `python3 tools/quote_audit.py <dir>`
+next conversation with), registry status, the row of the paper in the Reviews table of the root
+`README.md`, for a class B paper `python3 tools/quote_audit.py <dir>`
 passing, and the commit command (skill `session-end`).
