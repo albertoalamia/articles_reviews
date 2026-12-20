@@ -52,6 +52,8 @@ token.json
 /AnimBehav_humic_acid_newt_predator_cues_Secondi_2026/data/raw/authors/*
 !/AnimBehav_humic_acid_newt_predator_cues_Secondi_2026/data/raw/authors/RECEIVED_LOG.md
 !/AnimBehav_humic_acid_newt_predator_cues_Secondi_2026/data/raw/authors/2026-11-25_zenodo_18200380_dataset.xlsx
+# tidy copy of the second data file received on 2026-12-17 (R/01_prepare_data.R): the authors' values, local until they deposit the file
+/AnimBehav_humic_acid_newt_predator_cues_Secondi_2026/data/derived/sequences_second_file.csv
 
 # Authors' email addresses: one local file per article, read by the send script
 **/correspondence/addresses.local

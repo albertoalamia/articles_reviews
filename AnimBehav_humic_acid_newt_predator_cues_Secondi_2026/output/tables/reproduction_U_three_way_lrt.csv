@@ -1,0 +1,3 @@
+response,copy,rows,converged,lrt_refit,df_refit,p_refit,lrt_table1,p_table1,diff_table1,p_same_3dp
+Total distance,second file (39 missing dropped),1127,TRUE,75.20867890550471,42,0.001242321622020447,75.209,0.001,-3.210944952911632e-4,TRUE
+Time spent moving,second file (39 missing dropped),1127,TRUE,62.69731537057669,42,0.02080159033681882,62.697,0.021,3.153705766862913e-4,TRUE

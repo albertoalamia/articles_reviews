@@ -69,7 +69,9 @@ No estimate of any effect in the article; slot-wise contrasts with SE in supplem
 - `R/0x_*.R` — numbered scripts: prepare, consistency checks, post-process, figures.
   `R/00_parse_supplement.R` writes the local `data/raw/tableS2_S3_contrasts.csv` that block I reads.
   Stage 2: `R/01_prepare_data.R` (`data/derived/sequences.csv`), `R/04_reproduce_authors.R`
-  (blocks J–M, `output/tables/reproduction_*.csv`), `R/05_authors_model_checks.R` (blocks N–Q,
+  (blocks J–M, `output/tables/reproduction_*.csv`; block U, 2026-12-20, the second file of
+  the authors, `reproduction_U_*.csv`, skipped when the local files are absent, and
+  `data/derived/sequences_second_file.csv`, local), `R/05_authors_model_checks.R` (blocks N–Q,
   `output/tables/checks_*.csv`, three figures); results read in `notes/05_reproduction_log.md`.
   Since 2026-11-29 these five scripts are in the R style of the root `CLAUDE.md`; the versions
   before that are in `R/legacy/` (same outputs; kept for reference, not run). `05` runs its
@@ -109,6 +111,47 @@ No estimate of any effect in the article; slot-wise contrasts with SE in supplem
   tables as the review; HTML and PDF, `draft: true`.
 
 ## STATUS
+
+### 2026-12-20 — Stage 2, block U: Table 1 and Table S3 reproduced on the second file
+- Done: `R/01_prepare_data.R` reads the second file the authors' script reads (received
+  2026-12-17) and writes `data/derived/sequences_second_file.csv` (local, new `.gitignore`
+  line); `R/04_reproduce_authors.R` has block U, after the summary of blocks J–M, with its own
+  `output/tables/reproduction_U_*.csv` (five tables, `reproduction_U_summary.csv` first).
+  Without the two local files both scripts run as before and block U is skipped. Run by Alberto
+  on 2026-12-20; his five tables are identical, byte for byte, to Claude's scratch run, and
+  every earlier output of the two scripts is unchanged (compared on the scratch run). Read in
+  `notes/05_reproduction_log.md`, section "Block U"; `data/derived/DERIVATION_LOG.md` has the
+  new file.
+- Results (from `reproduction_U_summary.csv`): the second file is identical to the public
+  dataset wherever both have a value; one distance lost (newt s11, slot 5, 0 on Zenodo).
+  Three-way term on 1,127 rows: distance 75.209, time moving 62.697 (P = 0.0208), both the
+  statistics of Table 1. Table S3 is the distance model on the second file (198 of 198
+  contrasts, largest difference in estimate 0.0006) and not its time-moving model (correlation
+  0.64). The 198 time-moving contrasts he sent on 2026-12-16 are reproduced on the second file
+  (largest difference 0.00002). Distance to the feeder: the seven statistics of Table 1 to
+  0.001 (2.73 on the public dataset). Table S2 and the 75.113 of the text stay with the public
+  dataset.
+- Decided (and why): (1) block U sits after the summary of J–M and has its own summary, so
+  that the committed tables do not depend on files that are not public. (2) The U tables are
+  committed (Alberto, 2026-12-20): they hold our counts and comparisons, no row of his files.
+  (3) The arena label takes the public spelling ("Arena 1"; "Arena1" in the second file); the
+  labels of his spreadsheet have non-breaking spaces, replaced on reading. (4) The feeder
+  sequence was added to the three comparisons planned, since Table 1 holds it.
+- Open questions: (a) concerns, registry of issues and review are unchanged: open question (a)
+  of 2026-12-17 can go from `inferred` to `confirmed`, the feeder row and the 75.209 row of the
+  review change, and the review must say that the second file is not yet public. (b) Stages 3
+  and 4 used the public distances, with the zero of newt s11 that the second file has as
+  missing: repeat the 104 runs or a check on that row, Alberto's decision. (c) Model training
+  last checked off on 2026-11-28: to check again (entry of 2026-12-19, point 4). (d) The
+  perch, the summary of the call, the PDF links: as in the entries of 2026-12-17 and 2026-12-09.
+- Dates in force: **2027-01-15**, movable, for the information still due (the perch only). No
+  term for the response, no publication date.
+- Next step: Claude proposes, concern by concern, the changes that block U brings to
+  `notes/03_concerns.md`, `registry/issues.csv`, `notes/02_methods_inventory.md` and the
+  stage 2 section of `review.qmd` (and the primers where they repeat it); Alberto decides each,
+  then renders. Done when concerns and registry agree and the review reads from the U tables.
+- Open the next conversation with: `P003 stage 2: concerns and review after the second file`;
+  if he writes first, `P003 correspondence: reply from Secondi`.
 
 ### 2026-12-19 — Repository unit: copyright rule applied again; no change to the review
 - Entry written in a `repo:` conversation (the proposals of `protocol/proposals.md`, with

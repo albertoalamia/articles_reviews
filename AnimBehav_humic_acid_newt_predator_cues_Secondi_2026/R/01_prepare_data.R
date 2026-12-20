@@ -86,6 +86,60 @@ stopifnot(
 write_csv(sequences, file.path(derived_dir, "sequences.csv"))
 cat("sequences.csv:", nrow(sequences), "rows,", n_distinct(sequences$newt), "newts\n")
 
+# Stage 2: the second file the authors' script reads (received 2026-12-17) ----
+
+# The file is local until the authors deposit it (data/raw/authors/RECEIVED_LOG.md). Without it
+# this block writes nothing and the rest of the script runs as before. Its tidy copy,
+# sequences_second_file.csv, is local too (.gitignore): it holds the authors' values.
+second_file_path <- file.path(
+  article_dir,
+  "data/raw/authors/2026-12-17_VideotrackingData-reprise-time_moving.xlsx"
+)
+
+# Read the sheet of the second file and name its columns as in sequences.csv. The arenas are
+# spelled "Arena1" there and "Arena 1" in the public dataset: the label takes the public spelling.
+read_second_file <- function(file_path) {
+  second_dataset <- read_excel(file_path, sheet = 1, na = "NA")
+  names(second_dataset) <- trimws(names(second_dataset))
+  second_dataset %>%
+    mutate(across(where(is.character), trimws)) %>%
+    transmute(
+      newt = NewtID,
+      site = SiteID,
+      arena = sub("^Arena", "Arena ", Arena),
+      colour = tolower(sub("^[0-9]\\.", "", ColorT)),
+      fish = tolower(FishT),
+      slot = as.integer(Trial),
+      hour = slot_hours[slot],
+      distance = as.numeric(D.tot),
+      feeder = as.numeric(DF.mean),
+      moving = as.numeric(Mov.cum)
+    ) %>%
+    arrange(newt, slot)
+}
+
+if (file.exists(second_file_path)) {
+  sequences_second_file <- read_second_file(second_file_path)
+
+  # Same newts, sequences and treatments as the public dataset; the counts of RECEIVED_LOG.md.
+  second_file_keys <- c("newt", "site", "arena", "colour", "fish", "slot")
+  keys_second_file <- as.data.frame(sequences_second_file[second_file_keys])
+  keys_public <- as.data.frame(sequences[second_file_keys])
+  stopifnot(
+    nrow(sequences_second_file) == 1166,
+    identical(keys_second_file, keys_public),
+    sum(is.na(sequences_second_file$distance)) == 39,
+    sum(is.na(sequences_second_file$feeder)) == 39,
+    sum(is.na(sequences_second_file$moving)) == 39,
+    sum(sequences_second_file$distance == 0, na.rm = TRUE) == 71,
+    sum(sequences_second_file$moving == 0, na.rm = TRUE) == 71
+  )
+  write_csv(sequences_second_file, file.path(derived_dir, "sequences_second_file.csv"))
+  cat("sequences_second_file.csv:", nrow(sequences_second_file), "rows\n")
+} else {
+  cat("second file of the authors not present: sequences_second_file.csv not written\n")
+}
+
 # Stage 3: hours of the run and spline basis ----
 
 # t = slot - 1: hours from the start of the first sequence (15:30). The knots are the two light

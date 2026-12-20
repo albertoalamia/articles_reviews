@@ -1,0 +1,4 @@
+variable,missing_public,missing_second,zero_public,zero_second,in_both,identical_in_both,value_public_missing_second,missing_public_value_second,missing_public_zero_second
+distance,38,39,72,71,1127,1127,1,0,0
+feeder,36,39,0,0,1127,1127,3,0,0
+moving,110,39,0,71,1056,1056,0,71,71

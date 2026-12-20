@@ -196,3 +196,68 @@ stretches the lower end: 30 against 60 units weighs as much as 1,500 against 3,0
   reduced versions by AIC, BIC or prediction of left-out newts.
 - Table 1 statistic for distance differs from the text and from the refit (already recorded as
   an inconsistency in block A): unchanged, minor.
+
+## Block U: the second file the authors' script reads (added 2026-12-20)
+
+**Status of the numbers.** Every number of this section is in `output/tables/reproduction_U_*.csv`,
+written by Alberto's run of `R/01_prepare_data.R` and `R/04_reproduce_authors.R` on 2026-12-20
+(R 4.4.3, glmmTMB 1.1.10, emmeans 1.10.7, nix shell); the five tables are identical, byte for
+byte, to those of Claude's scratch run of the same day. The tables of blocks J–M are unchanged
+by the new block. Read `reproduction_U_summary.csv` first.
+
+**Inputs, both local** until the authors deposit the corrected dataset
+(`data/raw/authors/RECEIVED_LOG.md`): the data file received on 2026-12-17, which is the second
+file the supplementary script reads, and the spreadsheet of time-moving contrasts received on
+2026-12-16. Without them block U is skipped and the script ends as before. Models, tests and
+contrasts are those of blocks J–L, with the same functions.
+
+**The second file against the public dataset** (`reproduction_U_second_file_against_public.csv`).
+Same 1,166 sequences. Wherever both files have a value the values are identical.
+
+| response | missing, second file | missing, public | zero, second file | zero, public | in both, identical |
+|---|---|---|---|---|---|
+| distance | 39 | 38 | 71 | 72 | 1,127 of 1,127 |
+| distance to the feeder | 39 | 36 | 0 | 0 | 1,127 of 1,127 |
+| time moving | 39 | 110 | 71 | 0 | 1,056 of 1,056 |
+
+One distance is in the public dataset and not in the second file: newt s11, slot 5 (1900, clear
+water, fish cue), 0 in the public dataset. The 71 zeros of time moving are all sequences where
+the public dataset has a missing value; three distances to the feeder present in the public
+dataset are missing in the second file.
+
+**What the second file reproduces.**
+
+| item | printed | refit, second file (1,127 rows) | refit, public dataset | verdict |
+|---|---|---|---|---|
+| Distance, three-way term, Table 1 | 75.209, P = 0.001 | 75.209, 42 df, P = 0.0012 | 75.113 | reproduced |
+| Time moving, three-way term, Table 1 | 62.697, P = 0.021 | 62.697, 42 df, P = 0.0208 | 55.942 as supplied; 62.593 with the 72 zeros restored | reproduced |
+| Table S3, 198 contrasts, against the **distance** model | — | largest difference: estimate 0.0006, SE 0.0005, P 0.0010; 198 of 198 on the same side of 0.05 | — | reproduced |
+| Table S3 against the time-moving model | — | largest difference in estimate 1.35; correlation of the estimates 0.64 (fish against no fish), 0.67 (colour pairs) | no copy reproduces it (block K) | not reproduced |
+| Table S2 against the distance model | — | largest difference: estimate 0.21, SE 0.010; 197 of 198 on the same side of 0.05 | reproduced (block K) | Table S2 is the public dataset's |
+| Time-moving contrasts sent on 2026-12-16 (198) | — | largest difference: estimate 0.00002, SE 0.000002, P 0.00002 | zeros restored: estimate 0.16, SE 0.009; 198 of 198 on the same side of 0.05 | reproduced |
+| Distance to the feeder, seven tests of Table 1 | — | largest difference in the statistic 0.001 (Colour:Trial) | 2.73 | reproduced |
+
+**Reading.**
+
+- Table 1 is computed on the second file, for the three responses. The statistic of the Results
+  text for distance (75.113) and Table S2 are computed on the public dataset. The two files
+  differ, for distance, by one sequence: the paper reports the same model on two versions of
+  the data. The difference is small (75.209 against 75.113; one of the 66 cue contrasts of
+  Table S2 is on the other side of 0.05 on the second file).
+- Table S3, captioned as time spent moving, is the distance model fitted on the second file.
+  The inference of 2026-12-17 is confirmed by the refit: the tag can go from `inferred` to
+  `confirmed`, on a file that is not yet public. The time-moving contrasts are therefore not
+  in the supplement; the authors sent them on 2026-12-16, and they are reproduced on the second
+  file to the fifth decimal.
+- The published time-moving results are obtained from the second file and not from the public
+  dataset as deposited (block J: P = 0.073). The copy "72 zeros restored" of stage 2 was a close
+  guess (62.593 against 62.697): it differs from the second file by the one sequence of newt s11.
+- The distance to the feeder, "same conclusions, statistics not exact" on the public dataset
+  (block L), is exact on the second file.
+- Warnings: one glmmTMB message (non-positive-definite Hessian) for the two fits of the feeder
+  sequence that involve the `Trial`-only model, as on the public dataset. The likelihood ratio
+  statistics come from the optimiser's objective and agree with Table 1.
+
+**Not done here** (their own step): `notes/03_concerns.md`, `registry/issues.csv` and
+`review.qmd` are unchanged. Stages 3 and 4 used the public distances, with the zero of newt s11
+that the second file has as missing: whether the fits are repeated is Alberto's decision.

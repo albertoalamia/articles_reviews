@@ -8,16 +8,25 @@
 # the script's second, unsupplied data file ("NAs converted to 0") may have been. Compare with
 # Table 1, the Results text, Tables S2-S3 and the R2 values. No model of ours is fitted here.
 #
+# Block U (2026-12-20): the same models on the second file the script reads, received from the
+# authors on 2026-12-17, against Table 1, Table S3 and the time-moving contrasts they sent. The
+# two files are local until the authors deposit them: without them block U is skipped, and the
+# outputs of blocks J-M are the same with or without it.
+#
 # Inputs : data/derived/sequences.csv (R/01_prepare_data.R)
 #          data/raw/table1_lrt.csv, text_numbers.csv, pairwise_significant.csv
 #          data/raw/tableS2_S3_contrasts.csv (local, R/00_parse_supplement.R)
+#          block U only, local: data/derived/sequences_second_file.csv (R/01_prepare_data.R),
+#          data/raw/authors/2026-12-16_Contrasts for Time spent moving from script.xlsx
 # Outputs: output/tables/reproduction_*.csv; output/tables/reproduction_summary.csv
+#          block U: output/tables/reproduction_U_*.csv; reproduction_U_summary.csv
 # Run    : Rscript AnimBehav_humic_acid_newt_predator_cues_Secondi_2026/R/04_reproduce_authors.R
 #          (about one minute)
 
 library(dplyr)
 library(tidyr)
 library(readr)
+library(readxl)
 library(glmmTMB)
 library(emmeans)
 
@@ -375,10 +384,17 @@ allowed_contrasts <- c("fish - no fish", "clear - medium", "clear - dark", "medi
 stopifnot(all(unique(refit_contrasts$contrast) %in% allowed_contrasts))
 
 # Compare the 198 contrasts of one refit with one printed table, by family of contrasts.
-compare_with_printed <- function(response_name, copy_pattern, printed_table_name) {
-  refit_rows <- refit_contrasts %>%
+# Block U passes its own refits and the contrasts the authors sent in the last two arguments.
+compare_with_printed <- function(
+  response_name,
+  copy_pattern,
+  printed_table_name,
+  refit_source = refit_contrasts,
+  printed_source = printed_contrasts
+) {
+  refit_rows <- refit_source %>%
     filter(response == response_name, grepl(copy_pattern, copy))
-  printed_rows <- printed_contrasts %>%
+  printed_rows <- printed_source %>%
     filter(table == printed_table_name)
   joined_rows <- inner_join(
     printed_rows,
@@ -839,3 +855,330 @@ versions_line <- sprintf(
   R.version.string
 )
 cat(versions_line)
+
+# U. The second file the authors' script reads, received on 2026-12-17 ----
+
+# Both files are local until the authors deposit them: without them the script ends here.
+second_sequences_path <- file.path(derived_dir, "sequences_second_file.csv")
+sent_contrasts_path <- file.path(
+  article_dir,
+  "data/raw/authors/2026-12-16_Contrasts for Time spent moving from script.xlsx"
+)
+if (!file.exists(second_sequences_path) || !file.exists(sent_contrasts_path)) {
+  cat("Block U skipped: the files received from the authors are not present.\n")
+  quit(save = "no", status = 0)
+}
+
+# Block U has its own summary and its own list of warnings: reproduction_summary.csv is closed.
+check_rows <- list()
+fit_warnings <- character()
+second_copy <- "second file (39 missing dropped)"
+
+# The sequences of the second file, with the authors' variable names as above.
+second_sequences <- read_csv(second_sequences_path, show_col_types = FALSE) %>%
+  mutate(
+    SiteID = factor(site),
+    NewtID = factor(newt),
+    Arena = factor(arena),
+    Trial = factor(slot),
+    ColorT = factor(colour, levels = c("clear", "medium", "dark")),
+    FishT = factor(fish, levels = c("fish", "no fish"))
+  )
+
+# U1. The second file against the public dataset, value by value.
+public_values <- sequences %>%
+  select(newt, slot, hour, colour, fish, distance, feeder, moving)
+second_values <- second_sequences %>%
+  select(newt, slot, distance, feeder, moving)
+both_files <- inner_join(
+  public_values,
+  second_values,
+  by = c("newt", "slot"),
+  suffix = c("_public", "_second")
+)
+stopifnot(nrow(both_files) == 1166)
+
+# Counts for one variable: missing and zero in each file, and agreement where both have a value.
+compare_files <- function(variable_name) {
+  values_public <- both_files[[paste0(variable_name, "_public")]]
+  values_second <- both_files[[paste0(variable_name, "_second")]]
+  has_both <- !is.na(values_public) & !is.na(values_second)
+  tibble(
+    variable = variable_name,
+    missing_public = sum(is.na(values_public)),
+    missing_second = sum(is.na(values_second)),
+    zero_public = sum(values_public == 0, na.rm = TRUE),
+    zero_second = sum(values_second == 0, na.rm = TRUE),
+    in_both = sum(has_both),
+    identical_in_both = sum(values_public[has_both] == values_second[has_both]),
+    value_public_missing_second = sum(!is.na(values_public) & is.na(values_second)),
+    missing_public_value_second = sum(is.na(values_public) & !is.na(values_second)),
+    missing_public_zero_second = sum(is.na(values_public) & values_second == 0, na.rm = TRUE)
+  )
+}
+file_comparison <- bind_rows(lapply(c("distance", "feeder", "moving"), compare_files))
+write_table(file_comparison, "reproduction_U_second_file_against_public.csv")
+
+# The distances that the public dataset has and the second file does not.
+distance_lost <- both_files %>%
+  filter(!is.na(distance_public), is.na(distance_second))
+distance_lost_listed <- sprintf(
+  "newt %s, slot %d (%s, %s, %s): %s in the public dataset",
+  distance_lost$newt,
+  distance_lost$slot,
+  distance_lost$hour,
+  distance_lost$colour,
+  distance_lost$fish,
+  format(distance_lost$distance_public)
+)
+files_verdict <- ifelse(
+  all(file_comparison$identical_in_both == file_comparison$in_both),
+  "identical wherever both have a value",
+  "values differ"
+)
+files_counts <- sprintf(
+  "%s: missing %d (public %d), zero %d (public %d)",
+  file_comparison$variable,
+  file_comparison$missing_second,
+  file_comparison$missing_public,
+  file_comparison$zero_second,
+  file_comparison$zero_public
+)
+files_detail <- paste0(
+  paste(files_counts, collapse = " | "),
+  "; distance present in the public dataset and missing in the second file: ",
+  paste(distance_lost_listed, collapse = "; ")
+)
+add_check(
+  "U",
+  "Second file against the public dataset: the three responses, sequence by sequence",
+  files_verdict,
+  files_detail
+)
+
+# U2. The three-way term on the second file against Table 1.
+second_distance <- second_sequences %>%
+  filter(!is.na(distance)) %>%
+  mutate(y = log10(distance + 1))
+second_moving <- second_sequences %>%
+  filter(!is.na(moving)) %>%
+  mutate(y = moving / 1800)
+second_copies <- list(
+  list(
+    response = "Total distance",
+    copy = second_copy,
+    data = second_distance,
+    family = gaussian()
+  ),
+  list(
+    response = "Time spent moving",
+    copy = second_copy,
+    data = second_moving,
+    family = ordbeta()
+  )
+)
+second_results <- lapply(second_copies, fit_one_copy)
+second_three_way_rows <- lapply(second_results, function(copy_result) copy_result$three_way)
+second_contrast_rows <- lapply(second_results, function(copy_result) copy_result$contrasts)
+second_three_way <- bind_rows(second_three_way_rows) %>%
+  mutate(
+    diff_table1 = lrt_refit - lrt_table1,
+    p_same_3dp = abs(round(p_refit, 3) - p_table1) <= 0.0011
+  )
+second_contrasts <- bind_rows(second_contrast_rows)
+write_table(second_three_way, "reproduction_U_three_way_lrt.csv")
+
+for (response_name in second_three_way$response) {
+  second_test <- filter(second_three_way, response == response_name)
+  public_test <- filter(three_way_tests, response == response_name)
+  second_test_title <- sprintf(
+    "%s, three-way term: refit on the second file against Table 1",
+    response_name
+  )
+  second_test_verdict <- ifelse(
+    abs(second_test$diff_table1) < 0.0015,
+    "reproduces Table 1",
+    "does not reproduce Table 1"
+  )
+  public_listed <- sprintf("%s: %.3f", public_test$copy, public_test$lrt_refit)
+  second_test_detail <- sprintf(
+    "refit %.3f on %d df, P = %.4f (%d rows); Table 1 %.3f, P = %.3f; public dataset, %s",
+    second_test$lrt_refit,
+    second_test$df_refit,
+    second_test$p_refit,
+    second_test$rows,
+    second_test$lrt_table1,
+    second_test$p_table1,
+    paste(public_listed, collapse = "; ")
+  )
+  add_check("U", second_test_title, second_test_verdict, second_test_detail)
+}
+
+# U3. The contrasts on the second file against Tables S2 and S3 and against those the authors sent.
+
+# Label of the spreadsheet as the parsed tables write it: no level number ("1.Clear"), lower
+# case, and plain spaces (the spreadsheet separates the words with non-breaking spaces).
+clean_label <- function(label) {
+  label_plain_spaces <- gsub("\u00a0", " ", label)
+  tolower(gsub("[0-9]\\.", "", label_plain_spaces))
+}
+
+# Read one sheet of the contrasts the authors sent, with the names of the parsed tables.
+read_sent_contrasts <- function(sheet_name, within_column) {
+  sheet_rows <- read_excel(sent_contrasts_path, sheet = sheet_name, .name_repair = "unique_quiet")
+  sheet_rows %>%
+    transmute(
+      table = "sent 2026-12-16",
+      contrast = clean_label(contrast),
+      within = clean_label(.data[[within_column]]),
+      slot = as.integer(Trial),
+      estimate = as.numeric(estimate),
+      se = as.numeric(SE),
+      p_value = as.numeric(p.value)
+    )
+}
+sent_contrasts <- bind_rows(
+  read_sent_contrasts("Contrasts-TS", "ColorT"),
+  read_sent_contrasts("Contrasts-TS-nf", "FishT")
+)
+stopifnot(
+  nrow(sent_contrasts) == 198,
+  all(sent_contrasts$contrast %in% allowed_contrasts),
+  all(sent_contrasts$within %in% c("clear", "medium", "dark", "fish", "no fish"))
+)
+
+second_comparison <- bind_rows(
+  compare_with_printed("Total distance", "second file", "S2", second_contrasts),
+  compare_with_printed("Total distance", "second file", "S3", second_contrasts),
+  compare_with_printed("Time spent moving", "second file", "S3", second_contrasts),
+  compare_with_printed(
+    "Time spent moving",
+    "second file",
+    "sent 2026-12-16",
+    second_contrasts,
+    sent_contrasts
+  ),
+  compare_with_printed(
+    "Time spent moving",
+    "zeros restored",
+    "sent 2026-12-16",
+    refit_contrasts,
+    sent_contrasts
+  )
+)
+write_table(second_comparison, "reproduction_U_contrasts.csv")
+
+# One row of the summary for one comparison of 198 contrasts.
+add_contrast_check <- function(response_name, copy_pattern, table_name, check_title) {
+  comparison_rows <- second_comparison %>%
+    filter(
+      response_refit == response_name,
+      grepl(copy_pattern, copy),
+      printed_table == table_name
+    )
+  largest_estimate <- max(comparison_rows$max_abs_diff_estimate)
+  largest_se <- max(comparison_rows$max_abs_diff_se)
+  comparison_verdict <- ifelse(
+    largest_estimate < 0.01 && largest_se < 0.01,
+    "reproduced",
+    "not reproduced"
+  )
+  comparison_detail <- sprintf(
+    paste0(
+      "largest absolute difference: estimate %.4f, SE %.4f, P %.4f; ",
+      "smallest correlation of the estimates %.3f; %d of 198 on the same side of 0.05"
+    ),
+    largest_estimate,
+    largest_se,
+    max(comparison_rows$max_abs_diff_p),
+    min(comparison_rows$correlation_estimates),
+    sum(comparison_rows$same_side_of_0.05)
+  )
+  add_check("U", check_title, comparison_verdict, comparison_detail)
+}
+add_contrast_check(
+  "Total distance",
+  "second file",
+  "S3",
+  "Table S3 (captioned time spent moving) against the distance contrasts of the second file"
+)
+add_contrast_check(
+  "Total distance",
+  "second file",
+  "S2",
+  "Table S2 (distance) against the distance contrasts of the second file"
+)
+add_contrast_check(
+  "Time spent moving",
+  "second file",
+  "S3",
+  "Table S3 against the time-moving contrasts of the second file"
+)
+add_contrast_check(
+  "Time spent moving",
+  "second file",
+  "sent 2026-12-16",
+  "Time-moving contrasts sent by the authors against those of the second file"
+)
+add_contrast_check(
+  "Time spent moving",
+  "zeros restored",
+  "sent 2026-12-16",
+  "Time-moving contrasts sent by the authors against the public dataset with the 72 zeros restored"
+)
+
+# U4. Distance to the feeder: the sequence of Table 1 on the second file. test_feeder_set()
+# takes its rows from feeder_sets by name, so the second file is added to that list.
+second_feeder_set <- "second file (39 missing dropped)"
+feeder_sets[[second_feeder_set]] <- second_sequences %>%
+  filter(!is.na(feeder))
+second_feeder_tests <- test_feeder_set(second_feeder_set) %>%
+  left_join(feeder_table1, by = "term") %>%
+  mutate(
+    diff = lrt_refit - lrt_table1,
+    same_side_of_0.05 = (p_refit < 0.05) == (p_table1 < 0.05)
+  )
+write_table(second_feeder_tests, "reproduction_U_feeder_sequence.csv")
+
+second_feeder_largest <- max(abs(second_feeder_tests$diff))
+second_feeder_term <- second_feeder_tests$term[which.max(abs(second_feeder_tests$diff))]
+second_feeder_verdict <- ifelse(
+  second_feeder_largest < 0.0015,
+  "reproduces Table 1",
+  "statistics not exact"
+)
+second_feeder_detail <- sprintf(
+  paste0(
+    "largest absolute difference in the statistic %.3f (%s), against %.2f on the public ",
+    "dataset; all seven P on the same side of 0.05: %s"
+  ),
+  second_feeder_largest,
+  second_feeder_term,
+  largest_difference,
+  all(second_feeder_tests$same_side_of_0.05)
+)
+add_check(
+  "U",
+  "Distance to the feeder: seven likelihood ratio tests of Table 1, refit on the second file",
+  second_feeder_verdict,
+  second_feeder_detail
+)
+
+# Warnings and summary of block U.
+if (length(fit_warnings) == 0) {
+  second_warnings_result <- "none"
+  second_warnings_detail <- ""
+} else {
+  second_warnings_result <- sprintf("%d", length(fit_warnings))
+  second_warnings_detail <- paste(unique(fit_warnings), collapse = " || ")
+}
+add_check(
+  "-",
+  "Warnings raised by glmmTMB during the refits on the second file",
+  second_warnings_result,
+  second_warnings_detail
+)
+
+second_summary <- bind_rows(check_rows)
+write_table(second_summary, "reproduction_U_summary.csv")
+print(second_summary, n = Inf, width = 200)

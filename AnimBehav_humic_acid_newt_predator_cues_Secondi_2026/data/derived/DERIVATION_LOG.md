@@ -64,3 +64,18 @@ The switches `holdout_fold` = 0, `prior_only` = 0, `prior_scale` = 1 are written
 defaults; `run_model.sh` sets them in a copy on the archive disk, never in these files.
 No value of the authors is changed; 1,128 tracked sequences and 72 zeros are counted again
 before writing.
+
+## Stage 2, second file (2026-12-20)
+
+`sequences_second_file.csv` (local, gitignored; written by `R/01_prepare_data.R` only when the
+file is present): the 1,166 sequences of
+`data/raw/authors/2026-12-17_VideotrackingData-reprise-time_moving.xlsx`, the second file the
+authors' script reads, received by email (`data/raw/authors/RECEIVED_LOG.md`). Columns `newt`,
+`site`, `arena`, `colour`, `fish`, `slot`, `hour`, `distance`, `feeder`, `moving`, named as in
+`sequences.csv`; values untouched, no row dropped. One label is respelled: the arenas are
+"Arena1" in this file and "Arena 1" in the public dataset, and the public spelling is kept. The
+script stops if newts, sites, arenas, treatments and slots are not those of `sequences.csv`, row
+by row, or if the counts are not 39 missing for each of the three responses and 71 zeros for
+distance and for time moving. `sequences.csv` and every other file of this folder are unchanged
+by the new block (compared byte for byte on a scratch run, 2026-12-20). Used by block U of
+`R/04_reproduce_authors.R`.

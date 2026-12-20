@@ -1,0 +1,8 @@
+rows_used,rows,term,model,lrt_refit,df_refit,p_refit,lrt_table1,df_table1,p_table1,diff,same_side_of_0.05
+second file (39 missing dropped),1127,Colour:Fish:Trial,ColorT*FishT*Trial,45.37808628897528,42,0.3330580928377214,45.379,42,0.333,-9.137110247152691e-4,TRUE
+second file (39 missing dropped),1127,Colour:Fish,ColorT*FishT+ColorT*Trial+FishT*Trial,1.9526951043953886,2,0.37668440949559606,1.953,2,0.377,-3.048956046114437e-4,TRUE
+second file (39 missing dropped),1127,Fish:Trial,ColorT*Trial+FishT*Trial,23.766871042698767,21,0.3044908944777716,23.767,21,0.304,-1.2895730123219096e-4,TRUE
+second file (39 missing dropped),1127,Colour:Trial,FishT+ColorT*Trial,57.58314106832859,42,0.055120507362706433,57.582,42,0.055,0.001141068328585959,TRUE
+second file (39 missing dropped),1127,Colour,FishT+ColorT+Trial,2.5823908522297643,2,0.2749419138156062,2.582,2,0.275,3.908522297644268e-4,TRUE
+second file (39 missing dropped),1127,Fish,FishT+Trial,0.585043558493453,1,0.44434216965476697,0.585,1,0.444,4.355849345305529e-5,TRUE
+second file (39 missing dropped),1127,Trial,Trial,27.505030664553487,21,0.15475535740849194,27.505,21,0.155,3.066455348843533e-5,TRUE
