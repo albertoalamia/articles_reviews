@@ -191,7 +191,9 @@ below is produced by code in the repository.
 Each concern carries an evidence tag: *confirmed* (follows from the paper's own text, tables,
 supplement or dataset), *inferred* (depends on a stated assumption) or *needs data* (only
 information the authors hold can settle it). A statement that rests on the second data file
-of the authors, received from them and not yet public, says so in its text.
+of the authors, received from them and not yet public, says so in its text. A fact that the
+paper does not give and that the corresponding author has stated in writing is marked "stated in
+writing", with its date; it changes no tag.
 
 What is sound, before the concerns. The dataset is public under CC BY and the analysis script is
 in the supplement; the models in the script are the models the Methods describe; the allocation
@@ -226,6 +228,18 @@ pairwise_tests <- read_table("consistency_F_pairwise_tests.csv")
 pairwise_reported <- read_table("consistency_F_pairwise_reported.csv")
 adjustment <- read_table("consistency_I_adjustment.csv")
 capture_to_test <- read_table("consistency_D_capture_to_test.csv")
+newts_by_day <- read_table("consistency_E_newts_day_by_cell.csv")
+
+# Test days: those with cue and no cue, and the colours of the newts with cue on each day
+cue_by_day <- newts_by_day %>%
+  mutate(
+    cue_colours = (Clear_Fish > 0) + (Dark_Fish > 0) + (Medium_Fish > 0),
+    no_cue_newts = `Clear_No fish` + `Dark_No fish` + `Medium_No fish`
+  )
+test_days_total <- nrow(cue_by_day)
+test_days_both <- sum(cue_by_day$cue_colours > 0 & cue_by_day$no_cue_newts > 0)
+cue_colours_range <- range(cue_by_day$cue_colours)
+stopifnot(test_days_both == test_days_total)
 
 # The second file the authors' script reads against the deposited dataset (stage 2, block U)
 second_file <- read_table("reproduction_U_second_file_against_public.csv")
@@ -326,7 +340,8 @@ hour of the day. Only runs started at different hours would tell the two apart.
 ::: {.evidence-inferred}
 **Water colour is manipulated with humic acid, which changes more than light** (major). The
 three colours are three concentrations of a humic acid product. Light in the water of the arenas
-was not measured. The Discussion itself notes that dissolved organic carbon can impair olfaction
+was not measured; it was measured in the air, at water level (stated in writing by the
+corresponding author, 2026-12-16; not in the paper). The Discussion itself notes that dissolved organic carbon can impair olfaction
 in aquatic animals, and the cue is olfactory. The paper's reading is visual. The assumption
 behind the tag: that nothing in the paper isolates the optical route from a chemical one.
 :::
@@ -337,10 +352,19 @@ that carries no humic substances, would separate light from chemistry. The secti
 design identifies" computes what the structure of the experiment allows.
 
 ::: {.evidence-needs-data}
-**One source of predator cue** (minor). The cue water came from one tank holding a perch. The
-number of perch used over the eight test days and the batch of water used on each day are not
-stated; the newts of one day share a batch, and neither day nor batch is in the model.
+**One source of predator cue** (minor). The cue water came from one tank holding a perch; the
+paper does not say how many perch were used over the test days. There were two (stated in
+writing by the corresponding author, 2026-12-16). Whether they were in the tank together or in turn, and which
+water was used on which day, is not known yet; the newts of one day share a batch, and neither
+day nor batch is in the model.
 :::
+
+Cue and no cue were tested on each of the `{r} test_days_total` test days, and
+the newts with cue of one day are spread over `{r} cue_colours_range[1]` or
+`{r} cue_colours_range[2]` colours. A batch of cue water is therefore not tied to one colour,
+which protects the comparison of the cue effect between colours. It does not protect the cue
+effect itself: only the newts with cue receive water from the fish tank, so that effect is the
+effect of these two fish and of their batches.
 
 ::: {.evidence-confirmed}
 **No sample size justification** (minor). `{r} paper_number("n_newts")` newts in six groups, no
@@ -385,7 +409,11 @@ sequences with a distance below 10 cm,
 `{r} moving_value("of which time moving above 600 s")` have more than 600 s of "moving". The
 rank correlation with distance travelled is
 `{r} format_number(moving_value("Spearman correlation, distance and time moving"), 2)`. The
-assumption behind the tag is about the software setting, which the paper does not give.
+paper does not give the settings of the tracking software. Two are stated in writing by the
+corresponding author (2026-12-16): a minimal distance moved of 1.5 cm and a maximum of 3 cm,
+with no threshold of velocity. The first is the floor of the distances. Neither says by which
+rule a sequence with less than 10 cm travelled counts minutes of moving. The assumption behind
+the tag is about that rule.
 :::
 
 The variable is presented as a second measure of activity that confirms the first. A measure
@@ -398,7 +426,9 @@ below is on distance travelled alone.
 `{r} untracked_total` sequences without a distance, `{r} with_cue$not_tracked` are with cue and
 `{r} without_cue$not_tracked` without; three newts account for `{r} untracked_top_three` of
 them. A newt that is still or hidden is both harder to track and less active, so these sequences
-are not missing at random by default. The reasons for each discard are not given. The second
+are not missing at random by default. The paper does not give the reasons for the discards: the tracking returned no data for these
+sequences, for causes the authors do not know (stated in writing by the corresponding author,
+2026-12-16). The second
 file has `{r} second_file_distance$missing_second` sequences without a distance, the number the
 text gives (sequences at 0 in the deposited dataset and missing there:
 `{r} second_file_distance$value_public_missing_second`).
@@ -448,7 +478,8 @@ clear water, and of the reading that the response in clear water comes later.
 ::: {.evidence-confirmed}
 **The family of the distance model.** Distance is modelled as normal after log(x + 1), adopted,
 in the words of the Methods, "after unsuccessfully attempting to fit other distributions".
-`{r} zero_total` of the distances are exactly 0 and the smallest non-zero value is 1.5 cm. The
+`{r} zero_total` of the distances are exactly 0 and the smallest non-zero value is 1.5 cm, the minimal
+distance moved set in the tracking (see Measurement). The
 diagnostics are said to confirm the fit and are not shown. In the refit the test the script
 calls does not flag the model, and the residual spread is nevertheless not one number: it falls
 by almost half from the lowest to the highest fitted values.
@@ -2176,14 +2207,19 @@ for the same question, and says what each number is. The paper's values are thos
 
 ## What would settle the open points
 
-From the authors, as asked on 2026-11-28: the software settings that define "moving" and the
-smallest distance recorded; the number of perch and the batch of cue water used on each test
-day; the light in the arenas by colour; the reason each sequence was discarded; whether any run
-started at an hour other than 15:30; body size, if measured. With the reasons for the discards
-the assumption on the untracked sequences can be checked. The second data file the script reads
-and the contrasts for time spent moving, asked at the same time, were received on 2026-12-17
-and 2026-12-16: the analysis of time moving is reproduced on that file. What remains is its
-deposit, so that the published results can be obtained from public materials.
+From the authors, three things are still open: the rule by which the tracking software counts a
+newt as moving, which the two settings received do not give; whether the two perch were in the
+tank together or in turn, and the cue water used on each test day (asked again on 2026-12-17);
+and the deposit of the second data file, so that the published results can be obtained from
+public materials.
+
+Asked on 2026-11-28 and stated in writing by the corresponding author on 2026-12-16, as used
+above: two settings of the tracking; the number of perch; light, measured in the air and not in
+the water of the arenas; the first sequence at 15:30 in every run; body size, not measured as
+far as he remembers. The causes of the discards are not known to the authors, so the assumption
+on the untracked sequences cannot be checked on these data. The second data file the script
+reads and the contrasts for time spent moving were received on 2026-12-17 and 2026-12-16: the
+analysis of time moving is reproduced on that file.
 
 From a new experiment, since no analysis of these data can supply it: runs started at different
 hours of the day, to separate the hour from the time since the cue; a manipulation of light
@@ -2208,13 +2244,16 @@ Notice of this commentary was sent to the corresponding author, with three co-au
 on 2026-11-28, with seven points not reconciled between article, dataset and supplement and
 seven requests for information. The corresponding author replied on 2026-11-30: he asked what
 the commentary is for, offered to provide the missing details and proposed a call, which took
-place on 2026-12-03. Nothing said in the call is used in this text: a written summary goes to
-him for correction, and only what he confirms in writing will be used or quoted. The information
-requested is expected by 2027-01-15, a date that moves if he asks. The second data file the
-script reads was received from him on 2026-12-17; it is not public until the corrected dataset
-is deposited. The full text of this review
-will be sent to the authors before publication; they have the time they need to respond, and
-their response will be published with it.
+place on 2026-12-03. Nothing said in the call is used in this text: a written summary was sent
+to him for correction on 2026-12-08, together with the full text of this review as it then
+stood, and only what he states or confirms in writing is used. He answered the points and the
+requests in writing on 2026-12-16 and 2026-12-17, and sent the contrasts for time spent moving
+and the second data file the script reads; the file is not public until the corrected dataset
+is deposited. The facts he supplied that the paper does not give are used above, each marked
+"stated in writing"; his account of the points raised is left to his response. One piece of
+information is still expected, on the perch, by 2027-01-15, a date that moves if he asks. The
+revised text goes to the authors again before publication; they have the time they need to
+respond, and their response will be published with it.
 
 <!-- TODO before publication: date the full text was sent; reply received on YYYY-MM-DD and
 reproduced here with permission, or summarised; changes made to the review in response. -->

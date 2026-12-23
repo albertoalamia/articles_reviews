@@ -35,6 +35,19 @@ which wait for their published reply. (3) The answers of 2026-12-16 that touch o
 step. (4) The zero-distance entry stays `major` until the deposit. Six entries changed, none
 added or removed, no severity and no registry tag changed: 23 entries, 23 registry rows.
 
+Revised on 2026-12-23 with the written answers of the corresponding author: our letter of
+2026-11-28 with his answers written into it (received 2026-12-16) and his answers inside our
+letter of 2026-12-16 (received 2026-12-17); both local. Each is given in our own words in a bullet
+"Answers". Decisions by Alberto on 2026-12-23: (1) a fact that fills something the paper does not
+state goes into the review, written "stated by the corresponding author in writing (date), not in
+the paper"; (2) his position on a point we raised (Table S3, the adjustment, the statistic he
+holds right, the recoding between two submissions) is recorded here only and waits for his
+published reply; (3) no severity and no registry tag changes, because the protocol's tags rest on
+the paper's own material. Fourteen entries have an "Answers" bullet. The other nine have none
+because no question on them was put to the authors: sample size, registration, repeated measures,
+the 42-df test, no estimate, the timing claim, the anticipation, the detection of the cue, the
+scope. 23 entries, 23 registry rows.
+
 What is sound, for the record: the data are public under CC BY and the code is in the supplement;
 the models in the script are the models the Methods describe; Table S2 agrees with the Results
 text and with Figure 2 for distance travelled, slot by slot; allocation is balanced within capture site and within test day; tracking is automated; all nine P
@@ -60,6 +73,10 @@ third decimal, the seven statistics of the distance to the feeder to 0.001).
   about 21:00. A response that is strongest right after the cue is added and then wanes
   (habituation, cue decay, recovery from handling), at a rate that depends on water colour, gives
   the same figure. The design cannot tell "earlier in the day" from "sooner after exposure".
+- Answers (2026-12-16): the same protocol was followed for all individuals, all tests started at
+  the same time and the first sequence was recorded from 15:30. "No run started at another hour",
+  read at stage 1 from the Methods and the dataset, is now also stated by the corresponding author
+  in writing (2026-12-16), not in the paper. Nothing changes in the entry.
 - How to check further: not checkable in these data. Stage 2 can describe the time course as a
   function of hours since exposure (onset, half-recovery time by cell); only runs started at
   different hours would separate the two.
@@ -76,6 +93,13 @@ third decimal, the seven statistics of the distance to the feeder to 0.001).
   effect of humic substances on the cue, on its detection or on the animal would also produce a
   colour × cue interaction. The assumption here is that no evidence in the paper isolates the
   optical route; hence "inferred".
+- Answers (2026-12-16): light was not measured in the water of the arenas; it was measured in the
+  air, at water level. The concentrations of the three treatments were set from a dilution curve
+  of the commercial solution. Stated by the corresponding author in writing (2026-12-16), not in
+  the paper. That light in the water was not measured, read at stage 1 from the paper's silence,
+  is no longer an assumption. The tag stays `inferred`: its assumption is that nothing isolates
+  the optical route from a chemical one, and the answer does not touch it. The irradiance by
+  treatment asked under "How to check further" does not exist.
 - How to check further: ask the authors for irradiance in the arenas by treatment; a design with
   neutral-density filters or dyes without humic substances would separate light from chemistry.
 
@@ -87,6 +111,18 @@ third decimal, the seven statistics of the distance to the feeder to 0.001).
   stated; each day's eight arenas share one cue batch.
 - Why it matters: the cue treatment is replicated across newts but not across cue sources; day and
   batch are not in the model.
+- Answers (2026-12-16, 2026-12-17): two perch (stated by the corresponding author in writing,
+  2026-12-16, not in the paper). He was not present at the tests and will ask the co-author who
+  ran them whether the two fish were in the tank together or in turn, and which fish and water
+  served on which test day (expected by 2027-01-15, a date that moves if he asks). He adds that
+  newts of different treatments were tested on each day, so that a bias would apply to all
+  treatments. Our reading, from `output/tables/consistency_E_newts_day_by_cell.csv`: cue and no
+  cue were tested on each of the eight days, and the newts with cue of a day are spread over the
+  three colours on five days and over two on three days, so a batch of cue water is not tied to
+  one colour and the comparison of the cue effect between colours is protected. It does not hold
+  for cue against no cue: only the newts with cue receive water from the fish tank, so the cue
+  effect itself is that of these two fish and their batches. Stays `minor`, `needs-data`: the
+  batch per day is still due.
 - How to check further: ask how many perch, and which batch on which day; add test day to the
   model at stage 3.
 
@@ -153,6 +189,15 @@ third decimal, the seven statistics of the distance to the feeder to 0.001).
   The entry stays `major`, `confirmed` (Alberto, 2026-12-20): what remains is the deposit, and
   a reader with the public materials still obtains P = 0.073. To be looked at again when the
   corrected dataset is on Zenodo.
+- Answers (2026-12-16): the corresponding author writes that time moving was first analysed
+  without these sequences; that he later judged this unjustified, a distance of 0 being
+  necessarily a time moving of 0, and recoded the variable; that the dataset had been deposited on
+  Zenodo for an earlier submission to another journal and the recoding came after it, before the
+  submission to Animal Behaviour; and that the final dataset is the file he sends. His counts in
+  words (72 sequences without time moving, the 38 without distance among them, so 34 zeros) are
+  those of neither file: 110 and 72 in the public dataset, 39 missing and 71 zeros in the second
+  file (block U). Recorded here only: his account waits for his published reply, and the review
+  states what the files show.
 - How to check further: the second file was asked on 2026-11-28 (point 1 of the letter) and
   received on 2026-12-17. Stage 3 keeps the zeros in the model.
 
@@ -167,6 +212,18 @@ third decimal, the seven statistics of the distance to the feeder to 0.001).
   first. A measure near its ceiling that registers minutes of movement without displacement is
   measuring something else (body or tail movement, tracking jitter); the assumption is about what
   the software setting was.
+- Answers (2026-12-16, 2026-12-17): the protocol file of the tracking has "minimal distance moved"
+  at 1.5 cm and "maximum distance moved" at 3 cm (stated by the corresponding author in writing,
+  2026-12-16, not in the paper). Asked for the velocity thresholds at which the software starts
+  and stops counting a newt as moving, he answers that he thinks moving corresponds to those two
+  values, as distances between two frames; no threshold is given. Our reading: the first setting
+  is the floor of the distances (smallest value above 0: 1.50,
+  `output/tables/consistency_C_units_ranges.csv`). It does not by itself give the variable: under
+  a rule of steps of at least 1.5 cm, less than 10 cm is at most six steps, and 40 of the 72
+  sequences below 10 cm have more than 600 s of moving (median 795 s). How the software derives
+  the time moving from the track under these settings has not been checked against its manual
+  (open). Stays `major`, `inferred`: the assumption is still about the rule that defines moving,
+  now narrower.
 - How to check further: ask for the EthoVision movement thresholds; stage 2 looks at the joint
   distribution.
 
@@ -185,7 +242,13 @@ third decimal, the seven statistics of the distance to the feeder to 0.001).
 - Block U (2026-12-20): the second file has 39 sequences without a distance, the number of the
   text. The one more is newt s11 at slot 5 (1900, clear water, fish cue), 0 in the public
   dataset. The counts by treatment above are those of the public dataset.
-- How to check further: ask why each sequence was discarded.
+- Answers (2026-12-16): the tracking failed to return data for these sequences; the authors do not
+  know why, the setup being the same throughout, and the tests could not be repeated (new animals,
+  time, permit). Stated by the corresponding author in writing (2026-12-16), not in the paper. No
+  reason by sequence is given, so whether an untracked newt was still or hidden cannot be checked
+  on any file. Stays `minor`, `confirmed`.
+- How to check further: asked on 2026-11-28 (request 5) and answered on 2026-12-16: the cause is
+  not known to the authors.
 
 ### Body size, test day and time in captivity not used
 - Code: MEA-COVAR — Severity: minor — Evidence: confirmed
@@ -193,6 +256,9 @@ third decimal, the seven statistics of the distance to the feeder to 0.001).
 - What: body size was not a covariate (acknowledged by the authors). Test day (eight sessions) and
   days since capture (3 to 8) are in the dataset and not in the models.
 - Why it matters: with 8 or 9 animals per cell, a between-animal covariate can matter.
+- Answers (2026-12-16): body size was not measured in this experiment, as far as the corresponding
+  author remembers (it requires anaesthesia and time). In writing, not in the paper. It agrees
+  with the entry; nothing changes.
 - How to check further: stage 3.
 
 ## Model adequacy
@@ -235,6 +301,11 @@ third decimal, the seven statistics of the distance to the feeder to 0.001).
   −5.1) is not. With a Holm adjustment over the 66 tests, computed from the printed z, two remain
   (dark water at 1700 and 1900). The Discussion's "over 3 h" in clear water and the reading that
   the response in clear water comes later both rest on the five.
+- Answers (2026-12-16): the corresponding author writes that he meant to correct for multiple
+  comparisons, without comparing all the time slots with one another, and that he now doubts that
+  the code did what he intended (he expected the time slot to enter the comparisons). Recorded
+  here only; it waits for his published reply. The entry rests on Table S2 and on the script and
+  is unchanged.
 - How to check further: stage 2 reproduces the contrasts from the script; stage 3 replaces them
   with a few planned contrasts.
 
@@ -265,6 +336,11 @@ third decimal, the seven statistics of the distance to the feeder to 0.001).
   model. What stays `inferred` is the title's point, that the family was a fallback. Caveats kept
   from the log: the cut at 2 is the authors' line, not estimated; the mixture has no covariates
   and places its boundary at 2.90; no two-state model has been fitted.
+- Answers (2026-12-16): the floor at 1.5 named under "What" is the "minimal distance moved" of the
+  tracking, set at 1.5 cm (stated by the corresponding author in writing, 2026-12-16, not in the
+  paper). Our reading of the setting: a displacement below it adds nothing to the distance, so an
+  exact 0 is a sequence without a step of 1.5 cm, which is not necessarily a still newt. Nothing
+  else changes.
 - How to check further: stage 3 (zeros as their own part, distance on a log link; a two-state
   model at stage 4), as in the direction recorded in the STATUS of 2026-11-28 (evening).
 
@@ -347,6 +423,9 @@ third decimal, the seven statistics of the distance to the feeder to 0.001).
   the printed numbers to the third decimal. The sentence above on statistics "about 0.1 above
   the refit" is superseded.
 - Why it matters: none of these changes a result; they are recorded.
+- Answers (2026-12-16): 22 sequences per newt, as in the figures; of the two statistics he holds
+  75.209 right, the text not having been changed between the two submissions. Recorded here only
+  (his position; block U has the facts). Not asked: the 75 minutes, the figure captions.
 - How to check further: none needed.
 
 ### The paper against its dataset
@@ -373,6 +452,14 @@ third decimal, the seven statistics of the distance to the feeder to 0.001).
 - Why it matters: the unit is a factor of ten on every distance in the figures; the dates matter
   only if day enters a model. The missing-value count is its own entry above. The feeder
   statistics change no conclusion.
+- Answers (2026-12-16, 2026-12-17): unit: in the annotated letter he writes that the distances
+  cannot be centimetres and are millimetres; after our reply (smallest distance 1.50 against the
+  setting of 1.5 cm; 32.7 from the feeder in an arena of 30 × 25 cm) he writes that millimetres do
+  not make much sense given the videos. He has not written that they are centimetres. The review
+  keeps cm on the evidence above, to which the tracking setting adds: it is given in cm and equals
+  the smallest distance above 0. Days from capture to test: he obtains 5.19 from the data, one
+  value per newt, and cannot trace the 4.89 of the text. Not asked: the date of the first capture,
+  the labels of the test days.
 - How to check further: ask the authors which is right.
 
 ### Supplementary Table S3 repeats Table S2
@@ -413,6 +500,9 @@ third decimal, the seven statistics of the distance to the feeder to 0.001).
   `reproduction_K_time_moving_contrasts_zeros_restored.csv` differ from them by up to 0.16 in
   the estimate, with 198 of 198 on the same side of 0.05. Stays `major`, `confirmed`: the
   time-moving contrasts are still not in the supplement.
+- Answers (2026-12-16): the corresponding author writes that there is a mistake, the values of
+  Table S3 being those of Table S2; he ran the script again and sent the contrasts for time moving
+  (block U). Recorded here only; it waits for his published reply.
 - How to check further: the time-moving contrasts and the data behind S3 were asked on
   2026-11-28 (point 2 of the letter) and received on 2026-12-16 and 2026-12-17.
 
@@ -448,6 +538,9 @@ third decimal, the seven statistics of the distance to the feeder to 0.001).
   gives the seven slots of the Results). The supplied materials still do not say it, and the
   published results for time moving are still not obtained from them. Stays `major`,
   `confirmed` until the file is deposited (Alberto, 2026-12-20).
+- Answers (2026-12-17): the corresponding author writes that he will upload the corrected dataset
+  to Zenodo. No date. Until then his files are not shared (our letters of 2026-12-16 and
+  2026-12-17).
 - How to check further: the second file was asked on 2026-11-28 and received on 2026-12-17;
   what remains is its deposit.
 
@@ -477,6 +570,10 @@ third decimal, the seven statistics of the distance to the feeder to 0.001).
 - What: no guideline cited (ARRIVE); the randomisation method, the definition of "moving", the
   number of perch and the reasons for discarding sequences are not given.
 - Why it matters: each is needed to judge a concern above.
+- Answers (2026-12-16, 2026-12-17): three of the four items are now answered outside the paper:
+  two perch; discards from tracking failures of unknown cause; two tracking settings, without the
+  rule that defines moving. The method of randomisation was not asked. Stays `minor`, `confirmed`:
+  the entry is about what the article reports.
 - How to check further: questions to the authors.
 
 ## Inference

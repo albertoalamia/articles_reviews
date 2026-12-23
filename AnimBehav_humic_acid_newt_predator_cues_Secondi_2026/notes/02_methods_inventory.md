@@ -3,6 +3,9 @@
 Filled by Claude Code on 2026-11-25 (stage 1). Concern titles refer to `notes/03_concerns.md`.
 Items C4, C6, D1–D4, D7, E1, E4, F4 and H1 carry a "Stage 2" addition of 2026-11-29, with numbers
 from `output/tables/reproduction_*.csv` and `checks_*.csv` (`notes/05_reproduction_log.md`).
+Items B8, B9, C3, C4, C5, C6, C7 and E3 carry an "Answers" addition of 2026-12-23: what the
+corresponding author stated in writing on 2026-12-16 and 2026-12-17, not in the paper
+(`notes/03_concerns.md`, bullets "Answers").
 
 ## A. Selection and provenance
 - A1 Track / source: `systematic`, batch B02 (selection v0.3): Animal Behaviour drawn at random
@@ -44,9 +47,11 @@ from `output/tables/reproduction_*.csv` and `checks_*.csv` (`notes/05_reproducti
   run the order of the slots is fixed by the clock.
 - B7 Sample size justification: none; 8 or 9 newts per cell.
 - B8 Blinding: tracking automated (EthoVision); who decided that a sequence "could not be tracked
-  with enough reliability", and whether blind to treatment, is not stated.
+  with enough reliability", and whether blind to treatment, is not stated. Answers: the tracking
+  returned no data for those sequences, for causes the authors do not know.
 - B9 Manipulation check: colour set by spectroscopy against a platinum–cobalt standard and pH
-  reported; light in the arenas not measured; presence or concentration of the cue not checked
+  reported; light in the arenas not measured (Answers: not in the water; measured in the air at
+  water level); presence or concentration of the cue not checked
   (decay discussed from the literature).
 - B10 Time origin and exposure timing (observational): n/a (experiment).
 - B11 Selection into the analysed sample (observational): n/a. For the record: 53 males caught in
@@ -62,21 +67,28 @@ from `output/tables/reproduction_*.csv` and `checks_*.csv` (`notes/05_reproducti
   no validation in dark water).
 - C3 Validity: "moving" is not defined; the variable sits near its ceiling (median 1,579 of
   1,800 s) and takes large values with almost no displacement ("What 'time spent moving' measures").
+  Answers: minimal distance moved 1.5 cm, maximum 3 cm; no velocity threshold given; the rule
+  that defines moving is still not known.
 - C4 Scale type: distance is non-negative with exact zeros (72 of 1,128) and a floor at 1.5;
   modelled as normal after log(x + 1). Time moving is a bounded duration; ordered beta after
   scaling to [0, 1], a suitable family, fitted without the zeros. Stage 2: fitted without the
   zeros on the deposited file; the published results are those of a fit with the 72 zeros in
   (C6). Block U: the second file has 71 of the 72 as zeros (one sequence is missing in it).
+  Answers: the floor at 1.5 is the minimal distance moved of the tracking, 1.5 cm.
 - C5 Derived scores: none beyond the transformation. Units: mm in the paper, cm in the dataset.
+  Answers: he agrees that millimetres do not fit and has not written cm; cm kept on the
+  evidence of the dataset and of the tracking setting.
 - C6 Missing data: text: 39 sequences discarded (3.3 %). Dataset: 38 without distance, 36 without
   distance to feeder, 110 without time moving; the 72 extra are the zero-distance sequences;
   untracked sequences 32 with cues against 6 without. Handling: dropped; no discussion. Stage 2:
   time moving, three-way term: P = 0.073 on the deposited file, 0.021 (as in Table 1) with the 72
   zeros restored, 0.007 with all 110 set to 0. Block U, second file (not public): each
   of the three responses missing in 39 sequences, the number of the text; time moving 0 in 71;
-  three-way term 62.697, P = 0.0208, the statistic of Table 1.
+  three-way term 62.697, P = 0.0208, the statistic of Table 1. Answers: the sequences were lost
+  to tracking failures of unknown cause; no reason by sequence.
 - C7 Measurement conditions / covariates: light at table level given for day and night; water
-  temperature not reported; body size not measured or not used; test day, arena, capture site,
+  temperature not reported; body size not measured or not used (Answers: not measured, as far
+  as the corresponding author remembers); test day, arena, capture site,
   site water colour and capture date are in the dataset.
 
 ## D. Model adequacy
@@ -116,7 +128,7 @@ from `output/tables/reproduction_*.csv` and `checks_*.csv` (`notes/05_reproducti
   statistics to 0.001).
 - E2 GRIM / GRIMMER: n/a (no means of integer data reported).
 - E3 Derived quantities: capture-to-test interval 4.89 ± 1.83 days in the text, 5.19 ± 1.80 in the
-  dataset.
+  dataset. Answers: he obtains 5.19 from the data and cannot trace the 4.89.
 - E4 Text vs figures vs tables: LRT 75.113 (text) against 75.209 (Table 1). The asterisks of
   Figure 2 match the slots listed in the text and Table S2. Units mm (paper) against cm (dataset).
   Table S3, captioned time spent moving, repeats Table S2 (195 of 198 estimates within 0.02) and
