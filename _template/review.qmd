@@ -3,10 +3,10 @@ title: "<Short title of the review>"
 description: "<One sentence: what the paper claims and what the review finds.>"
 date: YYYY-MM-DD
 author: Alberto Alamia
-categories: [ethology | psychiatry, <design type>, <main issue>]
+categories: [ethology | psychiatry | <other field>, <design type>, <main issue>]
 draft: true
 params:
-  protocol_version: "0.4"
+  protocol_version: "0.5"
   track: "selected"
 ---
 
@@ -15,6 +15,10 @@ params:
 Version: accepted manuscript / version of record. Protocol version `{r} params$protocol_version`,
 track `{r} params$track`. Authors contacted on YYYY-MM-DD; reply: pending / received
 (see the end of this page).
+<!-- A paper outside psychiatry and ethology (protocol/selection.md, track selected, Fields):
+state here the field and the scope of the review. Without an adviser from the field: "This
+review covers the statistical analysis and the consistency of the reported numbers; design and
+measurement were not appraised." With one: the adviser, named with consent. -->
 :::
 
 ## Summary
@@ -22,11 +26,13 @@ track `{r} params$track`. Authors contacted on YYYY-MM-DD; reply: pending / rece
 ::: {.verdict}
 **Verdict:** sound | minor concerns | major concerns | conclusions not supported.
 Two or three sentences on why.
+<!-- Scope `analysis` (registry column `scope`): the verdict is followed by "limited to the
+analysis and the reported numbers" (protocol H1). -->
 :::
 
 ```{r}
 #| label: tbl-quality
-#| tbl-cap: "Issues by protocol domain, from the registry. Rating rule (protocol H2): any critical issue, conclusions at risk; any major, major concerns; only minor, minor concerns; none, no concern found."
+#| tbl-cap: "Issues by protocol domain, from the registry. Rating rule (protocol H2): any critical issue, conclusions at risk; any major, major concerns; only minor, minor concerns; none, no concern found. A domain outside the scope of the review is rated not appraised."
 source(here::here("lib/quality_table.R"))
 quality_table("P0xx") |> knitr::kable(format = "pipe", align = "lrrrrrrll")
 ```

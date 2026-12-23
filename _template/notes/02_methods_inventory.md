@@ -1,6 +1,7 @@
-# Methods inventory — protocol v0.4
+# Methods inventory — protocol v0.5
 
-Fill in every item. "n/a" is an answer; blank is not.
+Fill in every item. "n/a" (the item does not apply) is an answer, and so is "not appraised"
+(the item applies and was not examined), with its reason; blank is not.
 
 ## A. Selection and provenance
 - A1 Track / source:

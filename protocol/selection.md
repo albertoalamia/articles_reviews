@@ -1,4 +1,4 @@
-# Selection rules — version 0.4 (2026-12-23)
+# Selection rules — version 0.5 (2026-12-23)
 
 Two tracks are kept separate in `registry/papers.csv` and are never pooled when describing
 the literature. Only the `systematic` track enters the meta-research; the `selected` track is
@@ -12,7 +12,10 @@ field journals without the subfield filter, states that open access is not a cri
 adds requests from colleagues to the `selected` track. v0.4 (2026-12-23), written after batch
 B03, opens the `selected` track to papers from any field, states the scope of a review outside
 psychiatry and ethology, adds suggestions from readers, and says that a suggestion is not a
-commitment; the systematic rule is unchanged. The rule is not changed within a batch; changes between
+commitment; the systematic rule is unchanged. v0.5 (2026-12-23), before any batch after B03 and
+before any paper outside the two fields, says how section F is appraised outside the two fields,
+records the scope of such a review in the registry, and takes suggestions by email only; the
+systematic rule is unchanged. The rule is not changed within a batch; changes between
 batches get a new version number here.
 
 ## Proportion of the two tracks
@@ -134,18 +137,21 @@ is open to any field of empirical research. For a paper outside the two fields:
 - the registry records the field by its name, and the paper is not counted under psychiatry
   or ethology in any table across reviews;
 - the review appraises sections D (model adequacy), E (internal consistency), F (reporting
-  guidelines) and the parts of G (inference and conclusions) that rest on them;
+  guidelines) and the parts of G (inference and conclusions) that rest on them; in F1, the
+  items of a guideline that concern design or measurement follow sections B and C, below;
 - sections B (design) and C (measurement) are appraised only with the advice of a colleague
   from the field, named with consent in the opening callout; without that advice their items
   are recorded as not appraised, and the verdict is stated as limited to the analysis and the
-  reported numbers;
+  reported numbers (`protocol/checklist.md`, opening, H1 and H2);
+- the registry records the scope of the review: `analysis` without that advice, `full` with it;
 - the opening callout states the field, the scope, and the adviser if there is one.
 
-**Suggestions.** Anyone may suggest a paper, by an issue on the repository or by email. A
-suggestion from a reader is handled as a request from a colleague (above), with the source
+**Suggestions.** Anyone may suggest a paper, by email (the About page of the site says how).
+The issues of the repository and the comments under a review are for errors in a review; a
+suggestion made there is answered with a pointer to email. A suggestion from a reader is handled as a request from a colleague (above), with the source
 `reader suggestion`. Alberto decides whether to take it; the proportion of the two tracks
 limits how many can be taken, and no date is promised. A suggestion that is not taken gets no
-review and no public comment.
+review, and Alberto does not comment in public on it.
 
 Exemplar reviews (well-analysed papers) are welcome in either track and are flagged with
 `verdict = sound` in the registry.

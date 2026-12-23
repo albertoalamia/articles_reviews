@@ -10,7 +10,7 @@ Article-specific context for Claude Code. Repo-wide rules are in the root `CLAUD
 - Access and licence (`protocol/copyright.md`): class A (licence) | B (subscription; access route; assistant: full text under §2.3, model training checked off on YYYY-MM-DD) | data: class C (licence, record)
 - Track: `systematic` | `selected` — source: 
 - Field: psychiatry | ethology | other
-- Registry id: P0xx — protocol version: 0.4
+- Registry id: P0xx — protocol version: 0.5
 - Data availability as stated: 
 - What the paper claims (two sentences, in the authors' terms): 
 

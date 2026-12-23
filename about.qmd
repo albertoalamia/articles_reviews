@@ -47,6 +47,6 @@ what I do, and how both can be checked.
 
 ## Contact and suggestions
 
-Suggest a paper or point out an error by opening an
-[issue](https://github.com/albertoalamia/articles_reviews/issues) or by email through
-telepsichiatria.org.
+Suggest a paper by email through telepsichiatria.org. Point out an error in a review by opening
+an [issue](https://github.com/albertoalamia/articles_reviews/issues), by commenting under the
+review, or by email.

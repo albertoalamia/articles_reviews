@@ -45,7 +45,9 @@ paper, runs scripts, sends mail, commits.
    first_author, field, version_reviewed, protocol_version, status, date_added,
    date_review_published, verdict, authors_contacted, reply_received, pubpeer_url, short_title
    (the subject in a few words, lower case), first_contact and date_in_force (both empty until
-   the letter is sent; then the send date and the date written in the letter). Status
+   the letter is sent; then the send date and the date written in the letter), scope (`full`;
+   `analysis` for a paper outside psychiatry and ethology without an adviser from the field).
+   The column order is that of the header of the file. Status
    vocabulary in use: `reading` → `inventory` → `authors-contacted` → `reanalysis` →
    `published` (only `published` reaches the site index through `lib/quality_table.R`).
 3. `<dir>/CLAUDE.md`: fill the Paper block (citation, DOI, version reviewed, track and source,

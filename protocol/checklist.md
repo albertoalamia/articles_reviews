@@ -1,4 +1,4 @@
-# Appraisal protocol — version 0.4 (2026-11-23)
+# Appraisal protocol — version 0.5 (2026-12-23)
 
 Applied identically to every paper. Each item gets an answer and, where a concern arises, an
 entry in `registry/issues.csv` with an evidence tag:
@@ -8,7 +8,15 @@ entry in `registry/issues.csv` with an evidence tag:
   about what the authors did.
 - **needs-data** — can only be settled with the raw data or the authors' code.
 
-Record the protocol version in the article's `CLAUDE.md` and in `registry/papers.csv`.
+An item that does not apply to the paper is answered `n/a`. An item that applies but was not
+examined is answered `not appraised`, with the reason; this answer does not say that no concern
+exists. The scope of a review is `full` (every section appraised) or `analysis`: a review of a
+paper outside psychiatry and ethology, without an adviser from its field
+(`protocol/selection.md`, track `selected`, Fields), in which the items of B and C are answered
+`not appraised`.
+
+Record the protocol version in the article's `CLAUDE.md` and in `registry/papers.csv`, and the
+scope in `registry/papers.csv` (column `scope`).
 Changes to this file bump the version; old reviews are not re-run silently.
 
 ## A. Selection and provenance
@@ -110,12 +118,17 @@ Recompute whatever can be recomputed from reported numbers (functions in `lib/co
 
 - H1. Verdict, one of: `sound`, `minor concerns`, `major concerns`, `conclusions not supported`.
   Written with the phrasing rule: describe inconsistencies with the reported data, never intent.
+  When the scope is `analysis`, the verdict is stated as limited to the analysis and the reported
+  numbers, in the review and wherever the verdict is shown; a table across reviews writes it as
+  the verdict followed by "(analysis only)".
 - H2. Quality table at the head of the review: one row per protocol domain (design, measurement,
   model adequacy, internal consistency, reporting, inference) with the issue counts by severity
   and by evidence tag and a rule-based rating: any critical issue → *conclusions at risk*; any
   major → *major concerns*; only minor → *minor concerns*; none → *no concern found*. Generated
   from `registry/issues.csv` by `lib/quality_table.R`; an override is a stated decision with its
-  reason, never an edit of the table.
+  reason, never an edit of the table. When the scope is `analysis`, the rows of design and
+  measurement are rated *not appraised*, never *no concern found*, and no issue is filed under
+  them.
 - H3. Estimates table: for each headline quantity, the authors' estimate and their interpretation
   of it (quoted) beside the estimand, estimate and interpretation from the re-analysis (stages 3
   and 4 side by side); where no re-analysis was done, the correct reading of the authors' own
@@ -145,6 +158,15 @@ Recompute whatever can be recomputed from reported numbers (functions in `lib/co
 
 ## Changes
 
+- **0.5 (2026-12-23).** The answer `not appraised` and the scope of a review (`full`,
+  `analysis`) added to the opening; H1 states the verdict of a review of scope `analysis` as
+  limited to the analysis and the reported numbers; H2 rates the design and measurement rows of
+  such a review *not appraised*. Reason: `protocol/selection.md` v0.4 opened the `selected` track
+  to papers outside psychiatry and ethology, where design and measurement are appraised only with
+  an adviser from the field; under 0.4 a domain without issues was rated *no concern found*, which
+  would have described two domains that were never examined. No item is added and nothing changes
+  in what counts as a flaw. The four papers in the registry are in the two fields, with scope
+  `full`: their tables are unchanged, and each keeps the version recorded for it.
 - **0.4 (2026-11-23).** B10–B13 added for observational designs (time origin and exposure timing,
   selection into the analysed sample, follow-up and attrition, temporal order), with four codes in
   the taxonomy: `DES-ORIGIN`, `DES-SELECT`, `DES-ATTRIT`, `DES-TEMPORAL`. Reason: the design codes

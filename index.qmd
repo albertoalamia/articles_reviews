@@ -58,9 +58,11 @@ Papers enter by one of two tracks, which are never pooled.
 - **Reproducibility.** Every number in a review comes from code in the public
   [repository](https://github.com/albertoalamia/articles_reviews), where each check can be run
   again. [Reproduce a review](reproduce.qmd) gives the steps.
-- **Corrections.** Errors in a review are corrected in place and logged. Report one, or suggest
-  a paper, by opening an [issue](https://github.com/albertoalamia/articles_reviews/issues) or
-  commenting under the review.
+- **Corrections.** Errors in a review are corrected in place and logged. Report one by opening
+  an [issue](https://github.com/albertoalamia/articles_reviews/issues) or commenting under the
+  review.
+- **Suggestions.** To suggest a paper, write by email: see
+  [About](about.qmd#contact-and-suggestions).
 
 More on the programme and its author is on the [About](about.qmd) page.
 

@@ -3,7 +3,10 @@
 Three flat tables, hand-edited, read by the site index and by any later cross-paper analysis.
 
 - `papers.csv` — one row per paper. `track` is `systematic` or `selected` (see
-  `protocol/selection.md`). `status` moves through `reading` → `inventory` → `reanalysis` →
+  `protocol/selection.md`). `scope` is `full`, or `analysis` for a review outside psychiatry and
+  ethology without an adviser from the field (design and measurement not appraised;
+  `protocol/checklist.md`, opening and H2): `lib/quality_table.R` reads it and stops on any
+  other value. `status` moves through `reading` → `inventory` → `reanalysis` →
   `draft` → `authors-contacted` → `published`. `verdict` uses the protocol H scale.
   `short_title` is the subject in a few words, lower case (the Reviews table of the root
   `README.md` is written from it by `tools/readme_table.py`). `first_contact` is the date of
