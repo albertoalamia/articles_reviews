@@ -21,13 +21,29 @@ confirmed; the finding that the three-way model is not supported against its own
 goes inside "The fitted model cannot be read", not in a new entry; the authors are told about the
 deposited file only after they reply. No entry was added or removed: 23 entries, 23 registry rows.
 
+Revised on 2026-12-20 after block U of stage 2 (`notes/05_reproduction_log.md`, section "Block
+U"): the authors' models were refitted on the second file their script reads, received from the
+corresponding author on 2026-12-17 and not public until the authors deposit the corrected
+dataset. Numbers marked "block U" are those of `output/tables/reproduction_U_*.csv` (Alberto's
+run of 2026-12-20). Decisions by Alberto on 2026-12-20: (1) a statement that rests on that file
+is written "confirmed on the second file (received from the authors, not public)" each time,
+because the protocol's `confirmed` covers the paper's own material; the registry tags are not
+touched and the definition is parked in `protocol/proposals.md`. (2) The review states the facts
+about the files (what was received, when, that it is not public) and not the authors' answers,
+which wait for their published reply. (3) The answers of 2026-12-16 that touch other entries
+(unit, days in captivity, perch, tracking settings, light, body size) are left to their own
+step. (4) The zero-distance entry stays `major` until the deposit. Six entries changed, none
+added or removed, no severity and no registry tag changed: 23 entries, 23 registry rows.
+
 What is sound, for the record: the data are public under CC BY and the code is in the supplement;
 the models in the script are the models the Methods describe; Table S2 agrees with the Results
 text and with Figure 2 for distance travelled, slot by slot; allocation is balanced within capture site and within test day; tracking is automated; all nine P
 values of Table 1 follow from their statistic and df; the raw data do show a large difference in
 the dark water treatment in the first hours of the run. Stage 2: the analysis of distance
 travelled reproduces from the public dataset (the statistic of the Results text to the third
-decimal, the 198 contrasts of Table S2 to rounding, every reported slot, both RÂ²).
+decimal, the 198 contrasts of Table S2 to rounding, every reported slot, both RÂ²). Block U: on
+the second file Table 1 reproduces for the three responses (distance and time moving to the
+third decimal, the seven statistics of the distance to the feeder to 0.001).
 
 ## Design
 
@@ -94,7 +110,7 @@ decimal, the 198 contrasts of Table S2 to rounding, every reported slot, both RÂ
 
 ## Measurement
 
-### Sequences with zero distance are missing from the time-moving analysis
+### Sequences with zero distance are missing from the time-moving data as deposited
 - Code: MEA-MISSING â€” Severity: major â€” Evidence: confirmed
 - Location: Results para 1 ("we discarded 39 sequences (3.3%)"); dataset, column `Mov.cum`
 - What: the dataset has distance travelled missing in 38 sequences and time spent moving missing
@@ -124,8 +140,21 @@ decimal, the 198 contrasts of Table S2 to rounding, every reported slot, both RÂ
   `inferred` (it rests on the match, the file has not been seen). The entry stays `major`,
   `confirmed`: the tag was already `confirmed` for the dataset, and the part that was
   `needs-data` (what the fitted model used) is now `inferred`.
-- How to check further: ask the authors for the second file (asked on 2026-11-28, point 1 of the
-  letter). Stage 3 keeps the zeros in the model.
+- Block U (2026-12-20): the second file has time moving missing in 39 sequences and 0 in 71. The
+  71 zeros are all sequences where the public dataset has a missing value, and every value
+  present in both files is identical. The refit on its 1,127 rows gives 62.697 on 42 df,
+  P = 0.0208: the statistic of Table 1. The inference of 2026-11-29 was close and not exact: the
+  file holds 71 of the 72 zeros, because the sequence of newt s11 at slot 5 (distance 0 in the
+  public dataset) has no distance and no time moving in it. The 39 discards of the text are the
+  count of this file. Tag: the content of the second file goes from `inferred` to
+  confirmed on the second file (received from the authors, not public). Why: the file
+  itself was read and the refit gives Table 1 to the third decimal, so no assumption is left.
+  The title of the entry now says "data as deposited": the published fit did include the zeros.
+  The entry stays `major`, `confirmed` (Alberto, 2026-12-20): what remains is the deposit, and
+  a reader with the public materials still obtains P = 0.073. To be looked at again when the
+  corrected dataset is on Zenodo.
+- How to check further: the second file was asked on 2026-11-28 (point 1 of the letter) and
+  received on 2026-12-17. Stage 3 keeps the zeros in the model.
 
 ### What "time spent moving" measures
 - Code: MEA-CONSTR â€” Severity: major â€” Evidence: inferred
@@ -153,6 +182,9 @@ decimal, the 198 contrasts of Table S2 to rounding, every reported slot, both RÂ
   statistic for distance is 79.928 (P = 0.0004) against 75.113, and the slots below 0.05 change
   (clear water: five in place of three; dark water: five in place of six). A bound, not an
   estimate: nothing says that an untracked newt was still.
+- Block U (2026-12-20): the second file has 39 sequences without a distance, the number of the
+  text. The one more is newt s11 at slot 5 (1900, clear water, fish cue), 0 in the public
+  dataset. The counts by treatment above are those of the public dataset.
 - How to check further: ask why each sequence was discarded.
 
 ### Body size, test day and time in captivity not used
@@ -307,6 +339,13 @@ decimal, the 198 contrasts of Table S2 to rounding, every reported slot, both RÂ
   Table 1's 75.209 is obtained from no copy tried. For time moving, Table 1 has 62.697 and the
   refit that matches everything else 62.593. Both printed statistics are about 0.1 above the
   refit, with the same P to three decimals; cause not known (`needs-data` for the cause only).
+- Block U (2026-12-20): the refit on the second file gives 75.209 for distance (P = 0.0012) and
+  62.697 for time moving, the two statistics of Table 1. The text prints the statistic of the
+  public dataset and Table 1 that of the second file: the same model on two versions of the
+  data, which differ for distance by one sequence. The cause, `needs-data` on 2026-11-29, is
+  confirmed on the second file (received from the authors, not public): both refits match
+  the printed numbers to the third decimal. The sentence above on statistics "about 0.1 above
+  the refit" is superseded.
 - Why it matters: none of these changes a result; they are recorded.
 - How to check further: none needed.
 
@@ -325,6 +364,12 @@ decimal, the 198 contrasts of Table S2 to rounding, every reported slot, both RÂ
   are not obtained exactly. On the 1,130 rows that have the response the largest difference is
   2.73 (colour by slot: 54.85 against 57.58); on the 1,128 rows that also have a distance
   travelled it is 1.43. All seven P values fall on the same side of 0.05 as in Table 1.
+- Block U (2026-12-20): in the second file each of the three responses is missing in 39
+  sequences, the number of the text (38, 36 and 110 in the public dataset). Distance to the
+  feeder: the seven likelihood ratio statistics of Table 1 are obtained on its 1,127 rows, with
+  a largest difference of 0.001 (colour by slot), against 2.73 on the public dataset. On these
+  two points the text and Table 1 agree with the second file and not with the deposit
+  (confirmed on the second file (received from the authors, not public)).
 - Why it matters: the unit is a factor of ten on every distance in the figures; the dates matter
   only if day enters a model. The missing-value count is its own entry above. The feeder
   statistics change no conclusion.
@@ -354,8 +399,22 @@ decimal, the 198 contrasts of Table S2 to rounding, every reported slot, both RÂ
   refit with the 38 untracked sequences set to 0 was not compared with S3 (open). The time-moving contrasts the supplement lacks are
   computed in `output/tables/reproduction_K_time_moving_contrasts_zeros_restored.csv` (logit
   scale, from the CC BY data).
-- How to check further: ask the authors for the time-moving contrasts and for the data behind
-  S3 (asked on 2026-11-28, point 2 of the letter).
+- Block U (2026-12-20): Table S3 is the distance model fitted on the second file: 198 of 198
+  contrasts on the same side of 0.05, largest difference 0.0006 in the estimate, 0.0005 in the
+  SE, 0.0010 in P. Against the time-moving model of the same file it is not reproduced
+  (correlation of the estimates 0.64 for fish against no fish, 0.67 for colour pairs). What was
+  `inferred` under "Why it matters" (a second fit of the distance model on another copy of the
+  data) is confirmed on the second file (received from the authors, not public), by
+  the refit. The copy that gives S3 exactly, not found on 2026-11-29, is this file; the
+  comparison left open then (38 untracked set to 0) is no longer needed. Table S2 is the public
+  dataset's (block K) and is not reproduced on the second file (largest difference 0.21 in the
+  estimate; 197 of 198 on the same side of 0.05). The 198 time-moving contrasts the authors sent
+  on 2026-12-16 (local) are reproduced on the second file (largest difference 0.00002); those of
+  `reproduction_K_time_moving_contrasts_zeros_restored.csv` differ from them by up to 0.16 in
+  the estimate, with 198 of 198 on the same side of 0.05. Stays `major`, `confirmed`: the
+  time-moving contrasts are still not in the supplement.
+- How to check further: the time-moving contrasts and the data behind S3 were asked on
+  2026-11-28 (point 2 of the letter) and received on 2026-12-16 and 2026-12-17.
 
 ## Reporting
 
@@ -379,7 +438,18 @@ decimal, the 198 contrasts of Table S2 to rounding, every reported slot, both RÂ
   and does once the 72 zeros are restored, which is by inference the content of the missing
   file. Stays `major`, `confirmed`. For Alberto: this follows the stage 1 note and was not asked
   again on 2026-11-29; say if it should be otherwise.
-- How to check further: ask for the second file (asked on 2026-11-28).
+- Block U (2026-12-20): the second file was received on 2026-12-17 and is not public until the
+  authors deposit the corrected dataset. With it, which copy gives which published result is
+  known (confirmed on the second file (received from the authors, not public)): the
+  public dataset gives the statistic of the Results text for distance (75.113) and Table S2; the
+  second file gives Table 1 for the three responses, Table S3 (as the distance model) and the
+  time-moving contrasts behind the Results (those the authors sent are reproduced on it, and
+  are on the same side of 0.05, 198 of 198, as those of the copy with the zeros restored, which
+  gives the seven slots of the Results). The supplied materials still do not say it, and the
+  published results for time moving are still not obtained from them. Stays `major`,
+  `confirmed` until the file is deposited (Alberto, 2026-12-20).
+- How to check further: the second file was asked on 2026-11-28 and received on 2026-12-17;
+  what remains is its deposit.
 
 ### No estimate of any effect in the article
 - Code: REP-EFFECT â€” Severity: major â€” Evidence: confirmed

@@ -112,6 +112,55 @@ No estimate of any effect in the article; slot-wise contrasts with SE in supplem
 
 ## STATUS
 
+### 2026-12-23 — Stage 2 closed again: concerns, registry, inventory and review after block U
+- Done: conversation opened on 2026-12-20, closed on 2026-12-23. One "Block U" bullet in six
+  entries of `notes/03_concerns.md` (zero-distance sequences, untracked sequences, numbers
+  within the paper, paper against dataset, Table S3, script and unsupplied file) and a header
+  paragraph; a "Block U" sentence in the notes of the same six rows of `registry/issues.csv`;
+  items A4, C4, C6, E1, E4 of `notes/02_methods_inventory.md`; 22 replacements in `review.qmd`.
+  Drafted by Claude on scratch copies, read by Alberto as diffs, applied and rendered by Alberto
+  on 2026-12-23 (review only: PDF of 22 pages, 21 on 2026-12-08). Render checked: Table 3 has
+  the two rows of the second file, the new Table 5 (`tbl-copies`, which copy gives each
+  published result) is on page 7, no link to a `.qmd` in the PDF, quality table unchanged in
+  the freeze. `tools/quote_audit.py`: 377 words, as before. The primers are unchanged: they do
+  not repeat these passages.
+- Results (from `reproduction_U_*.csv`, as read by the review): no severity and no registry tag
+  changed, 23 entries and 23 rows. Four statements go from `inferred` or `needs-data` to
+  "confirmed on the second file (received from the authors, not public)": the content of the
+  second file (71 of the 72 zeros), the cause of 75.113 against 75.209, what Table S3 is, and
+  which copy gives which result. Public dataset: the statistic of the text and Table S2. Second
+  file: Table 1 for the three responses, Table S3, the time-moving contrasts.
+- Decided (and why), by Alberto on 2026-12-20: (1) the qualifier is written out each time,
+  because `protocol/checklist.md` defines `confirmed` on the paper's own material; the
+  definition is a row of `protocol/proposals.md` (2026-12-23, open). (2) The review states the
+  facts about the files (received 2026-12-16 and 2026-12-17, not public until the deposit) and
+  not his answers, which wait for the published reply. (3) His answers of 2026-12-16 on other
+  entries are their own step. (4) "Right of reply" has one new sentence on the file; the rest
+  of that paragraph is still that of 2026-12-08. (5) The zero-distance entry stays `major`
+  until the deposit: with the public materials the three-way term is still P = 0.073. Also:
+  the review no longer gives "the copy analysed is known only by inference" as a reason for
+  re-analysing distance alone; the measurement argument is the reason left.
+- Open questions: (a) `notes/04_analysis_plan.md` line 148 still gives that reason, as it stood
+  when the plan was written: left as it is, or a row in its §7, Alberto's decision. (b) Stages
+  3 and 4 used the public distances, with the zero of newt s11 that the second file has as
+  missing: repeat the 104 runs or a check on that row (open since 2026-12-17). (c) His answers
+  of 2026-12-16 by concern (cm, 5.19 days, two perch, EthoVision thresholds, light not
+  measured, body size, cause of the lost sequences) are in no note, registry row or review
+  text yet. (d) "Right of reply" does not say that the full text was sent on 2026-12-08.
+  (e) Model training last checked off on 2026-11-28. (f) When the corrected dataset is on
+  Zenodo: block U reads the public copy, the qualifier and the two `major` entries on the
+  deposit are looked at again. (g) The draft and its apply script were in the scratchpad and
+  are not kept: the commit is the record.
+- Dates in force: **2027-01-15**, movable, for the information still due (the perch only). No
+  term for the response, no publication date.
+- Next step: Claude proposes, entry by entry, what the written answers of 2026-12-16 change in
+  `notes/03_concerns.md`, `registry/issues.csv`, the inventory and `review.qmd` (source:
+  `correspondence/2026-12-16_reply_secondi_RECEIVED.md` and his Word file, both local; only
+  what he wrote himself is used); Alberto decides each, and decides (b). Done when each answer
+  has either a line in its entry or a stated reason for none.
+- Open the next conversation with: `P003 stage 5: the authors' answers of 2026-12-16 in the
+  concerns and the review`; if he writes first, `P003 correspondence: reply from Secondi`.
+
 ### 2026-12-20 — Stage 2, block U: Table 1 and Table S3 reproduced on the second file
 - Done: `R/01_prepare_data.R` reads the second file the authors' script reads (received
   2026-12-17) and writes `data/derived/sequences_second_file.csv` (local, new `.gitignore`

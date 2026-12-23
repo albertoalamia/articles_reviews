@@ -167,7 +167,8 @@ poured. In the re-analysis the cue effect in clear water is not determined by th
 (`{r} comparison_text("R", "clear", source_c4)`), and whether the time course differs between
 dark and clear water depends on the prior of the cue terms. The article reports no estimate of
 any effect, and the analysis of the second response, time spent moving, is not obtained from
-the deposited file.
+the deposited file: it is obtained from a second file, received from the authors and not yet
+public.
 :::
 
 ```{r}
@@ -180,7 +181,8 @@ quality_table("P003") %>%
 
 The review has four parts. The first (Design to "Do the conclusions follow?") applies the
 appraisal protocol to the text, tables, figures, supplement and dataset. The second refits the
-authors' models on the dataset they deposited and checks them. The third is a re-analysis,
+authors' models on the dataset they deposited, and on a second data file received from them,
+and checks them. The third is a re-analysis,
 planned before it was fitted: a model with few parameters for the question of the paper, fitted
 by maximum likelihood and in Stan, with every deviation from the plan logged. The fourth writes
 the models out, the paper's and this review's, and says what each estimate means. Every number
@@ -188,7 +190,8 @@ below is produced by code in the repository.
 
 Each concern carries an evidence tag: *confirmed* (follows from the paper's own text, tables,
 supplement or dataset), *inferred* (depends on a stated assumption) or *needs data* (only
-information the authors hold can settle it).
+information the authors hold can settle it). A statement that rests on the second data file
+of the authors, received from them and not yet public, says so in its text.
 
 What is sound, before the concerns. The dataset is public under CC BY and the analysis script is
 in the supplement; the models in the script are the models the Methods describe; the allocation
@@ -223,6 +226,13 @@ pairwise_tests <- read_table("consistency_F_pairwise_tests.csv")
 pairwise_reported <- read_table("consistency_F_pairwise_reported.csv")
 adjustment <- read_table("consistency_I_adjustment.csv")
 capture_to_test <- read_table("consistency_D_capture_to_test.csv")
+
+# The second file the authors' script reads against the deposited dataset (stage 2, block U)
+second_file <- read_table("reproduction_U_second_file_against_public.csv")
+second_file_distance <- second_file %>%
+  filter(variable == "distance")
+second_file_moving <- second_file %>%
+  filter(variable == "moving")
 
 # Sequences: all, untracked, at zero distance, without a time moving
 sequences_total <- sum(missing_by_fish$sequences)
@@ -361,7 +371,9 @@ with cue and `{r} without_cue$time_moving_missing` without. The paper reports
 :::
 
 The consequence for the published analysis of time moving is in "Reproducing the authors'
-analysis": the result of Table 1 is obtained only when those `{r} zero_total` sequences count as
+analysis": the result of Table 1 is not obtained from the deposited file. It is obtained from a
+second data file, received from the authors and not yet public, in which
+`{r} second_file_moving$missing_public_zero_second` of those `{r} zero_total` sequences count as
 0 seconds.
 
 ::: {.evidence-inferred}
@@ -378,16 +390,18 @@ assumption behind the tag is about the software setting, which the paper does no
 
 The variable is presented as a second measure of activity that confirms the first. A measure
 near its ceiling that registers minutes of movement without displacement measures something
-else (movement of the body or tail, jitter of the tracking). For this reason, and because the
-copy of the data the authors analysed is known only by inference, the re-analysis below is on
-distance travelled alone.
+else (movement of the body or tail, jitter of the tracking). For this reason the re-analysis
+below is on distance travelled alone.
 
 ::: {.evidence-confirmed}
 **Untracked sequences are concentrated in the cue treatment** (minor). Of the
 `{r} untracked_total` sequences without a distance, `{r} with_cue$not_tracked` are with cue and
 `{r} without_cue$not_tracked` without; three newts account for `{r} untracked_top_three` of
 them. A newt that is still or hidden is both harder to track and less active, so these sequences
-are not missing at random by default. The reasons for each discard are not given.
+are not missing at random by default. The reasons for each discard are not given. The second
+file has `{r} second_file_distance$missing_second` sequences without a distance, the number the
+text gives (sequences at 0 in the deposited dataset and missing there:
+`{r} second_file_distance$value_public_missing_second`).
 :::
 
 ::: {.evidence-confirmed}
@@ -483,13 +497,19 @@ which do not follow the dates; "0010" for 0100 on an axis of Figure 2. The unit 
 reader of the figures: it is a factor of ten on every distance.
 :::
 
+Two rows of @tbl-consistency are explained by the second data file (see "Reproducing the
+authors' analysis"): the statistic of Table 1 for distance and the count of discarded sequences
+are those of that file, while the statistic of the text is that of the deposited dataset.
+
 ::: {.evidence-confirmed}
 **Supplementary Table S3 repeats Table S2** (major). Table S2 is captioned as the contrasts for
 distance travelled, Table S3 as those for the proportion of time moving, a different response on
 a different scale. The two tables agree almost entry by entry, and the hours Table S3 marks
 below 0.05 are not the hours the Results give for time moving. The numbers are in "Reproducing
-the authors' analysis". The contrasts behind every statement of the Results on time moving are
-therefore not in the supplement.
+the authors' analysis", with what Table S3 is: the distance model fitted on the second data
+file (confirmed on the second file, received from the authors and not public). The
+contrasts behind every statement of the Results on time moving are therefore not in the
+supplement.
 :::
 
 ## Reporting
@@ -511,7 +531,9 @@ script loads a second data file over the first, with the comment "NAs converted 
 is in neither the supplement nor the Zenodo record. Some chunks call objects that are never
 created. The asterisks of the figures are typed by hand, in two versions for Figure 2. At least
 one reported asterisk (clear water, the fifth hour) depends on which copy of the data is used,
-and the materials do not say which copy produced which result.
+and the materials do not say which copy produced which result. The second file was received
+from the corresponding author on 2026-12-17 and is not yet public; with it, the copy behind each
+result is identified (@tbl-copies).
 :::
 
 Sharing the script is what makes this visible, and it is to the authors' credit.
@@ -573,6 +595,12 @@ that is not supplied and calls objects that are never created. The code is in
 `R/04_reproduce_authors.R` and `R/05_authors_model_checks.R`; every number of this section is
 read from the tables those two scripts write.
 
+The second data file the script reads was received from the corresponding author on 2026-12-17,
+and the same models were refitted on it (block U of `R/04_reproduce_authors.R`). The file is not
+public until the authors deposit the corrected dataset: the tables of block U are in the
+repository and the file is not, so a reader cannot yet run that block. Each statement below
+that rests on it says so.
+
 ```{r}
 #| label: stage2-setup
 #| message: false
@@ -581,6 +609,9 @@ three_way <- read_table("reproduction_J_three_way_lrt.csv")
 slots <- read_table("reproduction_K_significant_slots.csv")
 against_supplement <- read_table("reproduction_K_contrasts_against_S2_S3.csv")
 feeder <- read_table("reproduction_L_feeder_sequence.csv")
+three_way_second <- read_table("reproduction_U_three_way_lrt.csv")
+contrasts_second <- read_table("reproduction_U_contrasts.csv")
+feeder_second <- read_table("reproduction_U_feeder_sequence.csv")
 variance_r2 <- read_table("reproduction_M_variance_r2.csv")
 residual_shape <- read_table("checks_N_residual_shape.csv")
 autocorrelation <- read_table("checks_O_residual_autocorrelation.csv")
@@ -595,15 +626,18 @@ copy_distance <- "as supplied (38 untracked dropped)"
 copy_supplied <- "as supplied (110 missing dropped)"
 copy_zeros <- "72 zeros restored (38 untracked dropped)"
 copy_all_zero <- "all 110 missing set to 0"
+copy_second <- "second file (39 missing dropped)"
 ```
 
 ### What reproduces and what does not
 
 ```{r}
 #| label: tbl-three-way
-#| tbl-cap: "The likelihood ratio test of the three-way interaction (42 df), refitted on each copy of the data, against Table 1 of the paper. For distance the Results text prints 75.113."
-three_way_rows <- three_way %>%
-  filter(copy %in% c(copy_distance, copy_supplied, copy_zeros, copy_all_zero)) %>%
+#| tbl-cap: "The likelihood ratio test of the three-way interaction (42 df), refitted on each copy of the data, against Table 1 of the paper. For distance the Results text prints 75.113. The second file is the one the authors' script reads, received from the authors and not yet public."
+response_order <- c("Total distance", "Time spent moving")
+three_way_rows <- bind_rows(three_way, three_way_second) %>%
+  filter(copy %in% c(copy_distance, copy_supplied, copy_zeros, copy_all_zero, copy_second)) %>%
+  arrange(match(response, response_order)) %>%
   mutate(
     refit = sprintf("%.3f", lrt_refit),
     refit_p = format_p(p_refit),
@@ -658,6 +692,29 @@ feeder_gap_1130 <- feeder_gap %>%
   filter(rows == 1130)
 feeder_gap_1128 <- feeder_gap %>%
   filter(rows == 1128)
+
+# Three-way term on the second file
+distance_second <- three_way_second %>%
+  filter(response == "Total distance")
+moving_second <- three_way_second %>%
+  filter(response == "Time spent moving")
+
+# Tables S2 and S3 against the refits on the second file, 66 + 132 contrasts
+s2_second <- contrasts_second %>%
+  filter(printed_table == "S2")
+s3_second_distance <- contrasts_second %>%
+  filter(printed_table == "S3", response_refit == "Total distance")
+s3_public_distance <- against_supplement %>%
+  filter(printed_table == "S3", response_refit == "Total distance")
+
+# The time-moving contrasts sent by the authors against two refits
+sent_second <- contrasts_second %>%
+  filter(printed_table == "sent 2026-12-16", copy == copy_second)
+sent_zeros <- contrasts_second %>%
+  filter(printed_table == "sent 2026-12-16", copy == copy_zeros)
+
+# Distance to the feeder on the second file: largest gap with Table 1
+feeder_second_largest <- max(abs(feeder_second$diff))
 ```
 
 ::: {.evidence-confirmed}
@@ -667,7 +724,9 @@ The analysis of distance travelled reproduces from the deposited dataset. The re
 estimate `{r} sprintf("%.3f", s2_max_estimate)`, `{r} s2_same_side` of 198 on the same side of
 0.05); the R² are `{r} sprintf("%.3f", distance_variance$r2_marginal)` and
 `{r} sprintf("%.3f", distance_variance$r2_conditional)` against the printed 0.200 and 0.403.
-Table 1 prints 75.209 for the same test, which neither copy of the data tried here gives.
+Table 1 prints 75.209 for the same test: it is the refit on the second file
+(`{r} sprintf("%.3f", distance_second$lrt_refit)` on `{r} format_number(distance_second$rows, 0)`
+sequences; confirmed on the second file, received from the authors and not public).
 :::
 
 ::: {.evidence-confirmed}
@@ -677,14 +736,19 @@ P = `{r} format_p(moving_supplied$p_refit)`, against 0.021 in Table 1, and the h
 fish and no fish differ at P < 0.05 are not the hours of the Results (@tbl-slots).
 :::
 
-::: {.evidence-inferred}
-The published results for time spent moving are those of a fit in which the 72 sequences with
-zero distance, deposited as missing, count as 0 s of movement, and the 38 untracked sequences
-stay missing: the statistic is then `{r} sprintf("%.3f", moving_zeros$lrt_refit)`
-(P = `{r} format_p(moving_zeros$p_refit)`; Table 1: 62.697, P = 0.021) and the seven hours are
-those of the Results. With all 110 missing values set to 0 the result is again different
-(P = `{r} format_p(moving_all_zero$p_refit)`). The assumption: that this is the content of the
-second data file the script reads, which is not in the supplement or on Zenodo.
+::: {.evidence-confirmed}
+The published results for time spent moving are those of the second file
+(confirmed on the second file, received from the authors and not public). In it
+`{r} second_file_moving$missing_public_zero_second` of the `{r} zero_total` sequences with zero
+distance, deposited as missing, are 0 s of movement, and `{r} second_file_moving$missing_second`
+sequences are missing. The refit gives `{r} sprintf("%.3f", moving_second$lrt_refit)`
+(P = `{r} format_p(moving_second$p_refit)`), the statistic of Table 1 (62.697, P = 0.021).
+Before the file was received the same result had been approached on the deposited file, by
+counting the `{r} zero_total` sequences as 0 s and leaving the `{r} untracked_total` untracked
+ones missing: `{r} sprintf("%.3f", moving_zeros$lrt_refit)`
+(P = `{r} format_p(moving_zeros$p_refit)`), with the seven hours of the Results (@tbl-slots).
+With all `{r} moving_missing_total` missing values set to 0 the result is again different
+(P = `{r} format_p(moving_all_zero$p_refit)`).
 :::
 
 ```{r}
@@ -703,14 +767,17 @@ kable(
 )
 ```
 
-Two smaller points. Both statistics of Table 1 that can be matched are about 0.1 above the
-refit (75.209 against `{r} sprintf("%.3f", distance_refit$lrt_refit)`; 62.697 against
-`{r} sprintf("%.3f", moving_zeros$lrt_refit)`), with the same P to three decimals; the cause is
-not known. For the distance to the feeder the seven statistics of Table 1 are not obtained
-exactly (largest difference `{r} sprintf("%.2f", feeder_gap_1130$largest)` on the
-1,130 sequences that have the response, `{r} sprintf("%.2f", feeder_gap_1128$largest)` on the
-1,128 that also have a distance travelled), and all seven P values fall on the same side of
-0.05 as printed.
+Two smaller points are settled by the second file. The two statistics of Table 1 are about 0.1
+above the refits on the deposited data (75.209 against
+`{r} sprintf("%.3f", distance_refit$lrt_refit)`; 62.697 against
+`{r} sprintf("%.3f", moving_zeros$lrt_refit)`) and are obtained to the third decimal on the
+second file (@tbl-three-way). For the distance to the feeder the seven statistics of Table 1
+are not obtained exactly from the deposited dataset (largest difference
+`{r} sprintf("%.2f", feeder_gap_1130$largest)` on the 1,130 sequences that have the response,
+`{r} sprintf("%.2f", feeder_gap_1128$largest)` on the 1,128 that also have a distance
+travelled) and are obtained on the second file (largest difference
+`{r} sprintf("%.3f", feeder_second_largest)`). All seven P values fall on the same side of 0.05
+as printed, on either file.
 
 ::: {.evidence-confirmed}
 Supplementary Table S3, captioned as the contrasts for time spent moving, is not a table of
@@ -718,9 +785,68 @@ time-moving contrasts. Its 66 fish against no fish estimates correlate
 `{r} sprintf("%.2f", min(s3_moving$correlation_estimates))` to
 `{r} sprintf("%.2f", max(s3_moving$correlation_estimates))` with those of the three
 time-moving refits and `{r} sprintf("%.3f", s3_distance$correlation_estimates)` with those of
-the distance refit. The contrasts behind the Results on time spent moving are therefore not in
-the supplement.
+the distance refit. It is the distance model fitted on the second file:
+`{r} sum(s3_second_distance$same_side_of_0.05)` of `{r} sum(s3_second_distance$n)` contrasts on
+the same side of 0.05, largest difference in an estimate
+`{r} sprintf("%.4f", max(s3_second_distance$max_abs_diff_estimate))`
+(confirmed on the second file, received from the authors and not public). The
+contrasts behind the Results on time spent moving are therefore not in the supplement.
 :::
+
+The authors sent those contrasts on 2026-12-16. They are reproduced on the second file (largest
+difference in an estimate `{r} sprintf("%.5f", max(sent_second$max_abs_diff_estimate))`). Those
+computed here on the deposited file with the zeros restored differ from them by up to
+`{r} sprintf("%.2f", max(sent_zeros$max_abs_diff_estimate))` in an estimate, and
+`{r} sum(sent_zeros$same_side_of_0.05)` of `{r} sum(sent_zeros$n)` are on the same side of 0.05.
+
+```{r}
+#| label: tbl-copies
+#| tbl-cap: "Which copy of the data gives each published result: the largest absolute difference between the printed numbers and the refit, on the deposited dataset and on the second file (received from the authors, not yet public). Statistics for the likelihood ratio tests, estimates for the contrasts."
+copies_rows <- data.frame(
+  result = c(
+    "Results text: three-way statistic, distance",
+    "Table S2: 198 contrasts, distance",
+    "Table 1: three-way statistic, distance",
+    "Table 1: three-way statistic, time moving",
+    "Table 1: seven statistics, distance to the feeder",
+    "Table S3: 198 contrasts, read as distance"
+  ),
+  deposited = c(
+    sprintf("%.3f", abs(distance_refit$lrt_refit - distance_refit$lrt_text)),
+    sprintf("%.3f", s2_max_estimate),
+    sprintf("%.3f", abs(distance_refit$diff_table1)),
+    sprintf("%.3f", abs(moving_supplied$diff_table1)),
+    sprintf("%.3f", feeder_gap_1130$largest),
+    sprintf("%.3f", max(s3_public_distance$max_abs_diff_estimate))
+  ),
+  second = c(
+    sprintf("%.3f", abs(distance_second$lrt_refit - distance_refit$lrt_text)),
+    sprintf("%.3f", max(s2_second$max_abs_diff_estimate)),
+    sprintf("%.3f", abs(distance_second$diff_table1)),
+    sprintf("%.3f", abs(moving_second$diff_table1)),
+    sprintf("%.3f", feeder_second_largest),
+    sprintf("%.3f", max(s3_second_distance$max_abs_diff_estimate))
+  ),
+  obtained_from = c(
+    "deposited dataset",
+    "deposited dataset",
+    "second file",
+    "second file",
+    "second file",
+    "second file"
+  )
+)
+
+kable(
+  copies_rows,
+  format = "pipe",
+  align = "lrrl",
+  col.names = c("Published result", "Deposited dataset", "Second file", "Obtained from")
+)
+```
+
+The paper thus reports the same distance model on two versions of the data, which differ by
+`{r} second_file_distance$value_public_missing_second` sequence. The difference is small.
 
 ### Checks on the authors' models
 
@@ -2046,18 +2172,18 @@ for the same question, and says what each number is. The paper's values are thos
 | Is the response earlier in dark water? | no estimate; the response "occurred earlier" | A reading of where the asterisks fall, in a model where time has no order | change from evening to late, dark relative to clear. Stage 3: `{r} comparison_text("G", "dark", source_c3)`; stage 4: `{r} comparison_text("G", "dark", source_c4)` | How much more the reduction fades after the first eight hours in dark water than in clear water, on the log scale. 0 means the same time course. Above 0 by maximum likelihood and with wide priors; the interval includes 0 under the planned prior. In either case it describes time since the cue as much as time of day |
 | Is the response later in clear water? | implied by "earlier" in dark water | — | change from evening to late in clear water. Stage 3: `{r} comparison_text("F", "clear", source_c3)`; stage 4: `{r} comparison_text("F", "clear", source_c4)` | Below 0 would mean a reduction that builds up later in the run. The interval includes 0 in every fit |
 | Fit of the model | R² `{r} paper_number("r2_marginal_distance")` and `{r} paper_number("r2_conditional_distance")` | In-sample fit of a model with 132 means, which says nothing on whether the extra parameters describe newts or noise | 10-fold log score, broken line minus 132 means: `{r} difference_text(score_differences_stage3, "M3 - cell means", "C_M3_R1")` | How much better newts left out of the fit are predicted with 24 mean parameters than with 132; positive favours the smaller model |
-| Time spent moving | three-way interaction, likelihood ratio `{r} table1_moving$lrt`, P = `{r} table1_moving$p_reported` | Obtained only when the `{r} zero_total` sequences with zero distance, deposited as missing, count as 0 s | not re-analysed; refit on the deposited file: P = `{r} format_p(moving_supplied$p_refit)` | The same test on the data as deposited |
+| Time spent moving | three-way interaction, likelihood ratio `{r} table1_moving$lrt`, P = `{r} table1_moving$p_reported` | Obtained from the second file (received from the authors, not yet public), in which `{r} second_file_moving$missing_public_zero_second` of the `{r} zero_total` sequences with zero distance, deposited as missing, are 0 s | not re-analysed; refit on the deposited file: P = `{r} format_p(moving_supplied$p_refit)` | The same test on the data as deposited |
 
 ## What would settle the open points
 
-From the authors, as asked on 2026-11-28: the second data file the script reads and the
-contrasts for time spent moving; the software settings that define "moving" and the smallest
-distance recorded; the number of perch and the batch of cue water used on each test day; the
-light in the arenas by colour; the reason each sequence was discarded; whether any run started
-at an hour other than 15:30; body size, if measured. With the second file the analysis of time
-moving can be reproduced and the tag on the file's content moves from *inferred* to *confirmed*
-or is withdrawn. With the reasons for the discards the assumption on the untracked sequences can
-be checked.
+From the authors, as asked on 2026-11-28: the software settings that define "moving" and the
+smallest distance recorded; the number of perch and the batch of cue water used on each test
+day; the light in the arenas by colour; the reason each sequence was discarded; whether any run
+started at an hour other than 15:30; body size, if measured. With the reasons for the discards
+the assumption on the untracked sequences can be checked. The second data file the script reads
+and the contrasts for time spent moving, asked at the same time, were received on 2026-12-17
+and 2026-12-16: the analysis of time moving is reproduced on that file. What remains is its
+deposit, so that the published results can be obtained from public materials.
 
 From a new experiment, since no analysis of these data can supply it: runs started at different
 hours of the day, to separate the hour from the time since the cue; a manipulation of light
@@ -2067,8 +2193,8 @@ reference, is not determined with 9.
 
 ## Minor
 
-Two statistics of Table 1 are about 0.1 above the refit, with the same P to three decimals; the
-cause is not known. The comparisons are called "Tukey" tests where, for cue against no cue,
+The Results text and Table 1 print the three-way statistic for distance from two versions of
+the data (75.113 and 75.209). The comparisons are called "Tukey" tests where, for cue against no cue,
 there is one comparison per family and so no adjustment. The caption of Table S2 announces
 confidence limits that the table does not print. The variance of the arena intercept is
 estimated at zero in the refit. The capture-to-test interval is
@@ -2084,7 +2210,9 @@ seven requests for information. The corresponding author replied on 2026-11-30: 
 the commentary is for, offered to provide the missing details and proposed a call, which took
 place on 2026-12-03. Nothing said in the call is used in this text: a written summary goes to
 him for correction, and only what he confirms in writing will be used or quoted. The information
-requested is expected by 2027-01-15, a date that moves if he asks. The full text of this review
+requested is expected by 2027-01-15, a date that moves if he asks. The second data file the
+script reads was received from him on 2026-12-17; it is not public until the corrected dataset
+is deposited. The full text of this review
 will be sent to the authors before publication; they have the time they need to respond, and
 their response will be published with it.
 
@@ -2102,7 +2230,10 @@ of which is in `data/raw/authors/`:
 - numbers of the paper and stage 1 checks: `data/raw/` (`EXTRACTION_LOG.md`),
   `R/02_consistency_checks.R`;
 - stage 2: `R/01_prepare_data.R`, `R/04_reproduce_authors.R`, `R/05_authors_model_checks.R`,
-  read in `notes/05_reproduction_log.md`;
+  read in `notes/05_reproduction_log.md`; block U of `R/04_reproduce_authors.R` reads the second
+  file of the authors, which is not in the repository until they deposit it: without it the
+  block is skipped, and its tables (`output/tables/reproduction_U_*.csv`) are those of the run
+  of 2026-12-20;
 - stage 3: `R/06_fit_frequentist.R`, with its functions in `R/06_functions.R`;
 - stage 4: `stan/*.stan`, `run_model.sh`, `run_all.sh`, `rerun_longer.sh`,
   `R/03_postprocess.R`;

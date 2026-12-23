@@ -20,6 +20,8 @@ from `output/tables/reproduction_*.csv` and `checks_*.csv` (`notes/05_reproducti
   obtained 2026-11-27 with Tables S1–S3, Figures S1–S2 and a 24-column copy of the dataset (same
   values in the shared columns). The script reads a second data file, "NAs converted to 0", that
   is not supplied, and does not run from top to bottom ("The script does not run as supplied...").
+  Block U (2026-12-20): the second file was received from the corresponding author on
+  2026-12-17; it is local, not public until the authors deposit the corrected dataset.
 
 ## B. Design
 - B1 Question / pre-registration: whether fish olfactory cues and water colour change the diel
@@ -64,13 +66,15 @@ from `output/tables/reproduction_*.csv` and `checks_*.csv` (`notes/05_reproducti
   modelled as normal after log(x + 1). Time moving is a bounded duration; ordered beta after
   scaling to [0, 1], a suitable family, fitted without the zeros. Stage 2: fitted without the
   zeros on the deposited file; the published results are those of a fit with the 72 zeros in
-  (C6).
+  (C6). Block U: the second file has 71 of the 72 as zeros (one sequence is missing in it).
 - C5 Derived scores: none beyond the transformation. Units: mm in the paper, cm in the dataset.
 - C6 Missing data: text: 39 sequences discarded (3.3 %). Dataset: 38 without distance, 36 without
   distance to feeder, 110 without time moving; the 72 extra are the zero-distance sequences;
   untracked sequences 32 with cues against 6 without. Handling: dropped; no discussion. Stage 2:
   time moving, three-way term: P = 0.073 on the deposited file, 0.021 (as in Table 1) with the 72
-  zeros restored, 0.007 with all 110 set to 0.
+  zeros restored, 0.007 with all 110 set to 0. Block U, second file (not public): each
+  of the three responses missing in 39 sequences, the number of the text; time moving 0 in 71;
+  three-way term 62.697, P = 0.0208, the statistic of Table 1.
 - C7 Measurement conditions / covariates: light at table level given for day and night; water
   temperature not reported; body size not measured or not used; test day, arena, capture site,
   site water colour and capture date are in the dataset.
@@ -107,7 +111,9 @@ from `output/tables/reproduction_*.csv` and `checks_*.csv` (`notes/05_reproducti
   and the one in the text follow from their statistic and df (block A). Stage 2, refits on the
   public dataset: distance reproduced (text statistic, Table S2, slots, R² 0.201 and 0.402
   against 0.200 and 0.403); time moving reproduced only with the 72 zeros restored; feeder: same
-  conclusions, statistics off by up to 2.73.
+  conclusions, statistics off by up to 2.73. Block U, refits on the second file (not
+  public): Table 1 reproduced for the three responses (75.209; 62.697; the seven feeder
+  statistics to 0.001).
 - E2 GRIM / GRIMMER: n/a (no means of integer data reported).
 - E3 Derived quantities: capture-to-test interval 4.89 ± 1.83 days in the text, 5.19 ± 1.80 in the
   dataset.
@@ -116,7 +122,9 @@ from `output/tables/reproduction_*.csv` and `checks_*.csv` (`notes/05_reproducti
   Table S3, captioned time spent moving, repeats Table S2 (195 of 198 estimates within 0.02) and
   does not hold the slots the text reports for time moving ("Supplementary Table S3 repeats...").
   Stage 2: the refit gives 75.113, not Table 1's 75.209; S3 correlates at most 0.64 with the
-  fish against no fish contrasts of a time-moving refit.
+  fish against no fish contrasts of a time-moving refit. Block U: 75.209 is the refit on
+  the second file; S3 is the distance model fitted on the second file (198 of 198 contrasts,
+  largest difference 0.0006).
 - E5 df and n: "53 individuals × 20 sequences" against 1,166 = 53 × 22; 21 and 42 df agree with 22
   slots. Discards: 39 against 38 / 36 / 110.
 - E6 Duplicated / contradictory text: placement "75 min before testing" against 15 + 30 min.
