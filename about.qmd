@@ -15,8 +15,12 @@ constructs measured through proxies, mis-specified models, and conclusions that 
 how common serious methodological problems are. The rule is in the
 [protocol](protocol.qmd#selection).
 
-**Selected.** Papers chosen for their interest, or suggested by colleagues. Same protocol,
-different purpose: to comment, not to count.
+**Selected.** Papers chosen for their interest, or suggested by colleagues and readers. A
+suggested paper may come from any field of empirical research. Outside psychiatry and animal
+behaviour the review covers the statistical analysis and the consistency of the reported
+numbers, and says so at its start; design and measurement are appraised only with the advice
+of a colleague from that field. Same protocol, different purpose: to comment, not to count.
+Not every suggestion can be taken.
 
 Well-analysed papers are reviewed too, and said to be so.
 

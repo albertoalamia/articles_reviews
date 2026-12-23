@@ -1,4 +1,4 @@
-# Selection rules — version 0.3 (2026-11-25)
+# Selection rules — version 0.4 (2026-12-23)
 
 Two tracks are kept separate in `registry/papers.csv` and are never pooled when describing
 the literature. Only the `systematic` track enters the meta-research; the `selected` track is
@@ -9,7 +9,10 @@ v0.2 fixes the systematic sampling rule before the first systematic paper and ca
 `selected` share. v0.3 (2026-11-25), written after batch B01 and before B02, replaces the single
 journal with a list of ten journals per field, one drawn at random for each batch, samples
 field journals without the subfield filter, states that open access is not a criterion, and
-adds requests from colleagues to the `selected` track. The rule is not changed within a batch; changes between
+adds requests from colleagues to the `selected` track. v0.4 (2026-12-23), written after batch
+B03, opens the `selected` track to papers from any field, states the scope of a review outside
+psychiatry and ethology, adds suggestions from readers, and says that a suggestion is not a
+commitment; the systematic rule is unchanged. The rule is not changed within a batch; changes between
 batches get a new version number here.
 
 ## Proportion of the two tracks
@@ -112,7 +115,7 @@ frame and writes the order file; the screen is done by hand in the order file.
 
 Purpose: comment on papers that matter to Alberto or to colleagues, within the proportion
 above. Chosen freely; the source is recorded (`own interest`, `colleague suggestion`,
-`colleague request`, `media coverage`, `follow-up`).
+`colleague request`, `reader suggestion`, `media coverage`, `follow-up`).
 
 Colleagues may ask for the review of a paper that interests them. A request always goes in
 this track, never in the systematic one, and counts in the proportion above; Alberto decides
@@ -124,6 +127,25 @@ the person who asked sees the review when it is published, not before.
  Papers by people Alberto knows are allowed on this track; the
 review then states the acquaintance in its opening callout, and the right-of-reply and
 phrasing rules apply unchanged.
+
+**Fields.** The systematic track draws from psychiatry and ethology only. The `selected` track
+is open to any field of empirical research. For a paper outside the two fields:
+
+- the registry records the field by its name, and the paper is not counted under psychiatry
+  or ethology in any table across reviews;
+- the review appraises sections D (model adequacy), E (internal consistency), F (reporting
+  guidelines) and the parts of G (inference and conclusions) that rest on them;
+- sections B (design) and C (measurement) are appraised only with the advice of a colleague
+  from the field, named with consent in the opening callout; without that advice their items
+  are recorded as not appraised, and the verdict is stated as limited to the analysis and the
+  reported numbers;
+- the opening callout states the field, the scope, and the adviser if there is one.
+
+**Suggestions.** Anyone may suggest a paper, by an issue on the repository or by email. A
+suggestion from a reader is handled as a request from a colleague (above), with the source
+`reader suggestion`. Alberto decides whether to take it; the proportion of the two tracks
+limits how many can be taken, and no date is promised. A suggestion that is not taken gets no
+review and no public comment.
 
 Exemplar reviews (well-analysed papers) are welcome in either track and are flagged with
 `verdict = sound` in the registry.
