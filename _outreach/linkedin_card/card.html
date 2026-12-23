@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  html, body { margin: 0; padding: 0; }
+  body {
+    width: 100vw; height: 100vh; box-sizing: border-box;
+    background: #1b5e8a; color: #fff;
+    font-family: "Source Sans 3", "Source Sans Pro", "Noto Sans", "Liberation Sans", "DejaVu Sans", sans-serif;
+    padding: 84px 92px 84px 92px;
+    display: flex; flex-direction: column;
+  }
+  .mark { flex: none; width: 104px; height: 104px; }
+  h1 { flex: none; font-size: 9.1vw; line-height: 1.05; font-weight: 700; margin: 44px 0 0 0; letter-spacing: -1px; white-space: nowrap; }
+  .subtitle { flex: none; font-size: 40px; line-height: 1.25; margin: 26px 0 0 0; color: #d7e6f0; }
+  .rule { flex: none; width: 104px; height: 6px; background: #fff; border-radius: 3px; margin: 44px 0 0 0; }
+  ul { flex: none; list-style: none; padding: 0; margin: 40px 0 0 0; font-size: 38px; line-height: 1.2; }
+  li { margin: 0 0 20px 0; display: flex; align-items: flex-start; white-space: nowrap; }
+  li svg { flex: none; width: 40px; height: 40px; margin: 3px 22px 0 0; }
+  .spacer { flex: 1; }
+  .tagline { flex: none; font-size: 52px; font-weight: 700; margin: 0 0 34px 0; }
+  .address {
+    flex: none; align-self: flex-start; background: #fff; color: #1b5e8a; font-weight: 700;
+    font-size: 42px; padding: 18px 36px; border-radius: 14px;
+  }
+  @media (max-aspect-ratio: 9/10) {
+    body { padding: 100px 86px 100px 86px; }
+    .mark { width: 124px; height: 124px; }
+    h1 { margin-top: 60px; }
+    .subtitle { font-size: 42px; margin-top: 32px; }
+    .rule { width: 124px; margin-top: 60px; }
+    ul { margin-top: 56px; font-size: 35px; }
+    li { margin-bottom: 28px; }
+    .tagline { font-size: 56px; margin-bottom: 42px; }
+    .address { font-size: 44px; }
+  }
+</style></head>
+<body>
+  <svg class="mark" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#fff"/><path d="M8 22 L13 14 L17 19 L24 9" fill="none" stroke="#1b5e8a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <h1>After Peer Review</h1>
+  <p class="subtitle">Methodological appraisal of published research in psychiatry and animal behaviour</p>
+  <div class="rule"></div>
+  <ul>
+    <li><svg viewBox="0 0 24 24"><path d="M4 12.5 L10 18 L20 6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>One written protocol for every paper</span></li>
+    <li><svg viewBox="0 0 24 24"><path d="M4 12.5 L10 18 L20 6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Every reported number recomputed, code public</span></li>
+    <li><svg viewBox="0 0 24 24"><path d="M4 12.5 L10 18 L20 6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Authors contacted first, their reply published</span></li>
+  </ul>
+  <div class="spacer"></div>
+  <p class="tagline">Science anyone can check.</p>
+  <div class="address">reviews.telepsichiatria.org</div>
+</body></html>
