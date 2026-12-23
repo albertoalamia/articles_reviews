@@ -47,6 +47,7 @@ byte for byte after the script was extended).
 | file | written by | from | content |
 |---|---|---|---|
 | `stan_data/<program>_<structure>.json` | `R/01_prepare_data.R` | `sequences.csv`, `folds.csv`, the design of the 132 cells | the data of one Stan program under one mean structure: 10 files (`normal_spline_ar1_M3`; `twopart_lognormal_spline_ar1_M0` to `_M3`; `hmm2_spline_transitions_M0` to `_M3` and `_M3_gcommon`) |
+| `stan_data/twopart_lognormal_spline_ar1_M3_s11.json` | `R/01_prepare_data.R` (2026-12-23) | the file of C under M3 | the same data with one sequence untracked: newt s11, slot 5 (distance 0 in the public dataset, no distance in the second file of the authors). For the check of plan section 7 (v1.10), read by `R/07_check_row_s11.R`; the 10 files above are unchanged |
 | `stan_newts.csv` | `R/01_prepare_data.R` | `folds.csv` | the 53 newts in the order of the Stan data (alphabetical): `newt`, `colour`, `fish`, `fold`, `cell` |
 
 Keys of a JSON file: `J` = 53 newts; `T` = 22 slots; `cell` of each newt (1 clear no fish,

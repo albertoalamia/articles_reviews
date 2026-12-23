@@ -490,6 +490,44 @@ for (run_number in seq_len(nrow(stan_runs))) {
   )
 }
 
+# Check on one row (plan section 7, 2026-12-23) ----
+
+# The sequence of newt s11 at slot 5 has a distance of 0 in the public dataset and no distance
+# in the second file of the authors (stage 2, block U). One more data file for step C under M3,
+# in which that sequence is untracked and nothing else differs. R/07_check_row_s11.R reads
+# the run made on it.
+check_newt <- "s11"
+check_slot <- 5
+check_newt_row <- match(check_newt, newt_table$newt)
+stopifnot(
+  !is.na(check_newt_row),
+  distance_wide[check_newt_row, check_slot] == 0
+)
+tracked_without_row <- tracked_wide
+tracked_without_row[check_newt_row, check_slot] <- FALSE
+distance_without_row <- distance_filled
+distance_without_row[check_newt_row, check_slot] <- -1
+check_data <- stan_data("C", "M3")
+check_data$tracked <- tracked_without_row * 1
+check_data$distance <- distance_without_row
+stopifnot(
+  sum(check_data$tracked) == 1127,
+  sum(check_data$distance == 0) == 71
+)
+write_json(
+  check_data,
+  file.path(stan_data_dir, "twopart_lognormal_spline_ar1_M3_s11.json"),
+  auto_unbox = TRUE,
+  digits = NA,
+  matrix = "rowmajor"
+)
+
 # The newts in the order of the Stan data, for the post-processing.
 write_csv(newt_table, file.path(derived_dir, "stan_newts.csv"))
-cat("stan_data/:", nrow(stan_runs), "JSON files;", nrow(newt_table), "newts in stan_newts.csv\n")
+cat(
+  "stan_data/:",
+  nrow(stan_runs),
+  "JSON files and 1 for the check on one row;",
+  nrow(newt_table),
+  "newts in stan_newts.csv\n"
+)

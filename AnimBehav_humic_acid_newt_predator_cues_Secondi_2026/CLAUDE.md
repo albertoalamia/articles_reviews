@@ -102,6 +102,10 @@ No estimate of any effect in the article; slot-wise contrasts with SE in supplem
   (`stage4_summary.csv` first, then `stage4_conditions.csv` and `stage4_comparison.csv`) and
   the figures `stage4_cue_ratio_by_hour.png`, `stage4_posterior_predictive.png`.
   `R/01_functions.R` holds T1 and T2, sourced by `01_prepare_data.R` and by `03_postprocess.R`.
+  Check on one row (plan §7, v1.10): `R/01_prepare_data.R` also writes
+  `stan_data/twopart_lognormal_spline_ar1_M3_s11.json`; after `run_model.sh
+  twopart_lognormal_spline_ar1 M3_s11`, `R/07_check_row_s11.R` writes
+  `output/tables/check_s11_summary.csv` and `check_s11_estimands.csv`.
 - `output/figures`, `output/tables` — small artefacts only.
 - `correspondence/` — what was sent to the authors and what came back, dated.
 - `review.qmd` — the public review, complete since 2026-12-08 (protocol sections, stage 2,
@@ -111,6 +115,72 @@ No estimate of any effect in the article; slot-wise contrasts with SE in supplem
   tables as the review; HTML and PDF, `draft: true`.
 
 ## STATUS
+
+### 2026-12-23 (later) — Stage 5: the authors' written answers in the concerns and the review; check on the row of newt s11
+- Done, step 1 (commit `413420d`): the written answers of the corresponding author (our letter
+  of 2026-11-28 annotated, received 2026-12-16; answers inside our letter of 2026-12-16,
+  received 2026-12-17) are in `notes/03_concerns.md` (a header paragraph; a bullet "Answers" in
+  14 entries; the other 9 named, with the reason for none: no question was put on them),
+  `notes/02_methods_inventory.md` (B8, B9, C3 to C7, E3), `registry/issues.csv` (one sentence in
+  the notes of three rows: time of day, perch, time moving) and `review.qmd` (ten edits: the
+  paragraph on evidence tags; the boxes on humic acid, perch, time moving, untracked sequences
+  and the family of the distance model; a paragraph on test days, with its numbers from
+  `consistency_E_newts_day_by_cell.csv`; "What would settle the open points"; "Right of
+  reply"). Drafted by Claude on scratch copies, applied as a patch and rendered by Alberto
+  (review only, 22 pages); render checked. No severity and no tag changed: 23 entries, 23 rows.
+- Done, step 2: the check on one row. `R/01_prepare_data.R` writes one more data file
+  (`data/derived/stan_data/twopart_lognormal_spline_ar1_M3_s11.json`; its 17 earlier outputs
+  unchanged, byte for byte); `R/07_check_row_s11.R`, new; plan v1.10 (one row in §7);
+  `data/derived/DERIVATION_LOG.md`; `review.qmd` (a paragraph in "Data and estimands", its
+  numbers in the setup chunk of the re-analysis, the plan version, one line in
+  "Reproducibility"). Run by Alberto on 2026-12-23 (`run_model.sh twopart_lognormal_spline_ar1
+  M3_s11`, 16:58, 184 s, then the script); his two tables are identical, byte for byte, to
+  Claude's scratch run. Review rendered again (23 pages) and checked.
+- Results of the check (`output/tables/check_s11_summary.csv`): the row is newt s11, slot 5
+  (clear water, cue), distance 0 in the public dataset and no distance in the second file. C
+  under M3 without it, against C with it, on the 10 headline rows of plan §6: stage 3, largest
+  change of an estimate or limit 0.009 on the log scale (R clear 0.966 to 0.972); stage 4,
+  largest change 0.08 (upper limit of G dark, 2.56 to 2.48), no change above 2.2 times its
+  Monte Carlo SE; 0 of 20 intervals change side with respect to no effect; the run without the
+  row is within the sampler thresholds (largest R-hat 1.0035, smallest tail ESS 1,379). With
+  the row in, the script gives the estimands of stage 3 and stage 4 exactly. The four
+  conditions of the rule hold: **the 104 runs are not repeated** and the analysis stays on the
+  public dataset. `tools/quote_audit.py`: 377 words, as before.
+- Decided (and why), by Alberto on 2026-12-23: (1) facts that fill something the paper does not
+  state go into the review, marked "stated in writing by the corresponding author" with the
+  date (two perch; minimal and maximum distance moved; light measured in the air, not in the
+  water; tracking failures of unknown cause; first sequence at 15:30; body size not measured);
+  his positions on the points raised (the recoding between two submissions, Table S3 as a
+  mistake, the doubt on the adjustment, 75.209 as the right statistic) are in the concerns only
+  and wait for his published reply. This narrows decision (2) of 2026-12-20. (2) No tag
+  changes: an email is not the paper's material. (3) Centimetres kept on our evidence: he
+  wrote millimetres on 2026-12-16 and on 2026-12-17 that millimetres do not fit, without
+  writing cm. (4) A check on the row in place of the 104 runs, in this conversation; the
+  thresholds of the rule (0.05 on the log scale at stage 3, 3 Monte Carlo SE at stage 4) stand.
+  They were proposed by Claude after its scratch run, so the rule is not blind: plan §7 and
+  the review say so. By Claude, for Alberto to overrule: the check covers C only (the
+  conclusions rest on it), not B or D.
+- Open questions: (a) how the tracking software derives "moving" under the two settings was
+  not checked against its manual; the review says only that the settings do not give the rule.
+  (b) The perch: together or in turn, and the water of each test day, from Blanchet through
+  Secondi, by 2027-01-15. (c) The revised text is owed to the authors before publication
+  (promises of 2026-12-08 and 2026-12-16): the review has changed twice since the copy they
+  have. (d) When the corrected dataset is on Zenodo: block U and the check read the public
+  copy, the qualifier and the two `major` entries on the deposit are looked at again. (e) Model
+  training last checked off on 2026-11-28. (f) `notes/04_analysis_plan.md` line 148 still gives
+  "the copy analysed is known only by inference" as a reason (open since 2026-12-23, earlier
+  entry). (g) The primers are unchanged; they do not repeat the passages edited. (h) The
+  patches and the scratch run were in the scratchpad and are not kept: the commits are the
+  record, and the three commands of the check reproduce its tables.
+- Dates in force: **2027-01-15**, movable, for the information still due (the perch only). No
+  term for the response, no publication date.
+- Next step: nothing until a message arrives or 2027-01-15. On a reply: fetch on every
+  `*_SENT.md` of the paper, then what it changes. At the date, or when the perch answer is in:
+  the revised review (and primer) rendered and sent to the authors, as promised. Done when the
+  sent copy is filed.
+- Open the next conversation with: `P003 correspondence: reply from Secondi`; at the date,
+  `P003 correspondence: window closed` (2027-01-15, for the information only); to send the
+  revised text, `P003 correspondence: send revised text`.
 
 ### 2026-12-23 — Stage 2 closed again: concerns, registry, inventory and review after block U
 - Done: conversation opened on 2026-12-20, closed on 2026-12-23. One "Block U" bullet in six

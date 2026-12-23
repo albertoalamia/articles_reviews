@@ -994,7 +994,7 @@ follows from the data but what the data support. The re-analysis estimates, with
 large the cue effect is in each water colour on the scale of distance, whether it differs
 between colours, and whether its time course differs between colours, which is the claim of the
 title. The specification was written before any model was fitted
-(`notes/04_analysis_plan.md`, version 1.9 in force); what was fixed in advance, what was decided
+(`notes/04_analysis_plan.md`, version 1.10 in force); what was fixed in advance, what was decided
 later and what was decided after results had been seen is logged there (section 7) and
 summarised below.
 
@@ -1022,6 +1022,27 @@ predictive_shares <- read_table("stage4_predictive_shares.csv")
 estimands_stage4 <- read_table("stage4_estimands.csv")
 prior_sensitivity <- read_table("stage4_sensitivity.csv")
 against_stage3 <- read_table("stage4_against_stage3.csv")
+
+# The check on one row (R/07_check_row_s11.R; plan section 7, v1.10): the headline numbers of
+# C without the sequence of newt s11 at slot 5, against those with it
+row_check <- read_table("check_s11_estimands.csv") %>%
+  filter(headline) %>%
+  mutate(
+    largest_change = pmax(abs(change_estimate), abs(change_lower), abs(change_upper)),
+    largest_in_errors = pmax(
+      abs(change_estimate) / mcse_change_estimate,
+      abs(change_lower) / mcse_change_lower,
+      abs(change_upper) / mcse_change_upper
+    ),
+    no_effect = ifelse(symbol %in% c("F", "G"), 0, 1),
+    excludes_with = lower_with > no_effect | upper_with < no_effect,
+    excludes_without = lower_without > no_effect | upper_without < no_effect
+  )
+row_check_stage3 <- row_check %>%
+  filter(stage == "stage 3")
+row_check_stage4 <- row_check %>%
+  filter(stage == "stage 4")
+row_check_sides_changed <- sum(row_check$excludes_with != row_check$excludes_without)
 deepest_hour <- read_table("stage4_deepest_hour.csv")
 ratio_by_hour <- read_table("stage4_cue_ratio_by_hour.csv")
 reduction_parts <- read_table("stage4_E4.csv")
@@ -1057,7 +1078,21 @@ sequences. Analysed: the `{r} format_number(sequences_total - untracked_total, 0
 with a distance, of which `{r} zero_total` are exactly 0. The `{r} untracked_total` untracked
 sequences are left missing, which assumes that, given the other hours of the newt and its
 group, being untracked says nothing more about the distance; a sensitivity analysis sets them
-to 0. Every estimand is built from one quantity,
+to 0.
+
+One of the `{r} zero_total` zeros, a sequence in clear water with cue, has no distance in the
+second file of the authors. The analysis stays on the public dataset, which is the copy a reader
+can obtain. As a check, the two-part model was fitted again without that sequence, in both
+stages. Among the quantities compared below (the cue ratios in the evening and their contrasts
+between colours and over time), the largest change of an estimate or of a limit is
+`{r} format_number(max(row_check_stage3$largest_change), 3)` on the log scale at stage 3 and
+`{r} format_number(max(row_check_stage4$largest_change), 2)` at stage 4, where no change is
+larger than `{r} format_number(max(row_check_stage4$largest_in_errors), 1)` times its Monte
+Carlo standard error. Of the `{r} nrow(row_check)` intervals, `{r} row_check_sides_changed`
+change side with respect to no effect. The rule that reads this check was written after a
+first run of it, and the plan says so (section 7, v1.10).
+
+Every estimand is built from one quantity,
 
 $$m_{cf}(t) = \mathrm E\big[d \mid c, f, t\big], \qquad
 \bar m_{cf}(W) = \frac{1}{|W|} \sum_{t \in W} m_{cf}(t),$$
@@ -2276,8 +2311,10 @@ of which is in `data/raw/authors/`:
 - stage 3: `R/06_fit_frequentist.R`, with its functions in `R/06_functions.R`;
 - stage 4: `stan/*.stan`, `run_model.sh`, `run_all.sh`, `rerun_longer.sh`,
   `R/03_postprocess.R`;
+- the check on one sequence of the public dataset: `R/07_check_row_s11.R`, after
+  `run_model.sh twopart_lognormal_spline_ar1 M3_s11`;
 - the specification shared by stages 3 and 4, with every deviation logged:
-  `notes/04_analysis_plan.md` (version 1.9).
+  `notes/04_analysis_plan.md` (version 1.10).
 
 The article is under subscription: its text, its supplement and the transcription of
 supplementary Tables S2 and S3 are not in the repository, and the checks that read those tables

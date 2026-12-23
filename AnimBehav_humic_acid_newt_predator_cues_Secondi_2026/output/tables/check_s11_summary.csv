@@ -1,0 +1,8 @@
+stage,check,result,detail
+data,The row and its group,descriptive,"clear water, cue, evening window: mean of the hourly means 686.4 cm with the row, 694.4 without; zeros in the group 15 of 187 tracked sequences with the row, 14 of 186 without"
+stage 3,"Estimands of C with the row, against the table of stage 3",reproduced,49 estimands; largest relative difference of estimate or limit from stage3_C_estimands.csv 2.2e-16
+stage 3,"Zero part of C, with and without the row",converged,"rows 1128 and 1127; cue coefficient (logit) 0.987 with the row, 0.949 without; newt SD 1.330 and 1.323; warnings 0"
+stage 4,Sampler of the run without the row,within the thresholds,"4 chains, 4000 draws, adapt_delta 0.95; divergent 0; largest R-hat 1.0035 (z_q[39]); smallest bulk ESS 1610, tail ESS 1379"
+stage 4,"Estimands of C with the row, against the table of stage 4",reproduced,49 estimands; largest relative difference of median or limit from stage4_estimands.csv 2.2e-16
+stage 3,Headline estimands of C: without the row against with the row,descriptive,"10 headline rows; largest absolute change on the log scale 0.0088 (R, clear; estimate 0.972 without the row against 0.966 with it; interval 0.306 to 2.981 against 0.303 to 2.968); intervals that change side with respect to no effect: 0"
+stage 4,Headline estimands of C: without the row against with the row,descriptive,"10 headline rows; largest absolute change on the log scale 0.0821 (G, dark; estimate 1.158 without the row against 1.165 with it; interval -0.179 to 2.479 against -0.234 to 2.561); intervals that change side with respect to no effect: 0; Monte Carlo SE of the changes of that row: 0.0185 to 0.0465; largest change in units of its Monte Carlo SE, over the 30 numbers of the headline rows: 2.19 (F, medium)"
