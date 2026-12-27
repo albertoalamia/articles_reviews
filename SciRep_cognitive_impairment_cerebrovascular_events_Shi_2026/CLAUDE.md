@@ -702,15 +702,17 @@ form and handling of death as a competing event not stated.
 - The reply gives no date, asks nothing, and does not mention the Matters Arising that the letter
   announced. Nothing from the authors: the registry column `reply_received` stays empty (it holds
   the authors' replies; the journal's messages are in the Log).
-- Decided (and why): nothing yet; the two questions below are Alberto's.
+- Decided (and why): Alberto, 2026-12-27: the Matters Arising is submitted as planned, on or
+  after 2026-12-29. The reply does not ask to wait, the letter announced the submission, and the
+  journal's own inquiry and a Matters Arising are separate routes.
 - Checklist I3: letter to the editorial office answered on 2026-12-22 (the journal is looking into
   it); Matters Arising not submitted; PubPeer unchanged.
 - Dates in force: none set by the journal. The submission of the Matters Arising is possible
   from 2026-12-29, as before.
-- Open questions: whether the submission goes ahead on or after 2026-12-29 or waits for the
-  journal's outcome (Alberto); whether a short acknowledgement is sent to the editor. If it goes
-  ahead, the cover letter (local draft) quotes the ticket number and the editor's reply of
+- Open questions: whether a short acknowledgement is sent to the editor (not decided). For the
+  submission, the cover letter (local draft) quotes the ticket number and the editor's reply of
   2026-12-22, and loses "in moderation".
-- Next step: unchanged unless Alberto decides to wait.
+- Next step: unchanged, the submission as written in the entry of 2026-12-15 (evening), with the
+  two changes to the cover letter named above.
 - Open the next conversation with: `P002 stage 5: Matters Arising, submission` (from 2026-12-29);
   a further message from the journal opens `P002 correspondence: message from Scientific Reports`
