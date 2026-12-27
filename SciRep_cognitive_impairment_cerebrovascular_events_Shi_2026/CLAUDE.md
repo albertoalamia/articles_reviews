@@ -689,3 +689,28 @@ form and handling of death as a competing event not stated.
   (evening).
 - Open the next conversation with: `P002 stage 5: Matters Arising, submission` (from 2026-12-29);
   a reply first opens `P002 correspondence: reply received`
+
+### 2026-12-27 — Correspondence: the journal answers the letter of 2026-12-15
+- Done: Alberto ran the fetch on the thread of the letter to the editorial office (2026-12-27,
+  23:27 CET). Two messages filed, both local: `correspondence/2026-12-15_reply_reports_RECEIVED.md`
+  (automatic acknowledgement, ticket number 64669782) and
+  `correspondence/2026-12-22_reply_bollen_RECEIVED.md` (a Senior Editor of Scientific Reports:
+  the journal is going to look into the matter and will write once a resolution has been
+  reached). Checked by reading: no address and no telephone number left in either file (the one
+  `@` is the publisher's public handle in the signature block); no attachment. Log rows rewritten
+  in `contacts.md`, in date order.
+- The reply gives no date, asks nothing, and does not mention the Matters Arising that the letter
+  announced. Nothing from the authors: the registry column `reply_received` stays empty (it holds
+  the authors' replies; the journal's messages are in the Log).
+- Decided (and why): nothing yet; the two questions below are Alberto's.
+- Checklist I3: letter to the editorial office answered on 2026-12-22 (the journal is looking into
+  it); Matters Arising not submitted; PubPeer unchanged.
+- Dates in force: none set by the journal. The submission of the Matters Arising is possible
+  from 2026-12-29, as before.
+- Open questions: whether the submission goes ahead on or after 2026-12-29 or waits for the
+  journal's outcome (Alberto); whether a short acknowledgement is sent to the editor. If it goes
+  ahead, the cover letter (local draft) quotes the ticket number and the editor's reply of
+  2026-12-22, and loses "in moderation".
+- Next step: unchanged unless Alberto decides to wait.
+- Open the next conversation with: `P002 stage 5: Matters Arising, submission` (from 2026-12-29);
+  a further message from the journal opens `P002 correspondence: message from Scientific Reports`
