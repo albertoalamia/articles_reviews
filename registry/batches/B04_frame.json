@@ -1,0 +1,15 @@
+{
+  "batch": "B04",
+  "track": "systematic",
+  "field": "ethology",
+  "issn": "0179-1613",
+  "from": "2026-11-01",
+  "to": "2026-11-30",
+  "subfields": [],
+  "filter": "primary_location.source.issn:0179-1613,from_publication_date:2026-11-01,to_publication_date:2026-11-30,type:article",
+  "api": "https://api.openalex.org/works",
+  "retrieved": "2026-12-27T23:35+01:00",
+  "count_reported": 5,
+  "rows_saved": 5,
+  "rows_without_doi_dropped": 0
+}
