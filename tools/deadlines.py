@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Print the dates that bind, paper by paper, from registry/papers.csv.
 
-For every paper that is not published:
+For every paper that is not published or excluded:
   - `date_in_force` when it is filled: the latest date promised in writing (skill
     `correspondence` §2). What it binds (a reply window, information due, a publication date)
     is in the paper's STATUS under "Dates in force"; the first STATUS line that names the date
@@ -61,7 +61,7 @@ def main():
     passed = 0
     for paper in papers:
         label = f"{paper['id']} {paper['first_author']} {paper['year']} [{paper['status']}]"
-        if paper["status"] == "published":
+        if paper["status"] in ("published", "excluded"):
             continue
         if paper["date_in_force"]:
             date = parse_date(paper["date_in_force"], paper["id"], "date_in_force")

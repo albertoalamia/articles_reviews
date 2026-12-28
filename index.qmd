@@ -155,7 +155,7 @@ registry_papers <- read.csv(
   here::here("registry/papers.csv"),
   stringsAsFactors = FALSE
 )
-papers_in_preparation <- sum(registry_papers$status != "published")
+papers_in_preparation <- sum(!registry_papers$status %in% c("published", "excluded"))
 
 programme_columns <- c(
   "Paper",

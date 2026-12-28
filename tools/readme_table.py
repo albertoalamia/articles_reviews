@@ -34,6 +34,7 @@ STATUS_WORDS = {
     "draft": "draft",
     "authors-contacted": "authors contacted",
     "published": "published",
+    "excluded": "left out (not feasible)",
 }
 
 

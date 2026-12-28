@@ -8,6 +8,7 @@ Article-specific context for Claude Code. Repo-wide rules are in the root `CLAUD
 - DOI: 
 - Version reviewed (preprint / accepted manuscript / version of record): 
 - Access and licence (`protocol/copyright.md`): class A (licence) | B (subscription; access route; assistant: full text under §2.3, model training checked off on YYYY-MM-DD) | data: class C (licence, record)
+- Reading route (`protocol/selection.md`): `assistant` | `preprint` (version read) | `reviewer`; chosen on YYYY-MM-DD
 - Track: `systematic` | `selected` — source: 
 - Field: psychiatry | ethology | other
 - Registry id: P0xx — protocol version: 0.5

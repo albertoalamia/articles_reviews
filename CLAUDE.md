@@ -128,7 +128,9 @@ only short passages are ever quoted.
   stays non-commercial. A subscription paper is read with the assistant under the six
   conditions of `copyright.md` §2.3 (v1.1, 2026-12-19): model training off and checked, the
   text to no other tool or service, no rating of the session, the assumption stated on the
-  protocol page; its local paths are listed in `protocol/local_zone.txt`.
+  protocol page; its local paths are listed in `protocol/local_zone.txt`. Where the publisher
+  bars AI tools (`copyright.md` §2.4, v1.2, 2026-12-28), Claude never opens the publisher's text:
+  the registry column `reading_route` says `preprint` or `reviewer`.
 - **Separate judgment.** Claude drafts, recomputes, and proposes; Alberto decides what goes in
   the final review. Flag anything Claude is unsure of rather than smoothing it over.
 - **Reproducibility.** Every number in a review comes from code in the article folder, run in

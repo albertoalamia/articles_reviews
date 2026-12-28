@@ -24,8 +24,9 @@ never shared. What is published of it is criticism: the sentences that are discu
 attributed, under 400 words in all; the numbers it reports, which are facts; and new analyses.
 Its figures are not reproduced.
 
-Such a paper is read with the same AI assistant as the others ([Use of AI](ai.qmd)). The
-publisher's website terms forbid using its content with an AI tool unless a licence or a
+How such a paper is read depends on its publisher's terms on AI tools. The first subscription
+paper of the programme is read with the same AI assistant as the others ([Use of AI](ai.qmd)).
+Its publisher's website terms forbid using its content with an AI tool unless a licence or a
 subscription agreement allows it, and its standard terms for subscribed products allow a tool
 in a closed hosted environment, for the individual use of an authorised user, that trains no
 model and passes the content to no one. The assistant is used on a personal plan with model
@@ -33,6 +34,16 @@ training switched off, by one authorised user, for a non-commercial appraisal; t
 meet the substance of that description. It is an assumption, stated here openly: the text of
 the institution's contract has not been read, and neither the library nor the publisher has
 been asked. If either says otherwise, the papers of that publisher are read without the
-assistant from that day. In force since 2026-11-28; written here on 2026-12-19. The full rule,
-with its sources, is in
+assistant from that day. In force since 2026-11-28; written here on 2026-12-19.
+
+Where a publisher's terms bar AI tools and nothing is found that allows this use, the assistant
+does not read the published text. If an openly licensed preprint or accepted manuscript exists,
+the assistant reads that version, and I check each point of the review against the published
+article. If none exists, I read the article alone and give the assistant only numbers and
+descriptions in my own words. That is much more work for one person, so a drawn paper may be left
+out for this reason, under the conditions in [Selection](#selection); the papers left out are
+logged and counted. Each review states which version was read, and how. One publisher has been
+asked for permission; the outcome will be reported here. In force since 2026-12-28.
+
+The full rule, with its sources, is in
 [`protocol/copyright.md`](https://github.com/albertoalamia/articles_reviews/blob/main/protocol/copyright.md).

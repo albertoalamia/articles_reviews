@@ -15,6 +15,9 @@ params:
 Version: accepted manuscript / version of record. Protocol version `{r} params$protocol_version`,
 track `{r} params$track`. Authors contacted on YYYY-MM-DD; reply: pending / received
 (see the end of this page).
+<!-- Reading route `preprint`: name the version read with the AI assistant and say that each point
+was checked by the author of this review against the published article. Route `reviewer`: say that
+the article was read without the AI assistant. (protocol/copyright.md §2.4) -->
 <!-- A paper outside psychiatry and ethology (protocol/selection.md, track selected, Fields):
 state here the field and the scope of the review. Without an adviser from the field: "This
 review covers the statistical analysis and the consistency of the reported numbers; design and

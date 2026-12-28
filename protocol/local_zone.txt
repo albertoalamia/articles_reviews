@@ -1,4 +1,4 @@
-# Local zone — paths of class B papers that never leave this machine (protocol/copyright.md §2.4, §2.5)
+# Local zone — paths of class B papers that never leave this machine (protocol/copyright.md §2.5, §2.6)
 #
 # One path per line, relative to the repository root; a path ending in "/" is a folder with
 # everything in it. Lines starting with "#" are comments. Kept in step with the class B blocks

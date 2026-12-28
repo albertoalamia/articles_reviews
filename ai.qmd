@@ -29,6 +29,11 @@ do it too.
 | Text of the review | Drafts it | Revise it; decide the verdict |
 | Letters to the authors | Drafts them | Revise and send them |
 
+Some publishers bar the use of their articles with AI tools. For those papers the first rows of
+the table change: the assistant reads an open version, such as a preprint, and I check it against
+the published article, or I read the article alone
+([Copyright and access](protocol.qmd#copyright)).
+
 Every judgment in a review is mine, and so is the responsibility for what is published.
 
 ## Why you do not have to trust either of us

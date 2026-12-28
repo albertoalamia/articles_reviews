@@ -1,4 +1,4 @@
-# Selection rules — version 0.5 (2026-12-23)
+# Selection rules — version 0.6 (2026-12-28)
 
 Two tracks are kept separate in `registry/papers.csv` and are never pooled when describing
 the literature. Only the `systematic` track enters the meta-research; the `selected` track is
@@ -15,7 +15,9 @@ psychiatry and ethology, adds suggestions from readers, and says that a suggesti
 commitment; the systematic rule is unchanged. v0.5 (2026-12-23), before any batch after B03 and
 before any paper outside the two fields, says how section F is appraised outside the two fields,
 records the scope of such a review in the registry, and takes suggestions by email only; the
-systematic rule is unchanged. The rule is not changed within a batch; changes between
+systematic rule is unchanged. v0.6 (2026-12-28), written after the draw of batch B04 and before
+any text of its paper was read, sets the reading routes for papers whose publisher bars AI tools and allows a drawn
+paper to be left out when reading it without the assistant is not feasible. The rule is not changed within a batch; changes between
 batches get a new version number here.
 
 ## Proportion of the two tracks
@@ -65,6 +67,32 @@ order and logged for every paper screened.
 - **Access.** A paper is not skipped because it is behind a paywall: once it has passed the
   screen on title and abstract, the full text is obtained through a library, from the authors
   or by purchase. Restricting the frame to open access would select journals and funders.
+- **Reading route.** Some publishers bar the use of their content with AI tools. The terms are
+  read before the text is opened (`protocol/copyright.md` §2.3), and the first route that
+  applies is taken and recorded in the registry (`reading_route`):
+  1. `assistant`: the published version is read with the AI assistant, where its licence, the
+     publisher's terms or a written permission are taken to allow it;
+  2. `preprint`: an openly licensed preprint or accepted manuscript is read with the
+     assistant, and Alberto checks every number, method and claim the review relies on against
+     the published version;
+  3. `reviewer`: Alberto reads the published version alone, and gives the assistant only
+     numbers and descriptions in his own words.
+- **Feasibility.** The third route is much more work, and the programme has one reviewer. A
+  drawn paper for which only that route is open may therefore be left out as not feasible. This
+  is the only ground on which a publisher's terms can exclude a paper, and it has limits:
+  - the decision is made before the full text is opened, from the route, the title, the
+    abstract and the length of the paper and its supplement, never from what the paper may
+    contain;
+  - the paper is logged in the order file with `eligible = no` and a reason that begins with
+    `not feasible:`, and the next paper of the same order is screened;
+  - a paper on the `preprint` route whose published version turns out to differ in its models or
+    main results moves to the `reviewer` route, and may be left out at that point: its registry
+    row stays, with status `excluded` and the reason in its `CLAUDE.md`. It does not count in the
+    proportion of the two tracks.
+
+  Leaving papers out in this way selects by publisher. The number of papers left out as not
+  feasible, with their journals, is therefore reported with any result across reviews, and
+  results are given by reading route: a paper read with less help may show fewer problems.
 - **What the sample represents.** Each journal of the list contributes one paper per cycle, so the
   systematic sample is stratified by journal with equal weight, not proportional to the number
   of papers a journal publishes. Results are reported for these journals and by journal type,
@@ -104,7 +132,8 @@ Not eligible, with the reason logged: reviews, meta-analyses, protocols, case re
 series, editorials, letters, conference abstracts and corrections (some journals have these
 indexed as articles); software, methods and benchmark papers whose claim is about
 a tool rather than about subjects; papers with an author personally known to Alberto; papers
-whose full text cannot be obtained by any of the routes under Access, with the attempts logged. Nothing about design quality or statistics is a reason to
+whose full text cannot be obtained by any of the routes under Access, with the attempts logged;
+papers not feasible under the reading-route rule above. Nothing about design quality or statistics is a reason to
 exclude, or the sample stops being blind.
 
 ### Record

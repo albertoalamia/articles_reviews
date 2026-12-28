@@ -23,7 +23,9 @@ paper, runs scripts, sends mail, commits.
   paywalled paper is not skipped: the full text is obtained by library, authors or purchase.
   It writes `registry/batches/B0x_frame.csv|json|order.csv`. He screens `B0x_order.csv` in
   order with the eligibility screen of `selection.md`, filling `eligible` and `reason` until the
-  first `yes`. Then a row in `registry/batches.csv` (columns: batch, track, field, journal,
+  first `yes`. Before the `yes` is final, the publisher's terms on AI tools give the reading route
+  (`selection.md`, Reading route); if only `reviewer` is open, Alberto decides on feasibility before
+  the text is opened, and a paper left out gets `no` with a reason beginning `not feasible:`. Then a row in `registry/batches.csv` (columns: batch, track, field, journal,
   issn, window, subfields, frame_size, seed, date_drawn, n_screened, picked_doi, paper_id,
   notes). The rule is not changed inside a batch. The `selected` share stays under the cap in
   `selection.md`.
@@ -46,7 +48,8 @@ paper, runs scripts, sends mail, commits.
    date_review_published, verdict, authors_contacted, reply_received, pubpeer_url, short_title
    (the subject in a few words, lower case), first_contact and date_in_force (both empty until
    the letter is sent; then the send date and the date written in the letter), scope (`full`;
-   `analysis` for a paper outside psychiatry and ethology without an adviser from the field).
+   `analysis` for a paper outside psychiatry and ethology without an adviser from the field),
+   reading_route (`assistant`, `preprint`, `reviewer`).
    The column order is that of the header of the file. Status
    vocabulary in use: `reading` → `inventory` → `authors-contacted` → `reanalysis` →
    `published` (only `published` reaches the site index through `lib/quality_table.R`).
@@ -71,7 +74,9 @@ paper, runs scripts, sends mail, commits.
   the same paths go into `protocol/local_zone.txt`; Alberto checks that model training is off
   in the account's privacy settings and the date is written on the "Access and licence" line;
   for the first paper of a publisher its terms on AI tools are read and a row is added to the
-  table of §2.3 before the text is opened.
+  table of §2.3 before the text is opened. If the terms bar AI tools (`copyright.md` §2.4), the
+  next two steps apply to the open version only: the publisher's files are not saved in the
+  repository folder and Claude never opens them.
 - Alberto saves the PDF and supplements into `<dir>/paper/` (read-only). Claude extracts
   `paper/<First>_<Year>_fulltext.txt` with `pdftotext -layout` and records sha256 of each file
   in `data/raw/EXTRACTION_LOG.md` together with the version (preprint, accepted manuscript,

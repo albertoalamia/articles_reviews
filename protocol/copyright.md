@@ -1,4 +1,4 @@
-# Copyright and access — version 1.1 (2026-12-19)
+# Copyright and access — version 1.2 (2026-12-28)
 
 What this programme does with a paper, its supplements and its data, by licence class, and what
 of it the public repository may contain. The appraisal protocol (`checklist.md`) says what is
@@ -14,7 +14,9 @@ A published paper is open to criticism whatever its licence. The law protects th
 for criticism (l. 633/1941 art. 70; Berne art. 10), and facts and ideas are not protected at all.
 What a subscription licence restricts is the copying and processing of the text, not the
 review. Class B papers are therefore reviewed to the same standard as class A; what changes is
-where the text is kept, how much of it is quoted and by which tool it is read.
+where the text is kept, how much of it is quoted and by which tool it is read. One exception: a
+paper that could only be read without the assistant may be left out as not feasible
+(`selection.md`, Feasibility).
 
 ## 1. Licence classes
 
@@ -110,7 +112,8 @@ a reply that attacks the process), not the lawfulness of what is published.
 4. **Stated in the open.** The protocol page of the site says what is done and on what
    assumption, dated.
 5. **Tripwire.** If the publisher, the library or a revised text of the terms says otherwise,
-   that publisher's papers go to the fallback of §2.4 from that day, and the change is dated here.
+   that publisher's papers go to the routes of §2.4 from that day (or to the fallback of §2.5,
+   where the terms leave room for it), and the change is dated here.
 6. **Per publisher.** The assumption is about Elsevier's wording. At the scaffold of the first
    paper of any other publisher, its terms on AI tools are read and a row is added below.
 
@@ -119,7 +122,34 @@ a reply that attacks the process), not the lawfulness of what is published.
 | Elsevier | website terms 12 March 2026; subscribed-product terms §1.1; FAQ 16 November 2026 | assumption above (consumer plan, training off), conditions 1–6 | 2026-11-28 |
 | Wiley | general terms of use, section 1 (no date; read 2026-12-28): "Use or enable artificial intelligence technologies and tools to ingest, train, test, analyze, process" the content is barred "Except as expressly permitted herein"; service-specific terms prevail in a conflict. **Not read** (access refused or no answer): the Wiley Online Library terms, the text-and-data-mining licence, the CRUI contract 2024–2027 | **none: the assistant does not read Wiley text** (Alberto, 2026-12-28, P005). An openly licensed preprint is read instead and checked by Alberto against the version of record. Permission asked of Wiley's permissions department on 2026-12-28; a written yes would be the basis | 2026-12-28 |
 
-### 2.4 Open zone, local zone, and the fallback
+### 2.4 Publishers that bar AI tools: the reading routes
+
+Decided by Alberto on 2026-12-28 (first case: P005). When a publisher's terms bar AI tools and
+no licence, agreement or written permission is found that allows our use, the assistant does not
+read that publisher's text. The routes and their order are in `selection.md` (Reading route);
+the route goes in the registry column `reading_route`, and a change of route is dated in the
+article STATUS.
+
+- **Permission** may be asked of the publisher's permissions department. Silence is not
+  permission. A written yes opens the route `assistant` within its terms, and is recorded in the
+  table of §2.3.
+- **Route `preprint`.** The openly licensed version is class A and is read like any class A
+  text. The review names it as the version read, and says that each point was checked by Alberto
+  against the published version. He marks each item `same`, `changed` or `absent`, methods and
+  main tables first; a concern that does not hold for the published version is dropped.
+- **Route `reviewer`.** Alberto reads alone. What reaches the assistant is numbers and
+  descriptions of design and methods in his own words.
+- **What the assistant is not given**, on both routes: the publisher's PDF, supplement, passages
+  or screenshots. The copy is kept outside the repository folder, where no session reads it.
+- **Quotations.** On the route `preprint`, from the open version only. On the route `reviewer`,
+  paraphrase; a sentence that has to be quoted is added by Alberto himself, last, with its page.
+  The row "the sentences the review criticises" of the open-zone table (§2.5) does not apply to
+  these publishers.
+  `quote_audit.py` and `quote_check.py` need the text in the article folder and print passages of
+  it, so they are
+  not run on it: Alberto checks the few quotations by hand, and the 400-word ceiling holds.
+
+### 2.5 Open zone, local zone, and the fallback
 
 **Open zone**: what any session may read and what may be committed.
 
@@ -143,9 +173,11 @@ with page pointers; answers to the assistant's written questions, targeted facts
 running paraphrase; this machine runs a quantised model of about 8–14 billion parameters on its
 8 GB GPU, larger ones slowly; the pinned nixpkgs has `llama-cpp` and `ollama`), everything that
 crosses to the open zone gated by `quote_audit.py` and Alberto's reading, and the pipeline
-calibrated first on P001 and P002 against the assistant's direct reading.
+calibrated first on P001 and P002 against the assistant's direct reading. A local language model
+is itself an AI tool: this fallback is not available for a publisher whose terms bar AI tools
+of any kind, local ones included, and the routes of §2.4 apply instead.
 
-### 2.5 Guard
+### 2.6 Guard
 
 Under §2.3 the assistant may read the local zone, so nothing blocks reading. What is guarded is
 what leaves: `.gitignore` keeps the local zone out of the repository; `quote_audit.py` runs
@@ -206,16 +238,18 @@ figures of the review.
    `protocol/local_zone.txt`, and `paper/README.md` from the template; Alberto checks that model
    training is off in the account's privacy settings and the date goes on the "Access and
    licence" line (§2.3, condition 1); for the first paper of a publisher, its terms on AI tools
-   are read and a row is added to the table of §2.3 (condition 6); for class C record the
+   are read and a row is added to the table of §2.3 (condition 6); the reading route is chosen
+   (§2.4) and written in the registry before the text is opened; for class C record the
    licence before downloading anything into `data/raw/`.
-2. **Every commit of a class B folder**: `python3 tools/quote_audit.py <dir>` passes.
+2. **Every commit of a class B folder**: `python3 tools/quote_audit.py <dir>` passes (not for a
+   paper on the routes `preprint` and `reviewer`, §2.4).
 3. **Stage 5**: the audit runs on the review and primer; `python3 tools/quote_check.py <dir>`
    is read line by line; every quotation is attributed with page; figures of the paper absent;
    dataset attribution present.
 4. **Right of reply**: the full text sent to the authors is the review, not the paper.
 5. **No rating** of a session that has read a class B text (§2.3, condition 2).
 
-## 6. Applied to the papers in the registry (2026-12-19)
+## 6. Applied to the papers in the registry (2026-12-19; P005 added 2026-12-28)
 
 | paper | class | state on 2026-12-19 | to do |
 |---|---|---|---|
@@ -223,6 +257,7 @@ figures of the review.
 | P002 Shi 2026, Sci Rep | A, CC BY-NC-ND 4.0 | paper committed; verbatim text allowed by the licence | none |
 | P003 Secondi 2026, Animal Behaviour | B (© ASAB, Elsevier; rights reservation printed); data C, CC BY 4.0 (Zenodo); a second data file received by email, no licence, local | paper, reading notes and the whole Tables S2–S3 local (`.gitignore`, `local_zone.txt`), parser committed. Audit: 483 verbatim words by the corrected count of 2026-12-19, brought to 377 the same day by paraphrasing the passages repeated outside the criticism (article `CLAUDE.md`, `contacts.md`, inventory). Read with the assistant on 2026-11-25 and 2026-11-27 and since, on the plan and setting of §2.3 | the commits before 2026-11-28 still hold the reading notes (823 verbatim words) and the whole tables: whether the history is rewritten is Alberto's decision (`proposals.md`); the margin under 400 is 23 words, so every new quotation in the review replaces another |
 | P004 Kong 2026, BMC Psychiatry | A, CC BY-NC-ND 4.0 | paper and rasters committed unmodified | none |
+| P005 Creighton 2026, Ethology | B (Wiley); preprint A, CC BY-ND | nothing read or saved on 2026-12-28; route `preprint`, provisional | the publisher's answer, or the preprint route from 2027-01-25 (article STATUS) |
 
 ## 7. When in doubt
 
@@ -259,3 +294,4 @@ for written confirmation. Other publishers: their permissions page, then the sam
 |---|---|---|
 | 1.0 | 2026-11-28 | first version, after the first closed-access paper (P003) |
 | 1.1 | 2026-12-19 | §2 rewritten from the draft of 2026-11-28 (Alberto's decision of that day, adopted on 2026-12-19): what Elsevier's terms say on AI tools, the rule (hosted assistant, individual use, no training) with its assumption stated and six conditions, the open and local zones, the fallback, the guard. `tools/quote_check.py`; `protocol/local_zone.txt`. The audit reads PDFs in reading order as well (two-column papers were undercounted). §3: authors' replies as decided on 2026-12-02. §5 and §6 brought up to date |
+| 1.2 | 2026-12-28 | new §2.4: reading routes for papers whose publisher bars AI tools (first case P005), with the rule on quotations; the old §2.4 and §2.5 become §2.5 and §2.6; a local language model is excluded where AI tools of any kind are barred. §2.3 condition 5, §5 and §6 brought up to date. Goes with `selection.md` v0.6 |
