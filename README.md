@@ -15,6 +15,7 @@ list of papers and flagged issues.
 | P002 | Shi et al. 2026, Scientific Reports — baseline cognitive impairment and cerebrovascular events in stroke-free adults | systematic (batch B01) | published 2026-12-14 |
 | P003 | Secondi et al. 2026, Animal Behaviour — humic acid and the response of newts to predator olfactory cues | systematic (batch B02) | authors contacted (first contact 2026-11-28; date in force 2027-01-15) |
 | P004 | Kong et al. 2026, BMC Psychiatry — regional brain function at rest in adolescents with social anxiety disorder | systematic (batch B03) | authors contacted (first contact 2026-12-17; date in force 2027-01-07) |
+| P005 | Creighton et al. 2026, Ethology — group social conditions and climate and foraging behaviour in wild baboons | systematic (batch B04) | reading |
 <!-- reviews-table:end -->
 
 The table is written from `registry/papers.csv` by `python3 tools/readme_table.py`; it is not

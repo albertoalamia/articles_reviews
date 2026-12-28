@@ -15,3 +15,10 @@ AnimBehav_humic_acid_newt_predator_cues_Secondi_2026/paper/ANBEH-D-26-00085_Supp
 AnimBehav_humic_acid_newt_predator_cues_Secondi_2026/paper/figures/
 AnimBehav_humic_acid_newt_predator_cues_Secondi_2026/notes/01_reading_notes.md
 AnimBehav_humic_acid_newt_predator_cues_Secondi_2026/data/raw/tableS2_S3_contrasts.csv
+
+# P005 Creighton 2026, Ethology (Wiley, class B): the version of record is read by Alberto only and kept
+# outside the repository (2026-12-28); listed in case a file of it lands here. The preprint is class A.
+Ethology_foraging_behavior_wild_baboons_Creighton_2026/paper/Creighton_2026_Ethology_eth.70126.pdf
+Ethology_foraging_behavior_wild_baboons_Creighton_2026/paper/Creighton_2026_fulltext.txt
+Ethology_foraging_behavior_wild_baboons_Creighton_2026/paper/figures/
+Ethology_foraging_behavior_wild_baboons_Creighton_2026/notes/01_reading_notes.md

@@ -1,0 +1,153 @@
+---
+title: "Social conditions, climate and foraging in wild baboons"
+description: "A long-term observational study of wild baboons in Amboseli relates group size, network density and climate to foraging. Review in preparation."
+date: 2026-12-27
+author: Alberto Alamia
+categories: [ethology, observational study]
+draft: true
+params:
+  protocol_version: "0.5"
+  track: "systematic"
+---
+
+::: {.callout-note appearance="simple"}
+**Paper reviewed.** Creighton M. J. A., Fan O., Warutere J. K., Tung J., Archie E. A., Alberts S. C. (2026).
+*Group social conditions and environment predict foraging behavior in wild baboons*. Ethology.
+https://doi.org/10.1111/eth.70126.
+Version: bioRxiv preprint, version 1 (https://doi.org/10.1101/2025.11.20.689548), read with the AI
+assistant; each point checked by the author of this review against the published article.
+<!-- Wiley permission request: date and outcome in one sentence, in our own words. -->
+ Protocol version `{r} params$protocol_version`,
+track `{r} params$track`. Authors contacted on YYYY-MM-DD; reply: pending / received
+(see the end of this page).
+<!-- A paper outside psychiatry and ethology (protocol/selection.md, track selected, Fields):
+state here the field and the scope of the review. Without an adviser from the field: "This
+review covers the statistical analysis and the consistency of the reported numbers; design and
+measurement were not appraised." With one: the adviser, named with consent. -->
+:::
+
+## Summary
+
+::: {.verdict}
+**Verdict:** sound | minor concerns | major concerns | conclusions not supported.
+Two or three sentences on why.
+<!-- Scope `analysis` (registry column `scope`): the verdict is followed by "limited to the
+analysis and the reported numbers" (protocol H1). -->
+:::
+
+```{r}
+#| label: tbl-quality
+#| tbl-cap: "Issues by protocol domain, from the registry. Rating rule (protocol H2): any critical issue, conclusions at risk; any major, major concerns; only minor, minor concerns; none, no concern found. A domain outside the scope of the review is rated not appraised."
+source(here::here("lib/quality_table.R"))
+quality_table("P005") |> knitr::kable(format = "pipe", align = "lrrrrrrll")
+```
+
+## What the paper does
+
+Design, sample, outcomes, primary analysis, in the authors' own terms.
+
+## Design
+
+## Measurement
+
+## Model adequacy
+
+## Internal consistency
+
+```{r}
+#| label: setup
+#| message: false
+source(here::here("lib/consistency.R"))
+```
+
+Recomputations from the reported numbers go here, each with a short interpretation and an
+evidence tag, e.g.
+
+::: {.evidence-confirmed}
+The reported mean change does not equal the difference of the condition means.
+:::
+
+## Reporting
+
+## Do the conclusions follow?
+
+## Re-analysis
+
+(If performed.) Model, priors, data source, diagnostics, what changes and what does not.
+Stan code and data in the repository.
+
+## The models, written out
+
+Protocol H4. The paper's model in notation, what each parameter is, what the paper reads it as,
+what the p-values test; then the re-analysis model, its causal diagram and the graphical model of
+the Stan program. Drafted in `notes/04_analysis_plan.md` section 3b.
+
+### What the paper fits
+
+$$ \ldots $$
+
+| where | $H_0$ in symbols | was $H_0$ the question? | what the number hides |
+|---|---|---|---|
+| | | | |
+
+### What the design identifies
+
+```{r}
+#| label: dag-structure
+#| include: false
+# causal structure from notes/04_analysis_plan.md §3b.4; adjustment sets and paths are quoted in the text
+library(dagitty)
+g <- dagitty('dag { X [exposure] Y [outcome] X -> Y }')
+fmt_sets <- function(s) if (length(s) == 0) "none" else paste(sapply(s, \(v) paste0("{", paste(v, collapse = ", "), "}")), collapse = "; ")
+```
+
+The adjustment set for the effect of X on Y is `{r} fmt_sets(adjustmentSets(g, "X", "Y"))` …
+
+### What this review fits
+
+$$ \ldots $$
+
+```{r}
+#| label: fig-model-dags   # the fig- prefix is required: without it Quarto numbers every panel (a) and misplaces the caption
+#| fig-width: 6.5
+#| fig-height: 4
+#| fig-dpi: 150
+#| layout-ncol: 2
+#| fig-subcap:            # one short entry per program; without it Quarto repeats fig-cap under every panel
+#|   - "<model>"
+#| fig-cap: "The Bayesian models as graphs, one node per quantity of each Stan program: prior constants (yellow), parameters (green), derived quantities (grey), covariates (blue), data (red)."
+source(here::here("lib/model_dag.R"))
+nodes <- data.frame(name = c("h", "mu", "y"), label = c("N*'(0, 1)'", "mu", "y[i]"),
+                    group = c("hyperparameter", "parameter", "observed"), x = c(0, 1, 2), y = c(1, 1, 1))
+edges <- data.frame(from = c("h", "mu"), to = c("mu", "y"))
+model_dag(nodes, edges, title = "<model>.stan")
+```
+
+| symbol | the paper | this review | read as |
+|---|---|---|---|
+| | | | |
+
+## What the estimates mean
+
+Protocol H3. One row per headline quantity; the left half is the paper, the right half the
+re-analysis (or, without one, the correct reading of the paper's own quantity, G7). Numbers from
+`data/raw/` and `output/tables/`, never typed.
+
+| Quantity | The paper reports | The paper reads it as | What it is | Re-analysis estimate | What it means |
+|---|---|---|---|---|---|
+| | | "verbatim sentence" | scale, population, role, reference | stage 3 / stage 4 | one plain sentence |
+
+## What would settle the open points
+
+## Minor
+
+## Right of reply
+
+Sent to the corresponding author on YYYY-MM-DD. Reply received on YYYY-MM-DD and reproduced
+here with permission / summarised. Changes made to the review in response: ...
+
+## Reproducibility
+
+All numbers above are produced by the code in
+`<this folder>/` of the [repository](https://github.com/albertoalamia/articles_reviews).
+Environment pinned in `shell.nix`.

@@ -47,6 +47,12 @@ token.json
 /AnimBehav_humic_acid_newt_predator_cues_Secondi_2026/notes/01_reading_notes.md
 # complete copies of supplementary Tables S2-S3 (protocol/copyright.md §3): the parser R/00_parse_supplement.R is committed
 /AnimBehav_humic_acid_newt_predator_cues_Secondi_2026/data/raw/tableS2_S3_contrasts.csv
+/Ethology_foraging_behavior_wild_baboons_Creighton_2026/paper/*
+!/Ethology_foraging_behavior_wild_baboons_Creighton_2026/paper/.gitkeep
+!/Ethology_foraging_behavior_wild_baboons_Creighton_2026/paper/README.md
+!/Ethology_foraging_behavior_wild_baboons_Creighton_2026/paper/Creighton_2026_bioRxiv_2025.11.20.689548v1.pdf
+!/Ethology_foraging_behavior_wild_baboons_Creighton_2026/paper/Creighton_2026_bioRxiv_fulltext.txt
+/Ethology_foraging_behavior_wild_baboons_Creighton_2026/notes/01_reading_notes.md
 
 # Files received from the authors by email, no licence stated: local; the log and the CC BY deposit are committed.
 /AnimBehav_humic_acid_newt_predator_cues_Secondi_2026/data/raw/authors/*

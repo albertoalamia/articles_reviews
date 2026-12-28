@@ -117,6 +117,7 @@ a reply that attacks the process), not the lawfulness of what is published.
 | publisher | terms read | basis for the assistant | since |
 |---|---|---|---|
 | Elsevier | website terms 12 March 2026; subscribed-product terms §1.1; FAQ 16 November 2026 | assumption above (consumer plan, training off), conditions 1–6 | 2026-11-28 |
+| Wiley | general terms of use, section 1 (no date; read 2026-12-28): "Use or enable artificial intelligence technologies and tools to ingest, train, test, analyze, process" the content is barred "Except as expressly permitted herein"; service-specific terms prevail in a conflict. **Not read** (access refused or no answer): the Wiley Online Library terms, the text-and-data-mining licence, the CRUI contract 2024–2027 | **none: the assistant does not read Wiley text** (Alberto, 2026-12-28, P005). An openly licensed preprint is read instead and checked by Alberto against the version of record. Permission asked of Wiley's permissions department on 2026-12-28; a written yes would be the basis | 2026-12-28 |
 
 ### 2.4 Open zone, local zone, and the fallback
 
@@ -242,6 +243,7 @@ for written confirmation. Other publishers: their permissions page, then the sam
 - Elsevier, *Text and data mining*: https://www.elsevier.com/about/policies-and-standards/text-and-data-mining
 - Elsevier, FAQ on generative AI (updated 16 November 2026): https://www.elsevier.support/dataasaservice/news/faqs-on-the-commercial-use-of-elsevier-content-with-generative-ai
 - CRUI, contract record: https://www.crui.it/bandi-di-gara-e-contratti-pubblici/contratto-science-direct-2023-2027.html ; CARE: https://risorselettroniche.crui.it/care-contratti/
+- Wiley, terms of use: https://www.wiley.com/en-us/legal/terms (read 2026-12-28). Not opened: https://onlinelibrary.wiley.com/terms-and-conditions ; CRUI–Wiley contract 2024–2027, copy at the University of Messina: https://archivio.unime.it/sites/default/files/XVI%20CdA%2029.04.2024%20Wiley%20contratto%202024-2027.pdf ; note on authorised users and uses, University of Perugia: https://csb.unipg.it/files/webmaster/risorse_elettroniche/utenti_e_usi_autorizzati_wiley_2024-2027_unipg.pdf
 - Bicocca library (not consulted on the AI question), remote access and external users: https://www.biblio.unimib.it/it/risorse/accesso-alle-risorse-remoto ; https://www.biblio.unimib.it/it/servizi/utenti-esterni-e-alumni
 - Legge 22 aprile 1941 n. 633, art. 70 (quotation for criticism, discussion, teaching), art.
   70-ter, 70-quater, 70-septies (text and data mining), as on brocardi.it (updated 9 August
