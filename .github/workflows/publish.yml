@@ -24,7 +24,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      # GH_TOKEN: Quarto asks the GitHub API for the latest TinyTeX release. Without a token the
+      # request is anonymous and can be refused (403, run of 2026-12-28); Quarto sends it if set.
       - uses: quarto-dev/quarto-actions/setup@v2
+        env:
+          GH_TOKEN: ${{ github.token }}
         with:
           version: 1.7.30   # same version as in shell.nix (nixpkgs 25.05)
           tinytex: true     # LaTeX for the PDF format; missing packages are installed on demand
