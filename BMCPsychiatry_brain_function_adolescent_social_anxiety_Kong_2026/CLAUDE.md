@@ -83,6 +83,41 @@ and without age as a predictor; AUC differences by paired bootstrap and DeLong t
 
 <!-- Update at the end of every session. Newest entry first. -->
 
+### 2026-12-29 — Stage 3: analysis plan v1.0 written, before the data and before the window closes
+- Done: `notes/04_analysis_plan.md` v1.0 (template replaced), written by Claude after Alberto's
+  comments on a draft. Route A (the 91 records arrive): A1, six regions jointly normal, one mean
+  per year of age, one group difference per region, sex; A2, graded response model of the scale
+  items joined to the regions; A3, totals only. Route B (no data): B1, printed means and SDs;
+  B2, order of the 91 from Fig. 3; B3, bound on what a linear age slope can explain. Both: E6,
+  simulation of the selection of clusters. `mirt` and `ordinal` added to the root `shell.nix`
+  (own commit). Checks by Claude, on invented data only: the weights of $\hat\delta_r$ agree with
+  `lm`; `clm` converges with 91 single-person ranks; both packages load in the pinned shell with
+  the same R and CmdStan. No model was fitted to data of the paper.
+- Decided (and why), by Alberto: the plan is committed before 2027-01-07, so that it is on record
+  before any data; the simulation is in stage 3; the packages are added now; age enters as strata
+  by year on all 91, 16–18 only as a sensitivity analysis. The spline of age named in C2 and in the
+  "Next step" of 2026-12-18 is dropped: about four controls under 16 cannot support a curve.
+- Changed from the draft by Claude: the bound B3 also uses the upper limit of the correlation
+  (0.57 SD, not only 0.31 SD), because a non-significant correlation is not a small one; hand
+  calculation, to be redone by the script. `ltm` not added: `mirt` covers it, with groups.
+- Added on 2026-12-30 at Alberto's request, before the commit: the outcome is stated to be the
+  individual regional value (§1); the reason for coding sex ±1/2 (§3b.2); S8, the original scale, if
+  the whole-brain means and SDs arrive (§4.1). The dagitty block of §3b.4 did not parse (comments
+  with `//`): now plain code, with the sources of the edges in a table.
+  §3b.5 lists the nodes of the five planned model graphs; the drawings are previews in the
+  scratchpad, to be redrawn from the programs at stage 4 (`dagify`).
+- Open questions: (1) the priors, bootstrap sizes and simulation settings of §4 and §5 are
+  Claude's proposals, for Alberto to read; (2) the six largest clusters are kept in the
+  simulation whatever their size, a departure from the authors' threshold; (3) (1) to (9) of
+  2026-12-18 stand, (10) is closed by A2 and A3.
+- Dates in force: reply window closes 2027-01-07; without a reply, publication from 2027-01-08.
+- Next step: step 2 of plan §8, which needs no data: `R/07_selection_simulation.R`, pilot of 20
+  replicates, then the full run by Alberto. Done when the mean AUC of validation (b) is near 0.5
+  and the results do not depend on the number of workers. Step 1 (Route B) from 2027-01-08.
+- Open the next conversation with: `P004 stage 3: fit, step 2 (selection simulation)`; a reply
+  first, `P004 correspondence: reply from <name>`; on 2027-01-08 without a reply,
+  `P004 correspondence: window closed`.
+
 ### 2026-12-18 (correspondence) — Addition to the data request sent: item responses of the three scales
 - Done: a second message sent by Alberto to Li on 2026-12-18 at 18:19 CET
   (`correspondence/2026-12-18_data_request_addition_SENT.md`, local; Gmail id in its last line).
