@@ -47,6 +47,9 @@ let
     DHARMa          # simulation-based quantile residuals for the GLMMs
     MuMIn           # r.squaredGLMM, as called by the authors' script of P003 (stage 2 reproduction)
     performance     # R2 and checks for models MuMIn does not cover (ordered beta, glmmTMB families)
+    # frequentist latent-variable and ordinal models (stage 3 counterparts of Stan programs; P004)
+    mirt            # graded response model, several groups, marginal maximum likelihood
+    ordinal         # clm: cumulative link models for ranks and ordered categories
     # causal diagrams and adjustment sets (protocol H4)
     dagitty
     ggdag
