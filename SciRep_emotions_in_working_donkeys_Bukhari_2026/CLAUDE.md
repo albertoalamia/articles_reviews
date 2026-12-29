@@ -398,3 +398,20 @@ See `_template/CLAUDE.md` for the folder convention. Specific to this paper:
   differences are unread.
 - Dates in force: none.
 - Next step and opening line: unchanged from the entry of 2026-12-14.
+
+### 2026-12-30 — Outreach: LinkedIn post on the review
+- Done: a post in English on the published review, text and image drafted by Claude, published on
+  2026-12-30 by Claude in Alberto's browser at his request:
+  https://www.linkedin.com/feed/update/urn:li:activity:7543817762876350465/ . The first comment
+  links the primer, the review, the paper and the code. Image:
+  `_outreach/linkedin_P001/donkeys_card_1080x1350.png`, drawn by `make_card.R` in the same
+  folder from `data/raw/table2_conditions.csv`; alternative text added on LinkedIn.
+- Decided (and why): the rules for a post of 2026-12-23 (`protocol/proposals.md`) hold for the
+  text: no verdict, no names or tags of authors or journal. Unlike the programme post it reports
+  findings on one paper, which the links and the DOI on the image identify. Points used: blink
+  rate against the other two measures, no comparison between the treatments, the RMSSD sentence
+  of the Discussion (all `confirmed`), eating as the positive stimulus (`inferred`, written
+  "may"). The Matters Arising is not mentioned, since the journal is considering it.
+- Open questions: those of 2026-12-19.
+- Dates in force: none.
+- Next step and opening line: unchanged from the entry of 2026-12-14.
