@@ -121,6 +121,7 @@ a reply that attacks the process), not the lawfulness of what is published.
 |---|---|---|---|
 | Elsevier | website terms 12 March 2026; subscribed-product terms §1.1; FAQ 16 November 2026 | assumption above (consumer plan, training off), conditions 1–6 | 2026-11-28 |
 | Wiley | general terms of use, section 1 (no date; read 2026-12-28): "Use or enable artificial intelligence technologies and tools to ingest, train, test, analyze, process" the content is barred "Except as expressly permitted herein"; service-specific terms prevail in a conflict. **Not read** (access refused or no answer): the Wiley Online Library terms, the text-and-data-mining licence, the CRUI contract 2024–2027 | **none: the assistant does not read Wiley text** (Alberto, 2026-12-28, P005). An openly licensed preprint is read instead and checked by Alberto against the version of record. Permission asked of Wiley's permissions department on 2026-12-28; a written yes would be the basis | 2026-12-28 |
+| Oxford University Press | Oxford Academic terms of use (updated 3 September 2026; read 2026-12-31, part of the long page only in summary): "You may not use any portion of the Content in combination with any artificial intelligence (AI) tool or system", except where the subscriber agreement, a Creative Commons licence or a government licence expressly allows it; copies "for personal, non-commercial use only". **Not found**: the text of the CRUI contract | **none: the assistant does not read OUP subscription text** (§2.4; first case P006). Permission asked of OUP on 2026-12-31; a written yes would be the basis | 2026-12-31 |
 
 ### 2.4 Publishers that bar AI tools: the reading routes
 
@@ -249,7 +250,7 @@ figures of the review.
 4. **Right of reply**: the full text sent to the authors is the review, not the paper.
 5. **No rating** of a session that has read a class B text (§2.3, condition 2).
 
-## 6. Applied to the papers in the registry (2026-12-19; P005 added 2026-12-28)
+## 6. Applied to the papers in the registry (2026-12-19; P005 added 2026-12-28, P006 on 2026-12-31)
 
 | paper | class | state on 2026-12-19 | to do |
 |---|---|---|---|
@@ -258,6 +259,7 @@ figures of the review.
 | P003 Secondi 2026, Animal Behaviour | B (© ASAB, Elsevier; rights reservation printed); data C, CC BY 4.0 (Zenodo); a second data file received by email, no licence, local | paper, reading notes and the whole Tables S2–S3 local (`.gitignore`, `local_zone.txt`), parser committed. Audit: 483 verbatim words by the corrected count of 2026-12-19, brought to 377 the same day by paraphrasing the passages repeated outside the criticism (article `CLAUDE.md`, `contacts.md`, inventory). Read with the assistant on 2026-11-25 and 2026-11-27 and since, on the plan and setting of §2.3 | the commits before 2026-11-28 still hold the reading notes (823 verbatim words) and the whole tables: whether the history is rewritten is Alberto's decision (`proposals.md`); the margin under 400 is 23 words, so every new quotation in the review replaces another |
 | P004 Kong 2026, BMC Psychiatry | A, CC BY-NC-ND 4.0 | paper and rasters committed unmodified | none |
 | P005 Creighton 2026, Ethology | B (Wiley); preprint A, CC BY-ND | nothing read or saved on 2026-12-28; route `preprint`, provisional | the publisher's answer, or the preprint route from 2027-01-25 (article STATUS) |
+| P006 Thornhill 2003, Behavioral Ecology | B (OUP), from the open records; no open version found | nothing read or saved on 2026-12-31; route `reviewer`, provisional | the copyright line of the PDF; the publisher's answer (article STATUS) |
 
 ## 7. When in doubt
 
@@ -279,6 +281,7 @@ for written confirmation. Other publishers: their permissions page, then the sam
 - Elsevier, FAQ on generative AI (updated 16 November 2026): https://www.elsevier.support/dataasaservice/news/faqs-on-the-commercial-use-of-elsevier-content-with-generative-ai
 - CRUI, contract record: https://www.crui.it/bandi-di-gara-e-contratti-pubblici/contratto-science-direct-2023-2027.html ; CARE: https://risorselettroniche.crui.it/care-contratti/
 - Wiley, terms of use: https://www.wiley.com/en-us/legal/terms (read 2026-12-28). Not opened: https://onlinelibrary.wiley.com/terms-and-conditions ; CRUI–Wiley contract 2024–2027, copy at the University of Messina: https://archivio.unime.it/sites/default/files/XVI%20CdA%2029.04.2024%20Wiley%20contratto%202024-2027.pdf ; note on authorised users and uses, University of Perugia: https://csb.unipg.it/files/webmaster/risorse_elettroniche/utenti_e_usi_autorizzati_wiley_2024-2027_unipg.pdf
+- Oxford Academic, legal notice and terms of use: https://academic.oup.com/pages/legal-and-policy/legal-notice ; contacts: https://academic.oup.com/pages/contact-us (read 2026-12-31)
 - Bicocca library (not consulted on the AI question), remote access and external users: https://www.biblio.unimib.it/it/risorse/accesso-alle-risorse-remoto ; https://www.biblio.unimib.it/it/servizi/utenti-esterni-e-alumni
 - Legge 22 aprile 1941 n. 633, art. 70 (quotation for criticism, discussion, teaching), art.
   70-ter, 70-quater, 70-septies (text and data mining), as on brocardi.it (updated 9 August

@@ -22,3 +22,10 @@ Ethology_foraging_behavior_wild_baboons_Creighton_2026/paper/Creighton_2026_Etho
 Ethology_foraging_behavior_wild_baboons_Creighton_2026/paper/Creighton_2026_fulltext.txt
 Ethology_foraging_behavior_wild_baboons_Creighton_2026/paper/figures/
 Ethology_foraging_behavior_wild_baboons_Creighton_2026/notes/01_reading_notes.md
+
+# P006 Thornhill 2003, Behavioral Ecology (OUP, class B): read by Alberto only and kept outside the
+# repository (2026-12-31); listed in case a file of it lands here.
+BehavEcol_mhc_symmetry_scent_attractiveness_Thornhill_2003/paper/Thornhill_2003_BehavEcol_arg043.pdf
+BehavEcol_mhc_symmetry_scent_attractiveness_Thornhill_2003/paper/Thornhill_2003_fulltext.txt
+BehavEcol_mhc_symmetry_scent_attractiveness_Thornhill_2003/paper/figures/
+BehavEcol_mhc_symmetry_scent_attractiveness_Thornhill_2003/notes/01_reading_notes.md
