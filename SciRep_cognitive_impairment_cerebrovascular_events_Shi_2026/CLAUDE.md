@@ -796,3 +796,21 @@ form and handling of death as a competing event not stated.
   publish, the remaining questions). Then stage 2 on the files received.
 - Open the next conversation with: `P002 correspondence: send answer to the second message`; after
   the confirmation, `P002 stage 2: reproduce on the authors' data`
+
+### 2026-12-31 (18:19) — Correspondence: question on the conditions of use sent
+- Done: short message sent by Alberto to the corresponding author at 18:19 CET
+  (`correspondence/2026-12-31_data_authorization_SENT.md`, local). It asks for confirmation of the
+  conditions of use of the files before any analysis, and says that the other points will be
+  answered separately. Log row, registry `authors_contacted`.
+- Decided (and why), by Alberto: this question goes out alone, because the use of the third archive
+  depends on it; the full answer to the second message stays parked.
+- Promised in writing: until the answer arrives, the third archive is not analysed or passed on.
+- Checklist: I2 and I3 unchanged; Matters Arising on hold, not submitted.
+- Dates in force: none.
+- Open questions: those of the entry above; the privacy consultant's view, from the call.
+- Next step: wait for the answer. Meanwhile the concerns on the sample of Model 2 and on the age
+  effect can be re-read against the message and the corrected tables, in a stage conversation;
+  nothing from them goes on the site before it is clear which text may be published.
+- Open the next conversation with: `P002 correspondence: reply from the corresponding author`; to
+  resume the parked answer, `P002 correspondence: send answer to the second message`; after the
+  confirmation, `P002 stage 2: reproduce on the authors' data`
