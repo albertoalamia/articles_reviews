@@ -716,3 +716,38 @@ form and handling of death as a competing event not stated.
   two changes to the cover letter named above.
 - Open the next conversation with: `P002 stage 5: Matters Arising, submission` (from 2026-12-29);
   a further message from the journal opens `P002 correspondence: message from Scientific Reports`
+
+### 2026-12-31 — Correspondence: first reply from Han; answer sent
+- Done: Han's reply of 2026-12-31 (03:55 CET) filed by Alberto, with one attachment
+  (`correspondence/2026-12-31_reply_hanxinsheng_RECEIVED.md`;
+  `data/raw/authors/2026-12-31_Response_to_Reviewer.docx`, hashed in `RECEIVED_LOG.md`; both local).
+  It came in the thread of the notice of 2026-12-15. No address or telephone number is left in the
+  filed message; the attachment holds no individual data. The authors say that they ran the
+  analyses again and corrected the article's numbers; they take up five of the six points and do
+  not share the individual data by email. Answer sent by Alberto at 11:29 CET
+  (`correspondence/2026-12-31_answer_SENT.md`, local). Two Log rows, registry `reply_received` and
+  `authors_contacted`, a `.gitignore` block for `data/raw/authors/`. Point-by-point reading and
+  hand checks in `correspondence/2026-12-31_reply_brief.md` (local).
+- Decided (and why), by Alberto: the Matters Arising is not submitted as it stands; it is first
+  revised in the light of the reply (this replaces the decision of 2026-12-27). Help is offered for
+  the individual data: reduced file, encrypted transfer, draft data sharing agreement; his privacy
+  consultant is asked in a call.
+- The content of the reply stays out of the committed files, because the repository is public
+  and the answer promises to publish nothing received until Han says what may be published.
+- Promised in writing to Han: the above; the address left out; the statement on the sample of
+  Model 2 corrected if it proves mistaken; a reply published in full, with its date (2026-12-15).
+- Checklist I2: the authors have replied, after publication. I3: Matters Arising on hold, not
+  submitted; the rest unchanged. No concern, tag or number of the review changes here.
+- Dates in force: none; the answer sets no date.
+- Open questions, for Alberto: (1) whether the review page says now, in one dated line, that a
+  reply arrived on 2026-12-31 (Right of reply; the callout and both primers mention the missing
+  reply); (2) whether to write to the editor (ticket 64669782), whose letter of 2026-12-15 says that
+  no reply had come and that a submission would follow, and to ask how the article will be
+  corrected; (3) whether the article page already shows a corrected version; (4) the consultant's
+  answer on the form of the agreement; (5) the cover letter and the manuscript say that no reply
+  was received: both to be rewritten.
+- Next step: Alberto decides (1) and (2). For (1), a stage 5 conversation: `review.qmd`, Right of
+  reply, one dated line; render, render-check, push. The Matters Arising waits for Han's answer or
+  for Alberto's decision to go on without it.
+- Open the next conversation with: `P002 correspondence: reply from Han` if one arrives; otherwise
+  `P002 stage 5: right of reply, dated line` or `P002 correspondence: send message to the editor`

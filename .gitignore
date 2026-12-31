@@ -61,6 +61,10 @@ token.json
 # tidy copy of the second data file received on 2026-12-17 (R/01_prepare_data.R): the authors' values, local until they deposit the file
 /AnimBehav_humic_acid_newt_predator_cues_Secondi_2026/data/derived/sequences_second_file.csv
 
+# Response of the authors of P002 received by email, no licence stated: local; the log is committed.
+/SciRep_cognitive_impairment_cerebrovascular_events_Shi_2026/data/raw/authors/*
+!/SciRep_cognitive_impairment_cerebrovascular_events_Shi_2026/data/raw/authors/RECEIVED_LOG.md
+
 # Authors' email addresses: one local file per article, read by the send script
 **/correspondence/addresses.local
 
