@@ -751,3 +751,24 @@ form and handling of death as a competing event not stated.
   for Alberto's decision to go on without it.
 - Open the next conversation with: `P002 correspondence: reply from Han` if one arrives; otherwise
   `P002 stage 5: right of reply, dated line` or `P002 correspondence: send message to the editor`
+
+### 2026-12-31 (11:41) — Stage 5: dated line on the reply; update sent to the editor
+- Done: `review.qmd` (opening callout; Right of reply), `primer.qmd` and `primer_it.qmd` (opening
+  callout) say that the corresponding author replied on 2026-12-31 and that the text they agree to
+  publish will be added. The three pages rendered by name by Alberto (11:36-11:37 CET) and compared
+  by Claude with the committed freeze: only the edited passages differ. Alberto sent an update to
+  the Senior Editor of Scientific Reports at 11:41 CET
+  (`correspondence/2026-12-31_update_to_editor_SENT.md`, local); Log row in `contacts.md`.
+- Decided (and why), by Alberto: open questions (1) and (2) of the entry above are answered yes:
+  readers and the editor are told of the reply, because the page and the letter of 2026-12-15 spoke
+  only of its absence. The content of the reply is not on the site. Both units were handled in the
+  conversation of the reply, at his request.
+- Checklist I2: reply received on 2026-12-31, text to publish awaited from Han. I3: editor updated
+  on 2026-12-31; Matters Arising on hold, not submitted.
+- Dates in force: none, from us, from Han or from the journal.
+- Open questions: (3), (4) and (5) of the entry above stand.
+- Next step: none until Han or the journal writes, or Alberto decides to revise
+  `notes/06_matters_arising.md` without waiting. A text that Han agrees to publish goes into the Right
+  of reply section, with its date and without the address.
+- Open the next conversation with: `P002 correspondence: reply from Han` or `P002 correspondence:
+  message from Scientific Reports`; otherwise `P002 stage 5: Matters Arising, revision`

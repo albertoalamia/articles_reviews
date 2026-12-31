@@ -61,7 +61,8 @@ flagged_share <- function(rule_name) {
 Questa pagina spiega, senza statistica, che cosa ha trovato la [revisione tecnica](review.qmd)
 dell'articolo di Shi e colleghi (Scientific Reports, 2026). Il riferimento è la revisione; questa
 pagina ne è una guida. Gli autori sono stati contattati il 20 novembre 2026; al 14 dicembre 2026
-non era arrivata alcuna risposta, e una risposta successiva sarà pubblicata con la revisione. [English version](primer.qmd).
+non era arrivata alcuna risposta. L'autore di riferimento ha risposto il 31 dicembre 2026; il testo di
+cui autorizzerà la pubblicazione sarà aggiunto alla revisione. [English version](primer.qmd).
 :::
 
 ## Che cosa ha fatto lo studio
