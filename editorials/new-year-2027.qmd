@@ -1,0 +1,200 @@
+---
+title: "Why this site exists, and how to help"
+description: "A note for the new year. What After Peer Review is for, how it uses AI, why it is free and takes no money, and what kind of help it needs."
+date: 2027-01-01
+author: Alberto Alamia
+categories: [programme, AI, open science]
+draft: false
+---
+
+```{r}
+#| label: setup
+#| include: false
+
+# The registry, read as it stood at the end of 2026: a later render gives the same counts
+registry_papers <- read.csv(
+  here::here("registry/papers.csv"),
+  stringsAsFactors = FALSE
+)
+end_of_year <- as.Date("2026-12-31")
+date_added <- as.Date(registry_papers$date_added)
+date_published <- as.Date(registry_papers$date_review_published, format = "%Y-%m-%d")
+
+# Papers entered, reviews published and reviews in progress on that date
+entered <- date_added <= end_of_year
+published <- entered & !is.na(date_published) & date_published <= end_of_year
+number_published <- sum(published)
+number_in_progress <- sum(entered & !published)
+first_date <- min(date_added)
+# month.name is English whatever the locale of the machine
+first_month_name <- month.name[as.integer(format(first_date, "%m"))]
+first_month <- paste(first_month_name, format(first_date, "%Y"))
+```
+
+*After Peer Review* started in `r first_month`. At the end of the year it has
+`r number_published` published reviews and `r number_in_progress` in progress. It is a small
+number, but each published review can be read, checked and run again by anyone, from the first
+transcribed number to the last figure. A few months ago I was not sure that one person could do
+this. It turns out that one person can, with the right tools and some patience. The new year is a
+good moment to say what the work is for, how it is done, and how you can take part.
+
+It is written for everyone the work touches: the authors of the papers, the editors and reviewers
+of the journals, colleagues, students, patients, and people who are simply curious. You are all
+welcome here, and you do not need to agree with me to take part.
+
+## To help, not to accuse
+
+A review on this site can be severe. It says which conclusions the data do not support, and it
+shows the calculation. It would not be honest to call that anything but criticism. But it is
+criticism of methods and numbers, never of the people behind them, and its purpose is to be
+useful.
+
+Research is difficult. A study takes years, the statistics are often the last step, and many
+groups have no statistician to ask. Most of the problems I look for are common ones: a model that
+ignores the design, a table that does not agree with the text, a conclusion wider than the
+result. Anyone who analyses data can make these errors, and I can too.
+
+So a review does not stop at the problem. Where the data allow it, it shows another analysis, with
+its code, and what that analysis finds. The authors can use it, and so can anyone planning a
+similar study. When a paper is well analysed, the review says so, because a good example teaches
+as much as an error.
+
+## To make science easier to read
+
+Research on mental health and on animals reaches many people who were never taught how to read a
+statistical table: patients and their families, people who live or work with animals, students,
+journalists, and many clinicians too. They often meet a study as a headline, with no way to judge
+it.
+
+Each review therefore has a guide in plain language, written for readers without statistics. It
+explains what the study asked, what it found, and how far the result can be trusted. I would like
+a reader to leave with more than a verdict on one paper: with a few questions to ask of the next
+one. How large is the effect? How uncertain is it? Compared with what?
+
+These questions need no formulas, and asking them is not distrust of science. Checking is how
+science corrects itself and improves, and it is a part of science that everyone can enjoy.
+
+## How a review is made
+
+I work on this alone, next to clinical practice, with an AI assistant, Claude Code. A review goes
+through five steps.
+
+1. **Reading.** The assistant takes notes section by section and transcribes the reported numbers,
+   with a log of where each one comes from. I read the paper and check the notes and the numbers
+   against it.
+2. **Checking.** The numbers are compared with each other. Does the p-value agree with the means
+   and the standard deviations? Does the text agree with the table? The assistant drafts the code;
+   I read it and run it.
+3. **Repeating.** The authors' own analysis is run again, on their data if they share it, or on
+   data rebuilt from the tables and figures where that is possible.
+4. **Trying another model.** When the design calls for a different model, I decide the plan, and
+   the model is fitted in two ways, frequentist and Bayesian. The two sets of results are shown
+   side by side.
+5. **Writing.** The assistant drafts the review and the guide. I revise them and decide which
+   concerns stay and what the verdict is.
+
+## Rules that take time, and why I keep them
+
+Publishing an opinion about a paper takes an evening. Doing it fairly takes much longer. I try to
+follow strict rules, written down and public, even when they add to the work. Each one is there to
+protect somebody.
+
+- **The authors come first.** I write to them before anything is published. I ask for the data,
+  put my questions, and say openly that a commentary will follow. Then I wait three weeks for an
+  answer. Authors who engage receive the full review before it is published, and their reply to
+  it is published with it. Our messages stay private. Some authors have already answered and sent
+  files, and I am grateful to them: it takes time and generosity to answer a stranger's questions
+  about one's own work, and a review written with those answers is a better review.
+- **Editors are partners.** When the published numbers themselves seem to need a correction, I
+  write to the journal, with the calculation. Editors and peer reviewers, who are often unpaid,
+  look after the scientific record under great pressure. I hope a precise, checkable message makes
+  their work a little easier.
+- **Papers are not chosen for their faults.** In the systematic track the journal and the paper
+  are drawn at random, by a rule written in advance. The papers I pick myself, or that readers
+  suggest, are kept apart and never counted with the others.
+- **Copyright is respected.** Before a paper is read, I check what its licence and its publisher
+  allow. Some publishers do not allow AI tools on their articles. For those papers I ask
+  permission, use an open version, or do the reading myself, which is slower.
+- **Every concern shows its evidence.** It is marked as confirmed by the paper's own numbers, as
+  resting on an assumption, or as impossible to settle without the data. "I cannot tell" is an
+  acceptable answer.
+- **My errors are treated like anyone's.** They are corrected in place and logged.
+
+These rules slow the work down, and I do not always find it easy to keep to them. But if I ask
+care of others, I owe them the same care. If you are the author of a paper reviewed here, I hope
+you will find a careful reader, and I would be glad to hear from you, above all if you think I am
+wrong.
+
+## What AI makes possible
+
+None of the five steps of a review is new. What is new is that one person can do all of them. Transcribing every
+number of a paper, writing a check for each, rebuilding data from a figure, writing the same model
+in two statistical languages, keeping a record of every decision: each task is within the reach of
+a statistician, but together they ask for more hours than one person has after a working day. The
+assistant takes on much of that labour. My time goes where it is needed most: to understanding the
+study, questioning the analysis, and deciding.
+
+The assistant also makes mistakes, and so do I. It can misread a table or propose a concern that
+does not hold. That is why it proposes and I decide, and why the code, the data that can be shared
+and the log of each step are public.
+
+For the code I have one firm rule: I use only code that I can read, understand and review myself.
+The assistant writes it in languages I know and in a style I have set: one step at a time, with
+clear names and a comment above each block. I go through it line by line before I run it. If I
+cannot follow a piece of code, it is rewritten until I can, or it is not used. This is slower than
+accepting whatever works, but I cannot answer for an analysis I do not understand. It also helps
+you: code written to be read is easier for anyone to check.
+
+The responsibility for what is published is mine. This editorial was made in the same way: I chose what to say, the
+assistant drafted it, and I revised it. [Use of AI](../ai.qmd) describes the division in detail.
+
+Independent review of this depth used to need a group, a grant or an institution. Now a clinician,
+a student or a retired researcher with a computer and a good question can attempt it. I find that
+one of the most hopeful uses of AI: not replacing the reader's judgment, but giving more people
+the means to exercise it. It is worth having only if the use is declared and the work can be
+checked, and I hope this site can show that both are possible.
+
+## Free and independent
+
+Everything here is free to read, and it will stay free. The site has no advertising, sells
+nothing and accepts no donations. I pay its costs myself. No one pays for a review or decides
+what it says.
+
+Independence does not make a review right. It removes one reason to doubt it; the open code lets
+you check the rest. Fairness needs a rule as well: every paper goes through the same written
+[protocol](../protocol.qmd), whoever wrote it and wherever it was published. A famous group and a
+first-time author get the same questions, and both have the same right to reply.
+
+## As long as it is feasible
+
+Even with AI, one review takes a great deal of work for one person. The assistant shortens the
+labour, not the thinking, and the thinking should not be hurried. I cannot promise a number of
+reviews for 2027, or a date for the next one.
+
+I can say that I enjoy it. Every paper teaches me something: about an animal, a disorder, a
+method I had not used. I intend to go on for as long as it is feasible. If one day I have to stop,
+I will say so here, and I will keep what has been published online, to read and to check.
+
+## How you can help
+
+One person can do this work, but it is better with more eyes. I do not ask for money. Time and
+knowledge are welcome, from anyone. You do not need a title, an institution or a course in
+statistics, and no question is too simple:
+
+- **Suggest a paper**, from any field of empirical research
+  ([how to write to me](../about.qmd#contact-and-suggestions)). One that puzzled you is a good
+  choice; so is one you admire.
+- **Check a review.** [Run it again](../reproduce.qmd) and tell me what does not work or does not
+  agree. A check that finds nothing wrong is useful too.
+- **Report an error**, mine included, by opening an
+  [issue](https://github.com/albertoalamia/articles_reviews/issues) or commenting under the
+  review. Errors are corrected in place and logged.
+- **Lend your expertise.** If you know a field, a method or a species better than I do, your
+  advice can make a review fairer.
+- **Tell me where a guide is unclear.** If you had to read a sentence twice, I should rewrite it.
+- **Try it yourself.** The protocol and the code are public. Take a paper you know well and ask it
+  the same questions.
+
+Thank you to the authors who have replied, to the editors who have listened, and to everyone who
+has read a review to the end. Whatever brought you here, you are welcome. I wish you a happy new
+year, with good questions and the patience to check the answers.

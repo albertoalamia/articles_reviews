@@ -18,7 +18,7 @@ comments: false
 A review is about one paper. An editorial is about a question of method that many papers share:
 what a statistic can and cannot say, how a design limits a conclusion, how a result should be
 reported. Each one explains the reasoning behind a choice the [reviews](reviews.qmd) make, with
-worked numbers that anyone can run again.
+worked numbers that anyone can run again. From time to time, one is about the programme itself.
 
 ::: {#editorials}
 :::
