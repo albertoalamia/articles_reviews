@@ -75,6 +75,7 @@ token.json
 # The email exchange with authors stays local (Alberto, 2026-12-02): messages received, sent and
 # drafted are never committed. The Log in contacts.md (dates, direction, summary) is committed.
 **/correspondence/*_RECEIVED.md
+**/correspondence/*_RECEIVED_*.md
 **/correspondence/*_SENT.md
 **/correspondence/*_DRAFT.md
 !/_template/correspondence/*_DRAFT.md

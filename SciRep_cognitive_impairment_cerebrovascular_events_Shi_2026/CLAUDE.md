@@ -717,14 +717,13 @@ form and handling of death as a competing event not stated.
 - Open the next conversation with: `P002 stage 5: Matters Arising, submission` (from 2026-12-29);
   a further message from the journal opens `P002 correspondence: message from Scientific Reports`
 
-### 2026-12-31 — Correspondence: first reply from Han; answer sent
-- Done: Han's reply of 2026-12-31 (03:55 CET) filed by Alberto, with one attachment
-  (`correspondence/2026-12-31_reply_hanxinsheng_RECEIVED.md`;
+### 2026-12-31 — Correspondence: first reply from the corresponding author; answer sent
+- Done: The corresponding author's reply of 2026-12-31 (03:55 CET) filed by Alberto, with one attachment
+  (`first message of 2026-12-31`;
   `data/raw/authors/2026-12-31_Response_to_Reviewer.docx`, hashed in `RECEIVED_LOG.md`; both local).
   It came in the thread of the notice of 2026-12-15. No address or telephone number is left in the
-  filed message; the attachment holds no individual data. The authors say that they ran the
-  analyses again and corrected the article's numbers; they take up five of the six points and do
-  not share the individual data by email. Answer sent by Alberto at 11:29 CET
+  filed message; the attachment holds no individual data. The authors take up five of
+  the six points. Answer sent by Alberto at 11:29 CET
   (`correspondence/2026-12-31_answer_SENT.md`, local). Two Log rows, registry `reply_received` and
   `authors_contacted`, a `.gitignore` block for `data/raw/authors/`. Point-by-point reading and
   hand checks in `correspondence/2026-12-31_reply_brief.md` (local).
@@ -733,8 +732,8 @@ form and handling of death as a competing event not stated.
   the individual data: reduced file, encrypted transfer, draft data sharing agreement; his privacy
   consultant is asked in a call.
 - The content of the reply stays out of the committed files, because the repository is public
-  and the answer promises to publish nothing received until Han says what may be published.
-- Promised in writing to Han: the above; the address left out; the statement on the sample of
+  and the answer promises to publish nothing received until the corresponding author says what may be published.
+- Promised in writing to the corresponding author: the above; the address left out; the statement on the sample of
   Model 2 corrected if it proves mistaken; a reply published in full, with its date (2026-12-15).
 - Checklist I2: the authors have replied, after publication. I3: Matters Arising on hold, not
   submitted; the rest unchanged. No concern, tag or number of the review changes here.
@@ -747,9 +746,9 @@ form and handling of death as a competing event not stated.
   answer on the form of the agreement; (5) the cover letter and the manuscript say that no reply
   was received: both to be rewritten.
 - Next step: Alberto decides (1) and (2). For (1), a stage 5 conversation: `review.qmd`, Right of
-  reply, one dated line; render, render-check, push. The Matters Arising waits for Han's answer or
+  reply, one dated line; render, render-check, push. The Matters Arising waits for the corresponding author's answer or
   for Alberto's decision to go on without it.
-- Open the next conversation with: `P002 correspondence: reply from Han` if one arrives; otherwise
+- Open the next conversation with: `P002 correspondence: reply from the corresponding author` if one arrives; otherwise
   `P002 stage 5: right of reply, dated line` or `P002 correspondence: send message to the editor`
 
 ### 2026-12-31 (11:41) — Stage 5: dated line on the reply; update sent to the editor
@@ -763,12 +762,37 @@ form and handling of death as a competing event not stated.
   readers and the editor are told of the reply, because the page and the letter of 2026-12-15 spoke
   only of its absence. The content of the reply is not on the site. Both units were handled in the
   conversation of the reply, at his request.
-- Checklist I2: reply received on 2026-12-31, text to publish awaited from Han. I3: editor updated
+- Checklist I2: reply received on 2026-12-31, text to publish awaited from the corresponding author. I3: editor updated
   on 2026-12-31; Matters Arising on hold, not submitted.
-- Dates in force: none, from us, from Han or from the journal.
+- Dates in force: none, from us, from the corresponding author or from the journal.
 - Open questions: (3), (4) and (5) of the entry above stand.
-- Next step: none until Han or the journal writes, or Alberto decides to revise
-  `notes/06_matters_arising.md` without waiting. A text that Han agrees to publish goes into the Right
+- Next step: none until the corresponding author or the journal writes, or Alberto decides to revise
+  `notes/06_matters_arising.md` without waiting. A text that the corresponding author agrees to publish goes into the Right
   of reply section, with its date and without the address.
-- Open the next conversation with: `P002 correspondence: reply from Han` or `P002 correspondence:
+- Open the next conversation with: `P002 correspondence: reply from the corresponding author` or `P002 correspondence:
   message from Scientific Reports`; otherwise `P002 stage 5: Matters Arising, revision`
+
+### 2026-12-31 (evening) — Correspondence: second message from the corresponding author
+- Done: message of 17:22 CET filed by Alberto (18:10) with three archives
+  (`second message of 2026-12-31`, `data/raw/authors/`; all local), and
+  the journal's automatic acknowledgement of the update of 11:41 (ticket 64959648). Checked by
+  Claude: no address or telephone number left in the messages; sizes and hashes of the archives as
+  logged. The message answers the five questions and the point on age, sends the files asked for,
+  and says what may be published. Reading, hand checks and open points:
+  `correspondence/2026-12-31_reply_2_brief.md` (local). Two Log rows, registry `reply_received`.
+- `.gitignore`: `*_RECEIVED.md` did not cover a second message of the same day and sender
+  (`_RECEIVED_2.md`); pattern `*_RECEIVED_*.md` added before any commit.
+- Decided, by Alberto: the answer to this message is parked, no date set; the corresponding
+  author's name is left out of the records of the correspondence (Log, `RECEIVED_LOG.md`, registry,
+  STATUS from this date), in line with their request for the published response; what the cover
+  messages say is no longer summarised there.
+- No concern, tag or number of the review changes here; the message bears on
+  the concerns on the time origin, Figure 2, the sample of Model 2, the age effect and loss to
+  follow-up, to be re-verified in a stage conversation.
+- Dates in force: none.
+- Open questions, for Alberto: the six listed at the end of the brief; first, the conditions of use
+  of the third archive, which is not analysed until they are confirmed in writing.
+- Next step, when Alberto resumes it: answer to the corresponding author (thanks, the conditions of use, the text to
+  publish, the remaining questions). Then stage 2 on the files received.
+- Open the next conversation with: `P002 correspondence: send answer to the second message`; after
+  the confirmation, `P002 stage 2: reproduce on the authors' data`
