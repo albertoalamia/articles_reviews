@@ -145,6 +145,12 @@ cannot follow a piece of code, it is rewritten until I can, or it is not used. T
 accepting whatever works, but I cannot answer for an analysis I do not understand. It also helps
 you: code written to be read is easier for anyone to check.
 
+The same rule holds for the statistics. I use only models and methods that I know from the
+mathematical point of view: I can write down the equations, say what each symbol stands for, and
+name the assumptions behind them. The assistant may suggest a model I do not know. Then I study it
+first, or I do without it. A model is not chosen because it is new or because the software offers
+it, but because I can explain why it suits the design and what its results mean.
+
 The responsibility for what is published is mine. This editorial was made in the same way: I chose what to say, the
 assistant drafted it, and I revised it. [Use of AI](../ai.qmd) describes the division in detail.
 
