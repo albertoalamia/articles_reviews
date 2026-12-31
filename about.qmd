@@ -45,6 +45,12 @@ Corrections to my own errors are made in place and logged.
 The reviews are written with the help of an AI assistant. [Use of AI](ai.qmd) says what it does,
 what I do, and how both can be checked.
 
+## Funding and independence
+
+This programme has no external funding. I pay its running costs myself. The site carries no
+advertising, sells nothing and accepts no donations. No one pays for a review, and no one
+outside the programme decides which papers are reviewed or what a review says.
+
 ## Contact and suggestions
 
 Suggest a paper by email through telepsichiatria.org. Point out an error in a review by opening
