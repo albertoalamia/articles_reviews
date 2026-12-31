@@ -83,6 +83,18 @@ and without age as a predictor; AUC differences by paired bootstrap and DeLong t
 
 <!-- Update at the end of every session. Newest entry first. -->
 
+### 2026-12-31 (correspondence) — Check for replies: none, window still open
+- Done: Alberto ran the fetch script as a dry run on both sent messages (2026-12-17 and
+  2026-12-18) at about 10:25 CET. In each thread only our own message was found; nothing was
+  filed. The dry run covers those two threads only: a look at the spam folder was not recorded.
+- Nothing sent, no date moved; `contacts.md` and the registry are unchanged.
+- Dates in force: reply window closes 2027-01-07; without a reply, publication from 2027-01-08.
+  The check is repeated then, spam folder included, before "no reply" is written.
+- Next step: that of the entry of 2026-12-29 below, unchanged.
+- Open the next conversation with: `P004 stage 3: fit, step 2 (selection simulation)`; a reply
+  first, `P004 correspondence: reply from <name>`; on 2027-01-08 without a reply,
+  `P004 correspondence: window closed`.
+
 ### 2026-12-29 — Stage 3: analysis plan v1.0 written, before the data and before the window closes
 - Done: `notes/04_analysis_plan.md` v1.0 (template replaced), written by Claude after Alberto's
   comments on a draft. Route A (the 91 records arrive): A1, six regions jointly normal, one mean
