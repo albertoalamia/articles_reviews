@@ -814,3 +814,34 @@ form and handling of death as a competing event not stated.
 - Open the next conversation with: `P002 correspondence: reply from the corresponding author`; to
   resume the parked answer, `P002 correspondence: send answer to the second message`; after the
   confirmation, `P002 stage 2: reproduce on the authors' data`
+
+### 2027-01-02 — Correspondence: third message from the corresponding author; answer on the terms of use sent
+- Done: message of 04:11 CET filed by Alberto, no attachment; no address or telephone number left
+  in it. Reading in `correspondence/2027-01-02_reply_3_brief.md` (local). Answer sent by Alberto at
+  11:39 CET (`correspondence/2027-01-02_terms_of_use_SENT.md`, local). Two Log rows, registry
+  `reply_received` and `authors_contacted`, a note in `RECEIVED_LOG.md`.
+- Decided (and why), by Alberto: the terms on access, storage and deletion are accepted. Whether
+  aggregate results may go on the review page and on PubPeer is asked before the file is opened,
+  because the review is public and its readers should see whether the data change it. The institution's
+  authorisation is not asked about again: the answer received is taken as sufficient. Publication
+  of the point-by-point response is asked for when the revision of the review is complete.
+- Promised in writing: the third archive is not analysed before the answer; if the answer is no, it
+  is deleted without analysis and the work goes on with the aggregate numbers; otherwise it is
+  deleted, with any backup copy, after the verification and the Matters Arising process. The
+  Matters Arising states which points have been corrected, and may describe the article as published
+  while that version is unchanged. Messages and corrected tables and figures stay unpublished.
+- **Rule for every later conversation: Claude never opens the third archive or anything extracted
+  from it, and is shown no individual record.** Claude writes the scripts from the variable names;
+  Alberto runs them and checks that an output is aggregate before Claude reads it. Any
+  individual-level file derived from the archive falls under the same rule and the same deletion.
+- No concern, tag or number of the review changes here. Checklist I2: text to publish awaited, to
+  be asked for after the revision. I3: Matters Arising on hold, not submitted.
+- Dates in force: none.
+- Open questions: the confirmation asked for; `tools/backup_local.sh` packs the third archive with
+  the other local files, so each backup made while it is here must be deleted or remade later; the
+  remaining questions on the second message stay parked.
+- Next step: wait for the answer. If yes, stage 2 on the authors' data under the rule above, with
+  the aggregate-output check written into the scripts. If no, Alberto deletes the archive and any backup that holds it,
+  and the deletion is dated in `RECEIVED_LOG.md`.
+- Open the next conversation with: `P002 correspondence: reply from the corresponding author`; after
+  a yes, `P002 stage 2: reproduce on the authors' data`

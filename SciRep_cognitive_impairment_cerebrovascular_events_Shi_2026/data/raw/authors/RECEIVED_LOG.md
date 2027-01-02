@@ -16,3 +16,8 @@ Notes
 - The three archives of the second message (2026-12-31): the message states no licence and no
   condition on their use. Kept local, not extracted here. The third is not used in any analysis
   until the conditions of its use are confirmed in writing.
+- 2027-01-02: terms of use of the third archive received (local brief of that date) and answered the
+  same day. Until the corresponding author confirms the open point, it is not analysed. At no time is
+  it, or any individual record from it, opened by or shown to the AI assistant. It is deleted, with
+  any backup copy, at the end of the verification and of the Matters Arising process, or at once,
+  without analysis, if the open point is refused.
